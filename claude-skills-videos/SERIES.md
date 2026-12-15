@@ -35,13 +35,20 @@ A scheduled cloud session runs this once a day. The owner has authorized it to c
      -16 to -13 LUFS. Fix and re-render anything wrong. **Never post a video that failed these checks.**
    - Add the caption and hashtags to `CAPTIONS.md`.
 4. **Commit and push** the new mp4s and sources before posting.
-5. **Post:** if a posting tool is available (Taisly or Posty plugin, or another connected
+5. **Posting details (Taisly):** Taisly can't read local files. Push first, then use the public URL
+   `https://raw.githubusercontent.com/derekuhler28-cloud/Game/claude/inspiring-goodall-tend91/claude-skills-videos/out/claude-skill-tip-NN.mp4`
+   (check it returns HTTP 200). Get platform IDs from `taisly_platforms_list` and post to **every connected
+   TikTok/Instagram account**. Settings: TikTok `{status: PUBLIC_TO_EVERYONE, is_aigc: true}`,
+   `previewTime: 5500`. Run `taisly_posts_validate` before `taisly_posts_create` (confirmed: true, `scheduled` = ISO time).
+   Afterwards, check `taisly_posts_status`. Only log `SUCCESS`, or `PENDING` for scheduled posts, in posted.json. If
+   Taisly reports a plan/post limit, stop posting and say so in the summary.
+6. **Post:** if a posting tool is available (Taisly or Posty plugin, or another connected
    TikTok/Instagram publisher), schedule the 3 videos on **TikTok and Instagram Reels** for
    **12:15, 17:15 and 20:15 America/New_York** today (tomorrow if those times have passed), in id order,
    with the caption from `CAPTIONS.md`. Record each one in `posted.json`, then commit and push.
    If no posting tool is available, don't mark anything as posted. Finish with a short note
    saying the videos are ready in `out/`, so the owner gets notified.
-6. End with a one-paragraph summary: what was made, what was posted and when, and any problems.
+7. End with a one-paragraph summary: what was made, what was posted and when, and any problems.
 
 ## Don'ts
 - Don't post the same tip twice (check `posted.json`).
