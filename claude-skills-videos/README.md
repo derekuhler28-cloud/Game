@@ -13,7 +13,7 @@ synthesized in `build-audio.mjs`.
 ```bash
 npm install                      # three.js
 # Piper binary + voices: github.com/rhasspy/piper releases (2023.11.14-2 binary, v0.0.2 voices)
-node build-audio.mjs <piper>/piper <voices>/en-us-lessac-medium.onnx <voices>/en-us-ryan-medium.onnx
+node build-audio.mjs [ids...]         # needs Piper in $PIPER_DIR (default /opt/piper)
 node render.mjs                  # all 10 → out/claude-skill-tip-NN.mp4 (needs ffmpeg + Playwright Chromium)
 node render.mjs 3 --stills 2,6   # quick preview frames → out/stills/
 ```

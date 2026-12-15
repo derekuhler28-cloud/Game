@@ -376,9 +376,9 @@ window.setup = async (data) => {
   D.segments.forEach(s => schedule.push({ t: s.start - 0.4, s: s.who }));
   const last = D.segments[D.segments.length - 1];
   schedule.push({ t: last.end + 0.25, s: 'wide' });
-  $('pill').textContent = `CLAUDE SKILLS · TIP ${D.id}/10`;
+  $('pill').textContent = `CLAUDE SKILLS · TIP ${D.id}`;
   $('title').textContent = D.title;
-  $('next').textContent = D.id < 10 ? `Tip ${D.id + 1} is next` : 'That\'s all 10 tips!';
+  $('next').textContent = `Tip ${D.id + 1} is next`;
   // Pre-split caption words
   D.segments.forEach(s => { s.words = s.text.split(' '); const tot = s.text.length; let acc = 0; s.wordT = s.words.map(w => { const a = acc / tot; acc += w.length + 1; return a; }); });
   return true;

@@ -4,7 +4,13 @@ import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 
-const [piperDir, botVoice, personVoice] = process.argv.slice(2);
+// Usage: node build-audio.mjs [ids...]   (default: every tip in scripts.json)
+// Piper lives in $PIPER_DIR (default /opt/piper): piper/piper plus en-us-lessac-medium/ and en-us-ryan-medium/.
+const PIPER = process.env.PIPER_DIR || '/opt/piper';
+const piperDir = path.join(PIPER, 'piper');
+const botVoice = path.join(PIPER, 'en-us-lessac-medium', 'en-us-lessac-medium.onnx');
+const personVoice = path.join(PIPER, 'en-us-ryan-medium', 'en-us-ryan-medium.onnx');
+const onlyIds = process.argv.slice(2).map(Number);
 const SR = 44100, FPS = 30;
 const INTRO = 1.0, GAP_SWITCH = 0.45, GAP_SAME = 0.3, OUTRO = 2.4;
 const outDir = path.resolve('build');
@@ -56,7 +62,7 @@ function music(len, seed) {
   return out;
 }
 
-for (const v of scripts) {
+for (const v of scripts.filter(v => !onlyIds.length || onlyIds.includes(v.id))) {
   const lineAudio = v.lines.map((l, i) => tts(l.text, l.who, path.join(outDir, `v${v.id}-l${i}`), path.join('voices', `v${v.id}-l${i}.wav`)));
   const segs = [];
   let t = INTRO;
