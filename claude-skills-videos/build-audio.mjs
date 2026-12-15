@@ -11,14 +11,20 @@ const outDir = path.resolve('build');
 fs.mkdirSync(outDir, { recursive: true });
 const scripts = JSON.parse(fs.readFileSync('scripts.json', 'utf8'));
 
-function tts(text, who, file) {
+function tts(text, who, file, override) {
+  // A recording dropped into voices/ (e.g. voices/v3-l1.wav) replaces the synthetic voice for that line.
+  if (fs.existsSync(override)) {
+    const pcm = execFileSync('ffmpeg', ['-loglevel', 'error', '-i', override, '-af', 'silenceremove=start_periods=1:start_threshold=-45dB,areverse,silenceremove=start_periods=1:start_threshold=-45dB,areverse',
+      '-ac', '1', '-ar', String(SR), '-f', 'f32le', '-'], { maxBuffer: 1 << 28 });
+    return new Float32Array(pcm.buffer, pcm.byteOffset, pcm.byteLength / 4);
+  }
   const raw = file + '.piper.wav';
   execFileSync(path.join(piperDir, 'piper'), ['-m', who === 'bot' ? botVoice : personVoice, '-f', raw,
-    '--length_scale', who === 'bot' ? '0.92' : '0.95', '--sentence_silence', '0.15'],
+    '--length_scale', who === 'bot' ? '1.04' : '0.95', '--sentence_silence', '0.15'],
     { input: text, stdio: ['pipe', 'ignore', 'ignore'] });
-  // Bot: pitch up ~14% for a small, cute voice while keeping its speed.
+  // Bot: natural, calm and warm (no pitch shift): a little low-end warmth, softened highs, light room.
   const filt = who === 'bot'
-    ? 'asetrate=22050*1.14,aresample=44100,atempo=0.92,highpass=f=120,volume=1.1'
+    ? 'aresample=44100,highpass=f=70,equalizer=f=220:t=q:w=1:g=2.5,equalizer=f=6500:t=q:w=1.2:g=-2.5,aecho=0.8:0.5:18:0.08'
     : 'aresample=44100,highpass=f=80';
   const pcm = execFileSync('ffmpeg', ['-loglevel', 'error', '-i', raw, '-af', filt, '-ac', '1', '-ar', String(SR), '-f', 'f32le', '-'],
     { maxBuffer: 1 << 28 });
@@ -51,7 +57,7 @@ function music(len, seed) {
 }
 
 for (const v of scripts) {
-  const lineAudio = v.lines.map((l, i) => tts(l.text, l.who, path.join(outDir, `v${v.id}-l${i}`)));
+  const lineAudio = v.lines.map((l, i) => tts(l.text, l.who, path.join(outDir, `v${v.id}-l${i}`), path.join('voices', `v${v.id}-l${i}.wav`)));
   const segs = [];
   let t = INTRO;
   v.lines.forEach((l, i) => {

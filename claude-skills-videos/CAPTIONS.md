@@ -1,6 +1,6 @@
 # Post captions: Claude Skills tips (10 videos)
 
-Each video is 1080×1920 (9:16) and 12–14 seconds long, with a voice-over and music bed. Text is kept clear of the TikTok/Reels UI.
+Each video is 1080×1920 (9:16) and 14–17 seconds long, with a voice-over and music bed. Text is kept clear of the TikTok/Reels UI.
 
 | # | File | Hook / caption | Hashtags |
 |---|------|----------------|----------|
