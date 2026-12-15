@@ -11,7 +11,7 @@ const args = process.argv.slice(2);
 const opt = (k, d) => { const i = args.indexOf(k); if (i < 0) return d; const v = args[i + 1]; args.splice(i, 2); return v; };
 const stills = opt('--stills', null)?.split(',').map(Number);
 const jobs = Number(opt('--jobs', 3));
-const ids = args.length ? args.map(Number) : [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
+const ids = args.length ? args.map(a => /^\d+$/.test(a) ? Number(a) : a) : [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
 const root = path.resolve('.');
 const types = { '.html': 'text/html', '.js': 'text/javascript', '.json': 'application/json' };
 const server = http.createServer((req, res) => {
@@ -21,7 +21,7 @@ const server = http.createServer((req, res) => {
   fs.createReadStream(p).pipe(res);
 }).listen(0);
 const port = server.address().port;
-fs.mkdirSync('out', { recursive: true }); fs.mkdirSync('out/stills', { recursive: true });
+fs.mkdirSync('out/long', { recursive: true }); fs.mkdirSync('out/stills', { recursive: true });
 
 const browser = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
 
@@ -41,7 +41,7 @@ async function renderOne(id) {
     await page.close(); return;
   }
   const frames = Math.round(data.duration * data.fps);
-  const out = `out/claude-skill-tip-${String(id).padStart(2, '0')}.mp4`;
+  const out = typeof id === 'string' ? `out/long/${id}.mp4` : `out/claude-skill-tip-${String(id).padStart(2, '0')}.mp4`;
   const ff = spawn('ffmpeg', ['-loglevel', 'error', '-y', '-f', 'image2pipe', '-framerate', String(data.fps), '-c:v', 'mjpeg', '-i', '-',
     '-i', `build/audio-${id}.wav`, '-c:v', 'libx264', '-preset', 'medium', '-crf', '19', '-pix_fmt', 'yuv420p',
     '-c:a', 'aac', '-b:a', '192k', '-shortest', '-movflags', '+faststart', out], { stdio: ['pipe', 'inherit', 'inherit'] });

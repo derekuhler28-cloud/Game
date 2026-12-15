@@ -296,7 +296,8 @@ const props = {
       [phone, lap, srv].forEach((d, i) => d.position.z = Math.max(0, Math.sin(t * 3 - i)) * 0.08);
     } };
   },
-  terminal() {
+  terminal(o = {}) {
+    const T1 = o.l1 || '/report-style', T2 = o.l2 || '~/.claude/skills/';
     const g = new THREE.Group();
     mesh(new RoundedBoxGeometry(1.7, 1.2, 0.14, 4, 0.08), mat(0x3A3440), 0, 0.1, 0, g);
     mesh(new THREE.CylinderGeometry(0.08, 0.1, 0.35, 16), mat(0xBFC3C8, { metalness: 0.5 }), 0, -0.65, -0.05, g);
@@ -306,14 +307,46 @@ const props = {
     const p = new THREE.Mesh(new THREE.PlaneGeometry(1.56, 1.04), m); p.position.set(0, 0.1, 0.075); g.add(p);
     let last = '';
     return { g, update(t, a, b) {
-      const l1 = '/report-style'.slice(0, Math.floor(clamp(a * 1.4) * 13));
-      const l2 = '~/.claude/skills/'.slice(0, Math.floor(clamp(b * 1.6) * 17));
+      const l1 = T1.slice(0, Math.floor(clamp(a * 1.6) * T1.length));
+      const b2 = o.l1 ? Math.max(b, (a - 0.65) * 3) : b;
+      const l2 = T2.slice(0, Math.floor(clamp(b2 * 1.6) * T2.length));
       const cur = Math.floor(t * 2.5) % 2 ? '▌' : ' ';
       const key = l1 + '|' + l2 + cur; if (key === last) return; last = key;
       const x = tex.userData.g; x.fillStyle = '#1E1A22'; x.fillRect(0, 0, 768, 512);
       x.fillStyle = '#FF5F57'; x.beginPath(); x.arc(40, 36, 12, 0, 7); x.fill(); x.fillStyle = '#FEBC2E'; x.beginPath(); x.arc(76, 36, 12, 0, 7); x.fill(); x.fillStyle = '#28C840'; x.beginPath(); x.arc(112, 36, 12, 0, 7); x.fill();
-      x.font = '700 54px JetBrains Mono'; x.fillStyle = '#9A8A84'; x.fillText('>', 36, 150); x.fillStyle = '#FFC39E'; x.fillText(l1 + (b > 0 ? '' : cur), 80, 150);
-      if (b > 0) { x.fillStyle = '#9A8A84'; x.font = '700 40px JetBrains Mono'; x.fillText('personal skills:', 36, 290); x.fillStyle = '#CAFFBF'; x.font = '700 50px JetBrains Mono'; x.fillText(l2 + cur, 36, 370); }
+      const fs1 = Math.min(54, Math.floor(660 / (0.6 * (T1.length + 1))));
+      x.font = `700 ${fs1}px JetBrains Mono`; x.fillStyle = '#9A8A84'; x.fillText('>', 36, 150); x.fillStyle = '#FFC39E'; x.fillText(l1 + (b2 > 0 ? '' : cur), 36 + fs1 * 0.9, 150);
+      if (b2 > 0) {
+        const fs2 = Math.min(50, Math.floor(690 / (0.6 * (T2.length + 1))));
+        if (!o.l1) { x.fillStyle = '#9A8A84'; x.font = '700 40px JetBrains Mono'; x.fillText('personal skills:', 36, 290); }
+        x.fillStyle = '#CAFFBF'; x.font = `700 ${fs2}px JetBrains Mono`; x.fillText(l2 + cur, 36, o.l1 ? 300 : 370);
+      }
+      tex.needsUpdate = true;
+    } };
+  },
+  card(o = { title: '', lines: [] }) {
+    const g = new THREE.Group();
+    mesh(new RoundedBoxGeometry(1.75, 1.35, 0.08, 4, 0.1), mat(0xFFFFFF, { roughness: 0.4 }), 0, 0, 0, g);
+    mesh(new RoundedBoxGeometry(1.79, 1.39, 0.05, 4, 0.11), mat(0xD9734E), 0, 0, -0.03, g);
+    const tex = textTex(() => {}, 768, 592);
+    const pl = plane(tex, 1.68, 1.295, g, 0, 0, 0.045);
+    pl.material.transparent = false;
+    let last = -1;
+    return { g, update(t, a, b) {
+      const n = o.lines.length, shown = Math.min(n, Math.floor(clamp(a * 1.5 + b) * n + 0.999));
+      const cur = Math.floor(t * 2.5) % 2;
+      const key = shown * 2 + cur; if (key === last) return; last = key;
+      const x = tex.userData.g; x.fillStyle = '#FFFFFF'; x.fillRect(0, 0, 768, 592);
+      x.fillStyle = '#FBE7DA'; x.fillRect(0, 0, 768, 112);
+      x.fillStyle = '#D9734E'; x.font = '900 60px Inter'; x.fillText(o.title, 40, 78);
+      const longest = Math.max(1, ...o.lines.map(l => l.length));
+      const fsz = Math.min(52, Math.floor(690 / (0.6 * longest)));
+      x.font = `700 ${fsz}px JetBrains Mono`;
+      o.lines.slice(0, shown).forEach((ln, i) => {
+        x.fillStyle = /^(NO|NEVER)\b/.test(ln) ? '#C8483E' : /^YES\b/.test(ln) ? '#2F9E5B' : '#2a2220';
+        x.fillText(ln, 40, 182 + i * Math.min(78, 440 / Math.max(4, n)));
+      });
+      if (shown < n && cur) { x.fillStyle = '#D9734E'; x.fillRect(40, 150 + shown * Math.min(78, 440 / Math.max(4, n)), fsz * 0.6, fsz); }
       tex.needsUpdate = true;
     } };
   },
@@ -359,39 +392,79 @@ const PERSON_X = -1.25, BOT_X = 1.25;
 const shots = {
   wide: { p: [0, 2.3, 9.8], t: [0, 0.85, 0] },
   person: { p: [-0.2, 2.0, 6.0], t: [-1.25, 1.6, 0] },
+  personClose: { p: [-0.6, 2.0, 3.7], t: [-1.25, 1.85, 0] },
   bot: { p: [0.4, 2.1, 6.6], t: [1.25, 1.75, 0] },
+  bot2: { p: [-0.5, 2.35, 6.4], t: [1.2, 1.85, 0] },
+  botClose: { p: [0.9, 2.0, 4.6], t: [1.25, 1.8, 0] },
+  botProp: { p: [0.55, 2.55, 7.6], t: [1.2, 2.25, 0] },
+  botProp2: { p: [-0.35, 2.7, 7.3], t: [1.2, 2.3, 0] },
 };
-let D = null, prop = null, schedule = [];
+let D = null, schedule = [], propTL = [], LONG = false;
 const $ = id => document.getElementById(id);
 
 window.setup = async (data) => {
-  D = data;
+  D = data; LONG = !!D.hook;
   await document.fonts.load('800 60px Inter'); await document.fonts.load('900 60px Inter'); await document.fonts.load('700 40px "JetBrains Mono"');
   const font = await new FontLoader().loadAsync('/node_modules/three/examples/fonts/helvetiker_bold.typeface.json');
   const tg = (s, c) => { const geo = new TextGeometry(s, { font, size: 0.55, depth: 0.16, bevelEnabled: true, bevelSize: 0.025, bevelThickness: 0.03, bevelSegments: 3, curveSegments: 8 }); geo.center(); const m = new THREE.Mesh(geo, glow(c, 0.35)); m.castShadow = true; return m; };
   qMark = tg('?', 0x4C7FE0); exMark = tg('!', 0xD9734E); marks.add(qMark, exMark);
-  const P = props[D.prop](); prop = P; scene.add(P.g); P.g.position.set(BOT_X - 0.05, 2.85, 0.35);
-  // Shot schedule
-  schedule = [{ t: 0, s: 'wide' }];
-  D.segments.forEach(s => schedule.push({ t: s.start - 0.4, s: s.who }));
-  const last = D.segments[D.segments.length - 1];
-  schedule.push({ t: last.end + 0.25, s: 'wide' });
-  $('pill').textContent = `CLAUDE SKILLS · TIP ${D.id}`;
-  $('title').textContent = D.title;
-  $('next').textContent = `Tip ${D.id + 1} is next`;
-  // Pre-split caption words
-  D.segments.forEach(s => { s.words = s.text.split(' '); const tot = s.text.length; let acc = 0; s.wordT = s.words.map(w => { const a = acc / tot; acc += w.length + 1; return a; }); });
+  const segs = D.segments;
+  // Props: one per segment that names one (long format), or the single prop at the first bot line (short format).
+  const propIdx = LONG ? segs.map((s, i) => s.prop ? i : -1).filter(i => i >= 0) : [segs.findIndex(s => s.who === 'bot')];
+  propTL = propIdx.map((i, k) => {
+    const s = segs[i], name = LONG ? s.prop : D.prop;
+    const inst = props[name](name === 'card' ? s.card : name === 'terminal' ? (s.terminal || {}) : undefined);
+    inst.g.position.set(BOT_X - 0.05, 2.85, 0.35); inst.g.visible = false; scene.add(inst.g);
+    const until = k + 1 < propIdx.length ? propIdx[k + 1] : segs.length;
+    const j = segs.findIndex((g, jj) => jj > i && jj < until && g.who === 'bot');
+    return { start: s.start, aSeg: s, bSeg: j >= 0 ? segs[j] : null, inst, next: k + 1 < propIdx.length ? segs[propIdx[k + 1]].start : Infinity };
+  });
+  // Camera plan
+  if (!LONG) {
+    schedule = [{ t: 0, s: 'wide' }];
+    segs.forEach(s => schedule.push({ t: s.start - 0.4, s: s.who }));
+  } else {
+    schedule = [{ t: 0, s: 'person' }];
+    let pAlt = 0, bAlt = 0;
+    segs.forEach((s, i) => {
+      if (i === 0) return;
+      let shot;
+      if (s.who === 'person') shot = s.emote === 'shocked' || pAlt++ % 2 ? 'personClose' : 'person';
+      else {
+        const propOut = propIdx.some(pi => segs[pi].start <= s.start + 0.05);
+        shot = propOut ? (bAlt++ % 2 ? 'botProp2' : 'botProp') : 'botClose';
+      }
+      const lastS = schedule[schedule.length - 1].s;
+      if (shot === lastS) shot = { botProp: 'botProp2', botProp2: 'botProp', botClose: 'bot', person: 'personClose', personClose: 'person' }[shot] || shot;
+      schedule.push({ t: s.start - 0.38, s: shot });
+    });
+  }
+  const last = segs[segs.length - 1];
+  schedule.push({ t: last.end + 0.1, s: 'wide' });
+  $('pill').textContent = LONG ? `CLAUDE SKILLS · PART ${D.part}` : `CLAUDE SKILLS · TIP ${D.id}`;
+  $('title').textContent = LONG ? D.hook : D.title;
+  if (LONG) $('title').classList.add('hook');
+  if (LONG) {
+    $('outbig').innerHTML = D.part < 12 ? `Follow for<br>Part ${D.part + 1}` : 'Follow for more<br>Claude skill tips';
+    $('next').textContent = D.part < 12 ? 'Comment which tip helped most' : 'Comment what you want next';
+  } else $('next').textContent = `Tip ${D.id + 1} is next`;
+  segs.forEach(s => { s.words = s.text.split(' '); const tot = s.text.length; let acc = 0; s.wordT = s.words.map(w => { const a = acc / tot; acc += w.length + 1; return a; }); });
   return true;
 };
 
 function shotAt(t) {
   let i = 0; while (i + 1 < schedule.length && schedule[i + 1].t <= t) i++;
   const cur = shots[schedule[i].s], prev = i > 0 ? shots[schedule[i - 1].s] : cur;
-  const k = i > 0 ? smooth((t - schedule[i].t) / 0.75) : 1;
+  const k = i > 0 ? smooth((t - schedule[i].t) / (LONG ? 0.38 : 0.75)) : 1;
   const hold = Math.max(0, t - schedule[i].t);
   const p = cur.p.map((v, j) => lerp(prev.p[j], v, k)), tg = cur.t.map((v, j) => lerp(prev.t[j], v, k));
-  const push = Math.min(hold, 6) * 0.06;
+  const push = Math.min(hold, 6) * (LONG ? 0.08 : 0.06);
   return { p: [p[0], p[1], p[2] - push], t: tg };
+}
+
+function emoteAt(segs, who, t) {
+  const s = segs.find(g => g.who === who && g.emote && t >= g.start - 0.1 && t <= g.end + 0.3);
+  return s ? { e: s.emote, k: t - s.start + 0.1, s } : { e: null, k: 0 };
 }
 
 window.renderAt = (t) => {
@@ -402,104 +475,139 @@ window.renderAt = (t) => {
   const outroT = segs[segs.length - 1].end + 0.25;
   const seg = segs.find(s => t >= s.start && t <= s.end);
   const botTalking = seg && seg.who === 'bot', personTalking = seg && seg.who === 'person';
+  const BE = emoteAt(segs, 'bot', t), PE = emoteAt(segs, 'person', t);
 
   // Camera
   const sh = shotAt(t);
   camera.position.set(sh.p[0] + Math.sin(t * 0.7) * 0.05, sh.p[1] + Math.sin(t * 0.9) * 0.03, sh.p[2]);
   camera.lookAt(sh.t[0], sh.t[1], sh.t[2]);
 
-  // Decor
   decor.forEach(d => { d.m.position.y = d.y + Math.sin(t * 0.8 + d.ph) * 0.2; d.m.rotation.set(t * 0.3 + d.ph, t * 0.4, 0); });
 
-  // Bot
+  // ---- Bot ----
   const intro = outBack(clamp(t / 0.8));
-  botInner.position.y = 0.12 + Math.sin(t * 2.4) * 0.05;
+  let hop = 0;
+  if (BE.e === 'excited') hop = Math.max(0, Math.sin(Math.min(BE.k, 0.9) * Math.PI * 2.2)) * 0.12 * (1 - clamp(BE.k / 0.9));
+  botInner.position.y = 0.12 + Math.sin(t * 2.4) * 0.05 + hop;
   botInner.scale.setScalar(0.85 + 0.15 * intro);
   bot.rotation.y = t > outroT ? lerp(-0.35, -0.15, smooth((t - outroT) / 0.6)) : lerp(-0.7, -0.35, smooth((t - botSegs[0].start + 0.4) / 0.6));
-  head.rotation.z = Math.sin(t * 1.7) * 0.06 + (personTalking ? 0.12 : 0);
+  head.rotation.z = Math.sin(t * 1.7) * 0.06 + (personTalking ? 0.12 : 0) + (BE.e === 'think' ? 0.16 : 0);
   head.rotation.x = botTalking ? Math.sin(t * 5) * 0.04 * eb : 0;
   const blinkB = ((t + 0.4) % 3.3) < 0.13 ? 0.12 : 1;
-  eyes.forEach(e => { e.scale.y = blinkB * (botTalking ? 1 : 1.05); e.scale.x = 1; });
-  if (t > outroT || (botTalking && eb > 0.5)) eyes.forEach(e => e.scale.y *= 0.95);
+  eyes.forEach((e, i) => {
+    let sy = blinkB * (botTalking ? 1 : 1.05);
+    if (BE.e === 'excited' || t > outroT) sy = Math.min(sy, 0.42);
+    if (BE.e === 'wink' && i === 0) { const w = BE.s ? (BE.k - 0.1) / Math.max(0.5, BE.s.end - BE.s.start) : 0; if (w > 0.35 && w < 0.75) sy = 0.12; }
+    e.scale.y = sy; e.position.y = 0.04 + (BE.e === 'think' ? 0.06 : 0);
+  });
   const open = botTalking ? clamp(eb * 1.4) : 0;
   botMouth.visible = open > 0.08; smile.visible = !botMouth.visible;
   botMouth.scale.set(1 + open * 0.3, 0.25 + open * 0.95, 0.3);
-  cheeks.forEach(c => c.material.emissiveIntensity = 0.7 + (t > outroT ? 0.6 : 0));
-  antBall.position.y = 0.75 + Math.sin(t * 6) * 0.03; antBall.material.emissiveIntensity = 1.5 + Math.sin(t * 5) * 0.8 + eb * 2;
+  smile.scale.setScalar(BE.e === 'excited' || t > outroT ? 1.35 : 1);
+  cheeks.forEach(c => c.material.emissiveIntensity = 0.7 + (t > outroT || BE.e === 'excited' ? 0.7 : 0));
+  antBall.position.y = 0.75 + Math.sin(t * 6) * 0.03; antBall.material.emissiveIntensity = 1.5 + Math.sin(t * 5) * 0.8 + eb * 2 + (BE.e === 'excited' ? 1.5 : 0);
   belly.material.emissiveIntensity = 0.6 + eb * 1.5;
-  // Arms: idle, gesture while talking, wave at intro + outro
-  const wave = t < 1.2 ? 1 - smooth((t - 0.8) / 0.4) : smooth((t - outroT) / 0.4);
+  const wave = t < 1.2 && !LONG ? 1 - smooth((t - 0.8) / 0.4) : smooth((t - outroT) / 0.4);
   botArms.forEach((a, i) => {
     const s = i === 0 ? -1 : 1;
     let rz = s * 0.35 + (botTalking ? s * (0.5 + Math.sin(t * 4 + i * 2) * 0.35 * (0.4 + eb)) : 0);
     let rx = botTalking ? -0.4 - Math.sin(t * 3 + i) * 0.2 : 0;
+    if (BE.e === 'excited') { rz = s * (2.2 + Math.sin(t * 11 + i) * 0.25); rx = 0; }
     if (i === 1) { rz = lerp(rz, 2.6 + Math.sin(t * 12) * 0.35, wave); rx = lerp(rx, 0, wave); }
     a.rotation.set(rx, 0, rz);
   });
 
-  // Person
-  pInner.position.y = Math.abs(Math.sin(t * 1.6)) * 0.015;
+  // ---- Person ----
+  let pj = 0;
+  if (PE.e === 'shocked') pj = Math.max(0, Math.sin(Math.min(PE.k, 0.45) / 0.45 * Math.PI)) * 0.1;
+  if (PE.e === 'happy') pj = Math.abs(Math.sin(t * 7)) * 0.04;
+  pInner.position.y = Math.abs(Math.sin(t * 1.6)) * 0.015 + pj;
   const together = smooth((t - outroT) / 0.8);
   bot.position.x = lerp(BOT_X, 1.0, together); person.position.x = lerp(PERSON_X, -1.0, together);
   person.rotation.y = t > outroT ? lerp(0.65, 0.3, smooth((t - outroT) / 0.6)) : 0.65;
   pHead.rotation.z = personTalking ? Math.sin(t * 2.2) * 0.08 - 0.05 : (botTalking ? 0.1 + Math.sin(t * 1.1) * 0.03 : 0);
+  if (PE.e === 'think') pHead.rotation.z = 0.18;
   pHead.rotation.x = botTalking ? Math.sin(t * 2.0) * 0.05 + 0.03 : 0;
-  pHead.rotation.y = 0.1;
+  pHead.rotation.y = 0.1 + (PE.e === 'frustrated' && PE.k < 1.0 ? Math.sin(PE.k * 16) * 0.14 * (1 - PE.k) : 0);
   const blinkP = ((t + 1.7) % 3.9) < 0.13 ? 0.1 : 1;
-  pEyes.forEach(e => e.scale.y = blinkP);
+  pEyes.forEach(e => { const big = PE.e === 'shocked' ? 1.35 : 1; e.scale.set(big, blinkP * big, big); });
   const qLift = personTalking ? 0.06 : 0;
-  pBrows.forEach((b, i) => { b.position.y = 0.13 + qLift + (t > outroT ? 0.03 : 0); b.rotation.z = (i === 0 ? 1 : -1) * (personTalking ? -0.15 : 0.05); });
-  const pOpen = personTalking ? clamp(ep * 1.4) : 0;
+  pBrows.forEach((b, i) => {
+    const sgn = i === 0 ? 1 : -1;
+    let y = 0.13 + qLift + (t > outroT ? 0.03 : 0), rz = sgn * (personTalking ? -0.15 : 0.05);
+    if (PE.e === 'shocked') y += 0.06;
+    if (PE.e === 'frustrated') { y -= 0.04; rz = sgn * 0.35; }
+    b.position.y = y; b.rotation.z = rz;
+  });
+  let pOpen = personTalking ? clamp(ep * 1.4) : 0;
+  if (PE.e === 'shocked') pOpen = Math.max(pOpen, 0.6);
   pMouth.visible = pOpen > 0.08; pSmile.visible = !pMouth.visible;
   pMouth.scale.set(1 + pOpen * 0.2, 0.2 + pOpen * 0.9, 0.35);
-  pSmile.scale.setScalar(t > outroT ? 1.4 : 1);
+  pSmile.scale.setScalar(t > outroT || PE.e === 'happy' ? 1.45 : 1);
   pArms.forEach((a, i) => {
     const s = i === 0 ? -1 : 1;
     let rz = s * 0.15, rx = 0;
     if (personTalking) { rz = s * (0.55 + Math.sin(t * 3 + i) * 0.12); rx = -0.9 - Math.sin(t * 2.5 + i * 1.5) * 0.25; }
     else if (botTalking) { rz = s * 0.12; rx = -0.1 + (i === 0 ? Math.sin(t * 2) * 0.05 : 0); }
+    if (PE.e === 'shocked') { rz = s * 1.0; rx = -1.2; }
+    if (PE.e === 'think' && i === 1) { rz = 0.5; rx = -2.1; }
     if (i === 1 && t > outroT) { const k = smooth((t - outroT) / 0.4); rz = lerp(rz, 2.3 + Math.sin(t * 10) * 0.25, k); rx = lerp(rx, 0, k); }
     a.rotation.set(rx, 0, rz);
   });
 
-  // ? and !
-  const qOn = clamp((t - first.start + 0.1) / 0.35) * (1 - clamp((t - first.end - 0.3) / 0.3));
+  // ---- ? over the person on questions, ! when a prop appears ----
+  const qs = segs.find(g => g.who === 'person' && g.text.includes('?') && t >= g.start - 0.1 && t <= g.end + 0.35);
+  const qOn = qs ? clamp((t - qs.start + 0.1) / 0.35) * (1 - clamp((t - qs.end - 0.05) / 0.3)) : 0;
   qMark.visible = qOn > 0.01; qMark.scale.setScalar(Math.max(0.001, outBack(qOn)));
-  qMark.position.set(PERSON_X + 0.45, 2.6 + Math.sin(t * 4) * 0.08, 0.2); qMark.rotation.set(0, Math.sin(t * 2.5) * 0.5, Math.sin(t * 3) * 0.15);
-  const b0 = botSegs[0];
-  const eOn = clamp((t - b0.start + 0.15) / 0.3) * (1 - clamp((t - b0.start - 0.9) / 0.3));
+  qMark.position.set(person.position.x + 0.45, 2.6 + Math.sin(t * 4) * 0.08, 0.2); qMark.rotation.set(0, Math.sin(t * 2.5) * 0.5, Math.sin(t * 3) * 0.15);
+  const pe = [...propTL].reverse().find(e => t >= e.start - 0.15);
+  const eOn = pe ? clamp((t - pe.start + 0.15) / 0.3) * (1 - clamp((t - pe.start - 0.9) / 0.3)) : 0;
   exMark.visible = eOn > 0.01; exMark.scale.setScalar(Math.max(0.001, outBack(eOn)));
-  exMark.position.set(BOT_X + 0.75, 2.35 + Math.sin(t * 6) * 0.05, 0.3); exMark.rotation.y = Math.sin(t * 3) * 0.4;
+  exMark.position.set(bot.position.x + 0.75, 2.35 + Math.sin(t * 6) * 0.05, 0.3); exMark.rotation.y = Math.sin(t * 3) * 0.4;
 
-  // Prop
-  const a = clamp((t - b0.start) / Math.max(1, b0.end - b0.start));
-  const b1 = botSegs[1];
-  const b = b1 ? clamp((t - b1.start) / Math.max(1, b1.end - b1.start)) : 0;
-  const appear = outBack(clamp((t - b0.start + 0.1) / 0.55));
-  const gone = t > outroT ? 1 - smooth((t - outroT - 0.6) / 0.5) * 0.25 : 1;
-  prop.g.scale.setScalar(Math.max(0.001, appear * gone * 0.72));
-  prop.g.visible = appear > 0.01;
-  prop.g.position.y = 2.85 + Math.sin(t * 1.8) * 0.06;
-  prop.g.rotation.y = -0.3 + Math.sin(t * 0.9) * 0.15;
-  prop.update(t, a, b);
+  // ---- Props ----
+  propTL.forEach(e => {
+    const appear = outBack(clamp((t - e.start + 0.1) / 0.5));
+    const vanish = e.next === Infinity ? (t > outroT ? 1 - smooth((t - outroT - 0.6) / 0.5) * 0.25 : 1) : 1 - smooth((t - e.next + 0.4) / 0.3);
+    const sc = appear * vanish;
+    e.inst.g.visible = sc > 0.01;
+    if (!e.inst.g.visible) return;
+    e.inst.g.scale.setScalar(Math.max(0.001, sc * 0.72));
+    e.inst.g.position.x = bot.position.x - 0.05;
+    e.inst.g.position.y = 2.85 + Math.sin(t * 1.8) * 0.06;
+    e.inst.g.rotation.y = -0.3 + Math.sin(t * 0.9) * 0.15;
+    const a = clamp((t - e.aSeg.start) / Math.max(1, e.aSeg.end - e.aSeg.start));
+    const b = e.bSeg ? clamp((t - e.bSeg.start) / Math.max(1, e.bSeg.end - e.bSeg.start)) : (LONG ? clamp(a * 1.2 - 0.2) : 0);
+    e.inst.update(t, a, b);
+  });
 
-  // Sparkles
-  const sp = clamp((t - b0.start + 0.05) / 0.9);
+  // Sparkles on every prop entrance
+  const sp = pe ? clamp((t - pe.start + 0.05) / 0.9) : 0;
   sparkles.visible = sp > 0 && sp < 1;
-  sparkles.position.copy(prop.g.position);
+  if (pe) sparkles.position.copy(pe.inst.g.position);
   sparkles.children.forEach(s => { const u = s.userData, r = u.r * (0.4 + sp * 0.9); s.position.set(Math.cos(u.a) * r, Math.sin(u.a) * r, u.z); s.scale.setScalar(Math.max(0.001, Math.sin(sp * Math.PI) * 1.4)); s.rotation.set(t * 4, t * 3, 0); });
 
   renderer.render(scene, camera);
 
   // ---------- UI overlay ----------
+  const b0 = botSegs[0];
   const titleOut = smooth((t - b0.start + 0.35) / 0.35);
-  const titleIn = outBack(clamp((t - 0.1) / 0.5)) * (1 - titleOut);
-  $('title').style.transform = `scale(${Math.max(0, titleIn)}) translateY(${-titleOut * 40}px)`; $('title').style.opacity = clamp(t / 0.2) * (1 - titleOut);
-  $('pill').style.transform = `translateY(${(1 - smooth(t / 0.4)) * -60}px)`;
+  const shake = LONG && t < 1.2 ? Math.sin(t * 40) * 3 * (1 - t / 1.2) : 0;
+  const titleIn = outBack(clamp((t - (LONG ? 0 : 0.1)) / (LONG ? 0.3 : 0.5))) * (1 - titleOut);
+  $('title').style.transform = `scale(${Math.max(0, titleIn)}) translateY(${-titleOut * 40}px) rotate(${shake * 0.3}deg)`; $('title').style.opacity = clamp(t / (LONG ? 0.08 : 0.2)) * (1 - titleOut);
+  $('pill').style.transform = `translateY(${(1 - smooth(t / (LONG ? 0.25 : 0.4))) * -60}px)`;
+  $('prog').style.width = LONG ? `${clamp(t / D.duration) * 1080}px` : '0px';
+  const st = [...segs].reverse().find(g => g.step && t >= g.start - 0.05);
+  const stepEl = $('step');
+  if (LONG && st && t < outroT) {
+    stepEl.style.display = 'block';
+    $('stepnum').textContent = `#${st.step}`; $('steplab').textContent = st.stepLabel || '';
+    stepEl.style.transform = `scale(${outBack(clamp((t - st.start + 0.05) / 0.35))})`;
+  } else stepEl.style.display = 'none';
   let cs = null;
   for (let i = 0; i < segs.length; i++) {
     const s = segs[i], nxt = segs[i + 1];
-    const endShow = nxt ? nxt.start - 0.12 : s.end + 0.3;
+    const endShow = nxt ? nxt.start - 0.08 : s.end + 0.3;
     if (t >= s.start - 0.12 && t < endShow) cs = s;
   }
   const capEl = $('cap');

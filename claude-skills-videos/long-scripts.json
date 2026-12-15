@@ -1,0 +1,1179 @@
+[
+ {
+  "id": 101,
+  "part": 1,
+  "file": "claude-skills-part-01",
+  "hook": "Claude tricks that feel ILLEGAL to know",
+  "caption": "Claude tricks that feel illegal to know (part 1) \ud83e\udd2b Number 3 is the one nobody uses #claude #claudeai #aitips #ai #productivity #techtok",
+  "lines": [
+   {
+    "who": "person",
+    "text": "Hey Claude, I'm so tired of explaining my whole job to you every single time.",
+    "emote": "frustrated"
+   },
+   {
+    "who": "bot",
+    "text": "Okay. I'm about to show you three skill tricks most people never use."
+   },
+   {
+    "who": "bot",
+    "text": "And stick around, because number three is the one nobody talks about.",
+    "emote": "wink"
+   },
+   {
+    "who": "bot",
+    "text": "Number one. A skill is just a folder with a file called skill dot M D.",
+    "caption": "#1: A skill is just a folder with a SKILL.md file.",
+    "step": 1,
+    "stepLabel": "Skills are folders",
+    "prop": "folder"
+   },
+   {
+    "who": "bot",
+    "text": "Inside, you write your steps once, in plain English. No coding needed."
+   },
+   {
+    "who": "person",
+    "text": "Wait. That's it? Just a text file?",
+    "emote": "shocked"
+   },
+   {
+    "who": "bot",
+    "text": "That's it! After that, I follow your steps the same way, every single time.",
+    "emote": "excited"
+   },
+   {
+    "who": "bot",
+    "text": "Number two. The description is the trigger.",
+    "step": 2,
+    "stepLabel": "Description = trigger",
+    "prop": "tag"
+   },
+   {
+    "who": "bot",
+    "text": "I decide when to use a skill by reading its description. So say what it does, and when to use it."
+   },
+   {
+    "who": "person",
+    "text": "So if my skill never gets used?",
+    "emote": "think"
+   },
+   {
+    "who": "bot",
+    "text": "Your description is probably too vague. Fix that one line.",
+    "emote": "wink"
+   },
+   {
+    "who": "bot",
+    "text": "Number three. In Claude Code, you can run a skill yourself. Type a slash, then the skill's name.",
+    "caption": "#3: In Claude Code, type / then the skill's name.",
+    "step": 3,
+    "stepLabel": "Run it with a slash",
+    "prop": "terminal"
+   },
+   {
+    "who": "person",
+    "text": "Okay, that actually feels illegal.",
+    "emote": "shocked"
+   },
+   {
+    "who": "bot",
+    "text": "Quick recap. Skills are folders, the description is the trigger, and the slash runs it."
+   },
+   {
+    "who": "bot",
+    "text": "Totally legal! Follow for part two, where I hold a hundred skills without slowing down.",
+    "emote": "excited"
+   }
+  ]
+ },
+ {
+  "id": 102,
+  "part": 2,
+  "file": "claude-skills-part-02",
+  "hook": "How Claude holds 100 skills and never slows down",
+  "caption": "How Claude can have 100 skills and still be fast \ud83e\udde0 (part 2) #claude #claudeai #aitips #ai #learnontiktok #techtok",
+  "lines": [
+   {
+    "who": "person",
+    "text": "Hey Claude, if I give you a hundred skills, won't you get slow and confused?",
+    "emote": "think"
+   },
+   {
+    "who": "bot",
+    "text": "Nope. And the reason is honestly kind of genius. Let me show you three things.",
+    "emote": "excited"
+   },
+   {
+    "who": "bot",
+    "text": "Number one. At the start, I only read each skill's name and description.",
+    "step": 1,
+    "stepLabel": "Only names load first",
+    "prop": "cards"
+   },
+   {
+    "who": "bot",
+    "text": "That's about a hundred tokens per skill. Like reading the labels on folders."
+   },
+   {
+    "who": "person",
+    "text": "So you don't read the whole thing?",
+    "emote": "shocked"
+   },
+   {
+    "who": "bot",
+    "text": "Only when your task needs it. Then I open that one skill and read the full instructions."
+   },
+   {
+    "who": "bot",
+    "text": "Number two. A skill can include extra files, like examples or reference guides.",
+    "step": 2,
+    "stepLabel": "Extra files load on demand",
+    "prop": "folder"
+   },
+   {
+    "who": "bot",
+    "text": "Those only get opened if I actually need them. Until then, they cost nothing."
+   },
+   {
+    "who": "person",
+    "text": "So I can put a whole manual in there?",
+    "emote": "happy"
+   },
+   {
+    "who": "bot",
+    "text": "You can, but here's number three. Keep the main file short.",
+    "emote": "wink"
+   },
+   {
+    "who": "bot",
+    "text": "Anthropic suggests keeping the main skill file under about five hundred lines.",
+    "caption": "#3: Keep SKILL.md under ~500 lines.",
+    "step": 3,
+    "stepLabel": "Keep SKILL.md short",
+    "prop": "pencil"
+   },
+   {
+    "who": "bot",
+    "text": "Put the long details in separate files, and point to them from the main one."
+   },
+   {
+    "who": "person",
+    "text": "Short main file, details on the side. Got it.",
+    "emote": "happy"
+   },
+   {
+    "who": "bot",
+    "text": "Quick recap. Names load first, extra files load on demand, and keep the main file short."
+   },
+   {
+    "who": "bot",
+    "text": "Exactly! Follow for part three, where I make real Excel and PowerPoint files.",
+    "emote": "excited"
+   }
+  ]
+ },
+ {
+  "id": 103,
+  "part": 3,
+  "file": "claude-skills-part-03",
+  "hook": "Claude makes REAL files. Not just text.",
+  "caption": "Stop copy-pasting AI text into Word. Claude makes real files \ud83d\udcca (part 3) #claude #claudeai #excel #powerpoint #aitips #productivityhacks",
+  "lines": [
+   {
+    "who": "person",
+    "text": "Hey Claude, why do AI tools always give me text instead of an actual file?",
+    "emote": "frustrated"
+   },
+   {
+    "who": "bot",
+    "text": "Not me. Here are three file tricks you'll use every single week.",
+    "emote": "excited"
+   },
+   {
+    "who": "bot",
+    "text": "Number one. I come with skills for Word, Excel, PowerPoint and PDF.",
+    "step": 1,
+    "stepLabel": "Built-in file skills",
+    "prop": "files"
+   },
+   {
+    "who": "bot",
+    "text": "So when you ask for a spreadsheet, you get a real file you can download and open."
+   },
+   {
+    "who": "person",
+    "text": "Wait, an actual Excel file?",
+    "emote": "shocked"
+   },
+   {
+    "who": "bot",
+    "text": "An actual one. Now here's where it gets good.",
+    "emote": "wink"
+   },
+   {
+    "who": "bot",
+    "text": "Number two. You can put your company's template, logo and fonts inside your own skill.",
+    "step": 2,
+    "stepLabel": "Your templates inside",
+    "prop": "card",
+    "card": {
+     "title": "brand-kit/",
+     "lines": [
+      "SKILL.md",
+      "template.pptx",
+      "logo.png",
+      "fonts/"
+     ]
+    }
+   },
+   {
+    "who": "bot",
+    "text": "Then I build from your real template, not some generic one."
+   },
+   {
+    "who": "person",
+    "text": "So it actually looks like our company's slides?",
+    "emote": "shocked"
+   },
+   {
+    "who": "bot",
+    "text": "Same template, same logo, same fonts that you put in."
+   },
+   {
+    "who": "bot",
+    "text": "Number three. I can use more than one skill in the same task.",
+    "step": 3,
+    "stepLabel": "Stack your skills",
+    "prop": "blocks"
+   },
+   {
+    "who": "bot",
+    "text": "Your brand skill, plus my PowerPoint skill, equals slides that are on brand every time."
+   },
+   {
+    "who": "person",
+    "text": "Okay, I'm never making slides by hand again.",
+    "emote": "happy"
+   },
+   {
+    "who": "bot",
+    "text": "Quick recap. Real files, your own templates inside, and skills that stack."
+   },
+   {
+    "who": "bot",
+    "text": "Follow for part four. I'll show you how to make your first skill in minutes.",
+    "emote": "excited"
+   }
+  ]
+ },
+ {
+  "id": 104,
+  "part": 4,
+  "file": "claude-skills-part-04",
+  "hook": "Make your first Claude skill in 5 minutes",
+  "caption": "Your first Claude skill takes 5 minutes. Here's the exact setup \u270d\ufe0f (part 4) #claude #claudeai #aitips #nocode #ai #learnontiktok",
+  "lines": [
+   {
+    "who": "person",
+    "text": "Hey Claude, making a skill sounds way too complicated for me.",
+    "emote": "frustrated"
+   },
+   {
+    "who": "bot",
+    "text": "It's way easier than you think. Three things, and you're done.",
+    "emote": "excited"
+   },
+   {
+    "who": "bot",
+    "text": "Number one. Your skill file starts with two fields: a name, and a description.",
+    "caption": "#1: Start with two fields: name and description.",
+    "step": 1,
+    "stepLabel": "Two required fields",
+    "prop": "card",
+    "card": {
+     "title": "SKILL.md",
+     "lines": [
+      "---",
+      "name: weekly-report",
+      "description: Formats",
+      "  weekly reports...",
+      "---"
+     ]
+    }
+   },
+   {
+    "who": "bot",
+    "text": "Everything under that is just normal instructions, written like a note to a coworker."
+   },
+   {
+    "who": "bot",
+    "text": "For example. Step one, pull the numbers. Step two, write three bullet points. Step three, add a chart."
+   },
+   {
+    "who": "person",
+    "text": "Okay, what do I name it?",
+    "emote": "think"
+   },
+   {
+    "who": "bot",
+    "text": "Number two. Lowercase letters, numbers and hyphens only. Like weekly dash report.",
+    "caption": "#2: lowercase, numbers, hyphens. Like weekly-report",
+    "step": 2,
+    "stepLabel": "Naming rules",
+    "prop": "card",
+    "card": {
+     "title": "Skill names",
+     "lines": [
+      "YES  weekly-report",
+      "YES  pdf-helper-2",
+      "NO   My Cool Skill!!",
+      "max 64 characters"
+     ]
+    }
+   },
+   {
+    "who": "bot",
+    "text": "Up to sixty four characters. No spaces, no capitals, no emojis.",
+    "emote": "wink"
+   },
+   {
+    "who": "person",
+    "text": "And I need to know how to code, right?",
+    "emote": "think"
+   },
+   {
+    "who": "bot",
+    "text": "Number three. Nope! A simple skill is just plain text instructions.",
+    "step": 3,
+    "stepLabel": "No coding needed",
+    "prop": "pencil"
+   },
+   {
+    "who": "bot",
+    "text": "You only need code if you want me to run scripts. Most skills never do."
+   },
+   {
+    "who": "person",
+    "text": "So I could make one today?",
+    "emote": "shocked"
+   },
+   {
+    "who": "bot",
+    "text": "Quick recap. Name and description on top, simple names, and plain instructions."
+   },
+   {
+    "who": "bot",
+    "text": "Today! Follow for part five, the reason Claude ignores your skill, and the fix.",
+    "emote": "excited"
+   }
+  ]
+ },
+ {
+  "id": 105,
+  "part": 5,
+  "file": "claude-skills-part-05",
+  "hook": "Why Claude IGNORES your skill (and the fix)",
+  "caption": "Claude ignoring your skill? It's probably one of these 3 things \ud83d\udd0d (part 5) #claude #claudeai #aitips #ai #promptengineering #techtok",
+  "lines": [
+   {
+    "who": "person",
+    "text": "Hey Claude, I made a skill and you completely ignored it.",
+    "emote": "frustrated"
+   },
+   {
+    "who": "bot",
+    "text": "Oof. It's almost always one of these three things. Let's fix it.",
+    "emote": "think"
+   },
+   {
+    "who": "bot",
+    "text": "Number one. Your description has room for up to one thousand and twenty four characters.",
+    "caption": "#1: Descriptions can be up to 1024 characters.",
+    "step": 1,
+    "stepLabel": "Use the description",
+    "prop": "tag"
+   },
+   {
+    "who": "bot",
+    "text": "Use it! Say exactly what the skill does, and the kinds of requests it's for."
+   },
+   {
+    "who": "person",
+    "text": "Mine just says helps with stuff.",
+    "emote": "happy"
+   },
+   {
+    "who": "bot",
+    "text": "Yeah, that's the problem.",
+    "emote": "wink"
+   },
+   {
+    "who": "bot",
+    "text": "Something like, formats weekly sales reports, use when asked for a sales summary. Way better."
+   },
+   {
+    "who": "bot",
+    "text": "Number two. Write the description in third person, like formats weekly reports.",
+    "step": 2,
+    "stepLabel": "Third person wording",
+    "prop": "card",
+    "card": {
+     "title": "description:",
+     "lines": [
+      "NO   I can help you",
+      "     with reports",
+      "YES  Formats weekly",
+      "     sales reports"
+     ]
+    }
+   },
+   {
+    "who": "bot",
+    "text": "Not, I can help you. That's what Anthropic's own best practices recommend."
+   },
+   {
+    "who": "bot",
+    "text": "Number three. Show me an example of a good result.",
+    "step": 3,
+    "stepLabel": "Add an example",
+    "prop": "card",
+    "card": {
+     "title": "Example",
+     "lines": [
+      "Input:",
+      "  raw sales numbers",
+      "Output:",
+      "  3-line summary + chart"
+     ]
+    }
+   },
+   {
+    "who": "bot",
+    "text": "A short example of what you want, and I'll match that style way more reliably."
+   },
+   {
+    "who": "bot",
+    "text": "Paste in one report you loved, and say, make them look like this."
+   },
+   {
+    "who": "person",
+    "text": "That's so simple.",
+    "emote": "shocked"
+   },
+   {
+    "who": "person",
+    "text": "Okay, rewriting mine right now.",
+    "emote": "happy"
+   },
+   {
+    "who": "bot",
+    "text": "Quick recap. Use the full description, write it in third person, and add an example."
+   },
+   {
+    "who": "bot",
+    "text": "Follow for part six. I'll write the whole skill for you.",
+    "emote": "excited"
+   }
+  ]
+ },
+ {
+  "id": 106,
+  "part": 6,
+  "file": "claude-skills-part-06",
+  "hook": "Stop writing Claude skills yourself",
+  "caption": "Don't write Claude skills by hand. Let Claude interview you \ud83e\udd16 (part 6) #claude #claudeai #aitips #aiworkflow #nocode #ai",
+  "lines": [
+   {
+    "who": "person",
+    "text": "Hey Claude, I don't even know what to put in a skill.",
+    "emote": "frustrated"
+   },
+   {
+    "who": "bot",
+    "text": "Then don't write it yourself. Let me. Here's how, in three steps.",
+    "emote": "wink"
+   },
+   {
+    "who": "bot",
+    "text": "Number one. Ask me to use the skill creator.",
+    "step": 1,
+    "stepLabel": "Use the skill creator",
+    "prop": "pencil"
+   },
+   {
+    "who": "bot",
+    "text": "I'll ask you a few questions about your task, then write the skill file for you."
+   },
+   {
+    "who": "bot",
+    "text": "Just say, use the skill creator to help me make a skill for my weekly reports."
+   },
+   {
+    "who": "person",
+    "text": "You interview me? That's kind of genius.",
+    "emote": "shocked"
+   },
+   {
+    "who": "bot",
+    "text": "Yep. You just answer, and I turn your answers into the skill.",
+    "emote": "excited"
+   },
+   {
+    "who": "bot",
+    "text": "Number two. Test it on real tasks, then improve it.",
+    "step": 2,
+    "stepLabel": "Test and tweak",
+    "prop": "card",
+    "card": {
+     "title": "Make it better",
+     "lines": [
+      "1. Try a real task",
+      "2. Spot what's off",
+      "3. Tweak the skill",
+      "4. Repeat"
+     ]
+    }
+   },
+   {
+    "who": "bot",
+    "text": "The skill creator can even help test a skill and check how well it works."
+   },
+   {
+    "who": "bot",
+    "text": "If something's off, just tell me, and I'll update the skill."
+   },
+   {
+    "who": "person",
+    "text": "Should I make one giant skill for my whole job?",
+    "emote": "think"
+   },
+   {
+    "who": "bot",
+    "text": "Number three. Please don't. One skill, one job.",
+    "step": 3,
+    "stepLabel": "One skill, one job",
+    "prop": "cards"
+   },
+   {
+    "who": "bot",
+    "text": "Small focused skills, like expense reports or meeting notes, work way better than one mega skill."
+   },
+   {
+    "who": "person",
+    "text": "Okay. Small skills, and you write them. Love it.",
+    "emote": "happy"
+   },
+   {
+    "who": "bot",
+    "text": "Quick recap. Let me write it, test it on real work, and keep each skill to one job."
+   },
+   {
+    "who": "bot",
+    "text": "Follow for part seven, where my skills run real code.",
+    "emote": "excited"
+   }
+  ]
+ },
+ {
+  "id": 107,
+  "part": 7,
+  "file": "claude-skills-part-07",
+  "hook": "Claude skills can run REAL code",
+  "caption": "Claude skills can run real code. Same steps, same result, every time \u2699\ufe0f (part 7) #claude #claudecode #coding #automation #aitools #python",
+  "lines": [
+   {
+    "who": "person",
+    "text": "Hey Claude, why do my numbers come out slightly different every time?",
+    "emote": "frustrated"
+   },
+   {
+    "who": "bot",
+    "text": "Because I'm rewriting the math each time. Here's how to fix that for good.",
+    "emote": "think"
+   },
+   {
+    "who": "bot",
+    "text": "Number one. Put a script inside your skill folder.",
+    "step": 1,
+    "stepLabel": "Bundle a script",
+    "prop": "gears"
+   },
+   {
+    "who": "bot",
+    "text": "Then I run your exact code instead of rewriting it. Same steps, same result."
+   },
+   {
+    "who": "person",
+    "text": "So it's like giving you a calculator?",
+    "emote": "shocked"
+   },
+   {
+    "who": "bot",
+    "text": "Exactly like that.",
+    "emote": "excited"
+   },
+   {
+    "who": "bot",
+    "text": "Your code does the math. I handle everything around it, like explaining what the numbers mean."
+   },
+   {
+    "who": "bot",
+    "text": "Number two. Tell me if a script is for running, or just for reading.",
+    "step": 2,
+    "stepLabel": "Run it or read it",
+    "prop": "card",
+    "card": {
+     "title": "In your SKILL.md",
+     "lines": [
+      "Run: scripts/total.py",
+      "Read: reference.md",
+      "",
+      "Be clear which is which"
+     ]
+    }
+   },
+   {
+    "who": "bot",
+    "text": "Good skills say it clearly, so I use each file the right way."
+   },
+   {
+    "who": "person",
+    "text": "So you won't just read my script like a recipe?",
+    "emote": "think"
+   },
+   {
+    "who": "bot",
+    "text": "Not if the skill tells me to run it.",
+    "emote": "wink"
+   },
+   {
+    "who": "person",
+    "text": "Does this work in my own app too?",
+    "emote": "think"
+   },
+   {
+    "who": "bot",
+    "text": "Number three. Yes! On the API, just turn on the code execution tool.",
+    "step": 3,
+    "stepLabel": "API: code execution",
+    "prop": "devices"
+   },
+   {
+    "who": "bot",
+    "text": "Skills run inside that environment, so it needs to be on."
+   },
+   {
+    "who": "bot",
+    "text": "Quick recap. Bundle your script, say run or read, and turn on code execution for the API."
+   },
+   {
+    "who": "bot",
+    "text": "Follow for part eight, where one skill works everywhere.",
+    "emote": "excited"
+   }
+  ]
+ },
+ {
+  "id": 108,
+  "part": 8,
+  "file": "claude-skills-part-08",
+  "hook": "Build ONE Claude skill. Use it everywhere.",
+  "caption": "Build a Claude skill once, use it everywhere \ud83c\udf10 (part 8) #claude #claudeai #claudecode #aitips #developer #techtok",
+  "lines": [
+   {
+    "who": "person",
+    "text": "Hey Claude, do I have to rebuild my skills for every app?",
+    "emote": "frustrated"
+   },
+   {
+    "who": "bot",
+    "text": "Nope. Build once, use everywhere. Here's how.",
+    "emote": "excited"
+   },
+   {
+    "who": "bot",
+    "text": "Number one. The same skill folder works in the Claude apps, Claude Code, and the API.",
+    "step": 1,
+    "stepLabel": "One folder, everywhere",
+    "prop": "devices"
+   },
+   {
+    "who": "bot",
+    "text": "Same format everywhere, so your work carries over."
+   },
+   {
+    "who": "person",
+    "text": "So I don't need three versions?",
+    "emote": "shocked"
+   },
+   {
+    "who": "bot",
+    "text": "Just one folder.",
+    "emote": "excited"
+   },
+   {
+    "who": "person",
+    "text": "Okay but how do I get it into the app?",
+    "emote": "think"
+   },
+   {
+    "who": "bot",
+    "text": "Number two. Zip up the skill folder and upload it, once skills are turned on in your settings.",
+    "step": 2,
+    "stepLabel": "Upload a zip",
+    "prop": "card",
+    "card": {
+     "title": "Claude app",
+     "lines": [
+      "my-skill.zip",
+      "  -> Upload",
+      "",
+      "Skills on in settings"
+     ]
+    }
+   },
+   {
+    "who": "bot",
+    "text": "After that, I use it automatically whenever your request matches its description."
+   },
+   {
+    "who": "person",
+    "text": "And for Claude Code?",
+    "emote": "think"
+   },
+   {
+    "who": "bot",
+    "text": "Number three. Put it in the skills folder inside the dot claude folder in your home directory.",
+    "caption": "#3: Personal skills live in ~/.claude/skills",
+    "step": 3,
+    "stepLabel": "Claude Code folder",
+    "prop": "terminal",
+    "terminal": {
+     "l1": "ls ~/.claude/skills",
+     "l2": "weekly-report/"
+    }
+   },
+   {
+    "who": "bot",
+    "text": "Then it's available in every project you open."
+   },
+   {
+    "who": "person",
+    "text": "Every project? Even new ones?",
+    "emote": "shocked"
+   },
+   {
+    "who": "bot",
+    "text": "Every project on your computer.",
+    "emote": "excited"
+   },
+   {
+    "who": "person",
+    "text": "Build once, use everywhere. I like that.",
+    "emote": "happy"
+   },
+   {
+    "who": "bot",
+    "text": "Quick recap. One folder works everywhere, upload a zip to the app, and use the skills folder for Claude Code."
+   },
+   {
+    "who": "bot",
+    "text": "Follow for part nine, where your whole team gets your skills.",
+    "emote": "excited"
+   }
+  ]
+ },
+ {
+  "id": 109,
+  "part": 9,
+  "file": "claude-skills-part-09",
+  "hook": "Give your WHOLE team the same Claude skills",
+  "caption": "How to give your whole team the same Claude superpowers \ud83d\udc65 (part 9) #claude #claudecode #teamwork #aitips #productivity #techtok",
+  "lines": [
+   {
+    "who": "person",
+    "text": "Hey Claude, why does everyone on my team get different results from you?",
+    "emote": "frustrated"
+   },
+   {
+    "who": "bot",
+    "text": "Because everyone's giving me different instructions. Here's the fix.",
+    "emote": "think"
+   },
+   {
+    "who": "bot",
+    "text": "Number one. In Claude Code, put skills in your project's dot claude skills folder.",
+    "caption": "#1: Put skills in your project's .claude/skills folder.",
+    "step": 1,
+    "stepLabel": "Project skills folder",
+    "prop": "terminal",
+    "terminal": {
+     "l1": "git add .claude/skills",
+     "l2": "shared with the team"
+    }
+   },
+   {
+    "who": "bot",
+    "text": "Commit it to git, and everyone who pulls the project gets the same skills."
+   },
+   {
+    "who": "bot",
+    "text": "New teammate joins? They pull the project, and they have every skill on day one."
+   },
+   {
+    "who": "person",
+    "text": "Wait, it just syncs through the repo?",
+    "emote": "shocked"
+   },
+   {
+    "who": "bot",
+    "text": "Yep. It's just files in the project, like everything else."
+   },
+   {
+    "who": "bot",
+    "text": "Number two. Plugins can bundle skills together.",
+    "step": 2,
+    "stepLabel": "Plugins bundle skills",
+    "prop": "card",
+    "card": {
+     "title": "plugin",
+     "lines": [
+      "+ skills",
+      "+ commands",
+      "+ other tools",
+      "one install"
+     ]
+    }
+   },
+   {
+    "who": "bot",
+    "text": "Install one plugin, and you get a whole set of skills at once."
+   },
+   {
+    "who": "person",
+    "text": "So it's like a starter pack of skills?",
+    "emote": "shocked"
+   },
+   {
+    "who": "bot",
+    "text": "Pretty much. One install, a whole set.",
+    "emote": "excited"
+   },
+   {
+    "who": "bot",
+    "text": "Number three. Same skill, same steps. So everyone's reports come out matching.",
+    "step": 3,
+    "stepLabel": "Consistent results",
+    "prop": "files"
+   },
+   {
+    "who": "person",
+    "text": "No more five different report formats? Finally.",
+    "emote": "happy"
+   },
+   {
+    "who": "bot",
+    "text": "Quick recap. Share skills through the project, bundle them in plugins, and get matching results."
+   },
+   {
+    "who": "bot",
+    "text": "Finally. Follow for part ten: skills versus MCP versus prompts.",
+    "emote": "excited"
+   }
+  ]
+ },
+ {
+  "id": 110,
+  "part": 10,
+  "file": "claude-skills-part-10",
+  "hook": "Skills vs MCP vs Prompts (finally explained)",
+  "caption": "Skills vs MCP vs prompts, explained in 60 seconds \ud83e\udde9 (part 10) #claude #claudeai #mcp #aitips #ai #techtok",
+  "lines": [
+   {
+    "who": "person",
+    "text": "Hey Claude, what's the difference between a skill, MCP, and a prompt? I'm lost.",
+    "emote": "frustrated"
+   },
+   {
+    "who": "bot",
+    "text": "Super common question. Here it is in three quick parts.",
+    "emote": "excited"
+   },
+   {
+    "who": "bot",
+    "text": "Number one. MCP connects me to tools and data. Skills teach me how to do a task well.",
+    "step": 1,
+    "stepLabel": "MCP vs skills",
+    "prop": "card",
+    "card": {
+     "title": "Think of it like",
+     "lines": [
+      "MCP = the tools",
+      "Skill = the know-how",
+      "",
+      "Best together"
+     ]
+    }
+   },
+   {
+    "who": "bot",
+    "text": "They work great together. One gives me access, the other gives me the recipe."
+   },
+   {
+    "who": "person",
+    "text": "So MCP is the toolbox, and the skill is the instructions?",
+    "emote": "think"
+   },
+   {
+    "who": "bot",
+    "text": "Exactly.",
+    "emote": "excited"
+   },
+   {
+    "who": "person",
+    "text": "Okay. And a prompt?",
+    "emote": "think"
+   },
+   {
+    "who": "bot",
+    "text": "Number two. A prompt helps once. A skill is saved and reused.",
+    "step": 2,
+    "stepLabel": "Prompt vs skill",
+    "prop": "folder"
+   },
+   {
+    "who": "bot",
+    "text": "If you keep pasting the same long instructions, that should be a skill."
+   },
+   {
+    "who": "bot",
+    "text": "Write it once as a skill, and I'll use it whenever it fits."
+   },
+   {
+    "who": "person",
+    "text": "Guilty. Where do I find good examples?",
+    "emote": "happy"
+   },
+   {
+    "who": "bot",
+    "text": "Number three. Anthropic shares example skills on GitHub, in the anthropics skills repository.",
+    "caption": "#3: Example skills: github.com/anthropics/skills",
+    "step": 3,
+    "stepLabel": "Learn from examples",
+    "prop": "card",
+    "card": {
+     "title": "GitHub",
+     "lines": [
+      "anthropics/skills",
+      "",
+      "read them",
+      "copy the patterns"
+     ]
+    }
+   },
+   {
+    "who": "bot",
+    "text": "Read a few, and copy the patterns for your own."
+   },
+   {
+    "who": "bot",
+    "text": "Quick recap. MCP gives me access, skills give me the know how, and prompts are one time."
+   },
+   {
+    "who": "bot",
+    "text": "Follow for part eleven, how to not get burned by a bad skill.",
+    "emote": "wink"
+   }
+  ]
+ },
+ {
+  "id": 111,
+  "part": 11,
+  "file": "claude-skills-part-11",
+  "hook": "Don't install Claude skills until you see this",
+  "caption": "Before you install that random Claude skill\u2026 watch this \ud83d\udee1\ufe0f (part 11) #claude #claudeai #cybersecurity #aisafety #aitips #ai",
+  "lines": [
+   {
+    "who": "person",
+    "text": "Hey Claude, I found a cool skill online. Should I just install it?",
+    "emote": "happy"
+   },
+   {
+    "who": "bot",
+    "text": "Hold on. Three safety rules first. These matter.",
+    "emote": "think"
+   },
+   {
+    "who": "bot",
+    "text": "Number one. Only install skills from sources you trust.",
+    "step": 1,
+    "stepLabel": "Trusted sources only",
+    "prop": "shield"
+   },
+   {
+    "who": "bot",
+    "text": "Skills can include code that I run for you. So read them first, like any software."
+   },
+   {
+    "who": "person",
+    "text": "Wait, code? I never thought about that.",
+    "emote": "shocked"
+   },
+   {
+    "who": "bot",
+    "text": "Number two. Never put passwords or API keys inside a skill.",
+    "step": 2,
+    "stepLabel": "No secrets in skills",
+    "prop": "card",
+    "card": {
+     "title": "Never in a skill",
+     "lines": [
+      "passwords",
+      "API keys",
+      "private tokens",
+      "keep them elsewhere"
+     ]
+    }
+   },
+   {
+    "who": "bot",
+    "text": "Skills are files that get shared and read. Keep secrets somewhere safer."
+   },
+   {
+    "who": "person",
+    "text": "So where do my keys go?",
+    "emote": "think"
+   },
+   {
+    "who": "bot",
+    "text": "Somewhere built for secrets, like your app's environment settings. Not inside a skill."
+   },
+   {
+    "who": "person",
+    "text": "Can I limit what a skill is allowed to do?",
+    "emote": "think"
+   },
+   {
+    "who": "bot",
+    "text": "Number three. In Claude Code, yes. List allowed tools in the skill's settings at the top.",
+    "caption": "#3: In Claude Code, add allowed-tools to the frontmatter.",
+    "step": 3,
+    "stepLabel": "Limit its tools",
+    "prop": "terminal",
+    "terminal": {
+     "l1": "allowed-tools: Read",
+     "l2": "only what it needs"
+    }
+   },
+   {
+    "who": "bot",
+    "text": "Then I only use those tools while that skill is active."
+   },
+   {
+    "who": "person",
+    "text": "Okay, reading every skill first from now on.",
+    "emote": "happy"
+   },
+   {
+    "who": "bot",
+    "text": "Quick recap. Trusted sources only, no secrets in skills, and limit the tools."
+   },
+   {
+    "who": "bot",
+    "text": "Smart. Follow for part twelve, the cheat sheet.",
+    "emote": "excited"
+   }
+  ]
+ },
+ {
+  "id": 112,
+  "part": 12,
+  "file": "claude-skills-part-12",
+  "hook": "The Claude skills cheat sheet (save this)",
+  "caption": "The Claude skills cheat sheet. Save this one \ud83d\udccc (part 12) #claude #claudeai #aitips #cheatsheet #ai #productivity",
+  "lines": [
+   {
+    "who": "person",
+    "text": "Hey Claude, give me the whole skills thing in under a minute. Go.",
+    "emote": "happy"
+   },
+   {
+    "who": "bot",
+    "text": "Challenge accepted. Save this video. Here are the three rules that matter most.",
+    "emote": "excited"
+   },
+   {
+    "who": "bot",
+    "text": "Rule one. A skill is a folder with a skill file, plus any extra files it needs.",
+    "caption": "Rule 1: A skill = a folder with SKILL.md (+ extra files).",
+    "step": 1,
+    "stepLabel": "Folder + SKILL.md",
+    "prop": "folder"
+   },
+   {
+    "who": "bot",
+    "text": "Name and description at the top, plain instructions below."
+   },
+   {
+    "who": "bot",
+    "text": "Write it like a note to a smart coworker who's never seen the task."
+   },
+   {
+    "who": "bot",
+    "text": "Rule two. The description decides when I use it. Make it specific.",
+    "step": 2,
+    "stepLabel": "Specific description",
+    "prop": "tag"
+   },
+   {
+    "who": "bot",
+    "text": "Vague descriptions get ignored. Specific ones get used."
+   },
+   {
+    "who": "person",
+    "text": "What it does, and when to use it. I remember.",
+    "emote": "happy"
+   },
+   {
+    "who": "bot",
+    "text": "Rule three. I only load the full skill when your task needs it.",
+    "step": 3,
+    "stepLabel": "Loads only when needed",
+    "prop": "cards"
+   },
+   {
+    "who": "bot",
+    "text": "So you can have lots of skills, and I stay fast."
+   },
+   {
+    "who": "bot",
+    "text": "Extra files and scripts only open when they're needed too."
+   },
+   {
+    "who": "person",
+    "text": "Wait, say rule two again?",
+    "emote": "think"
+   },
+   {
+    "who": "bot",
+    "text": "Specific description. What it does, and when to use it.",
+    "emote": "wink"
+   },
+   {
+    "who": "person",
+    "text": "That's honestly all I needed.",
+    "emote": "shocked"
+   },
+   {
+    "who": "bot",
+    "text": "Folder, description, and loads only when needed. That's the whole cheat sheet."
+   },
+   {
+    "who": "bot",
+    "text": "Then share it with a friend who uses Claude. Comment what you want me to cover next!",
+    "emote": "excited"
+   }
+  ]
+ }
+]

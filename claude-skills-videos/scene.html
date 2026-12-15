@@ -23,6 +23,11 @@
   .outro { position: absolute; left: 70px; width: 820px; top: 1230px; text-align: center; transform-origin: 50% 50%; }
   .outro .big { background: #D9734E; color: #fff; font-weight: 900; font-size: 64px; line-height: 1.1; padding: 34px 30px;
                 border-radius: 40px; box-shadow: 0 16px 40px rgba(120,50,30,.35); }
+  #prog { position: absolute; left: 0; top: 0; height: 10px; width: 0; background: linear-gradient(90deg,#FFB07C,#D9734E); border-radius: 0 6px 6px 0; }
+  .step { position: absolute; top: 280px; left: 0; right: 0; text-align: center; transform-origin: 50% 50%; display: none; }
+  .step .num { display: inline-block; background: #2A2530; color: #FFC39E; font-weight: 900; font-size: 56px; padding: 8px 26px; border-radius: 22px; margin-right: 14px; vertical-align: middle; box-shadow: 0 8px 24px rgba(40,20,20,.3); }
+  .step .lab { display: inline-block; background: rgba(255,255,255,.93); color: #2a2220; font-weight: 900; font-size: 44px; padding: 14px 26px; border-radius: 22px; vertical-align: middle; box-shadow: 0 8px 24px rgba(40,20,20,.2); }
+  .title.hook { font-size: 92px; color: #fff; -webkit-text-stroke: 3px #2A2530; paint-order: stroke fill; text-shadow: 0 8px 0 #2A2530; }
   .outro .small { margin-top: 22px; color: #fff; font-weight: 800; font-size: 40px; text-shadow: 0 4px 16px rgba(60,30,20,.5); }
 </style>
 <script type="importmap">
@@ -34,7 +39,9 @@
 <div id="ui">
   <div class="head"><div class="pill" id="pill"></div><div class="title" id="title"></div></div>
   <div class="cap" id="cap"><div class="chip" id="chip"></div><div class="bubble" id="bubble"></div></div>
-  <div class="outro" id="outro"><div class="big">Follow for more<br>Claude skill tips</div><div class="small" id="next"></div></div>
+  <div id="prog"></div>
+  <div class="step" id="step"><span class="num" id="stepnum"></span><span class="lab" id="steplab"></span></div>
+  <div class="outro" id="outro"><div class="big" id="outbig">Follow for more<br>Claude skill tips</div><div class="small" id="next"></div></div>
 </div>
 <script type="module" src="scene.js"></script>
 </body>
