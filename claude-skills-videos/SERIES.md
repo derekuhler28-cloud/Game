@@ -14,7 +14,10 @@ A scheduled cloud session runs this once a day. The owner has authorized it to c
 1. `git fetch origin claude/inspiring-goodall-tend91 && git checkout claude/inspiring-goodall-tend91`, run `(cd /home/user && bash Game/claude-skills-videos/setup.sh)` if /opt/piper is missing,
    then `cd claude-skills-videos && npm install`. Piper should already be in `/opt/piper` from the
    environment's setup script. If it isn't, run the setup script's commands.
-2. **Pick today's 3 tips:** the 3 lowest ids that are not in `posted.json`.
+2. **Pick today's 3 tips:** the 3 lowest backlog ids that don't have an `out/claude-skill-tip-NN.mp4` yet.
+   **The owner now posts manually:** don't auto-post. After pushing, send the 3 new mp4s to the owner
+   (SendUserFile) with the caption and hashtags for each, ready to copy. Skip steps 5–6 below unless the owner turns
+   auto-posting back on.
 3. **Make any that don't have an mp4 yet:**
    - Take the fact from `backlog.json` (same id) and add an entry to `scripts.json`. Use this format:
      the person asks "Hey Claude, why can't you…?" or similar (one line), then the bot answers warmly
