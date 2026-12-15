@@ -57,3 +57,6 @@ A scheduled cloud session runs this once a day. The owner has authorized it to c
 - Don't post the same tip twice (check `posted.json`).
 - Don't change already-posted videos.
 - Don't use real people's names, other brands' logos, or the Anthropic logo in the visuals.
+
+## Posting rule (from the owner)
+The owner posts every video by hand. No auto-posting, no Taisly, no scheduled tasks. Finished videos and captions are sent to the owner only.
