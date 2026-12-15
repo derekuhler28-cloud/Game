@@ -11,7 +11,7 @@ A scheduled cloud session runs this once a day. The owner has authorized it to c
 - `out/claude-skill-tip-NN.mp4`: the finished videos.
 
 ## Each run
-1. `git fetch origin claude/inspiring-goodall-tend91 && git checkout claude/inspiring-goodall-tend91`,
+1. `git fetch origin claude/inspiring-goodall-tend91 && git checkout claude/inspiring-goodall-tend91`, run `(cd /home/user && bash Game/claude-skills-videos/setup.sh)` if /opt/piper is missing,
    then `cd claude-skills-videos && npm install`. Piper should already be in `/opt/piper` from the
    environment's setup script. If it isn't, run the setup script's commands.
 2. **Pick today's 3 tips:** the 3 lowest ids that are not in `posted.json`.
