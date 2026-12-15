@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Claude Skills 3D</title>
+<style>
+  html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #000; font-family: 'Inter', sans-serif; }
+  #c { position: absolute; inset: 0; width: 1080px; height: 1920px; }
+  #ui { position: absolute; inset: 0; pointer-events: none; }
+  .head { position: absolute; top: 175px; left: 0; right: 0; text-align: center; }
+  .pill { display: inline-block; background: rgba(255,255,255,.88); color: #C2603F; font-weight: 800; font-size: 34px;
+          letter-spacing: 4px; padding: 14px 34px; border-radius: 60px; box-shadow: 0 8px 24px rgba(80,40,30,.18); }
+  .title { margin: 26px auto 0; width: 900px; color: #fff; font-weight: 900; font-size: 74px; line-height: 1.05;
+           text-shadow: 0 6px 0 rgba(120,60,40,.35), 0 10px 30px rgba(60,30,20,.35); letter-spacing: -1px; }
+  .cap { position: absolute; left: 70px; width: 820px; top: 1255px; transform-origin: 50% 0; }
+  .chip { display: inline-block; font-weight: 900; font-size: 30px; letter-spacing: 3px; color: #fff; padding: 10px 22px;
+          border-radius: 16px 16px 16px 4px; margin-bottom: 14px; }
+  .chip.bot { background: #D9734E; } .chip.person { background: #4C7FE0; }
+  .bubble { background: rgba(255,255,255,.95); border-radius: 34px; padding: 30px 36px; font-size: 52px; font-weight: 800;
+            line-height: 1.18; color: #b9aaa2; box-shadow: 0 14px 40px rgba(60,30,20,.25); }
+  .bubble .on { color: #2a2220; } .bubble .now { color: #D9734E; }
+  .bubble.person .now { color: #4C7FE0; }
+  .outro { position: absolute; left: 70px; width: 820px; top: 1230px; text-align: center; transform-origin: 50% 50%; }
+  .outro .big { background: #D9734E; color: #fff; font-weight: 900; font-size: 64px; line-height: 1.1; padding: 34px 30px;
+                border-radius: 40px; box-shadow: 0 16px 40px rgba(120,50,30,.35); }
+  .outro .small { margin-top: 22px; color: #fff; font-weight: 800; font-size: 40px; text-shadow: 0 4px 16px rgba(60,30,20,.5); }
+</style>
+<script type="importmap">
+{ "imports": { "three": "/node_modules/three/build/three.module.js", "three/addons/": "/node_modules/three/examples/jsm/" } }
+</script>
+</head>
+<body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<div id="ui">
+  <div class="head"><div class="pill" id="pill"></div><div class="title" id="title"></div></div>
+  <div class="cap" id="cap"><div class="chip" id="chip"></div><div class="bubble" id="bubble"></div></div>
+  <div class="outro" id="outro"><div class="big">Follow for more<br>Claude skill tips</div><div class="small" id="next"></div></div>
+</div>
+<script type="module" src="scene.js"></script>
+</body>
+</html>

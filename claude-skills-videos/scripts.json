@@ -1,0 +1,82 @@
+[
+  {
+    "id": 1, "title": "Skills are just folders", "prop": "folder",
+    "lines": [
+      { "who": "person", "text": "Hey Claude, why can't you remember how I like my reports done?" },
+      { "who": "bot", "text": "I can, with a skill! A skill is just a folder with a SKILL.md file inside." },
+      { "who": "bot", "text": "Write your steps once, and I'll follow them every single time." }
+    ]
+  },
+  {
+    "id": 2, "title": "Skills stay tiny until needed", "prop": "cards",
+    "lines": [
+      { "who": "person", "text": "Hey Claude, won't a hundred skills slow you down?" },
+      { "who": "bot", "text": "Nope! At first I only read each skill's name and description. That's about a hundred tokens." },
+      { "who": "bot", "text": "The full instructions load only when your task actually needs them." }
+    ]
+  },
+  {
+    "id": 3, "title": "The description is the trigger", "prop": "tag",
+    "lines": [
+      { "who": "person", "text": "Hey Claude, why didn't you use the skill I made?" },
+      { "who": "bot", "text": "Check its description! That's how I decide when a skill fits your task." },
+      { "who": "bot", "text": "Say what it does, and when to use it, and I'll pick it up." }
+    ]
+  },
+  {
+    "id": 4, "title": "Skills can run real code", "prop": "gears",
+    "lines": [
+      { "who": "person", "text": "Hey Claude, why can't you do my calculations the same way every time?" },
+      { "who": "bot", "text": "Put a script in your skill! I can run the code you bundle instead of rewriting it." },
+      { "who": "bot", "text": "Same script, same steps, consistent results." }
+    ]
+  },
+  {
+    "id": 5, "title": "Real Office files, built in", "prop": "files",
+    "lines": [
+      { "who": "person", "text": "Hey Claude, why can't you make me a real Excel file?" },
+      { "who": "bot", "text": "I can! I come with skills for Word, Excel, PowerPoint, and PDF." },
+      { "who": "bot", "text": "So I build actual files you can download and open." }
+    ]
+  },
+  {
+    "id": 6, "title": "Claude can write skills for you", "prop": "pencil",
+    "lines": [
+      { "who": "person", "text": "Hey Claude, why can't you just write the skill for me?" },
+      { "who": "bot", "text": "I can! Ask me to use the skill creator." },
+      { "who": "bot", "text": "I'll ask you a few questions, then write the SKILL.md myself." }
+    ]
+  },
+  {
+    "id": 7, "title": "One skill, everywhere", "prop": "devices",
+    "lines": [
+      { "who": "person", "text": "Hey Claude, do I need a different skill for every app?" },
+      { "who": "bot", "text": "Nope! The same skill folder works in the Claude apps, Claude Code, and the API." },
+      { "who": "bot", "text": "Build it once, use it anywhere." }
+    ]
+  },
+  {
+    "id": 8, "title": "Run a skill with a slash", "prop": "terminal",
+    "lines": [
+      { "who": "person", "text": "Hey Claude, why can't I run a skill myself?" },
+      { "who": "bot", "text": "You can! In Claude Code, type a slash, then the skill's name.", "caption": "You can! In Claude Code, type / then the skill's name." },
+      { "who": "bot", "text": "Your personal skills live in the dot claude skills folder in your home directory.", "caption": "Personal skills live in ~/.claude/skills" }
+    ]
+  },
+  {
+    "id": 9, "title": "Skills stack together", "prop": "blocks",
+    "lines": [
+      { "who": "person", "text": "Hey Claude, why can't you make my slides on brand?" },
+      { "who": "bot", "text": "Stack your skills! I can use more than one skill in the same task." },
+      { "who": "bot", "text": "Your brand guidelines skill, plus my PowerPoint skill, equals on brand slides." }
+    ]
+  },
+  {
+    "id": 10, "title": "Only install skills you trust", "prop": "shield",
+    "lines": [
+      { "who": "person", "text": "Hey Claude, why shouldn't I install every skill I find?" },
+      { "who": "bot", "text": "Skills can include code that I run for you." },
+      { "who": "bot", "text": "So only install skills from sources you trust, and read them first!" }
+    ]
+  }
+]
