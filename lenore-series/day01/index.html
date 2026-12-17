@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Lenore's Glow-Up: Day 1</title>
+<style>
+  @font-face { font-family: Anton; src: url(../fonts/Anton.ttf); }
+  @font-face { font-family: Marker; src: url(../fonts/PermanentMarker.ttf); }
+  @font-face { font-family: Goth; src: url(../fonts/Unifraktur.ttf); }
+  html, body { margin: 0; background: #000; }
+  #stage { width: 1080px; height: 1920px; overflow: hidden; }
+  svg { display: block; }
+  svg text { font-family: Anton, 'Noto Color Emoji', sans-serif; }
+  /* preview mode: scale to window */
+  body.preview #stage { transform-origin: 0 0; }
+</style>
+</head>
+<body>
+<div id="stage"></div>
+<script src="../lenore.js"></script>
+<script>
+const W = 1080, H = 1920, DURATION = 30;
+const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+const lin = (t, a, b) => clamp((t - a) / (b - a));
+const smooth = (t, a, b) => { const x = lin(t, a, b); return x * x * (3 - 2 * x); };
+const outBack = (t, a, b) => { const x = lin(t, a, b), c = 1.9; return x === 0 ? 0 : 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
+const win = (t, a, b, f = 0.18) => smooth(t, a, a + f) * (1 - smooth(t, b - f, b)); // visible window
+const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+const rnd = (i) => { const x = Math.sin(i * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
+
+// caption: TikTok-style word pop
+function caption(t, a, b, lines, y, opt = {}) {
+  const v = win(t, a, b, 0.12);
+  if (v <= 0) return '';
+  const size = opt.size || 76, hl = opt.hl || '#c77dff';
+  const sc = 0.7 + 0.3 * outBack(t, a, a + 0.28);
+  let s = `<g opacity="${v}" transform="translate(500 ${y}) scale(${sc}) translate(-500 ${-y})">`;
+  lines.forEach((ln, i) => {
+    const ly = y + i * size * 1.12;
+    // ln may contain *highlight* segments
+    const parts = ln.split('*');
+    let spans = parts.map((p, k) => `<tspan fill="${k % 2 ? hl : '#fff'}">${esc(p)}</tspan>`).join('');
+    s += `<text x="500" y="${ly}" font-size="${size}" text-anchor="middle" stroke="#000" stroke-width="${size * 0.16}" stroke-linejoin="round" paint-order="stroke">${spans}</text>`;
+  });
+  return s + '</g>';
+}
+
+function background(t, flash) {
+  let s = `<rect width="${W}" height="${H}" fill="url(#wallG)"/>`;
+  // wallpaper damask dots
+  for (let i = 0; i < 70; i++) {
+    const x = (i % 7) * 160 + 40 + (Math.floor(i / 7) % 2) * 80, y = Math.floor(i / 7) * 190 + 60;
+    s += `<path d="M${x} ${y - 18} q12 18 0 36 q-12 -18 0 -36z" fill="#3a2a47" opacity=".35"/>`;
+  }
+  // window with rain
+  s += `<g transform="translate(70 230)">
+    <rect x="-14" y="-14" width="328" height="428" rx="8" fill="#1a1220"/>
+    <rect width="300" height="400" fill="url(#skyG)"/>
+    <circle cx="220" cy="80" r="34" fill="#cfd6e6" opacity=".55"/>`;
+  for (let i = 0; i < 26; i++) {
+    const x = rnd(i) * 300, sp = 900 + rnd(i + 9) * 500, y = ((t * sp + rnd(i + 3) * 400) % 480) - 60;
+    s += `<line x1="${x}" y1="${y}" x2="${x - 8}" y2="${y + 40}" stroke="#9fb3d9" stroke-width="2.5" opacity=".5"/>`;
+  }
+  s += `<rect width="300" height="400" fill="#fff" opacity="${flash * 0.9}"/>
+    <path d="M150 0 v400 M0 200 h300" stroke="#1a1220" stroke-width="12"/></g>`;
+  // fictional band poster
+  s += `<g transform="translate(770 260) rotate(4)">
+    <rect width="230" height="320" fill="#0c0a0f" stroke="#2c2233" stroke-width="6"/>
+    <text x="115" y="70" font-family="Goth" font-size="46" fill="#8b1e2e" text-anchor="middle" style="font-family:Goth">Void</text>
+    <text x="115" y="120" font-family="Goth" font-size="40" fill="#8b1e2e" text-anchor="middle" style="font-family:Goth">Screamers</text>
+    <circle cx="115" cy="210" r="56" fill="none" stroke="#5c4a66" stroke-width="5"/>
+    <path d="M85 200 l30 -40 l30 40 l-30 40z" fill="#5c4a66"/>
+    <text x="115" y="300" font-size="20" fill="#5c4a66" text-anchor="middle" style="font-family:Anton">LIVE IN THE BASEMENT</text>
+    <path d="M200 0 l30 0 l0 40 z" fill="#2a1f35"/></g>`;
+  // fairy lights, some dead / flickering
+  s += `<path d="M0 150 Q270 230 540 160 T1080 170" stroke="#2b2230" stroke-width="4" fill="none"/>`;
+  for (let i = 0; i < 12; i++) {
+    const x = i * 92 + 30, y = 150 + Math.sin(i * 0.9) * 30 + 30;
+    const dead = i % 3 === 1, flick = i === 5 ? (Math.sin(t * 23) > 0.3 ? 1 : 0.15) : 1;
+    const on = dead ? 0 : flick;
+    s += `<circle cx="${x}" cy="${y}" r="26" fill="#c77dff" opacity="${0.18 * on}"/><circle cx="${x}" cy="${y}" r="9" fill="${on ? '#e9c8ff' : '#3a3340'}" opacity="${on ? on : 1}"/>`;
+  }
+  return s;
+}
+
+function callout(t, a, text, tx, ty, px, py, rot = 0) {
+  const v = outBack(t, a, a + 0.35) * (1 - smooth(t, 10.6, 10.9));
+  if (v <= 0) return '';
+  const len = smooth(t, a, a + 0.3);
+  return `<g opacity="${clamp(v)}">
+    <line x1="${tx}" y1="${ty}" x2="${tx + (px - tx) * len}" y2="${ty + (py - ty) * len}" stroke="#ff3b5c" stroke-width="6" stroke-linecap="round"/>
+    <circle cx="${px}" cy="${py}" r="${10 * len}" fill="#ff3b5c"/>
+    <g transform="translate(${tx} ${ty}) rotate(${rot}) scale(${v})">
+      <text x="0" y="0" font-size="44" text-anchor="middle" fill="#fff" stroke="#ff3b5c" stroke-width="12" stroke-linejoin="round" paint-order="stroke" style="font-family:Marker">${esc(text)}</text>
+    </g></g>`;
+}
+
+function phone(t) {
+  const inT = outBack(t, 11.0, 11.5), out = smooth(t, 15.9, 16.3);
+  if (inT <= 0 || out >= 1) return '';
+  const y = 1960 - (1960 - 780) * inT + out * 1300;
+  const buzzTimes = [11.7, 12.5, 13.3, 14.1];
+  let shake = 0;
+  buzzTimes.forEach(b => { if (t > b && t < b + 0.25) shake = Math.sin((t - b) * 120) * 10 * (1 - (t - b) / 0.25); });
+  const msgs = [
+    [11.7, 'we need to talk', 0],
+    [12.5, 'i cant do this anymore lenore', 0],
+    [13.3, 'ur room smells like a wet basement', 0],
+    [14.1, 'and so do u 💀 im out', 0],
+    [14.9, 'baby pls 😭', 1],
+  ];
+  let s = `<g transform="translate(${150 + shake} ${y})">
+    <rect x="-10" y="-10" width="800" height="1010" rx="70" fill="#0a0a0c"/>
+    <rect width="780" height="990" rx="62" fill="#f2f2f7"/>
+    <rect x="300" y="18" width="180" height="40" rx="20" fill="#0a0a0c"/>
+    <rect y="70" width="780" height="140" fill="#e9e9ef"/>
+    <circle cx="390" cy="118" r="34" fill="#4b3a57"/><text x="390" y="132" font-size="38" text-anchor="middle" fill="#fff">🦇</text>
+    <text x="390" y="190" font-size="30" text-anchor="middle" fill="#111" style="font-family:Inter;font-weight:600">Damien 🖤</text>
+    <text x="40" y="128" font-size="44" fill="#0a84ff" style="font-family:Inter">‹</text>`;
+  let my = 270;
+  msgs.forEach(([at, txt, me]) => {
+    const k = outBack(t, at, at + 0.3);
+    if (k <= 0) {
+      // typing dots before an incoming message
+      if (!me && t > at - 0.55 && t < at) {
+        s += `<g transform="translate(40 ${my})"><rect width="130" height="70" rx="35" fill="#e5e5ea"/>` +
+          [0, 1, 2].map(d => `<circle cx="${38 + d * 27}" cy="35" r="9" fill="#8e8e93" opacity="${0.4 + 0.6 * Math.abs(Math.sin(t * 8 + d))}"/>`).join('') + `</g>`;
+      }
+      return;
+    }
+    const w = Math.min(700, txt.length * 20 + 90);
+    const x = me ? 740 - w : 40;
+    s += `<g transform="translate(${x + (me ? w : 0)} ${my}) scale(${k}) translate(${me ? -w : 0} 0)">
+      <rect width="${w}" height="86" rx="43" fill="${me ? '#0a84ff' : '#e5e5ea'}"/>
+      <text x="${w / 2}" y="57" font-size="36" text-anchor="middle" fill="${me ? '#fff' : '#111'}" style="font-family:Inter, 'Noto Color Emoji'">${esc(txt)}</text></g>`;
+    my += 110;
+  });
+  if (t > 15.35) {
+    const k = smooth(t, 15.35, 15.5);
+    s += `<text x="740" y="${my + 10}" font-size="26" text-anchor="end" fill="#ff3b30" opacity="${k}" style="font-family:Inter;font-weight:600">❗ Not Delivered</text>`;
+  }
+  return s + '</g>';
+}
+
+function statsCard(t) {
+  const v = outBack(t, 20.6, 21.0) * (1 - smooth(t, 23.0, 23.3));
+  if (v <= 0) return '';
+  const rows = [['HYGIENE', 2], ['CONFIDENCE', 1], ['RIZZ', 0], ['SELF-ESTEEM', 3]];
+  let s = `<g transform="translate(500 1180) scale(${v}) translate(-400 -300)">
+    <rect width="800" height="600" rx="36" fill="#120c18" opacity=".92" stroke="#c77dff" stroke-width="4"/>
+    <text x="400" y="90" font-size="62" text-anchor="middle" fill="#fff">LENORE'S STATS</text>
+    <text x="400" y="134" font-size="30" text-anchor="middle" fill="#a28bb5" style="font-family:Inter;font-weight:600">DAY 1 · GLOW-UP 0/30</text>`;
+  rows.forEach(([name, val], i) => {
+    const y = 200 + i * 95, f = smooth(t, 21.0 + i * 0.15, 21.5 + i * 0.15);
+    const flick = val === 0 ? (Math.sin(t * 20) > 0 ? 1 : 0.4) : 1;
+    s += `<text x="60" y="${y + 30}" font-size="38" fill="#fff">${name}</text>
+      <rect x="390" y="${y}" width="350" height="40" rx="20" fill="#2a2033"/>
+      <rect x="390" y="${y}" width="${Math.max(14, 350 * val / 100 * 6) * f}" height="40" rx="20" fill="#ff3b5c"/>
+      <text x="740" y="${y + 32}" font-size="34" text-anchor="end" fill="#ff8095" opacity="${flick}">${Math.round(val * f)}%</text>`;
+  });
+  return s + '</g>';
+}
+
+function pollCard(t) {
+  const v = outBack(t, 23.3, 23.75);
+  if (v <= 0) return '';
+  const opts = [['A', 'Take a SHOWER', '🚿'], ['B', 'Brush her TEETH', '🪥'], ['C', 'Wash that HAIR', '🧴'], ['D', 'Clean her ROOM', '🧹']];
+  const cols = ['#ff3b5c', '#3bc9ff', '#ffd23b', '#7dff8a'];
+  let s = `<g transform="translate(500 1080) scale(${v}) translate(-420 -560)">
+    <rect width="840" height="1120" rx="44" fill="#0f0a14" opacity=".94" stroke="#c77dff" stroke-width="5"/>
+    <text x="420" y="110" font-size="56" text-anchor="middle" fill="#c77dff">DAY 2 IS UP TO YOU</text>
+    <text x="420" y="200" font-size="72" text-anchor="middle" fill="#fff">WHAT SHOULD LENORE</text>
+    <text x="420" y="285" font-size="72" text-anchor="middle" fill="#fff">FIX FIRST?</text>`;
+  opts.forEach(([L, txt, emo], i) => {
+    const k = outBack(t, 24.0 + i * 0.3, 24.35 + i * 0.3);
+    if (k <= 0) return;
+    const y = 340 + i * 150;
+    s += `<g transform="translate(420 ${y + 60}) scale(${k}) translate(-420 ${-(y + 60)})">
+      <rect x="50" y="${y}" width="740" height="120" rx="60" fill="#1e1626" stroke="${cols[i]}" stroke-width="4"/>
+      <circle cx="115" cy="${y + 60}" r="44" fill="${cols[i]}"/>
+      <text x="115" y="${y + 80}" font-size="58" text-anchor="middle" fill="#0f0a14">${L}</text>
+      <text x="190" y="${y + 80}" font-size="54" fill="#fff">${txt}</text>
+      <text x="740" y="${y + 80}" font-size="54" text-anchor="end">${emo}</text></g>`;
+  });
+  const pulse = 1 + 0.05 * Math.sin(t * 7);
+  const k = smooth(t, 25.5, 25.8);
+  s += `<g opacity="${k}" transform="translate(420 1000) scale(${pulse}) translate(-420 -1000)">
+      <text x="420" y="1010" font-size="58" text-anchor="middle" fill="#ffd23b">COMMENT A, B, C OR D 👇</text></g>
+    <text x="420" y="1075" font-size="32" text-anchor="middle" fill="#a28bb5" opacity="${k}" style="font-family:Inter;font-weight:600">most votes = what she does on Day 2 🖤</text>`;
+  return s + '</g>';
+}
+
+function frame(t) {
+  // mood / camera
+  const sad = smooth(t, 13.2, 14.2);
+  const cry = smooth(t, 15.4, 18.5);
+  const flash = (t > 16.3 && t < 16.45) || (t > 16.55 && t < 16.62) ? 1 : 0;
+  let zoom = 1.55 - 0.43 * smooth(t, 3.0, 6.2);               // reveal pull-back
+  zoom += 0.12 * smooth(t, 16.2, 19.4);                       // slow push during sadness
+  const punch = t > 19.6 ? 0.18 * Math.exp(-(t - 19.6) * 5) : 0; // bass-hit punch
+  zoom += punch - 0.12 * smooth(t, 19.6, 20.5);
+  const focusY = 950;
+  const look = t < 7 ? 0 : t < 11 ? Math.sin(t * 1.3) * 0.7 : t < 16 ? 0.9 * (1 - sad) : 0;
+
+  let s = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">
+    <defs>${lenoreDefs()}
+      <linearGradient id="wallG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a1f35"/><stop offset="1" stop-color="#0d0a12"/></linearGradient>
+      <linearGradient id="skyG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b1020"/><stop offset="1" stop-color="#1b2440"/></linearGradient>
+      <radialGradient id="vig" cx="50%" cy="45%" r="75%"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".85"/></radialGradient>
+      <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="1" seed="${Math.floor(t * 30) % 50}"/><feColorMatrix values="0 0 0 0 .5  0 0 0 0 .5  0 0 0 0 .5  0 0 0 .09 0"/></filter>
+    </defs>
+    <g transform="translate(540 ${focusY}) scale(${zoom}) translate(-540 ${-focusY})">
+      ${background(t, flash)}
+      ${drawLenore({ sad, cry, look, tilt: -4 * sad, flies: 3 }, t)}
+    </g>
+    <rect width="${W}" height="${H}" fill="#3b4cff" opacity="${0.12 * smooth(t, 16, 18) * (1 - smooth(t, 19.4, 19.8))}"/>
+    <rect width="${W}" height="${H}" fill="#fff" opacity="${flash * 0.25}"/>
+    <rect width="${W}" height="${H}" fill="url(#vig)"/>
+    <rect width="${W}" height="${H}" fill="#000" opacity="${0.55 * smooth(t, 20.4, 20.8)}"/>`;
+
+  // ---- overlays ----
+  // intro title
+  const tv = 1 - smooth(t, 2.4, 3.0);
+  if (tv > 0) {
+    const g = t > 0.25 && t < 0.4 ? 14 : t > 1.6 && t < 1.7 ? -10 : 0;
+    s += `<rect width="${W}" height="${H}" fill="#07050a" opacity="${tv}"/>
+      <g opacity="${tv * smooth(t, 0.1, 0.4)}">
+        <text x="${540 + g}" y="820" font-size="300" text-anchor="middle" fill="#ff3b5c" opacity=".7">DAY 1</text>
+        <text x="${540 - g}" y="820" font-size="300" text-anchor="middle" fill="#3bc9ff" opacity=".7">DAY 1</text>
+        <text x="540" y="820" font-size="300" text-anchor="middle" fill="#fff">DAY 1</text>
+        <text x="540" y="920" font-size="70" text-anchor="middle" fill="#a28bb5">OF 30</text>
+        <text x="540" y="1100" font-size="104" text-anchor="middle" fill="#c77dff" opacity="${smooth(t, 0.8, 1.3)}" style="font-family:Goth">Lenore's Glow-Up</text>
+      </g>`;
+  }
+  s += caption(t, 3.1, 4.9, ['this is *lenore*.'], 360, { size: 92 });
+  s += caption(t, 4.9, 6.9, ["she hasn't *showered*", 'in 11 days 🤢'], 330);
+  s += caption(t, 6.9, 10.8, ['goth? no.', 'just *damp*.'], 330, { size: 84 });
+  s += callout(t, 7.3, 'hair washed: 2023', 260, 620, 400, 700, -6);
+  s += callout(t, 7.9, 'eyeliner from last tuesday', 520, 1260, 470, 940, 3);
+  s += callout(t, 8.5, 'teeth?? 🟨', 840, 1100, 600, 1030, 5);
+  s += callout(t, 9.1, 'the flies live here now', 560, 1500, 330, 1400, -3);
+  s += caption(t, 10.9, 16.0, ['3 days ago her bf', '*damien* texted her...'], 330);
+  s += phone(t);
+  s += caption(t, 16.2, 18.2, ['he left her because she', "*'let herself go'* 💔"], 330, { hl: '#ff3b5c' });
+  s += caption(t, 18.2, 19.6, ["she hasn't left her", 'room since.'], 330);
+  s += caption(t, 19.6, 20.7, ['but that changes', '*TODAY.*'], 820, { size: 120, hl: '#ffd23b' });
+  s += caption(t, 20.6, 23.2, ['30 days. 30 changes.', '*YOU* pick every one.'], 330, { hl: '#ffd23b' });
+  s += statsCard(t);
+  s += `<rect width="${W}" height="${H}" fill="#000" opacity="${0.35 * smooth(t, 23.0, 23.4)}"/>`;
+  s += pollCard(t);
+  // series tag top-left (inside safe zone)
+  if (t > 3) s += `<g opacity="${smooth(t, 3, 3.4)}"><rect x="40" y="150" width="250" height="64" rx="32" fill="#000" opacity=".55"/>
+      <text x="165" y="195" font-size="38" text-anchor="middle" fill="#fff">DAY 1 / 30 🖤</text></g>`;
+  s += `<rect width="${W}" height="${H}" filter="url(#grain)"/>`;
+  return s + '</svg>';
+}
+
+window.DURATION = DURATION;
+window.renderAt = (t) => { document.getElementById('stage').innerHTML = frame(t); };
+
+// live preview when opened directly in a browser (no ?render)
+if (!location.search.includes('render')) {
+  document.body.classList.add('preview');
+  const st = document.getElementById('stage');
+  const fit = () => { const k = Math.min(innerWidth / W, innerHeight / H); st.style.transform = `scale(${k})`; };
+  addEventListener('resize', fit); fit();
+  const t0 = performance.now();
+  (function loop() { renderAt(((performance.now() - t0) / 1000) % DURATION); requestAnimationFrame(loop); })();
+}
+</script>
+</body>
+</html>
