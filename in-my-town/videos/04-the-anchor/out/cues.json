@@ -1,0 +1,178 @@
+{
+ "duration": 66.64999999999999,
+ "sfx": [
+  {
+   "name": "bell",
+   "t": 2.67,
+   "gain": 0.6
+  },
+  {
+   "name": "bell",
+   "t": 4.948,
+   "gain": 1
+  },
+  {
+   "name": "whoosh",
+   "t": 6.468,
+   "gain": 1
+  },
+  {
+   "name": "swoosh",
+   "t": 7.971,
+   "gain": 1
+  },
+  {
+   "name": "swoosh",
+   "t": 8.989,
+   "gain": 1
+  },
+  {
+   "name": "aww",
+   "t": 9.389,
+   "gain": 0.4
+  },
+  {
+   "name": "chime",
+   "t": 12.219,
+   "gain": 1
+  },
+  {
+   "name": "thud",
+   "t": 19.254,
+   "gain": 0.6
+  },
+  {
+   "name": "clunk",
+   "t": 24.395,
+   "gain": 1
+  },
+  {
+   "name": "crack",
+   "t": 24.655,
+   "gain": 1
+  },
+  {
+   "name": "whoosh",
+   "t": 28.228,
+   "gain": 1
+  },
+  {
+   "name": "gasp",
+   "t": 30.795,
+   "gain": 0.6
+  },
+  {
+   "name": "heartbeat",
+   "t": 32.866,
+   "gain": 1
+  },
+  {
+   "name": "boom",
+   "t": 35.765,
+   "gain": 0.6
+  },
+  {
+   "name": "step",
+   "t": 36.774,
+   "gain": 1
+  },
+  {
+   "name": "step",
+   "t": 37.074,
+   "gain": 1
+  },
+  {
+   "name": "step",
+   "t": 37.374,
+   "gain": 1
+  },
+  {
+   "name": "swoosh",
+   "t": 41.392,
+   "gain": 1
+  },
+  {
+   "name": "pop",
+   "t": 43.577,
+   "gain": 1
+  },
+  {
+   "name": "pop",
+   "t": 44.891,
+   "gain": 1
+  },
+  {
+   "name": "pop",
+   "t": 46.201,
+   "gain": 1
+  },
+  {
+   "name": "magic",
+   "t": 50.693,
+   "gain": 1
+  },
+  {
+   "name": "ding",
+   "t": 2.67,
+   "gain": 1
+  },
+  {
+   "name": "ding",
+   "t": 48.293,
+   "gain": 1
+  },
+  {
+   "name": "ding",
+   "t": 49.233,
+   "gain": 1
+  },
+  {
+   "name": "thump",
+   "t": 56.339,
+   "gain": 1
+  },
+  {
+   "name": "splat",
+   "t": 59.589,
+   "gain": 1
+  },
+  {
+   "name": "chime2",
+   "t": 61.139,
+   "gain": 1
+  },
+  {
+   "name": "clunk",
+   "t": 63.381,
+   "gain": 1
+  },
+  {
+   "name": "tada",
+   "t": 64.224,
+   "gain": 0.6
+  }
+ ],
+ "music": [
+  {
+   "at": 0,
+   "mood": "bouncy",
+   "t": 0
+  },
+  {
+   "at": "Then one Tuesday",
+   "mood": "tense",
+   "t": 23.415
+  },
+  {
+   "at": "So I ran",
+   "mood": "heroic",
+   "t": 36.774
+  },
+  {
+   "at": "Everybody landed",
+   "mood": "bouncy",
+   "t": 57.063
+  }
+ ],
+ "palette": null
+}

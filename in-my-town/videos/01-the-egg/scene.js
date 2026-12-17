@@ -51,6 +51,8 @@ export default function (S, L) {
     const h = house({ w: 6, d: 5, h: 3.2, wall: '#ffd9a8', roof: '#d9534f', lit: night ? 1.4 : 0 });
     h.position.set(0, 0, -9); k.add(h, { col: 'house' });
     const f = fence(18, night ? '#c9c9d9' : '#ffffff'); f.position.set(0, 0, -12.5); k.add(f, { col: 'fence' });
+    // neighbours around the main house
+    for (const [x, z, ry, sd] of [[-15, -10, .25, 1], [15, -10, -.25, 2], [-8, -21, .1, 3], [8, -21, -.1, 4], [0, -24, 0, 5], [-21, -3, .9, 6], [21, -3, -.9, 7]]) { const n = L.lowHouse(sd + 40, night); n.position.set(x, 0, z); n.rotation.y = ry; k.add(n, { col: 'nbr' + sd }); }
     if (trees) for (const [x, z, s] of [[-7, -10, 1], [7.5, -9, 2], [-9, -4, 3]]) { const t = tree({ h: 3.2, seed: s }); t.position.set(x, 0, z); k.add(t, { col: 'tree' }); }
     return h;
   };

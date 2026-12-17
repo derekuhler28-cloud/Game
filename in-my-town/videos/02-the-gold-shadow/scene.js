@@ -32,6 +32,7 @@ export default function (S, L) {
     return s;
   };
   const woods = (k, n = 22, seed = 3, zFar = -10, x = 14, gap = 0) => {
+    k.backdropStyle = 'woods';
     const R = rng(seed);
     for (let i = 0; i < n; i++) {
       const tx = R.range(-x, x), tz = R.range(zFar - 14, zFar);

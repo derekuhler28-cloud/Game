@@ -9,6 +9,7 @@ import { THREE, clamp, lerp, ease, noise1, FPS, collider } from './core.js';
 import { Person, setLipSource, resetIds } from './people.js';
 import { checkScene } from './collide.js';
 import { resetAnimalIds } from './animals.js';
+import { backdrop, roomAir } from './kit.js';
 
 const norm = w => w.toLowerCase().replace(/[^a-z0-9]/g, '');
 
@@ -100,6 +101,7 @@ export class Story {
     k.T = T; k.t = T - sh.t0;
     this.cur.update(k.t, k);
     k.applyCamera(k.t);
+    for (const f of k.tickers) f(k.t, k);
     return k;
   }
 
@@ -117,11 +119,17 @@ class ShotCtx {
     this.allows = [];
     this.camKeys = null; this.camFn = null; this.shakes = []; this.fov = 50;
     this.people = [];
+    this.tickers = [];
     this.handheld = sh.o.handheld ?? .6;
     this.stage.setPalette(story.palette || {});
     this.stage.shadowAt(0, 0, 0, 14);
   }
-  ready() {}
+  // every shot gets a background and some air: houses/trees/haze/particles outside, dust inside
+  ready() {
+    if (this.__outdoor && !this.__room) backdrop(this, this.backdropStyle || 'town', this.backdropOpts || {});
+    else if (this.__room) roomAir(this, { w: this.__room.w * .8, d: this.__room.d * .8 });
+  }
+  tick(fn) { this.tickers.push(fn); }
   palette(p) { this.stage.setPalette({ ...(this.story.palette || {}), ...p }); }
   shadow(x, y, z, size) { this.stage.shadowAt(x, y, z, size); }
   add(obj, o = {}) { (o.parent || this.world).add(obj); if (o.col) obj.traverse(m => { if (m.isMesh && !m.userData.fx && !m.userData.nocol) collider(m, o.col, o.dyn); }); return obj; }

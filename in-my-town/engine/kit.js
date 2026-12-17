@@ -111,7 +111,8 @@ export function reveal(k, color, label, x = 0, z = -1, o = {}) {
 // floor with simple walls for interiors (back wall at z=-d/2, side walls)
 export function room(k, o = {}) {
   const w = o.w ?? 10, d = o.d ?? 8, h = o.h ?? 4;
-  const floor = W.ground(k, o.floor || '#d7b98e', { size: Math.max(w, d) * 3, tile: o.tile ?? 1.2, check: .93 });
+  const floor = W.ground(k, o.floor || '#d7b98e', { size: Math.max(w, d) * 3, tile: o.tile ?? 1.2, check: .93, backdrop: false });
+  k.__room = { w, d };
   const wall = o.wall || '#fbe9d0';
   k.add(block(w, h, .3, wall, { z: -d / 2 - .15 }), { col: 'wall' });
   if (o.sides !== false) for (const s of [-1, 1]) k.add(block(.3, h, d, shade(wall, .95).getStyle(), { x: s * (w / 2 + .15) }), { col: 'wall' });
@@ -156,3 +157,104 @@ export function earEgg(k, person, leanPose, eggObj, eggS, o = {}) {
   k.add(eggObj, { col: 'egg' });
   return { x, y, stand };
 }
+
+// ---------- backdrop + atmosphere (added automatically to every shot by the director) ----------
+// Outdoor shots (anything that calls ground()) get a ring of cheap background houses and trees, far hills,
+// clouds, depth haze and drifting particles (pollen by day, fireflies by night). Rooms get dust in the light.
+// A scene can set k.backdropStyle = 'town' (default) | 'woods' | 'none', and k.backdropOpts = {...}.
+const BG_WALLS = ['#ffe0b2', '#c8e6c9', '#bbdefb', '#f8bbd0', '#fff9c4', '#d1c4e9', '#ffccbc', '#e0f2f1'];
+const BG_ROOFS = ['#e57373', '#4db6ac', '#7986cb', '#ffb74d', '#a1887f', '#f06292', '#9575cd'];
+function cheapHouse(R, night, o = {}) {
+  const g = group();
+  const w = R.range(3.5, 6), d = R.range(3.5, 5), h = R.range(2.6, 4.2) * (R() < .2 ? 1.8 : 1);
+  const wall = o.wall || R.pick(BG_WALLS), roof = o.roof || R.pick(BG_ROOFS);
+  const wm = mat(night ? shade(wall, .55).getStyle() : wall, { rough: .95 });
+  block(w, h, d, wm, { parent: g, r: .04, cast: false });
+  const rh = Math.min(w, d) * .4;
+  for (let i = 0; i < 3; i++) block(w + .3, rh / 3, (d + .3) * (1 - i / 3), mat(night ? shade(roof, .55).getStyle() : roof, { rough: .9 }), { parent: g, y: h + i * rh / 3, r: .03, cast: false });
+  const lit = night ? (R() < .75) : false;
+  const winM = lit ? mat('#ffd98a', { emissive: '#ffc85a', ei: 1.6 }) : mat(night ? '#2a3150' : '#9fd3ff', { rough: .2 });
+  const floors = h > 5 ? 2 : 1;
+  for (let f = 0; f < floors; f++) for (const sx of [-1, 1]) { const wb = box(.7, .7, .06, winM, { parent: g, x: sx * w * .27, y: h * (floors > 1 ? (.3 + f * .4) : .55), z: d / 2 + .03, r: 0, cast: false }); if (lit) wb.userData.litWin = true; }
+  box(.8, 1.5, .06, mat(night ? '#3a2416' : '#8a4b2a'), { parent: g, y: .75, z: d / 2 + .03, r: 0, cast: false });
+  return g;
+}
+function cheapTree(R, night, pine) {
+  const g = group(); const h = R.range(3, 6);
+  const leaf = night ? R.pick(['#25486e', '#2c5a7e', '#1f3d5c']) : R.pick(['#4caf50', '#66bb6a', '#43a047', '#5ea64a']);
+  block(.35 * h / 3, h * .5, .35 * h / 3, mat(night ? '#3a3050' : '#8a5a3b'), { parent: g, cast: false });
+  if (pine) for (let i = 0; i < 3; i++) block((2 - i * .55) * h / 3, h * .25, (2 - i * .55) * h / 3, mat(leaf), { parent: g, y: h * (.35 + i * .22), cast: false });
+  else block(1.9 * h / 3, 1.5 * h / 3, 1.9 * h / 3, mat(leaf), { parent: g, y: h * .48, cast: false });
+  return g;
+}
+export function backdrop(k, style = 'town', o = {}) {
+  if (style === 'none') return;
+  const pal = k.stage.palette || {};
+  const night = !!pal.stars || (pal.sun?.i ?? 2.2) < 1.4;
+  const R = rng(o.seed ?? (k.idx * 31 + 7));
+  const cx = o.x ?? 0, cz = o.z ?? 0;
+  const r0 = o.r0 ?? 24, r1 = o.r1 ?? 50;
+  const bg = group(k.world, 0, 0, 0); bg.name = 'backdrop';
+  const placed = [];
+  const free = (x, z, r) => placed.every(([a, b, c]) => Math.hypot(a - x, b - z) > c + r);
+  // houses (or a forest) on a ring around the action, facing it
+  const nH = style === 'woods' ? 0 : (o.houses ?? 34), nT = style === 'woods' ? (o.trees ?? 70) : (o.trees ?? 26);
+  for (let i = 0, tries = 0; i < nH && tries < 900; tries++) {
+    const a = R.range(0, Math.PI * 2), rr = R.range(r0, r1), x = cx + Math.sin(a) * rr, z = cz + Math.cos(a) * rr;
+    if (!free(x, z, 4.2)) continue;
+    const h = cheapHouse(R, night); h.position.set(x, 0, z); h.rotation.y = Math.atan2(cx - x, cz - z) + R.range(-.25, .25);
+    bg.add(h); placed.push([x, z, 4.2]); i++;
+  }
+  for (let i = 0, tries = 0; i < nT && tries < 900; tries++) {
+    const a = R.range(0, Math.PI * 2), rr = R.range(r0 - 2, r1 + 8), x = cx + Math.sin(a) * rr, z = cz + Math.cos(a) * rr;
+    if (!free(x, z, 1.6)) continue;
+    const t = cheapTree(R, night, style === 'woods' ? R() < .75 : R() < .35); t.position.set(x, 0, z); t.scale.setScalar(style === 'woods' ? R.range(1, 1.6) : 1);
+    bg.add(t); placed.push([x, z, 1.6]); i++;
+  }
+  bg.traverse(m => { if (m.isMesh) { m.receiveShadow = false; collider(m, 'backdrop', false); } });
+  // o.lit === false: every window dark (power cut); o.litAt = seconds: dark until then, then they all come on
+  const wins = []; bg.traverse(m => { if (m.userData.litWin) wins.push([m, m.material]); });
+  const darkWin = mat('#2a3150', { rough: .2 });
+  const setLit = on => wins.forEach(([m, onM]) => { m.material = on ? onM : darkWin; });
+  if (o.lit === false) setLit(false);
+  // far hills, faded by the haze
+  const fogC = new THREE.Color((pal.fog || [pal.mid || '#bfe6ff'])[0]);
+  for (let i = 0; i < 9; i++) {
+    const a = i / 9 * Math.PI * 2 + R.range(-.2, .2), rr = R.range(85, 110);
+    const hc = night ? '#24305c' : shade('#7fae7a', R.range(.85, 1.05)).getStyle();
+    const m = W.mountain(R.range(26, 40), hc, night ? '#3a4a80' : '#eef4f0'); m.position.set(cx + Math.sin(a) * rr, 0, cz + Math.cos(a) * rr);
+    m.traverse(x => { if (x.isMesh) { x.castShadow = false; x.receiveShadow = false; x.userData.fx = true; } });
+    bg.add(m);
+  }
+  // clouds drifting high up (day) — kept far above and out of the way
+  const clouds = [];
+  if (!night && o.clouds !== false) for (let i = 0; i < 10; i++) {
+    const c = W.cloud(R.range(2.2, 3.8), '#ffffff', i + 3); const a = R.range(0, Math.PI * 2), rr = R.range(30, 70);
+    c.position.set(cx + Math.sin(a) * rr, R.range(18, 30), cz + Math.cos(a) * rr); bg.add(c); clouds.push(c);
+  }
+  // depth haze: bring the fog in so the far ring melts into the sky
+  const f = k.stage.scene.fog;
+  if (o.haze !== false) { f.near = Math.min(f.near, o.fogNear ?? (night ? 16 : 20)); f.far = Math.min(f.far, o.fogFar ?? (night ? 75 : 95)); }
+  // drifting particles near the camera
+  const parts = F.precip({ n: o.particles ?? 70, area: [16, 7, 16], kind: 'snow', glow: true, size: night ? .05 : .035, speed: night ? .12 : .08,
+    color: night ? '#fff3a0' : '#fffbe6', seed: k.idx + 3 });
+  parts.traverse(m => { if (m.isMesh) { m.material = mat(night ? '#fff3a0' : '#fffbe6', { emissive: night ? '#ffe46a' : '#fff6d0', ei: night ? 1.4 : .5, opacity: night ? .95 : .55 }); m.userData.fx = true; } });
+  k.world.add(parts);
+  k.tick((t) => {
+    const cam = k.stage.camera.position;
+    parts.position.set(cam.x * .6, 0, cam.z * .6 - 3); parts.update(t);
+    clouds.forEach((c, i) => { c.position.x = (c.userData.x0 ??= c.position.x) + t * (.25 + i * .03); });
+    if (typeof o.litAt === 'number') setLit(t >= o.litAt);
+  });
+  return bg;
+}
+// indoor atmosphere: dust motes floating in the light
+export function roomAir(k, o = {}) {
+  const parts = F.precip({ n: o.n ?? 50, area: [o.w ?? 8, 3.5, o.d ?? 6], kind: 'snow', glow: true, size: .03, speed: .05, color: '#fff6dc', seed: k.idx + 11 });
+  parts.traverse(m => { if (m.isMesh) { m.material = mat('#fff6dc', { emissive: '#fff0c0', ei: .6, opacity: .5 }); m.userData.fx = true; } });
+  parts.position.set(o.x ?? 0, .3, o.z ?? 0);
+  k.world.add(parts);
+  k.tick(t => parts.update(t));
+}
+// a single low-detail house (same look as the backdrop ring) for neighbours close to the action
+export function lowHouse(seed = 1, night = false, o = {}) { const h = cheapHouse(rng(seed), night, o); h.traverse(m => { if (m.isMesh) m.castShadow = true; }); return h; }

@@ -55,6 +55,7 @@ export function ground(k, color = '#7cc96b', o = {}) {
   m.position.set(o.x || 0, (o.y || 0) - .5, o.z || 0); m.receiveShadow = true;
   collider(m, 'ground', false);
   k.world.add(m);
+  if (o.backdrop !== false) k.__outdoor = true;
   return m;
 }
 export function road(len = 60, w = 4, o = {}) {

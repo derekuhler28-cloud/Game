@@ -34,7 +34,7 @@ export default function (S, L) {
     });
     const gl = glow(o.color ?? CYAN, size * 5, .18); gl.position.y = size * .5; g.add(gl);
     let cur = 0, popT = -9;
-    g.show = (i, t) => { if (i !== cur) { cur = i; popT = t; } };
+    g.show = (i, since = -9) => { cur = i; popT = since; };
     g.setColor = c => items.forEach(t => { const m = t.userData.mesh; m.material = mat(c, { emissive: c, ei: .45, rough: .35 }); });
     g.update = (t = 0) => {
       p.root.updateMatrixWorld(true);
@@ -68,7 +68,7 @@ export default function (S, L) {
   };
   const speechStage = (k, z = -3) => {
     const st = stagePlatform(8, 4, .8, '#b0603c'); st.position.set(0, 0, z); k.add(st, { col: 'stage' });
-    const pd = podium('#2f4f8f', { seal: true }); pd.scale.y = .72; pd.position.set(0, .8, z + 1.1); k.add(pd, { col: 'podium' });
+    const pd = podium('#2f4f8f', { seal: true }); pd.scale.y = .72; pd.position.set(0, .84, z + 1.1); k.add(pd, { col: 'podium' });
     const bn = bunting(8); bn.position.set(0, 3.6, z - 1.8); k.add(bn);
     for (const s of [-1, 1]) { const f = flagpole(4.2, s > 0 ? '#3f7be0' : '#e94b3c'); f.position.set(s * 3.6, .8, z - 1.5); k.add(f, { col: 'flag' + s }); }
     const ban = sign('TOWN SPEECH', 4, .8, '#ffffff', '#d63a3a', { border: '#3f7be0' }); ban.position.set(0, 4.4, z - 1.85); k.add(ban);
@@ -101,19 +101,20 @@ export default function (S, L) {
     street(k, { n: 3, z: -9, seed: 33 });
     const c = crib(); c.position.set(-2.2, 0, -1); k.add(c, { col: 'crib' });
     const baby = k.person({ ...townsperson(301, { age: 'baby' }), name: 'baby' }, { x: -2.2, z: -1, floor: .851 });
-    const kid = k.person(townsperson(302, { age: 'kid' }), { x: -.6, z: -1 });
+    const kid = k.person(townsperson(302, { age: 'kid' }), { x: -.9, z: -1 });
     const adult = k.person(townsperson(303, { age: 'adult' }), { x: 1, z: -1 });
-    const old = k.person(townsperson(304, { age: 'adult', spec: { hair: { style: 'balding', color: '#e0e0e0' } } }), { x: 2.6, z: -1 });
+    const old = k.person(townsperson(304, { age: 'adult', spec: { hair: { style: 'balding', color: '#e0e0e0' } } }), { x: 3.0, z: -1 });
     const tb = tag(k, baby, '0', { color: ZERO });
     const tk = tag(k, kid, ['12', '19', '27']), ta = tag(k, adult, ['340', '355', '371']), to = tag(k, old, ['2,816', '2,830', '2,851']);
     const tN = k.at('Nobody knows');
     const q = text3D('?', .7, GOLD, { ei: 1 }); q.position.set(0, 3.4, -1.6); k.add(q); q.traverse(m => m.userData.fx = true);
     k.shadow(0, 0, -1, 9);
-    k.cam([{ t: 0, pos: [-2.2, 1.6, 2.4], look: [-2.2, 1.2, -1], fov: 44 }, { t: .45, pos: [.2, 2.3, 6.2], look: [.2, 1.6, -1], fov: 48 }, { t: 1, pos: [.2, 2.6, 6.8], look: [.2, 2, -1], fov: 48 }]);
+    k.cam([{ t: 0, pos: [-2.2, 1.6, 2.4], look: [-2.2, 1.2, -1], fov: 44 }, { t: .45, pos: [.2, 2.3, 6.2], look: [.4, 1.6, -1], fov: 48 }, { t: 1, pos: [.4, 2.6, 7.2], look: [.4, 2, -1], fov: 48 }]);
     return t => {
       baby.set(k.T, merge(pose.cheer(k.T), { face: { mouth: 'grin', eyes: 'happy' } }));
       const step = Math.min(2, Math.floor(t / .9));
-      [tk, ta, to].forEach(g => { g.show(t < tN ? step : 2, t); g.update(t); }); tb.update(t);
+      const idx = t < tN ? step : 2, since = idx === 2 ? Math.min(1.8, tN) : idx * .9;
+      [tk, ta, to].forEach(g => { g.show(idx, idx ? since : -9); g.update(t); }); tb.update(t);
       const shrug = t > tN;
       [kid, adult, old].forEach((p, i) => p.set(k.T, merge(shrug ? pose.shrug() : {}, { head: { pitch: shrug ? -.2 : 0 }, face: shrug ? { mouth: 'flat', brows: 'up' } : { mouth: 'smile' } })));
       q.visible = shrug; q.scale.setScalar(Math.max(.01, ease.back(clamp((t - tN) / .3)))); q.rotation.y = Math.sin(t * 2) * .3;
@@ -125,7 +126,7 @@ export default function (S, L) {
     k.palette(DAY);
     plaza(k);
     const sp = speechStage(k, -2);
-    const m = k.person('mayor', { x: 0, z: -1.6, face: 0, floor: .8 });
+    const m = k.person('mayor', { x: 0, z: -1.6, face: 0, floor: .84 });
     m.talkEnabled = false;
     const tm = tag(k, m, '9,002', { color: GOLD, size: .34, gap: .25 });
     const tH = k.at('His is');
@@ -219,7 +220,7 @@ export default function (S, L) {
     k.palette(DAY);
     plaza(k);
     const sp = speechStage(k, -3);
-    const m = k.person('mayor', { x: 0, z: -2.6, face: 0, floor: .8 });
+    const m = k.person('mayor', { x: 0, z: -2.6, face: 0, floor: .84 });
     const mt = tag(k, m, '9,002', { color: GOLD, size: .3 });
     const folk = crowd(k, 14, { x: [-5, 5], z: [1, 6], gap: 1.5, seed: 7, face: PI, avoid: [[.8, 5.2, 1.2]] });
     const tags = folk.map(p => tag(k, p, folkNum(p.seed + 70), { face: PI }));
@@ -240,7 +241,7 @@ export default function (S, L) {
     k.palette(DAY);
     plaza(k);
     speechStage(k, -3);
-    const m = k.person('mayor', { x: 0, z: -2.6, face: 0, floor: .8 });
+    const m = k.person('mayor', { x: 0, z: -2.6, face: 0, floor: .84 });
     const mt = tag(k, m, '9,002', { color: GOLD, size: .3 });
     k.shadow(0, 0, -2, 8);
     k.cam([{ pos: [-.6, 2.9, 2.6], look: [0, 2.6, -2.6], fov: 42 }, { pos: [-.3, 2.9, 1.8], look: [0, 2.7, -2.6], fov: 40 }]);
@@ -255,7 +256,7 @@ export default function (S, L) {
     k.palette(DAY);
     plaza(k);
     speechStage(k, -3);
-    const m = k.person('mayor', { x: 0, z: -2.6, face: 0, floor: .8 });
+    const m = k.person('mayor', { x: 0, z: -2.6, face: 0, floor: .84 });
     const mt = tag(k, m, ['9,002', '9,003', '9,004'], { color: GOLD, size: .34 });
     const sw = sweat(k, m);
     const g = ph => S.timeOf(ph, 0) - k.t0;
@@ -265,9 +266,10 @@ export default function (S, L) {
     else k.cam([{ pos: [-1.6, 3.3, 3.0], look: [0, 3.3, -2.6], fov: 44 }, { pos: [-1.0, 3.25, 2.3], look: [0, 3.25, -2.6], fov: 42 }]);
     k.shake(t3, .3, .05); k.shake(t4, .3, .07);
     return t => {
-      mt.show(t >= t4 ? 2 : t >= t3 ? 1 : 0, t); mt.update(t);
+      mt.show(t >= t4 ? 2 : t >= t3 ? 1 : 0, t >= t4 ? t4 : t >= t3 ? t3 : -9);
       const nerv = span(t, t3, t3 + .5);
       m.set(k.T, merge(t > tC && t < t4 ? { armR: { out: .4, fwd: 1.3 }, armL: { out: .4, fwd: 1.3 } } : { armL: { out: .3, fwd: .4 + .3 * Math.sin(k.T * 8) * nerv }, armR: { out: .3, fwd: .4 } }, { head: { pitch: -.25 * nerv * (t < tC ? 1 : .3) }, face: { mouth: t > t4 ? 'wobbly' : t > tC ? 'smile' : nerv > .3 ? 'o' : 'smile', brows: nerv > .3 ? 'worried' : 'neutral', eyes: t > t4 ? 'wide' : 'open', look: [0, t < tC ? 1 : 0] } }));
+      mt.update(t);
       sw(k.T, nerv + span(t, t4, t4 + .5));
     };
   };
@@ -355,11 +357,11 @@ export default function (S, L) {
     k.add(block(4.2, 1.5, 1.1, '#6b3f22', { z: -3 }), { col: 'bench' });
     k.add(block(4.4, .1, 1.2, '#8a5a3b', { y: 1.5, z: -3 }), { col: 'bench' });
     const seal = box(.9, .9, .05, GOLD, { y: 3.4, z: -4.82, m: { metal: .6, rough: .3 } }); k.add(seal);
-    const books = bookStack(3, .7, .6, .16, ['#ffd23f', '#ff7043', '#3f7be0']); books.position.set(0, .6, -3.95); k.add(books, { col: 'books' });
-    k.add(block(.8, .6, .7, '#4a2a16', { z: -3.95 }), { col: 'chair' });
-    const leo = k.person(LEO_JUDGE, { x: 0, z: -3.95, face: 0, floor: 1.08 });
+    const books = bookStack(3, .7, .6, .16, ['#ffd23f', '#ff7043', '#3f7be0']); books.position.set(0, .6, -4.25); k.add(books, { col: 'books' });
+    k.add(block(.8, .6, .7, '#4a2a16', { z: -4.25 }), { col: 'chair' });
+    const leo = k.person(LEO_JUDGE, { x: 0, z: -4.25, face: 0, floor: 1.08 });
     const lt = tag(k, leo, '0', { color: ZERO, size: .28 });
-    const gavel = group(k.world, .9, 1.6, -2.8);
+    const gavel = group(k.world, .9, 1.68, -2.8);
     box(.1, .1, .4, '#8a5a3b', { parent: gavel, x: -.12, y: .12, rx: 0 }); box(.22, .14, .14, '#6b3f22', { parent: gavel, x: -.12, y: .12, z: -.24 });
     gavel.traverse(m => { if (m.isMesh) collider(m, 'gavel', true); });
     const crowdP = crowd(k, 6, { x: [-4, 4], z: [0, 3], gap: 1.6, seed: 13, face: PI });
@@ -426,7 +428,7 @@ export default function (S, L) {
     return t => {
       hearts.update(t);
       gm.set(k.T, merge(pose.cheer(k.T), { face: { mouth: 'grin', eyes: 'happy' } }));
-      lt.show(t >= tO ? 1 : 0, t); lt.update(t);
+      lt.show(t >= tO ? 1 : 0, t >= tO ? tO : -9); lt.update(t);
       sp.position.copy(lt.position); sp.update(t - tO);
       leo.set(k.T, merge(t < tO ? { armL: { out: .3 } } : t > tW ? { armR: { out: 1.2, fwd: 1.2 } } : {}, { head: { yaw: t > tW ? 0 : -.2, pitch: t > tO && t < tW ? -.3 : 0 }, face: { mouth: t > tW ? 'grin' : t > tO ? 'smirk' : 'grin', eyes: t > tW ? 'happy' : 'open', look: t > tO && t < tW ? [0, 1] : [0, 0] } }));
       gt.update(t);

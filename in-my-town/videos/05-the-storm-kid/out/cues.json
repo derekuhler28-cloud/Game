@@ -1,0 +1,143 @@
+{
+ "duration": 64.994,
+ "sfx": [
+  {
+   "name": "rumble",
+   "t": 12.762,
+   "gain": 0.5
+  },
+  {
+   "name": "zap",
+   "t": 14.763,
+   "gain": 1
+  },
+  {
+   "name": "zap",
+   "t": 15.183,
+   "gain": 1
+  },
+  {
+   "name": "zap",
+   "t": 16.989,
+   "gain": 1
+  },
+  {
+   "name": "thunder",
+   "t": 17.289,
+   "gain": 0.5
+  },
+  {
+   "name": "splash",
+   "t": 18.867,
+   "gain": 0.5
+  },
+  {
+   "name": "clunk",
+   "t": 25.592,
+   "gain": 0.7
+  },
+  {
+   "name": "whisper",
+   "t": 26.97,
+   "gain": 0.4
+  },
+  {
+   "name": "zap",
+   "t": 37.606,
+   "gain": 1
+  },
+  {
+   "name": "thunder",
+   "t": 37.806,
+   "gain": 0.5
+  },
+  {
+   "name": "step",
+   "t": 39.233,
+   "gain": 1
+  },
+  {
+   "name": "step",
+   "t": 39.683,
+   "gain": 1
+  },
+  {
+   "name": "step",
+   "t": 40.133,
+   "gain": 1
+  },
+  {
+   "name": "rumble",
+   "t": 43.473,
+   "gain": 0.6
+  },
+  {
+   "name": "boom",
+   "t": 47.081,
+   "gain": 1
+  },
+  {
+   "name": "thunder",
+   "t": 47.181,
+   "gain": 1
+  },
+  {
+   "name": "chime2",
+   "t": 47.825,
+   "gain": 1
+  },
+  {
+   "name": "ding",
+   "t": 50.737,
+   "gain": 1
+  },
+  {
+   "name": "zap",
+   "t": 53.477,
+   "gain": 0.5
+  },
+  {
+   "name": "splash",
+   "t": 55.815,
+   "gain": 1
+  },
+  {
+   "name": "magic",
+   "t": 61.076,
+   "gain": 1
+  },
+  {
+   "name": "zap",
+   "t": 62.954,
+   "gain": 0.6
+  },
+  {
+   "name": "tada",
+   "t": 63.154,
+   "gain": 0.5
+  }
+ ],
+ "music": [
+  {
+   "at": 0,
+   "mood": "bouncy",
+   "t": 0
+  },
+  {
+   "at": "Then last summer",
+   "mood": "mystery",
+   "t": 24.552
+  },
+  {
+   "at": "And I looked up",
+   "mood": "heroic",
+   "t": 34
+  },
+  {
+   "at": "Now I power",
+   "mood": "warm",
+   "t": 51.797
+  }
+ ],
+ "palette": null
+}
