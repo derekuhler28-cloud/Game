@@ -1,0 +1,164 @@
+{
+ "title": "The Gold Shadow",
+ "accent": "#ffd23f",
+ "narrator": "nova",
+ "voices": {
+  "nova": {
+   "voice": "af_heart",
+   "pitch": 1.1,
+   "speed": 1.1
+  },
+  "shadow": {
+   "voice": "af_nicole",
+   "pitch": 0.9,
+   "speed": 0.95,
+   "gain": 0.95
+  }
+ },
+ "lines": [
+  {
+   "s": "nova",
+   "text": "In my town, nobody has a shadow after dark."
+  },
+  {
+   "s": "nova",
+   "text": "Because at sunset, the shadows get up and leave."
+  },
+  {
+   "s": "nova",
+   "text": "They peel off the sidewalk, stretch, and walk into the woods."
+  },
+  {
+   "s": "nova",
+   "text": "By sunrise, they're back under your feet."
+  },
+  {
+   "s": "nova",
+   "text": "And there's one rule."
+  },
+  {
+   "s": "nova",
+   "text": "Never follow your shadow."
+  },
+  {
+   "pause": 0.25
+  },
+  {
+   "s": "nova",
+   "text": "But mine is weird."
+  },
+  {
+   "s": "nova",
+   "text": "Everyone else's shadow is black."
+  },
+  {
+   "s": "nova",
+   "text": "Mine is gold."
+  },
+  {
+   "s": "nova",
+   "text": "It's been gold since the day I was born, and nobody knows why."
+  },
+  {
+   "pause": 0.25
+  },
+  {
+   "s": "nova",
+   "text": "One morning, I woke up and it wasn't there."
+  },
+  {
+   "s": "nova",
+   "text": "No shadow."
+  },
+  {
+   "s": "nova",
+   "text": "Just me and the floor."
+  },
+  {
+   "s": "nova",
+   "text": "So that night, I broke the rule."
+  },
+  {
+   "s": "nova",
+   "text": "I followed the others into the woods."
+  },
+  {
+   "pause": 0.25
+  },
+  {
+   "s": "nova",
+   "text": "And I found a whole town."
+  },
+  {
+   "s": "nova",
+   "text": "Shadow houses."
+  },
+  {
+   "s": "nova",
+   "text": "Shadow school."
+  },
+  {
+   "s": "nova",
+   "text": "Shadow dogs, walking shadow people."
+  },
+  {
+   "s": "nova",
+   "text": "And right in the middle, on a big stone chair, was my shadow."
+  },
+  {
+   "s": "nova",
+   "text": "Wearing a crown."
+  },
+  {
+   "pause": 0.25
+  },
+  {
+   "s": "nova",
+   "text": "All the shadows bowed."
+  },
+  {
+   "s": "nova",
+   "text": "Then they turned around, looked at me, and bowed again."
+  },
+  {
+   "s": "nova",
+   "text": "My shadow leaned down and whispered,",
+   "gap": 0.14
+  },
+  {
+   "s": "shadow",
+   "text": "took you long enough."
+  },
+  {
+   "pause": 0.25
+  },
+  {
+   "s": "nova",
+   "text": "Turns out, every hundred years, one kid is born with a gold shadow."
+  },
+  {
+   "s": "nova",
+   "text": "And that kid is in charge of the dark."
+  },
+  {
+   "pause": 0.25
+  },
+  {
+   "s": "nova",
+   "text": "So now I've got school all day, and a kingdom all night."
+  },
+  {
+   "s": "nova",
+   "text": "And if your shadow ever moves a second too late?"
+  },
+  {
+   "s": "nova",
+   "text": "Don't worry about it."
+  },
+  {
+   "s": "nova",
+   "text": "It's probably just waving at me.",
+   "gap": 1.2
+  }
+ ]
+}

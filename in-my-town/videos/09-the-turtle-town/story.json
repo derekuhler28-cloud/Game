@@ -1,0 +1,167 @@
+{
+ "title": "The Turtle Town",
+ "accent": "#7ee081",
+ "narrator": "kai",
+ "voices": {
+  "kai": {
+   "voice": "am_michael:0.5+am_puck:0.5",
+   "pitch": 1.14,
+   "speed": 1.1
+  },
+  "gladys": {
+   "voice": "af_aoede",
+   "pitch": 0.8,
+   "speed": 0.85
+  }
+ },
+ "lines": [
+  {
+   "s": "kai",
+   "text": "In my town, you never know what you'll see out the window."
+  },
+  {
+   "s": "kai",
+   "text": "Monday, it's mountains."
+  },
+  {
+   "s": "kai",
+   "text": "Tuesday, it's the ocean."
+  },
+  {
+   "s": "kai",
+   "text": "Because my town is built on the back of a giant turtle."
+  },
+  {
+   "s": "kai",
+   "text": "Her name is Gladys."
+  },
+  {
+   "s": "kai",
+   "text": "She's a thousand years old, and she never stops walking."
+  },
+  {
+   "pause": 0.25
+  },
+  {
+   "s": "kai",
+   "text": "And I'm the only person who can talk to her."
+  },
+  {
+   "s": "kai",
+   "text": "When I was a baby, I put my ear on the ground and laughed."
+  },
+  {
+   "s": "kai",
+   "text": "Mom thought I was being weird."
+  },
+  {
+   "s": "kai",
+   "text": "Really, Gladys had told me a joke."
+  },
+  {
+   "s": "kai",
+   "text": "It was about a snail."
+  },
+  {
+   "s": "kai",
+   "text": "It was pretty good."
+  },
+  {
+   "pause": 0.25
+  },
+  {
+   "s": "kai",
+   "text": "Then one morning, the town stopped moving."
+  },
+  {
+   "s": "kai",
+   "text": "Gladys had never stopped."
+  },
+  {
+   "s": "kai",
+   "text": "Not once in a thousand years."
+  },
+  {
+   "s": "kai",
+   "text": "People panicked."
+  },
+  {
+   "s": "kai",
+   "text": "The mayor yelled at the ground."
+  },
+  {
+   "s": "kai",
+   "text": "The ground did not care."
+  },
+  {
+   "pause": 0.25
+  },
+  {
+   "s": "kai",
+   "text": "So I packed two sandwiches and walked for three days, all the way to her head."
+  },
+  {
+   "s": "kai",
+   "text": "I sat down right between her eyes and said, Gladys, what's wrong?"
+  },
+  {
+   "s": "kai",
+   "text": "And she said,",
+   "gap": 0.14
+  },
+  {
+   "s": "gladys",
+   "text": "look."
+  },
+  {
+   "pause": 0.25
+  },
+  {
+   "s": "kai",
+   "text": "So I looked up."
+  },
+  {
+   "s": "kai",
+   "text": "And on the horizon, there was another turtle."
+  },
+  {
+   "s": "kai",
+   "text": "With another town on his back."
+  },
+  {
+   "s": "kai",
+   "text": "And sitting right between his eyes was a girl, eating a sandwich, waving at me."
+  },
+  {
+   "pause": 0.25
+  },
+  {
+   "s": "kai",
+   "text": "Gladys had been looking for him for a thousand years."
+  },
+  {
+   "s": "kai",
+   "text": "She was just too nervous to say hi."
+  },
+  {
+   "s": "kai",
+   "text": "So I said it for her."
+  },
+  {
+   "pause": 0.25
+  },
+  {
+   "s": "kai",
+   "text": "Now our towns walk side by side."
+  },
+  {
+   "s": "kai",
+   "text": "We built a bridge."
+  },
+  {
+   "s": "kai",
+   "text": "And next spring, there's going to be a very, very small town.",
+   "gap": 1.2
+  }
+ ]
+}

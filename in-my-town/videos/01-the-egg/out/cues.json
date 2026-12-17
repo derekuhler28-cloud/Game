@@ -1,0 +1,173 @@
+{
+ "duration": 74.43799999999999,
+ "sfx": [
+  {
+   "name": "pop",
+   "t": 1.09,
+   "gain": 1
+  },
+  {
+   "name": "sparkle",
+   "t": 9.67,
+   "gain": 1
+  },
+  {
+   "name": "crack",
+   "t": 9.62,
+   "gain": 1
+  },
+  {
+   "name": "whoosh",
+   "t": 11.742,
+   "gain": 1
+  },
+  {
+   "name": "cluck",
+   "t": 13.689,
+   "gain": 1
+  },
+  {
+   "name": "chime",
+   "t": 14.63,
+   "gain": 1
+  },
+  {
+   "name": "ice",
+   "t": 16.525,
+   "gain": 1
+  },
+  {
+   "name": "chime2",
+   "t": 19.013,
+   "gain": 1
+  },
+  {
+   "name": "choir",
+   "t": 19.99,
+   "gain": 1
+  },
+  {
+   "name": "waves",
+   "t": 25.173,
+   "gain": 1
+  },
+  {
+   "name": "pop",
+   "t": 31.648,
+   "gain": 1
+  },
+  {
+   "name": "pop",
+   "t": 32.392,
+   "gain": 1
+  },
+  {
+   "name": "honk",
+   "t": 33.594,
+   "gain": 1
+  },
+  {
+   "name": "waves",
+   "t": 34.703,
+   "gain": 1
+  },
+  {
+   "name": "bell",
+   "t": 42.773,
+   "gain": 1
+  },
+  {
+   "name": "whisper",
+   "t": 53.861,
+   "gain": 0.7
+  },
+  {
+   "name": "rumble",
+   "t": 56.96,
+   "gain": 1
+  },
+  {
+   "name": "crack",
+   "t": 58.54,
+   "gain": 1
+  },
+  {
+   "name": "crack",
+   "t": 58.93,
+   "gain": 1
+  },
+  {
+   "name": "boom",
+   "t": 59.465,
+   "gain": 1
+  },
+  {
+   "name": "flap",
+   "t": 60.885,
+   "gain": 1
+  },
+  {
+   "name": "choir",
+   "t": 62.81,
+   "gain": 1
+  },
+  {
+   "name": "sparkle",
+   "t": 63.29,
+   "gain": 1
+  },
+  {
+   "name": "aww",
+   "t": 67.814,
+   "gain": 1
+  },
+  {
+   "name": "snore",
+   "t": 70.074,
+   "gain": 1
+  },
+  {
+   "name": "snore",
+   "t": 71.648,
+   "gain": 1
+  },
+  {
+   "name": "crash",
+   "t": 72.848,
+   "gain": 0.6
+  }
+ ],
+ "music": [
+  {
+   "at": 0,
+   "mood": "warm",
+   "t": 0
+  },
+  {
+   "at": "So on my birthday",
+   "mood": "party",
+   "t": 40.033
+  },
+  {
+   "at": "Midnight hit",
+   "mood": "sad",
+   "t": 42.873
+  },
+  {
+   "at": "It said",
+   "mood": "mystery",
+   "t": 54.694
+  },
+  {
+   "at": "Then the ground",
+   "mood": "epic",
+   "t": 57.02
+  },
+  {
+   "at": "Now he sleeps",
+   "mood": "warm",
+   "t": 69.694
+  }
+ ],
+ "palette": null
+}

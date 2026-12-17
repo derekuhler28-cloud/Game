@@ -1,0 +1,13 @@
+node_modules/
+models/*.onnx
+models/*.bin
+videos/*/out/frames/
+videos/*/out/*.mp4
+videos/*/out/stills/
+.cache/
+videos/*/out/lines/
+videos/*/out/mix*.wav
+videos/*/out/music.wav
+videos/*/out/sfx.wav
+videos/*/out/part*.mp4
+videos/*/out/*.log

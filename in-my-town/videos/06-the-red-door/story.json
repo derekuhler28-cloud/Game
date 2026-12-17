@@ -1,0 +1,179 @@
+{
+ "title": "The Red Door",
+ "accent": "#ff4d4d",
+ "narrator": "ivy",
+ "voices": {
+  "ivy": {
+   "voice": "af_nicole",
+   "pitch": 1.1,
+   "speed": 1.32
+  },
+  "ivy2": {
+   "voice": "af_nicole",
+   "pitch": 1.07,
+   "speed": 1.3
+  }
+ },
+ "lines": [
+  {
+   "s": "ivy",
+   "text": "In my town, every house has one door you're not allowed to open."
+  },
+  {
+   "s": "ivy",
+   "text": "Ours is red, and it's in the basement."
+  },
+  {
+   "s": "ivy",
+   "text": "Nobody knows what's behind them, because none of the doors have a keyhole."
+  },
+  {
+   "pause": 0.25
+  },
+  {
+   "s": "ivy",
+   "text": "But I was born with a little mark on my hand, shaped like a key."
+  },
+  {
+   "s": "ivy",
+   "text": "And when I walk past the red door, it glows."
+  },
+  {
+   "pause": 0.25
+  },
+  {
+   "s": "ivy",
+   "text": "My parents said, never touch that door."
+  },
+  {
+   "s": "ivy",
+   "text": "And every night, something behind it knocks."
+  },
+  {
+   "s": "ivy",
+   "text": "Three times."
+  },
+  {
+   "s": "ivy",
+   "text": "Very politely."
+  },
+  {
+   "pause": 0.25
+  },
+  {
+   "s": "ivy",
+   "text": "Last Friday, I knocked back."
+  },
+  {
+   "s": "ivy",
+   "text": "It went quiet."
+  },
+  {
+   "s": "ivy",
+   "text": "Then a voice said,",
+   "gap": 0.14
+  },
+  {
+   "s": "ivy2",
+   "text": "oh, finally."
+  },
+  {
+   "pause": 0.25
+  },
+  {
+   "s": "ivy",
+   "text": "So I put my hand on the door, and it opened."
+  },
+  {
+   "s": "ivy",
+   "text": "And on the other side was my basement."
+  },
+  {
+   "s": "ivy",
+   "text": "Same stairs."
+  },
+  {
+   "s": "ivy",
+   "text": "Same boxes."
+  },
+  {
+   "s": "ivy",
+   "text": "Same broken bike."
+  },
+  {
+   "s": "ivy",
+   "text": "And standing there was me."
+  },
+  {
+   "s": "ivy",
+   "text": "Same hair, same pajamas, same glowing hand."
+  },
+  {
+   "pause": 0.25
+  },
+  {
+   "s": "ivy",
+   "text": "She looked at me and said,",
+   "gap": 0.14
+  },
+  {
+   "s": "ivy2",
+   "text": "in my town, every house has one door you're not allowed to open."
+  },
+  {
+   "pause": 0.25
+  },
+  {
+   "s": "ivy",
+   "text": "We both screamed."
+  },
+  {
+   "s": "ivy",
+   "text": "Then we both laughed."
+  },
+  {
+   "s": "ivy",
+   "text": "Then we both asked the same question at the exact same time."
+  },
+  {
+   "s": "ivy",
+   "text": "Are you good at math?",
+   "with": "ivy2"
+  },
+  {
+   "pause": 0.25
+  },
+  {
+   "s": "ivy",
+   "text": "She is."
+  },
+  {
+   "s": "ivy",
+   "text": "I'm not."
+  },
+  {
+   "s": "ivy",
+   "text": "But I'm amazing at history, and she's terrible."
+  },
+  {
+   "s": "ivy",
+   "text": "So now, every night at eight, we slide our homework under the door."
+  },
+  {
+   "s": "ivy",
+   "text": "We both have straight A's."
+  },
+  {
+   "pause": 0.25
+  },
+  {
+   "s": "ivy",
+   "text": "But last night, every other door in town started knocking, too."
+  },
+  {
+   "s": "ivy",
+   "text": "And I've got the only key.",
+   "gap": 1.2
+  }
+ ]
+}

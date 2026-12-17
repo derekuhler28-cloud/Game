@@ -1,0 +1,176 @@
+{
+ "title": "Toast",
+ "accent": "#ffb347",
+ "narrator": "finn",
+ "voices": {
+  "finn": {
+   "voice": "bm_george",
+   "pitch": 1.16,
+   "speed": 1.08
+  }
+ },
+ "lines": [
+  {
+   "s": "finn",
+   "text": "In my town, you get your superpower from a vending machine."
+  },
+  {
+   "s": "finn",
+   "text": "You turn thirteen, you put in one coin, and out comes a can."
+  },
+  {
+   "s": "finn",
+   "text": "Whatever it says on the can, that's your power."
+  },
+  {
+   "s": "finn",
+   "text": "Forever."
+  },
+  {
+   "pause": 0.25
+  },
+  {
+   "s": "finn",
+   "text": "My sister got flying."
+  },
+  {
+   "s": "finn",
+   "text": "My best friend got super strength."
+  },
+  {
+   "s": "finn",
+   "text": "The kid next door can talk to whales."
+  },
+  {
+   "s": "finn",
+   "text": "We don't live near the ocean."
+  },
+  {
+   "pause": 0.25
+  },
+  {
+   "s": "finn",
+   "text": "So I put in my coin."
+  },
+  {
+   "s": "finn",
+   "text": "The machine shook."
+  },
+  {
+   "s": "finn",
+   "text": "It sparked."
+  },
+  {
+   "s": "finn",
+   "text": "It made a sound it had never made before."
+  },
+  {
+   "s": "finn",
+   "text": "And out came a can that just said, Toast."
+  },
+  {
+   "pause": 0.25
+  },
+  {
+   "s": "finn",
+   "text": "My power is toast."
+  },
+  {
+   "s": "finn",
+   "text": "I touch bread, and it becomes toast."
+  },
+  {
+   "s": "finn",
+   "text": "That's it."
+  },
+  {
+   "s": "finn",
+   "text": "That's the whole thing."
+  },
+  {
+   "s": "finn",
+   "text": "Everyone laughed for about a year."
+  },
+  {
+   "pause": 0.25
+  },
+  {
+   "s": "finn",
+   "text": "Then came the Big Freeze."
+  },
+  {
+   "s": "finn",
+   "text": "Ice covered the whole town in one night."
+  },
+  {
+   "s": "finn",
+   "text": "The flyers froze."
+  },
+  {
+   "s": "finn",
+   "text": "The strong kids froze."
+  },
+  {
+   "s": "finn",
+   "text": "Whale kid, also frozen."
+  },
+  {
+   "s": "finn",
+   "text": "And I was just standing there in the snow, completely fine."
+  },
+  {
+   "s": "finn",
+   "text": "Because my hands were warm."
+  },
+  {
+   "s": "finn",
+   "text": "They're always warm."
+  },
+  {
+   "pause": 0.25
+  },
+  {
+   "s": "finn",
+   "text": "So I put one hand on my sister, and the ice just melted."
+  },
+  {
+   "s": "finn",
+   "text": "Then my best friend."
+  },
+  {
+   "s": "finn",
+   "text": "Then the next house, and the next street."
+  },
+  {
+   "s": "finn",
+   "text": "It took me all night."
+  },
+  {
+   "s": "finn",
+   "text": "By sunrise, I'd thawed out the entire town."
+  },
+  {
+   "pause": 0.25
+  },
+  {
+   "s": "finn",
+   "text": "Then I made everybody breakfast."
+  },
+  {
+   "pause": 0.25
+  },
+  {
+   "s": "finn",
+   "text": "And that's when I finally read the back of the can."
+  },
+  {
+   "s": "finn",
+   "text": "In really tiny letters, it said, Toast."
+  },
+  {
+   "s": "finn",
+   "text": "Power level, the sun.",
+   "gap": 1.2
+  }
+ ]
+}

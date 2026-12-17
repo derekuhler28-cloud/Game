@@ -1,0 +1,187 @@
+{
+ "title": "The Lost Things",
+ "accent": "#ffd84d",
+ "narrator": "june",
+ "voices": {
+  "june": {
+   "voice": "af_sarah",
+   "pitch": 1.12,
+   "speed": 1.06
+  },
+  "boy": {
+   "voice": "am_puck",
+   "pitch": 1.34,
+   "speed": 1.0
+  }
+ },
+ "lines": [
+  {
+   "s": "june",
+   "text": "In my town, it rains socks."
+  },
+  {
+   "s": "june",
+   "text": "Every lost thing in the whole world falls out of the sky here, every Tuesday at noon."
+  },
+  {
+   "s": "june",
+   "text": "Socks."
+  },
+  {
+   "s": "june",
+   "text": "Keys."
+  },
+  {
+   "s": "june",
+   "text": "Homework."
+  },
+  {
+   "s": "june",
+   "text": "So many umbrellas."
+  },
+  {
+   "s": "june",
+   "text": "Everybody wears a helmet on Tuesdays."
+  },
+  {
+   "pause": 0.25
+  },
+  {
+   "s": "june",
+   "text": "Most people just sweep it into a pile."
+  },
+  {
+   "s": "june",
+   "text": "But I've got a gift."
+  },
+  {
+   "s": "june",
+   "text": "When I touch a lost thing, I can see who lost it."
+  },
+  {
+   "s": "june",
+   "text": "This key?"
+  },
+  {
+   "s": "june",
+   "text": "A man named Greg."
+  },
+  {
+   "s": "june",
+   "text": "He's been locked out since March."
+  },
+  {
+   "s": "june",
+   "text": "This sock?"
+  },
+  {
+   "s": "june",
+   "text": "Also Greg."
+  },
+  {
+   "s": "june",
+   "text": "Greg needs help."
+  },
+  {
+   "pause": 0.25
+  },
+  {
+   "s": "june",
+   "text": "So I send it all back, one box at a time."
+  },
+  {
+   "s": "june",
+   "text": "I've returned nine thousand things, and I've never been wrong once."
+  },
+  {
+   "pause": 0.25
+  },
+  {
+   "s": "june",
+   "text": "Then last Tuesday, something big came down."
+  },
+  {
+   "s": "june",
+   "text": "It landed on the pile, and it sat up."
+  },
+  {
+   "s": "june",
+   "text": "It was a kid."
+  },
+  {
+   "s": "june",
+   "text": "A little boy in dinosaur pajamas."
+  },
+  {
+   "s": "june",
+   "text": "He looked at me and said,",
+   "gap": 0.14
+  },
+  {
+   "s": "boy",
+   "text": "I'm lost."
+  },
+  {
+   "pause": 0.25
+  },
+  {
+   "s": "june",
+   "text": "Everybody backed away."
+  },
+  {
+   "s": "june",
+   "text": "Nobody had ever seen a lost person before."
+  },
+  {
+   "s": "june",
+   "text": "But I just held out my hand, and he took it."
+  },
+  {
+   "s": "june",
+   "text": "And I saw it all."
+  },
+  {
+   "s": "june",
+   "text": "The yellow house."
+  },
+  {
+   "s": "june",
+   "text": "The porch light left on."
+  },
+  {
+   "s": "june",
+   "text": "His mom, standing at the window."
+  },
+  {
+   "pause": 0.25
+  },
+  {
+   "s": "june",
+   "text": "I walked him all the way home."
+  },
+  {
+   "s": "june",
+   "text": "And when she opened the door, she cried, and then she hugged me, too."
+  },
+  {
+   "s": "june",
+   "text": "That's the most important thing I've ever returned."
+  },
+  {
+   "pause": 0.25
+  },
+  {
+   "s": "june",
+   "text": "The next Tuesday, his dad fell out of the sky."
+  },
+  {
+   "s": "june",
+   "text": "He said he wasn't lost."
+  },
+  {
+   "s": "june",
+   "text": "He just didn't want to ask for directions.",
+   "gap": 1.2
+  }
+ ]
+}

@@ -1,0 +1,156 @@
+{
+ "title": "The Storm Kid",
+ "accent": "#c38bff",
+ "narrator": "theo",
+ "voices": {
+  "theo": {
+   "voice": "am_fenrir",
+   "pitch": 1.17,
+   "speed": 1.1
+  }
+ },
+ "lines": [
+  {
+   "s": "theo",
+   "text": "In my town, everyone has their own weather."
+  },
+  {
+   "s": "theo",
+   "text": "It floats right above your head, and it follows you everywhere."
+  },
+  {
+   "s": "theo",
+   "text": "My mom is sunny with a light breeze."
+  },
+  {
+   "s": "theo",
+   "text": "My best friend Sam is always snowing."
+  },
+  {
+   "s": "theo",
+   "text": "He goes through a lot of hats."
+  },
+  {
+   "pause": 0.25
+  },
+  {
+   "s": "theo",
+   "text": "And me?"
+  },
+  {
+   "s": "theo",
+   "text": "I've got the only thunderstorm in town."
+  },
+  {
+   "s": "theo",
+   "text": "I've been hit by lightning four hundred times."
+  },
+  {
+   "s": "theo",
+   "text": "This month."
+  },
+  {
+   "s": "theo",
+   "text": "I don't get invited to pool parties."
+  },
+  {
+   "s": "theo",
+   "text": "I'm not allowed near the toaster."
+  },
+  {
+   "s": "theo",
+   "text": "At school, I have my own desk."
+  },
+  {
+   "s": "theo",
+   "text": "Outside."
+  },
+  {
+   "pause": 0.25
+  },
+  {
+   "s": "theo",
+   "text": "Then last summer, the power went out."
+  },
+  {
+   "s": "theo",
+   "text": "The whole town went dark."
+  },
+  {
+   "s": "theo",
+   "text": "No lights, no fridges, no phones."
+  },
+  {
+   "s": "theo",
+   "text": "All the sunny people just stood there, waiting for somebody to fix it."
+  },
+  {
+   "pause": 0.25
+  },
+  {
+   "s": "theo",
+   "text": "And I looked up at my cloud."
+  },
+  {
+   "s": "theo",
+   "text": "I said, okay, buddy."
+  },
+  {
+   "s": "theo",
+   "text": "This is what we've been practicing for."
+  },
+  {
+   "pause": 0.25
+  },
+  {
+   "s": "theo",
+   "text": "I climbed up the hill to the power station, pointed at the giant lightning rod, and thought about every single pool party I ever missed."
+  },
+  {
+   "pause": 0.25
+  },
+  {
+   "s": "theo",
+   "text": "Boom."
+  },
+  {
+   "s": "theo",
+   "text": "Every light in town came on at once."
+  },
+  {
+   "s": "theo",
+   "text": "Even the ones that weren't plugged in."
+  },
+  {
+   "pause": 0.25
+  },
+  {
+   "s": "theo",
+   "text": "Now I power the whole town, five minutes a day, right before breakfast."
+  },
+  {
+   "s": "theo",
+   "text": "The pool parties are at my house."
+  },
+  {
+   "s": "theo",
+   "text": "I still watch from the porch."
+  },
+  {
+   "pause": 0.25
+  },
+  {
+   "s": "theo",
+   "text": "And my cloud?"
+  },
+  {
+   "s": "theo",
+   "text": "Turns out it was never angry."
+  },
+  {
+   "s": "theo",
+   "text": "It just had a lot of energy.",
+   "gap": 1.2
+  }
+ ]
+}

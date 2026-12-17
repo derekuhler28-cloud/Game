@@ -1,0 +1,166 @@
+{
+ "title": "The Anchor",
+ "accent": "#ff5d73",
+ "narrator": "ruby",
+ "voices": {
+  "ruby": {
+   "voice": "af_bella",
+   "pitch": 1.12,
+   "speed": 1.12
+  }
+ },
+ "lines": [
+  {
+   "s": "ruby",
+   "text": "In my town, gravity turns off every day at three o'clock."
+  },
+  {
+   "s": "ruby",
+   "text": "Only for one minute."
+  },
+  {
+   "s": "ruby",
+   "text": "A bell rings, and everybody grabs onto something."
+  },
+  {
+   "s": "ruby",
+   "text": "Cars float."
+  },
+  {
+   "s": "ruby",
+   "text": "Cows float."
+  },
+  {
+   "s": "ruby",
+   "text": "My neighbor Carl forgot once, and now he lives in a tree."
+  },
+  {
+   "pause": 0.25
+  },
+  {
+   "s": "ruby",
+   "text": "But gravity has never turned off for me."
+  },
+  {
+   "s": "ruby",
+   "text": "I don't know why."
+  },
+  {
+   "s": "ruby",
+   "text": "Everyone else goes up, and I just stand there, holding all the backpacks."
+  },
+  {
+   "s": "ruby",
+   "text": "They call me Anchor."
+  },
+  {
+   "s": "ruby",
+   "text": "I used to hate it."
+  },
+  {
+   "pause": 0.25
+  },
+  {
+   "s": "ruby",
+   "text": "Then one Tuesday, the bell broke."
+  },
+  {
+   "s": "ruby",
+   "text": "Three o'clock came, and nobody was holding on."
+  },
+  {
+   "s": "ruby",
+   "text": "My whole school went up."
+  },
+  {
+   "s": "ruby",
+   "text": "The teachers went up."
+  },
+  {
+   "s": "ruby",
+   "text": "The lunch lady went up, with the lunch."
+  },
+  {
+   "s": "ruby",
+   "text": "And in sixty seconds, they were all coming back down."
+  },
+  {
+   "s": "ruby",
+   "text": "Hard."
+  },
+  {
+   "pause": 0.25
+  },
+  {
+   "s": "ruby",
+   "text": "So I ran."
+  },
+  {
+   "s": "ruby",
+   "text": "I grabbed the rope from the flagpole, tied it around my waist, and threw the other end as high as I could."
+  },
+  {
+   "s": "ruby",
+   "text": "One kid grabbed it."
+  },
+  {
+   "s": "ruby",
+   "text": "Then he grabbed a kid."
+  },
+  {
+   "s": "ruby",
+   "text": "Then she grabbed a teacher."
+  },
+  {
+   "s": "ruby",
+   "text": "Soon I had two hundred people on one rope, like the world's biggest balloon."
+  },
+  {
+   "pause": 0.25
+  },
+  {
+   "s": "ruby",
+   "text": "I pulled them down, one by one."
+  },
+  {
+   "s": "ruby",
+   "text": "Three."
+  },
+  {
+   "s": "ruby",
+   "text": "Two."
+  },
+  {
+   "s": "ruby",
+   "text": "One."
+  },
+  {
+   "s": "ruby",
+   "text": "Thump."
+  },
+  {
+   "s": "ruby",
+   "text": "Everybody landed on their feet."
+  },
+  {
+   "s": "ruby",
+   "text": "Well, except the soup."
+  },
+  {
+   "pause": 0.25
+  },
+  {
+   "s": "ruby",
+   "text": "Now there's a statue of me in front of the school."
+  },
+  {
+   "s": "ruby",
+   "text": "It's bolted down."
+  },
+  {
+   "s": "ruby",
+   "text": "I don't need to be.",
+   "gap": 1.2
+  }
+ ]
+}

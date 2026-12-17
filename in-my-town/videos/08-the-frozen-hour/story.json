@@ -1,0 +1,173 @@
+{
+ "title": "The Frozen Hour",
+ "accent": "#b98cff",
+ "narrator": "zoe",
+ "voices": {
+  "zoe": {
+   "voice": "af_kore",
+   "pitch": 1.12,
+   "speed": 1.1
+  },
+  "newkid": {
+   "voice": "am_puck",
+   "pitch": 1.2,
+   "speed": 1.08
+  }
+ },
+ "lines": [
+  {
+   "s": "zoe",
+   "text": "In my town, time stops every night at midnight."
+  },
+  {
+   "s": "zoe",
+   "text": "For one whole hour, everybody freezes."
+  },
+  {
+   "s": "zoe",
+   "text": "Birds stop in the air."
+  },
+  {
+   "s": "zoe",
+   "text": "Rain just hangs there."
+  },
+  {
+   "s": "zoe",
+   "text": "You can poke it."
+  },
+  {
+   "pause": 0.25
+  },
+  {
+   "s": "zoe",
+   "text": "But I don't freeze."
+  },
+  {
+   "s": "zoe",
+   "text": "I'm the only one who keeps moving."
+  },
+  {
+   "s": "zoe",
+   "text": "I found out when I was six, and for years it was the best secret in the world."
+  },
+  {
+   "pause": 0.25
+  },
+  {
+   "s": "zoe",
+   "text": "I read every comic in the store."
+  },
+  {
+   "s": "zoe",
+   "text": "I petted the police dog."
+  },
+  {
+   "s": "zoe",
+   "text": "I drew a mustache on the mayor, every single night, for a month."
+  },
+  {
+   "s": "zoe",
+   "text": "He blamed the raccoons."
+  },
+  {
+   "pause": 0.25
+  },
+  {
+   "s": "zoe",
+   "text": "But I thought I was the only person awake in the whole world."
+  },
+  {
+   "s": "zoe",
+   "text": "And honestly?"
+  },
+  {
+   "s": "zoe",
+   "text": "It got kind of lonely."
+  },
+  {
+   "pause": 0.25
+  },
+  {
+   "s": "zoe",
+   "text": "Then last night, I came home, brushed my teeth, and looked in the mirror."
+  },
+  {
+   "s": "zoe",
+   "text": "And I had a mustache."
+  },
+  {
+   "s": "zoe",
+   "text": "A big curly one."
+  },
+  {
+   "s": "zoe",
+   "text": "In purple marker."
+  },
+  {
+   "s": "zoe",
+   "text": "I don't own a purple marker."
+  },
+  {
+   "pause": 0.25
+  },
+  {
+   "s": "zoe",
+   "text": "So I ran outside."
+  },
+  {
+   "s": "zoe",
+   "text": "The whole street was frozen."
+  },
+  {
+   "s": "zoe",
+   "text": "And way down at the end, under the streetlight, somebody waved."
+  },
+  {
+   "pause": 0.25
+  },
+  {
+   "s": "zoe",
+   "text": "It was the new kid in my class."
+  },
+  {
+   "s": "zoe",
+   "text": "He was holding a purple marker."
+  },
+  {
+   "s": "zoe",
+   "text": "He said,",
+   "gap": 0.14
+  },
+  {
+   "s": "newkid",
+   "text": "I thought I was the only one."
+  },
+  {
+   "s": "zoe",
+   "text": "And I said, me too."
+  },
+  {
+   "pause": 0.25
+  },
+  {
+   "s": "zoe",
+   "text": "So now, every night at midnight, we have the whole town to ourselves."
+  },
+  {
+   "s": "zoe",
+   "text": "Tonight, we're doing the mayor's eyebrows."
+  },
+  {
+   "pause": 0.25
+  },
+  {
+   "s": "zoe",
+   "text": "There's just one problem."
+  },
+  {
+   "s": "zoe",
+   "text": "This morning, we both woke up with a mustache.",
+   "gap": 1.2
+  }
+ ]
+}

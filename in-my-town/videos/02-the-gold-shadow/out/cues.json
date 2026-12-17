@@ -1,0 +1,153 @@
+{
+ "duration": 67.35499999999999,
+ "sfx": [
+  {
+   "name": "whoosh",
+   "t": 4.476,
+   "gain": 1
+  },
+  {
+   "name": "slide",
+   "t": 5.865,
+   "gain": 1
+  },
+  {
+   "name": "step",
+   "t": 7.905,
+   "gain": 1
+  },
+  {
+   "name": "chime",
+   "t": 10.273,
+   "gain": 1
+  },
+  {
+   "name": "drumroll",
+   "t": 11.847,
+   "gain": 0.5
+  },
+  {
+   "name": "thud",
+   "t": 12.723,
+   "gain": 0.6
+  },
+  {
+   "name": "sparkle",
+   "t": 17.8,
+   "gain": 1
+  },
+  {
+   "name": "chime2",
+   "t": 18.22,
+   "gain": 1
+  },
+  {
+   "name": "aww",
+   "t": 21.265,
+   "gain": 0.5
+  },
+  {
+   "name": "gasp",
+   "t": 25.17,
+   "gain": 1
+  },
+  {
+   "name": "wind",
+   "t": 27.655,
+   "gain": 0.7
+  },
+  {
+   "name": "choir",
+   "t": 32.064,
+   "gain": 1
+  },
+  {
+   "name": "sparkle",
+   "t": 41.044,
+   "gain": 1
+  },
+  {
+   "name": "ding",
+   "t": 41.524,
+   "gain": 1
+  },
+  {
+   "name": "swoosh",
+   "t": 42.645,
+   "gain": 1
+  },
+  {
+   "name": "swoosh",
+   "t": 45.679,
+   "gain": 1
+  },
+  {
+   "name": "whisper",
+   "t": 47.821,
+   "gain": 0.7
+  },
+  {
+   "name": "chime2",
+   "t": 53.521,
+   "gain": 1
+  },
+  {
+   "name": "tada",
+   "t": 55.398,
+   "gain": 1
+  },
+  {
+   "name": "paper",
+   "t": 57.768,
+   "gain": 0.6
+  },
+  {
+   "name": "magic",
+   "t": 59.048,
+   "gain": 1
+  },
+  {
+   "name": "pop",
+   "t": 61.501,
+   "gain": 1
+  },
+  {
+   "name": "sparkle",
+   "t": 64.957,
+   "gain": 1
+  }
+ ],
+ "music": [
+  {
+   "at": 0,
+   "mood": "spooky",
+   "t": 0
+  },
+  {
+   "at": "But mine is weird",
+   "mood": "magic",
+   "t": 14.488
+  },
+  {
+   "at": "One morning",
+   "mood": "mystery",
+   "t": 22.863
+  },
+  {
+   "at": "And I found",
+   "mood": "spooky",
+   "t": 31.644
+  },
+  {
+   "at": "Turns out",
+   "mood": "magic",
+   "t": 50.361
+  },
+  {
+   "at": "And if your shadow",
+   "mood": "bouncy",
+   "t": 60.221
+  }
+ ],
+ "palette": null
+}

@@ -1,0 +1,183 @@
+{
+ "title": "The Number",
+ "accent": "#7cf2ff",
+ "narrator": "leo",
+ "voices": {
+  "leo": {
+   "voice": "am_puck",
+   "pitch": 1.22,
+   "speed": 1.1
+  },
+  "mayor": {
+   "voice": "am_onyx",
+   "pitch": 1.0,
+   "speed": 1.0
+  }
+ },
+ "lines": [
+  {
+   "s": "leo",
+   "text": "In my town, everyone has a number floating over their head."
+  },
+  {
+   "s": "leo",
+   "text": "You're born with zero, and it goes up your whole life."
+  },
+  {
+   "s": "leo",
+   "text": "Nobody knows what it counts."
+  },
+  {
+   "pause": 0.25
+  },
+  {
+   "s": "leo",
+   "text": "The mayor says it's how important you are."
+  },
+  {
+   "s": "leo",
+   "text": "His is nine thousand and two."
+  },
+  {
+   "s": "leo",
+   "text": "My teacher is at four hundred."
+  },
+  {
+   "s": "leo",
+   "text": "The guy who sells used cars is at a million."
+  },
+  {
+   "pause": 0.25
+  },
+  {
+   "s": "leo",
+   "text": "And me?"
+  },
+  {
+   "s": "leo",
+   "text": "I'm eleven years old, and I'm still at zero."
+  },
+  {
+   "s": "leo",
+   "text": "I'm the only zero in the history of my town."
+  },
+  {
+   "s": "leo",
+   "text": "Kids called me Nothing."
+  },
+  {
+   "s": "leo",
+   "text": "The mayor wouldn't even shake my hand."
+  },
+  {
+   "pause": 0.25
+  },
+  {
+   "s": "leo",
+   "text": "Then one day, the mayor gave a big speech."
+  },
+  {
+   "s": "leo",
+   "text": "He said,",
+   "gap": 0.14
+  },
+  {
+   "s": "mayor",
+   "text": "I have never stolen a single dollar from this town."
+  },
+  {
+   "s": "leo",
+   "text": "And his number went up."
+  },
+  {
+   "s": "leo",
+   "text": "Nine thousand and three."
+  },
+  {
+   "s": "leo",
+   "text": "He said,",
+   "gap": 0.14
+  },
+  {
+   "s": "mayor",
+   "text": "that's just a coincidence."
+  },
+  {
+   "s": "leo",
+   "text": "Nine thousand and four."
+  },
+  {
+   "pause": 0.25
+  },
+  {
+   "s": "leo",
+   "text": "The whole crowd went quiet."
+  },
+  {
+   "s": "leo",
+   "text": "And I finally got it."
+  },
+  {
+   "s": "leo",
+   "text": "The numbers don't count how important you are."
+  },
+  {
+   "s": "leo",
+   "text": "They count your lies."
+  },
+  {
+   "pause": 0.25
+  },
+  {
+   "s": "leo",
+   "text": "So everybody slowly turned around and looked at me."
+  },
+  {
+   "s": "leo",
+   "text": "The only zero in town."
+  },
+  {
+   "s": "leo",
+   "text": "They made me a judge that same afternoon."
+  },
+  {
+   "s": "leo",
+   "text": "I sit on three phone books so I can see."
+  },
+  {
+   "pause": 0.25
+  },
+  {
+   "s": "leo",
+   "text": "And last week, my grandma asked if I liked the sweater she made me."
+  },
+  {
+   "s": "leo",
+   "text": "It was itchy."
+  },
+  {
+   "s": "leo",
+   "text": "It was orange."
+  },
+  {
+   "s": "leo",
+   "text": "It had a horse on it."
+  },
+  {
+   "s": "leo",
+   "text": "I said, I love it, Grandma."
+  },
+  {
+   "pause": 0.25
+  },
+  {
+   "s": "leo",
+   "text": "So now I'm at one."
+  },
+  {
+   "s": "leo",
+   "text": "Worth it.",
+   "gap": 1.2
+  }
+ ]
+}

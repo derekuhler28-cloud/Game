@@ -1,0 +1,143 @@
+{
+ "duration": 65.20599999999999,
+ "sfx": [
+  {
+   "name": "pop",
+   "t": 1.75,
+   "gain": 1
+  },
+  {
+   "name": "ding",
+   "t": 3.353,
+   "gain": 1
+  },
+  {
+   "name": "coin",
+   "t": 4.533,
+   "gain": 1
+  },
+  {
+   "name": "chime",
+   "t": 9.931,
+   "gain": 1
+  },
+  {
+   "name": "ding",
+   "t": 12.087,
+   "gain": 1
+  },
+  {
+   "name": "coin",
+   "t": 14.636,
+   "gain": 1
+  },
+  {
+   "name": "tada",
+   "t": 14.836,
+   "gain": 0.6
+  },
+  {
+   "name": "aww",
+   "t": 17.822,
+   "gain": 0.6
+  },
+  {
+   "name": "swoosh",
+   "t": 21.758,
+   "gain": 1
+  },
+  {
+   "name": "step",
+   "t": 22.859,
+   "gain": 1
+  },
+  {
+   "name": "drumroll",
+   "t": 25.582,
+   "gain": 0.5
+  },
+  {
+   "name": "ding",
+   "t": 32.097,
+   "gain": 1
+  },
+  {
+   "name": "ding",
+   "t": 36.213,
+   "gain": 1
+  },
+  {
+   "name": "gasp",
+   "t": 38.352,
+   "gain": 0.6
+  },
+  {
+   "name": "chime2",
+   "t": 39.597,
+   "gain": 1
+  },
+  {
+   "name": "thud",
+   "t": 43.338,
+   "gain": 1
+  },
+  {
+   "name": "slide",
+   "t": 45.073,
+   "gain": 1
+  },
+  {
+   "name": "knock",
+   "t": 49.091,
+   "gain": 1
+  },
+  {
+   "name": "knock",
+   "t": 49.341,
+   "gain": 1
+  },
+  {
+   "name": "sparkle",
+   "t": 55.579,
+   "gain": 1
+  },
+  {
+   "name": "ding",
+   "t": 62.192,
+   "gain": 1
+  },
+  {
+   "name": "tada",
+   "t": 63.113,
+   "gain": 0.7
+  }
+ ],
+ "music": [
+  {
+   "at": 0,
+   "mood": "bouncy",
+   "t": 0
+  },
+  {
+   "at": "Then one day",
+   "mood": "comedy",
+   "t": 24.802
+  },
+  {
+   "at": "The whole crowd",
+   "mood": "tense",
+   "t": 37.892
+  },
+  {
+   "at": "They made me",
+   "mood": "bouncy",
+   "t": 48.671
+  },
+  {
+   "at": "And last week",
+   "mood": "sweet",
+   "t": 53.269
+  }
+ ],
+ "palette": null
+}
