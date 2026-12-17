@@ -1,0 +1,166 @@
+# Raven's Glow-Up: 30-Day Story Bible
+
+This is the master plan. Every episode is built from it. After each day, the **Episode Log** at the bottom gets updated with what viewers voted for, so the story stays consistent.
+
+**How a day works:** you say "Day N: A won" (plus any funny comments to work in). The episode shows the winning choice, then the day's **story beat** (which happens whichever option wins), and ends on a cliffhanger plus the next poll. Every poll has **2 options**. Both options always lead to the same main story, so no vote can break the plot. The vote changes *how* things happen, not *where* the story goes.
+
+---
+
+## The big picture
+
+**What she's working toward:** the **Midnight Masquerade**, the school's winter dance, on **Day 30**. This year it includes a **Battle of the Bands**, and the winner gets crowned and headlines the night.
+
+**The real reason she let herself go (revealed slowly):** Raven didn't "just get gross." Six weeks before Day 1, her **grandma Nonna Rosa** died. Nonna raised her half the time, bought her first guitar, and was the only person who came to every show. Raven fell apart: she stopped showering, stopped leaving her room, stopped caring.
+
+**What Damien stole:** Raven and Damien started a band together, the **Void Screamers** (the poster in her room says "LIVE IN THE BASEMENT"). **Raven wrote every song and sang lead.** When she spiraled, Damien kept the band, kept *her songs*, made **Ashley** the new singer (she can't sing), and dumped Raven by text.
+
+**The arc:** Raven goes from gross and heartbroken to iconic. She doesn't stop being goth; she becomes the best version of goth. She builds a new band, writes a new song, survives a humiliation campaign and one big relapse, and on Day 30 beats the Void Screamers at the Masquerade.
+
+**The final song:** *"Not Delivered"*, named after the text Damien blocked her on.
+
+**Final scene (Day 30):** Damien texts "u look different 👀 can we talk". She **leaves him on read**. The camera pulls back. It's the same hallway shot as Day 1, but now everyone turns to look at her for the right reason.
+
+---
+
+## Canon so far (established in Day 1; don't contradict)
+- **Raven**, 17, junior at **Ravenwood High** (mascot: the Ravens, so the "GO RAVENS!" banner is a running irony).
+- Hadn't showered in **11 days** on Day 1.
+- **Damien**: boyfriend of **2 years**. Dumped her by text in front of the whole school, **for Ashley**. His exact words: "u smell like a wet basement 💀". Her reply "damien pls 😭" showed **Not Delivered** (he blocked her).
+- **The popular kids:** **Ashley** (queen bee, blonde, pink), **Tyler** (QB, 6'2", letterman jacket), **Bri** (dance captain, hair in a bun).
+- **Her room:** Void Screamers poster, "me + damien" photo with a line through it, a "Nevermore" poster, VOLT energy drink cans everywhere, an old pizza box, clothes piles, dead fairy-light bulbs, rain on the window.
+- **Three flies live with her** (they get names in Day 2).
+- **Day 1 stats:** Hygiene 2%, Confidence 1%, Rizz 0%, Self-Esteem 3%.
+- **Day 1 poll:** A = take a shower, B = brush her teeth.
+
+---
+
+## Cast
+
+| Character | Who they are | Arc |
+| --- | --- | --- |
+| **Raven** | the star | gross and heartbroken → confident, iconic, wins the Battle |
+| **Damien** | ex, Void Screamers guitarist, emo swoop hair | slowly realizes he messed up; ends up left on read |
+| **Ashley** | queen bee, new Void Screamers singer (can't sing) | main villain; her mean posts backfire at the end |
+| **Bri** | dance captain, Ashley's friend | **secretly kind**; switches sides on Day 14 and choreographs the final show |
+| **Tyler** | quarterback, lovable and dumb | comic relief; becomes the band's roadie and hype man |
+| **Milo** *(new, Day 4)* | chess club, plays synth, sits alone at lunch, sweet and awkward | keyboardist; slow-burn crush (viewers decide if it's a date on Day 29) |
+| **Vex** *(new, Day 9)* | transfer student drummer, scary-cool, a woman of few words | becomes Raven's best friend |
+| **Mom (Denise)** | tired single mom, funny | a voice through the door at first, on screen from Day 5; part of the emotional low point and the comeback |
+| **The flies: Gerald, Kevin and Lil Steve** | running gag | they leave one at a time as she gets cleaner; Lil Steve hangs on until Day 29 |
+
+---
+
+## The stats (shown on the stats card every episode)
+Hygiene, Confidence, Rizz, Self-Esteem, plus a **GLOW-UP X/30** counter. Each episode raises 1–2 stats based on the winning option. Story beats can also lower them (for example, the Day 25 relapse). The running totals live in the Episode Log.
+
+## Running gags (use often)
+- Narrator side comments ("the flies are nervous").
+- **#BasementGirl**, Ashley's hashtag for her (starts Day 2), gets flipped at the end.
+- Tyler being dumb ("is goth a country?").
+- Lil Steve the fly refusing to leave.
+- The "GO RAVENS!" banner shows up at Raven's best and worst moments.
+
+---
+
+## Act 1 (Days 2–7): Basic Human Maintenance
+
+**The basic-hygiene list:** shower 🚿, brush teeth 🪥, wash hair 🧴, clean room 🧹, do laundry 🧺, sleep and eat real food 😴, skincare 🧼.
+Each day's poll offers two from this list. **The loser doesn't disappear:** it's offered again the next day or done off-screen later. By Day 7 she's done all of them; the vote only decides the order.
+
+| Day | Winning choice shown | Story beat (happens either way) | Cliffhanger / next poll |
+| --- | --- | --- | --- |
+| **2** | the Day 1 winner (shower *or* teeth). Shower: the drain makes a noise, the water runs brown, the flies flee to the window. Teeth: the toothbrush turns yellow, she flosses out what looks like a Dorito from 2024. | The flies get names: **Gerald, Kevin and Lil Steve**. Mom yells through the door: "Raven? Was that the SHOWER? Should I call 911?" | Raven checks her phone. Ashley posted a hallway clip of her: **#BasementGirl, 40k views**. Poll: the Day 1 loser vs. wash hair |
+| **3** | the winner | **School announcement:** the Midnight Masquerade + Battle of the Bands is in **27 days**, and the Void Screamers are signed up, with **Ashley singing**. Raven: "Those are… *my* songs." | Poll: next item from the list |
+| **4** | the winner | Raven goes to school a little cleaner. Nobody notices except **Milo** at lunch: "You smell like… nothing. Good nothing." Ashley films them. | Ashley captions it "#BasementGirl found a boyfriend 🤢". Poll |
+| **5** | the winner (if "clean room" hasn't won yet, she half-cleans to find her charger) | Under a clothes pile she finds **Nonna Rosa's guitar case** with a sticky note: "For my rockstar." First time Mom is on screen. | She opens it… the strings are snapped. Poll |
+| **6** | the winner | **The backstory episode:** the funeral six weeks ago; the Void Screamers were her band; Damien kept her songs. Sad, quiet episode. The stats card shows Self-Esteem up for the first time. | Tomorrow is the pep rally, and the Void Screamers are playing. Poll: the last hygiene items |
+| **7** | the last hygiene item | **Checkpoint:** a Day 1 vs. Day 7 side-by-side, and **Gerald the fly leaves**. At the pep rally the Void Screamers play *her song*, Ashley sings it badly, and the crowd loves it anyway. Raven walks out. | **Poll: A) Start her own band 🎸 or B) Go solo 🎤** |
+
+## Act 2 (Days 8–15): Rebuild
+
+| Day | Choice (2 options) | How each option plays out | Story beat (either way) |
+| --- | --- | --- | --- |
+| **8** | Day 7 result: **A** band / **B** solo | A: she posts a crumpled "BAND WANTED" flyer. B: a solo open-practice goes badly ("I need people"), then she posts the flyer. | Only one person signs the flyer: Milo, "I have a keytar. It's not cool. I'm in." **Poll: A) Fix the guitar 🎸 or B) Get a haircut ✂️** |
+| **9** | A guitar / B haircut | Guitar: the music store guy gasps at the strings. Haircut: the stylist puts on a hazmat glove, and she gets a sharp goth cut with real bangs (new hair model). | **Vex** arrives (transfer student) and drums on a lunch table with forks; the whole cafeteria goes quiet. Poll: **A) Ask Vex to join or B) Get Milo to ask her** |
+| **10** | A Raven asks / B Milo asks | A: awkward but brave, Vex: "…fine." B: Milo panics, Vex: "Is he okay?", Raven finishes the ask. | **Vex joins.** Now there are three of them. Next poll is the skipped item from Day 9 vs. skincare |
+| **11** | the winner | **First rehearsal:** a total disaster, Milo's keytar catches fire (small). They need a name. | **Poll: the band name, two options** (suggestions: "Not Delivered" vs. "Lil Steve & the Survivors"; ideally pick the 2 best from your comments) |
+| **12** | the name vote | The winning name goes on the drum kit. | Damien sees Raven in the hallway and stares a second too long. Ashley notices. **Poll: A) Raven waves at Damien or B) Raven ignores him** |
+| **13** | A wave / B ignore | A: he looks away, and it stings. B: he's confused that she didn't look; Ashley is furious. | Ashley posts a new **#BasementGirl** video from the music room ("the rats started a band 🐀"). **Poll: A) Clap back online or B) Stay silent and practice** |
+| **14** | A clap back / B practice | A: she posts a 6-second guitar riff that gets 100k likes. B: the band practices all night, someone films it, and it leaks to 100k. Both get 100k. | **Twist:** **Bri** comments 🔥 on the video, and Ashley kicks Bri out of the group. |
+| **15** | *(midpoint)* Poll from 14: A) Let Bri in / B) Don't trust her yet | A: Bri joins as choreographer. B: Bri sits in the corner of rehearsals anyway and joins by Day 17. | **Midpoint high:** the first rehearsal that sounds GOOD. **Kevin the fly leaves.** Stats jump. |
+
+## Act 3 (Days 16–23): Goth, But Iconic
+
+| Day | Choice | Story beat |
+| --- | --- | --- |
+| **16** | A) Learn real eyeliner 💄 / B) Get a new fit 🖤 | Bri teaches stage presence; Raven practices walking like she owns the hallway (a callback to Day 1). |
+| **17** | the other item from Day 16 / A) Black nails 💅 | Tyler accidentally becomes the band's roadie ("I carry heavy things. It's my only skill."). |
+| **18** | A) Open mic at the café 🎤 / B) Play at school lunch 🍕 | **First public show.** Stage fright: she freezes for 5 seconds, then Milo plays the first chord and she sings. It goes viral for good reasons: "#BasementGirl" is now said with respect. |
+| **19** | A) Start writing her own song ✍️ / B) Play Nonna's favorite song 🎸 | Either way she starts writing **"Not Delivered."** She reads her old texts to Damien for lyrics. |
+| **20** | A) Gym / B) Go for a run | **Damien unblocks her.** He texts: "hey". **Poll: A) Reply / B) Leave him on read** |
+| **21** | A reply / B on read | A: she replies "hey". He sends "can we talk" and she realizes he only wants her songs back. B: he double-texts, triple-texts, and Ashley sees the texts on his phone. Either way, **Ashley and Damien start fighting.** |
+| **22** | A) Sleepover with the band 🍿 / B) Mall day with Bri 🛍️ | Friendship episode, the happiest episode so far. **Mom cries** because Raven laughed at dinner. |
+| **23** | A) Pick the Masquerade mask design (option 1) / B) option 2 | Showing off the final look begins (not fully revealed). Stats close to 80. |
+
+## Act 4 (Days 24–29): The Fall and the Comeback
+
+| Day | Choice | Story beat |
+| --- | --- | --- |
+| **24** | A) Confront Ashley / B) Report her to the principal | **Disaster:** Ashley tells the principal that Raven *stole the Void Screamers' songs*. The band is **disqualified**. |
+| **25** | *(the vote can't stop this, by design)* A) Text her friends for help / B) Turn her phone off | **Relapse:** Raven goes back to bed, back in the old hoodie, the room gets messy again, and **Lil Steve flies back in**. Stats drop hard. Darkest episode. (A: she types "help" and deletes it. B: the phone stays dark.) |
+| **26** | A) Let Mom in / B) Let the band in | Whoever comes in drags her out. In Nonna's guitar case they find a **notebook with all the original Void Screamers songs, dated, in Raven's handwriting**, plus a **voice memo** of Nonna: "Sing it again, rockstar." |
+| **27** | A) Show the principal / B) Expose it online | **Proof:** the songs were hers all along. The band is reinstated, and Ashley and Damien are exposed. Ashley's "#BasementGirl" posts get ratioed. |
+| **28** | A) Final rehearsal / B) Final dress fitting | Final preparations. Bri finishes the choreography, Tyler builds a fog machine (badly), Milo nearly asks Raven something but chickens out. |
+| **29** | **A) Go to the Masquerade with Milo 💜 or B) Go with the whole band (friends) 🖤** | **The night before.** **Lil Steve finally leaves**, and it's sad (narrator: "even he knew she didn't need him anymore"). Damien shows up at her door; Mom shuts it on him. |
+
+## Day 30: the finale (2–3 minutes, longer than normal)
+1. Full transformation reveal in **the same hallway shot as Day 1**, mirrored: she walks in, and this time everyone turns for the right reason. The "GO RAVENS!" banner.
+2. The Masquerade, with the Day 29 choice: Milo as her date, or arriving with the band.
+3. The Void Screamers play first, and Ashley's voice cracks.
+4. **Raven's band plays "Not Delivered."** Bri's dancers, Tyler's fog machine (it works this time), Milo's keytar solo, Vex going wild on drums.
+5. They **win**, and Raven is crowned.
+6. Her phone buzzes. Damien: "u look different 👀 can we talk". She **leaves him on read**, puts the phone away and dances.
+7. Final stats: every meter at 100%. GLOW-UP 30/30.
+8. **Last poll: "Season 2?" A) YES / B) …also YES.**
+
+---
+
+## Visual glow-up plan (how her 3D model changes)
+The `makeRaven({...})` settings in `lib/cast.js` go from 1 (gross) to 0 (fixed) when the matching task wins:
+
+| Task | Setting(s) | Extra visual |
+| --- | --- | --- |
+| shower | `dirt: 0`, stink lines off | flies start leaving |
+| teeth | `teeth: 0` | white teeth, gap fixed |
+| wash hair | `grease: 0` (dandruff gone too) | hair loses the shine |
+| clean room | room set gets clean | fairy lights all working |
+| laundry | `stains: 0` | clean hoodie |
+| sleep and food | `bags: 0` | |
+| skincare | `pimples: 0`, `smear: 0` | |
+| haircut (Day 9 or 10) | new hairstyle | sharp goth bob with real bangs |
+| eyeliner (Day 16+) | clean winged liner | |
+| new fit (Day 16+) | new outfit | |
+| relapse (Day 25) | temporarily back to old hoodie, stains, smear, 1 fly | |
+
+## New things to build along the way
+- **People:** Milo (Day 4), Mom (Day 5), Vex (Day 9).
+- **Sets:** the bathroom/shower (Day 2), cafeteria (Days 4 and 9), music room (Days 11+), café stage (Day 18), mall (Day 22), principal's office (Days 24 and 27), auditorium/Masquerade stage (Day 30).
+- **Props:** guitar, keytar, drum kit, masks.
+
+## Episode rules
+- **60–80 seconds** (over 1 minute for monetization); Day 30 can be 2–3 minutes.
+- **First 3 seconds:** "Day X" plus a one-line recap hook ("Yesterday she found her dead grandma's guitar…").
+- Something changes every 3–5 seconds.
+- Every episode ends with the stats card, then the 2-option poll ("Comment A or B").
+- **Ties or low votes:** pick whichever option is funnier and joke about it in the narration ("you guys couldn't decide, so the flies voted").
+- **Funny comments:** work 1–2 viewer comments into each episode when you send them to me (the narrator reads them, or they appear as text).
+
+---
+
+## Episode Log (updated every day)
+
+| Day | Poll shown | Winner | Notes / stats after | Flies left |
+| --- | --- | --- | --- | --- |
+| 1 | A shower / B teeth | *(waiting for votes)* | Hygiene 2 · Confidence 1 · Rizz 0 · Self-Esteem 3 · 0/30 | 3 (Gerald, Kevin, Lil Steve) |
+
+**Basic-hygiene items still left:** shower, teeth, wash hair, clean room, laundry, sleep and food, skincare
