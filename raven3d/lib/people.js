@@ -195,8 +195,8 @@ export function makePerson(o) {
   // torso + pelvis
   const fem = o.build === 'f';
   let prof = fem
-    ? [[0.001, -0.06], [0.15, -0.05], [0.17, 0.02], [0.14, 0.14], [0.125, 0.22], [0.15, 0.32], [0.16, 0.38], [0.15, 0.45], [0.09, 0.52], [0.05, 0.54], [0.001, 0.545]]
-    : [[0.001, -0.06], [0.15, -0.05], [0.155, 0.04], [0.15, 0.16], [0.17, 0.3], [0.2, 0.42], [0.19, 0.48], [0.1, 0.55], [0.055, 0.57], [0.001, 0.575]];
+    ? [[0.001, -0.075], [0.168, -0.072], [0.172, -0.03], [0.17, 0.02], [0.14, 0.14], [0.125, 0.22], [0.15, 0.32], [0.16, 0.38], [0.15, 0.45], [0.09, 0.52], [0.05, 0.54], [0.001, 0.545]]
+    : [[0.001, -0.075], [0.168, -0.072], [0.166, -0.02], [0.158, 0.04], [0.15, 0.16], [0.17, 0.3], [0.2, 0.42], [0.19, 0.48], [0.1, 0.55], [0.055, 0.57], [0.001, 0.575]];
   if (o.hoodie) prof = [[0.001, -0.1], [0.19, -0.09], [0.2, 0.05], [0.2, 0.2], [0.205, 0.33], [0.21, 0.44], [0.19, 0.5], [0.1, 0.56], [0.06, 0.575], [0.001, 0.58]];
   const torso = mesh(torsoGeometry(prof, o.hoodie ? 0.78 : 0.7), topM); chest.add(torso);
   if (o.hoodie) {
@@ -205,7 +205,7 @@ export function makePerson(o) {
     for (const s of [-1, 1]) { const st = mesh(new THREE.CylinderGeometry(0.005, 0.005, 0.26), mat('#8d8a94')); st.position.set(s * 0.045, 0.36, 0.16); st.rotation.z = s * 0.05; chest.add(st); }
   }
   if (o.jacket) { // open jacket panels
-    const jp = prof.map(([rad, y]) => new THREE.Vector2(rad * 1.08 + 0.008, y)).filter(v => v.y > -0.07 && v.y < 0.53);
+    const jp = prof.map(([rad, y]) => new THREE.Vector2(rad * 1.08 + 0.008, y)).filter(v => v.y > -0.08 && v.y < 0.53);
     const jg = new THREE.LatheGeometry(jp, 40, 0.42, Math.PI * 2 - 0.84); jg.scale(1, 1, 0.74);
     const jm = mat(o.jacket, o.jacketRough ?? 0.5); jm.side = THREE.DoubleSide; chest.add(mesh(jg, jm));
     for (const s of [-1, 1]) { const col = mesh(new THREE.TorusGeometry(0.075, 0.018, 8, 20, Math.PI * 0.7), jm); col.position.set(s * 0.035, 0.5, 0.04); col.rotation.set(-1.2, s * 0.4, s > 0 ? 0.6 : 1.85); chest.add(col); }
@@ -215,7 +215,7 @@ export function makePerson(o) {
     const st = new THREE.MeshStandardMaterial({ color: '#6e2216', roughness: .6 });
     [[0.09, 0.15, 0.03], [-0.08, 0.32, 0.022], [0.05, 0.36, 0.015]].forEach(([x, y, rr]) => { const d = new THREE.Mesh(new THREE.CircleGeometry(rr, 16), st); d.position.set(x, y, o.hoodie ? 0.157 : 0.12); chest.add(d); });
   }
-  const pelvis = mesh(new THREE.SphereGeometry(0.155, 32, 16, 0, Math.PI * 2, Math.PI * 0.45, Math.PI * 0.55), o.skirt ? mat(o.skirt, .7) : pantsM); pelvis.scale.set(1, 0.8, 0.75); pelvis.position.y = 0.0; hips.add(pelvis);
+  const pelvis = mesh(new THREE.SphereGeometry(0.155, 40, 20, 0, Math.PI * 2, Math.PI * 0.5, Math.PI * 0.5), o.skirt ? mat(o.skirt, .7) : pantsM); pelvis.scale.set(0.94, 0.8, 0.64); pelvis.position.y = 0.0; hips.add(pelvis);
   if (o.skirt) { const sk = mesh(new THREE.CylinderGeometry(0.16, 0.24, 0.3, 32, 1, true), mat(o.skirt, .7)); sk.position.y = -0.17; sk.scale.z = 0.8; sk.material.side = THREE.DoubleSide; hips.add(sk); }
 
   // neck + head

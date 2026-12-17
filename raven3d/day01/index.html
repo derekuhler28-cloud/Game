@@ -232,6 +232,7 @@ window.checkCollisions = (t) => { frameInner(t, false); frameInner(t, false); ha
   return checkSet([ravenR], bedTest); };
 window.DURATION = DURATION;
 window.renderAt = frame;
+window.waistCheck = (who) => { frameInner(0.5, false); frameInner(0.5, false); const p = { ashley, bri, tyler, raven: ravenH, damien }[who]; if (who === 'damien' || who === 'raven') { p.root.position.set(0, 0, 0); p.update({}, 0.5); } p.root.updateMatrixWorld(true); const c = p.hips.getWorldPosition(new THREE.Vector3()); cam.position.set(c.x + 0.25, c.y + 0.05, c.z + (p.root.rotation.y === 0 ? 1.0 : -1.0)); cam.fov = 30; cam.updateProjectionMatrix(); cam.lookAt(c); renderer.render(hall, cam); document.getElementById('overlay').innerHTML = ''; };
 // compile both scenes once so the first frames aren't slow
 frame(1); frame(50);
 window.READY = true;
