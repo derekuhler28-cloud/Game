@@ -8,7 +8,7 @@ export const win = (t, a, b, f = 0.15) => smooth(t, a, a + f) * (1 - smooth(t, b
 const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
 
 // ---- auto captions from narration lines: [{start, dur, text}] -> 2-4 word chunks ----
-const HL = { raven: '#c77dff', "raven's": '#c77dff', ashley: '#ff8fb8', tyler: '#ff5a5a', bri: '#ffd23b', damien: '#7aa7ff', today: '#ffd23b', you: '#ffd23b', thirty: '#ffd23b', flies: '#9cdb5a', teeth: '#e8d25a', biohazard: '#9cdb5a', vanilla: '#ffd9a0', 'a.': '#ff3b5c', 'b.': '#3bc9ff', 'c.': '#ffd23b', 'd.': '#7dff8a', was: '#ff3b5c', basement: '#9cdb5a' };
+const HL = { raven: '#c77dff', "raven's": '#c77dff', ashley: '#ff8fb8', tyler: '#ff5a5a', bri: '#ffd23b', damien: '#7aa7ff', today: '#ffd23b', you: '#ffd23b', thirty: '#ffd23b', flies: '#9cdb5a', teeth: '#e8d25a', biohazard: '#9cdb5a', vanilla: '#ffd9a0', 'a.': '#ff3b5c', 'b.': '#3bc9ff', 'c.': '#ffd23b', 'd.': '#7dff8a', was: '#ff3b5c', basement: '#9cdb5a', shower: '#7fd4ff', 'mom:': '#ffb347', 'raven:': '#c77dff', gerald: '#9cdb5a', kevin: '#9cdb5a', steve: '#9cdb5a', brown: '#b07a3c', black: '#8a8a8a', hair: '#e8d25a', clean: '#7fd4ff', hashtag: '#ff8fb8', girl: '#9cdb5a', views: '#ff3b5c', evacuated: '#ff3b5c', obviously: '#9cdb5a', yeah: '#ff3b5c' };
 export function buildCaptions(lines) {
   const out = [];
   for (const L of lines) {
@@ -144,5 +144,48 @@ export function pollCard(t, a, opts, title1, title2, header, footer, voiceTimes,
   s += `<g opacity="${k}" transform="translate(420 ${footY}) scale(${pulse}) translate(-420 ${-footY})">
       <text x="420" y="${footY}" font-size="66" text-anchor="middle" fill="#ffd23b" style="font-family:Anton, 'Noto Color Emoji'">${esc(cta)}</text></g>
     <text x="420" y="${footY + 62}" font-size="32" text-anchor="middle" fill="#a28bb5" opacity="${k}" style="font-family:Inter, 'Noto Color Emoji';font-weight:700">${esc(footer)}</text>`;
+  return s + '</g>';
+}
+
+// TikTok-style phone showing a video (img = data URL), with a climbing view counter and rising comments
+export function tiktok(t, t0, t1, img, o) {
+  const inT = outBack(t, t0, t0 + 0.5), out = smooth(t, t1 - 0.35, t1);
+  if (inT <= 0 || out >= 1) return '';
+  const y = 1960 - (1960 - 330) * inT + out * 1500, x = 160;
+  const views = o.views(t), fmt = v => v >= 1000 ? (v / 1000).toFixed(1) + 'K' : String(Math.round(v));
+  let s = `<g transform="translate(${x} ${y})">
+    <rect x="-12" y="-12" width="784" height="1374" rx="74" fill="#050505"/>
+    <clipPath id="ttclip"><rect width="760" height="1350" rx="64"/></clipPath>
+    <g clip-path="url(#ttclip)">
+      <rect width="760" height="1350" fill="#111"/>
+      <image href="${img}" x="${-20 - 10 * lin(t, t0, t1)}" y="${-10}" width="${800 + 20 * lin(t, t0, t1)}" height="${1112 + 28 * lin(t, t0, t1)}" preserveAspectRatio="xMidYMid slice"/>
+      <rect y="1000" width="760" height="350" fill="#000" opacity=".55"/>
+      <text x="380" y="80" font-size="34" text-anchor="middle" fill="#fff" opacity=".7" style="font-family:Inter;font-weight:700">Following   <tspan fill="#fff" opacity="1" font-weight="900">For You</tspan></text>
+      <rect x="350" y="92" width="80" height="5" rx="2" fill="#fff"/>`;
+  // right rail
+  const hearts = fmt(views * 0.31), comm = fmt(views * 0.04);
+  [['❤️', hearts, 560], ['💬', comm, 700], ['↗️', fmt(views * 0.02), 840]].forEach(([e, n, yy], i) => {
+    const pop = i === 0 ? 1 + 0.15 * Math.max(0, Math.sin(t * 9)) * win(t, o.heartAt || 0, (o.heartAt || 0) + 2, 0.2) : 1;
+    s += `<g transform="translate(680 ${yy}) scale(${pop})"><text x="0" y="0" font-size="64" text-anchor="middle" style="font-family:'Noto Color Emoji'">${e}</text></g>
+      <text x="680" y="${yy + 52}" font-size="28" text-anchor="middle" fill="#fff" style="font-family:Inter;font-weight:800">${n}</text>`;
+  });
+  s += `<circle cx="680" cy="440" r="44" fill="#ff8fb8" stroke="#fff" stroke-width="4"/><text x="680" y="458" font-size="46" text-anchor="middle">👑</text>
+      <text x="40" y="1110" font-size="40" fill="#fff" style="font-family:Inter;font-weight:800">${esc(o.user)}</text>
+      <text x="40" y="1165" font-size="32" fill="#fff" style="font-family:Inter, 'Noto Color Emoji'">${esc(o.cap1)}</text>
+      <text x="40" y="1210" font-size="32" fill="#fff" style="font-family:Inter, 'Noto Color Emoji'">${esc(o.cap2)} <tspan fill="#fff" font-weight="900">${esc(o.tag)}</tspan></text>
+      <text x="40" y="1265" font-size="28" fill="#ddd" style="font-family:Inter, 'Noto Color Emoji'">♫ original sound - ${esc(o.user)}</text>
+      <rect x="0" y="1340" width="${760 * ((t - t0) % 4) / 4}" height="10" fill="#fff" opacity=".85"/>`;
+  // comments floating up
+  (o.comments || []).forEach(([at, txt], i) => {
+    const k = lin(t, at, at + 3.2); if (k <= 0 || k >= 1) return;
+    const cy = 960 - k * 520, op = Math.min(1, k * 6) * (1 - smooth(k, 0.75, 1));
+    s += `<g opacity="${op}" transform="translate(${30 + (i % 2) * 40} ${cy})"><rect width="${txt.length * 19 + 60}" height="62" rx="31" fill="#000" opacity=".55"/>
+      <text x="30" y="42" font-size="32" fill="#fff" style="font-family:Inter, 'Noto Color Emoji';font-weight:600">${esc(txt)}</text></g>`;
+  });
+  s += `</g>`;
+  // views pill (outside the screen, big)
+  const vp = outBack(t, o.viewsAt, o.viewsAt + 0.4);
+  if (vp > 0) s += `<g transform="translate(380 1410) scale(${vp})"><rect x="-260" y="-60" width="520" height="110" rx="55" fill="#ff3b5c" stroke="#000" stroke-width="6"/>
+      <text x="0" y="22" font-size="64" text-anchor="middle" fill="#fff" style="font-family:Anton, 'Noto Color Emoji'">👁 ${fmt(views)} VIEWS</text></g>`;
   return s + '</g>';
 }

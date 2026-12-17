@@ -161,6 +161,9 @@ The `makeRaven({...})` settings in `lib/cast.js` go from 1 (gross) to 0 (fixed) 
 
 | Day | Poll shown | Winner | Notes / stats after | Flies left |
 | --- | --- | --- | --- | --- |
-| 1 | A shower / B teeth | *(waiting for votes)* | Hygiene 2 · Confidence 1 · Rizz 0 · Self-Esteem 3 · 0/30 | 3 (Gerald, Kevin, Lil Steve) |
+| 1 | A shower / B teeth | **A shower** | Hygiene 2 · Confidence 1 · Rizz 0 · Self-Esteem 3 · 0/30 | 3 (Gerald, Kevin, Lil Steve) |
+| 2 | A brush teeth / B wash hair | *(waiting for votes)* | Showered: dirt and stink gone, fresh hoodie, hair still greasy (she says washing it is "a separate commitment"). Flies named; they fled to the window, then came back. Mom yelled through the door (offscreen). Ashley posted #BasementGirl (40.2K views), so Self-Esteem went DOWN. Hygiene 25 · Confidence 4 · Rizz 0 · Self-Esteem 2 · 1/30 | 3 |
 
-**Basic-hygiene items still left:** shower, teeth, wash hair, clean room, laundry, sleep and food, skincare
+**Basic-hygiene items still left:** teeth, wash hair, clean room, laundry, sleep and food, skincare (shower done Day 2)
+
+**Model state for the next episode:** `makeRaven({ dirt: 0, stains: 0 })`, no stink. The Day 3 winner sets its knob to 0 (teeth: `teeth: 0`; hair: `grease: 0`). The Day 2 loser goes back in the Day 3 poll.

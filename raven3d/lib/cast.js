@@ -17,7 +17,7 @@ const letter = (ch, col) => logoTex(g => { g.fillStyle = col; g.font = 'bold 200
 export function makeRaven(k = {}) {
   k = Object.assign({ grease: 1, smear: 1, pimples: 1, teeth: 1, dirt: 1, stains: 1, bags: 1 }, k);
   return makePerson({
-    seed: 13, skin: '#cfd1bf', eye: '#5b2a35', hairColor: k.grease > .5 ? '#14120f' : '#0c0a10', hair: 'greasy', hairLen: 0.36,
+    seed: 13, skin: k.dirt < .5 ? '#d6d6c8' : '#cfd1bf', eye: '#5b2a35', hairColor: k.grease > .5 ? '#14120f' : '#0c0a10', hair: 'greasy', hairLen: 0.36,
     top: '#1e1d22', topRough: .95, hoodie: true, pants: '#17161a', shoes: '#111', boots: true, build: 'f', height: 0.97,
     smear: k.smear, bags: k.bags, pimples: k.pimples, dirt: k.dirt, nosePimple: k.pimples > .5, mouthOpen: 1, teeth: k.teeth,
     stains: k.stains > .5, logo: skullLogo(), choker: true, earring: true, liner: true, droop: 0.1, noseSize: 1.1, greasySkin: k.grease > .5,

@@ -178,3 +178,147 @@ export function makeBedroom() {
   g.userData.bed = bed;
   return g;
 }
+
+// ======================= RAVEN'S BATHROOM (Day 2) =======================
+// room: x -1.3..1.3, z -1.4..1.4, height 2.5. Tub along the back wall (x -1.3..0.4, z -1.4..-0.68).
+// g.update(t, { open, water, waterColor, steam, doorShake, gurgle, webOn, knob }) ; g.userData has handy points.
+export function makeBathroom() {
+  const g = new THREE.Group();
+  const Wd = 2.6, D = 2.8, Ht = 2.5, X0 = -1.3, X1 = 1.3, Z0 = -1.4, Z1 = 1.4;
+  const tileTex = canvasTex(512, 512, (c, w, h) => {
+    c.fillStyle = '#b9b6a6'; c.fillRect(0, 0, w, h);
+    const R = rng(21), n = 8, s = w / n;
+    for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) { c.fillStyle = `hsl(55, 10%, ${74 + R() * 8 - (j > 5 ? 8 : 0)}%)`; c.fillRect(i * s + 3, j * s + 3, s - 6, s - 6); }
+    c.fillStyle = 'rgba(60,55,40,.55)'; for (let i = 0; i <= n; i++) { c.fillRect(i * s - 3, 0, 6, h); c.fillRect(0, i * s - 3, w, 6); }
+    for (let i = 0; i < 70; i++) { const x = R() * w, y = h * (0.55 + R() * 0.45); c.fillStyle = `rgba(${R() > .5 ? '30,45,25' : '20,20,20'},${0.15 + R() * 0.35})`; c.beginPath(); c.arc(x, y, 2 + R() * 9, 0, 7); c.fill(); }
+    for (let i = 0; i < 25; i++) { c.fillStyle = 'rgba(120,90,40,.12)'; c.fillRect(R() * w, R() * h * 0.6, 4 + R() * 6, 40 + R() * 120); }
+  }, [3, 2.5]);
+  const wallM = mat('#ffffff', .55, { map: tileTex });
+  const wall = (w, h, x, y, z, ry) => { const m = mesh(new THREE.PlaneGeometry(w, h), wallM, false); m.position.set(x, y, z); m.rotation.y = ry; g.add(m); return m; };
+  wall(Wd, Ht, 0, Ht / 2, Z0, 0); wall(Wd, Ht, 0, Ht / 2, Z1, Math.PI);
+  wall(D, Ht, X0, Ht / 2, 0, Math.PI / 2); wall(D, Ht, X1, Ht / 2, 0, -Math.PI / 2);
+  const floorTex = canvasTex(256, 256, (c, w, h) => { const n = 8, s = w / n; for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) { c.fillStyle = (i + j) % 2 ? '#1c1a1e' : '#cfcabb'; c.fillRect(i * s, j * s, s, s); } const R = rng(5); for (let i = 0; i < 60; i++) { c.fillStyle = `rgba(70,55,30,${R() * 0.25})`; c.beginPath(); c.arc(R() * w, R() * h, 3 + R() * 14, 0, 7); c.fill(); } }, [3, 3]);
+  const floor = mesh(new THREE.PlaneGeometry(Wd, D), mat('#fff', .5, { map: floorTex }), false); floor.rotation.x = -Math.PI / 2; g.add(floor);
+  const ceil = mesh(new THREE.PlaneGeometry(Wd, D), mat('#8c887c', 1), false); ceil.rotation.x = Math.PI / 2; ceil.position.y = Ht; g.add(ceil);
+  // tub
+  const tubM = mat('#e3dccb', .35), tubIn = canvasTex(256, 256, (c, w, h) => { c.fillStyle = '#d8d0bb'; c.fillRect(0, 0, w, h); c.fillStyle = 'rgba(90,60,25,.55)'; c.fillRect(0, 60, w, 14); c.fillStyle = 'rgba(90,60,25,.25)'; c.fillRect(0, 74, w, 40); const R = rng(8); for (let i = 0; i < 50; i++) { c.fillStyle = `rgba(40,30,20,${R() * .3})`; c.beginPath(); c.arc(R() * w, R() * h, 2 + R() * 6, 0, 7); c.fill(); } });
+  const tubInM = mat('#fff', .4, { map: tubIn });
+  const tx0 = X0, tx1 = 0.4, tz0 = Z0, tz1 = -0.68, th = 0.55, tw = 0.07;
+  const box = (w, h, d, x, y, z, m) => { const b = mesh(new THREE.BoxGeometry(w, h, d), m); b.position.set(x, y, z); g.add(b); return b; };
+  box(tx1 - tx0, 0.1, tz1 - tz0, (tx0 + tx1) / 2, 0.05, (tz0 + tz1) / 2, tubInM); // bottom
+  box(tx1 - tx0, th, tw, (tx0 + tx1) / 2, th / 2, tz1 - tw / 2, tubM); // front
+  box(tw, th, tz1 - tz0, tx1 - tw / 2, th / 2, (tz0 + tz1) / 2, tubM); // right end
+  box(tx1 - tx0 + 0.02, 0.035, 0.1, (tx0 + tx1) / 2, th + 0.017, tz1 - 0.04, tubM); // rim
+  const ring = box(tx1 - tx0 - 0.15, 0.03, 0.005, (tx0 + tx1) / 2 + 0.05, 0.24, tz1 - tw - 0.003, mat('#6b4a22', .9)); ring.castShadow = false; // ring of grime inside front wall
+  // shower curtain (purple, bats) hanging from a rod
+  const curtTex = canvasTex(512, 512, (c, w, h) => {
+    c.fillStyle = '#3a1d4f'; c.fillRect(0, 0, w, h);
+    c.fillStyle = '#16091f';
+    const bat = (x, y, s) => { c.save(); c.translate(x, y); c.scale(s, s); c.beginPath(); c.moveTo(0, 0); c.quadraticCurveTo(-20, -18, -46, -8); c.quadraticCurveTo(-34, -4, -36, 8); c.quadraticCurveTo(-24, 0, -16, 12); c.quadraticCurveTo(-8, 4, 0, 10); c.quadraticCurveTo(8, 4, 16, 12); c.quadraticCurveTo(24, 0, 36, 8); c.quadraticCurveTo(34, -4, 46, -8); c.quadraticCurveTo(20, -18, 0, 0); c.fill(); c.restore(); };
+    const R = rng(3); for (let i = 0; i < 14; i++) bat(R() * w, R() * h, 0.6 + R() * 0.6);
+    c.fillStyle = 'rgba(40,60,20,.35)'; c.fillRect(0, h - 70, w, 70);
+  }, [2, 2]);
+  const curtM = mat('#ffffff', .8, { map: curtTex, side: THREE.DoubleSide });
+  const cw = tx1 - tx0, chh = 1.62;
+  const curtGeo = new THREE.PlaneGeometry(cw, chh, 60, 6); curtGeo.translate(-cw / 2, -chh / 2, 0);
+  const curtBase = curtGeo.attributes.position.array.slice();
+  const curtain = mesh(curtGeo, curtM); curtain.position.set(tx1, 2.0, tz1 + 0.04); g.add(curtain);
+  const rod = mesh(new THREE.CylinderGeometry(0.012, 0.012, cw + 0.05), mat('#9a9aa0', .3, { metalness: .8 })); rod.rotation.z = Math.PI / 2; rod.position.set((tx0 + tx1) / 2, 2.01, tz1 + 0.04); g.add(rod);
+  // shower head, pipe, knob, cobweb
+  const metalM = mat('#a9a69c', .35, { metalness: .8 }), rustM = mat('#7a5a3a', .7, { metalness: .3 });
+  const pipe = mesh(new THREE.CylinderGeometry(0.016, 0.016, 0.22), rustM); pipe.rotation.z = Math.PI / 2 - 0.4; pipe.position.set(X0 + 0.1, 1.9, -1.05); g.add(pipe);
+  const head = mesh(new THREE.CylinderGeometry(0.06, 0.035, 0.06, 20), metalM); head.position.set(X0 + 0.2, 1.86, -1.05); head.rotation.z = Math.PI / 2 + 0.75; g.add(head);
+  const showerHead = new THREE.Vector3(X0 + 0.23, 1.84, -1.05);
+  const knobG = new THREE.Group(); knobG.position.set(X0 + 0.01, 1.0, -1.05); g.add(knobG);
+  const plate = mesh(new THREE.CylinderGeometry(0.07, 0.07, 0.015, 24), metalM); plate.rotation.z = Math.PI / 2; knobG.add(plate);
+  const knob = new THREE.Group(); knob.position.x = 0.03; knobG.add(knob);
+  const kb = mesh(new THREE.CylinderGeometry(0.022, 0.026, 0.05, 16), metalM); kb.rotation.z = Math.PI / 2; knob.add(kb);
+  const kh = mesh(new THREE.BoxGeometry(0.03, 0.12, 0.025), metalM); kh.position.x = 0.03; knob.add(kh);
+  const kr = mesh(new THREE.SphereGeometry(0.012, 10, 8), mat('#d13a3a', .5)); kr.position.set(0.045, 0.05, 0); knob.add(kr);
+  const webPts = []; const wc = new THREE.Vector3(X0 + 0.005, 2.1, -1.2);
+  for (let i = 0; i < 9; i++) { const a = -0.2 - i * 0.17; webPts.push(wc, wc.clone().add(new THREE.Vector3(0.22 * Math.cos(a) * 0.6 + 0.0, 0.3 * Math.sin(a), 0.25 * Math.cos(a)))); }
+  for (let r = 1; r <= 4; r++) for (let i = 0; i < 8; i++) { const f = r / 4.2; const a1 = webPts[i * 2 + 1], a2 = webPts[i * 2 + 3]; webPts.push(wc.clone().lerp(a1, f), wc.clone().lerp(a2, f)); }
+  const web = new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(webPts), new THREE.LineBasicMaterial({ color: '#e8e8e8', transparent: true, opacity: .55 })); g.add(web);
+  // water streaks (instanced) + pool swirl at the drain
+  const drain = new THREE.Vector3(-0.95, 0.103, -1.05);
+  const wM = new THREE.MeshBasicMaterial({ color: '#7a5226', transparent: true, opacity: .7, depthWrite: false });
+  const NW = 90, water = new THREE.InstancedMesh(new THREE.BoxGeometry(0.0022, 0.11, 0.0022), wM, NW); water.frustumCulled = false; g.add(water);
+  const swirlTex = canvasTex(256, 256, (c, w, h) => { c.translate(w / 2, h / 2); for (let i = 0; i < 9; i++) { c.strokeStyle = `rgba(255,255,255,${0.15 + (i % 3) * 0.12})`; c.lineWidth = 6; c.beginPath(); for (let a = 0; a < 5; a += 0.05) { const r = 8 + a * 22 + i * 3; c.lineTo(Math.cos(a + i * 0.7) * r, Math.sin(a + i * 0.7) * r); } c.stroke(); } });
+  const poolM = new THREE.MeshStandardMaterial({ color: '#6b4a22', roughness: .1, metalness: .1, transparent: true, opacity: 0, map: swirlTex, depthWrite: false });
+  const pool = new THREE.Mesh(new THREE.CircleGeometry(0.34, 40), poolM); pool.rotation.x = -Math.PI / 2; pool.position.copy(drain).add(new THREE.Vector3(0.12, 0.002, 0)); g.add(pool);
+  const grate = new THREE.Mesh(new THREE.RingGeometry(0.018, 0.035, 24), mat('#8a877d', .3, { metalness: .9 })); grate.rotation.x = -Math.PI / 2; grate.position.copy(drain).add(new THREE.Vector3(0, 0.004, 0)); g.add(grate);
+  const hole = new THREE.Mesh(new THREE.CircleGeometry(0.018, 20), new THREE.MeshBasicMaterial({ color: '#050403' })); hole.rotation.x = -Math.PI / 2; hole.position.copy(drain).add(new THREE.Vector3(0, 0.0035, 0)); g.add(hole);
+  const bubbles = []; for (let i = 0; i < 10; i++) { const b = new THREE.Mesh(new THREE.SphereGeometry(0.006 + (i % 3) * 0.004, 12, 8), new THREE.MeshStandardMaterial({ color: '#3a2a15', roughness: .1, transparent: true, opacity: .8 })); g.add(b); bubbles.push(b); }
+  // steam puffs
+  const puffTex = canvasTex(128, 128, (c, w, h) => { const gr = c.createRadialGradient(64, 64, 0, 64, 64, 64); gr.addColorStop(0, 'rgba(255,255,255,.8)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); c.fillStyle = gr; c.fillRect(0, 0, w, h); });
+  const puffs = []; for (let i = 0; i < 26; i++) { const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: puffTex, transparent: true, opacity: 0, depthWrite: false, color: '#e8e4ee' })); g.add(s); puffs.push(s); }
+  // toilet (back right corner)
+  const porc = mat('#e6dfcc', .3);
+  const toilet = new THREE.Group(); toilet.position.set(0.92, 0, -1.08); g.add(toilet);
+  const bowl = mesh(new THREE.CylinderGeometry(0.2, 0.13, 0.42, 24), porc); bowl.position.y = 0.21; bowl.scale.z = 1.25; toilet.add(bowl);
+  const seat = mesh(new THREE.TorusGeometry(0.17, 0.03, 10, 28), mat('#2a1d33', .5)); seat.rotation.x = Math.PI / 2; seat.scale.y = 1.25; seat.position.y = 0.43; toilet.add(seat);
+  const tank = mesh(new THREE.BoxGeometry(0.42, 0.38, 0.18), porc); tank.position.set(0, 0.62, -0.22); toilet.add(tank);
+  const tp = mesh(new THREE.CylinderGeometry(0.05, 0.05, 0.1, 16), mat('#f2f0ea', .9)); tp.rotation.z = Math.PI / 2; tp.position.set(-0.32, 0.55, -0.05); toilet.add(tp);
+  // sink + mirror (right wall)
+  const sink = new THREE.Group(); sink.position.set(X1, 0, -0.15); g.add(sink);
+  const ped = mesh(new THREE.CylinderGeometry(0.08, 0.11, 0.78, 20), porc); ped.position.set(-0.2, 0.39, 0); sink.add(ped);
+  const basin = mesh(new THREE.CylinderGeometry(0.26, 0.2, 0.14, 28, 1, false), porc); basin.position.set(-0.24, 0.84, 0); basin.scale.x = 0.8; sink.add(basin);
+  const mirTex = canvasTex(256, 320, (c, w, h) => { const gr = c.createLinearGradient(0, 0, w, h); gr.addColorStop(0, '#8d9aa6'); gr.addColorStop(1, '#4b5662'); c.fillStyle = gr; c.fillRect(0, 0, w, h); c.strokeStyle = 'rgba(255,255,255,.6)'; c.lineWidth = 2; c.beginPath(); c.moveTo(30, 20); c.lineTo(90, 120); c.lineTo(70, 200); c.moveTo(90, 120); c.lineTo(160, 150); c.stroke(); c.fillStyle = 'rgba(255,255,255,.12)'; for (let i = 0; i < 30; i++) c.fillRect(i * 9, 0, 3, h); c.fillStyle = '#ff7aa8'; c.font = '34px Marker, sans-serif'; c.fillText('day 12', 120, 280); });
+  const mirror = mesh(new THREE.PlaneGeometry(0.55, 0.7), mat('#fff', .15, { map: mirTex, metalness: .4 }), false); mirror.rotation.y = -Math.PI / 2; mirror.position.set(X1 - 0.01, 1.55, -0.15); g.add(mirror);
+  const mirFrame = mesh(new THREE.BoxGeometry(0.02, 0.76, 0.61), mat('#1a1218', .5)); mirFrame.position.set(X1 - 0.005, 1.55, -0.15); g.add(mirFrame);
+  // door (right wall, near front) with KEEP OUT sign
+  const doorPivot = new THREE.Group(); doorPivot.position.set(X1 - 0.03, 0, 1.3); g.add(doorPivot);
+  const door = mesh(new THREE.BoxGeometry(0.05, 2.05, 0.82), mat('#3b2a1f', .7)); door.position.set(0, 1.025, -0.41); doorPivot.add(door);
+  const knobD = mesh(new THREE.SphereGeometry(0.03, 12, 8), metalM); knobD.position.set(-0.04, 1.0, -0.72); doorPivot.add(knobD);
+  const signTex = canvasTex(256, 160, (c, w, h) => { c.fillStyle = '#111'; c.fillRect(0, 0, w, h); c.fillStyle = '#ff3b5c'; c.font = '54px Anton'; c.textAlign = 'center'; c.fillText('KEEP OUT', w / 2, 75); c.fillStyle = '#c77dff'; c.font = '34px Marker, sans-serif'; c.fillText('this means u mom', w / 2, 128); });
+  const sign = mesh(new THREE.PlaneGeometry(0.42, 0.26), mat('#fff', .9, { map: signTex }), false); sign.rotation.y = -Math.PI / 2; sign.rotation.z = 0.05; sign.position.set(-0.03, 1.55, -0.41); doorPivot.add(sign);
+  // small high window over the tub (escape route for flies)
+  const winG = new THREE.Group(); winG.position.set(-0.45, 2.25, Z0 + 0.005); g.add(winG);
+  const nightTex = canvasTex(128, 80, (c, w, h) => { c.fillStyle = '#0d1530'; c.fillRect(0, 0, w, h); c.fillStyle = '#cfd8ff'; c.beginPath(); c.arc(95, 25, 10, 0, 7); c.fill(); });
+  winG.add(new THREE.Mesh(new THREE.PlaneGeometry(0.46, 0.28), new THREE.MeshBasicMaterial({ map: nightTex })));
+  const wf = mat('#d8d2c0', .6);
+  [[0, 0.15, 0.52, 0.03], [0, -0.15, 0.52, 0.03], [-0.25, 0, 0.03, 0.3], [0.25, 0, 0.03, 0.3]].forEach(([x, y, w, h]) => { const b = mesh(new THREE.BoxGeometry(w, h, 0.05), wf); b.position.set(x, y, 0.02); winG.add(b); });
+  const ledge = mesh(new THREE.BoxGeometry(0.56, 0.025, 0.09), wf); ledge.position.set(0, -0.155, 0.045); winG.add(ledge);
+  const ledgeTop = new THREE.Vector3(-0.45, 2.25 - 0.155 + 0.0125, Z0 + 0.06);
+  // bath mat + towel
+  const bm = mesh(new THREE.BoxGeometry(0.7, 0.015, 0.45), mat('#4a2a5c', 1)); bm.position.set(-0.35, 0.008, -0.35); g.add(bm);
+  const towel = mesh(new THREE.BoxGeometry(0.04, 0.6, 0.4), mat('#1a1a1a', 1)); towel.position.set(X1 - 0.03, 1.15, 0.45); g.add(towel);
+  const bar = mesh(new THREE.CylinderGeometry(0.01, 0.01, 0.5), metalM); bar.rotation.x = Math.PI / 2; bar.position.set(X1 - 0.04, 1.45, 0.45); g.add(bar);
+  // lights: bare bulb + cool fill
+  const bulb = new THREE.Mesh(new THREE.SphereGeometry(0.045, 16, 12), new THREE.MeshBasicMaterial({ color: '#fff3c4' })); bulb.position.set(0.1, 2.38, -0.1); g.add(bulb);
+  const cordM = mat('#111'); const cord = mesh(new THREE.CylinderGeometry(0.004, 0.004, 0.1), cordM); cord.position.set(0.1, 2.45, -0.1); g.add(cord);
+  const lights = new THREE.Group(); g.add(lights);
+  lights.add(new THREE.HemisphereLight('#c9c3b0', '#3a3428', 0.8));
+  const spot = new THREE.SpotLight('#ffe7b0', 14, 7, 1.25, 0.7, 1.6); spot.position.set(0.1, 2.36, -0.1); spot.target.position.set(-0.2, 0, -0.4);
+  spot.castShadow = true; spot.shadow.mapSize.set(1024, 1024); spot.shadow.bias = -0.0008; spot.shadow.normalBias = 0.02; lights.add(spot, spot.target);
+  const fill = new THREE.PointLight('#9fb0ff', 1.2, 5, 2); fill.position.set(0.8, 1.6, 1.2); lights.add(fill);
+  const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), sc = new THREE.Vector3(1, 1, 1), pv = new THREE.Vector3();
+  const R0 = rng(77), drops = Array.from({ length: NW }, () => [R0(), R0(), R0(), R0()]);
+  g.update = (t, s = {}) => {
+    s = Object.assign({ open: 1, water: 0, waterColor: '#7a5226', steam: 0, doorShake: 0, gurgle: 0, webOn: 1, knob: 0, bulbFlicker: 0 }, s);
+    // curtain bunch: geometry anchored at its right edge
+    const p = curtGeo.attributes.position, sx = 1 - 0.82 * s.open;
+    for (let i = 0; i < p.count; i++) { const x = curtBase[i * 3], y = curtBase[i * 3 + 1]; const wav = Math.sin(x * (16 + 30 * s.open)) * (0.03 + 0.05 * s.open) + Math.sin(x * 5 + t * 1.3) * 0.01 * s.water; p.setXYZ(i, x * sx, y, wav + (y < -1.3 ? 0 : 0)); }
+    p.needsUpdate = true; curtGeo.computeVertexNormals();
+    knob.rotation.x = -s.knob * 1.6;
+    web.visible = s.webOn > 0.5;
+    // water
+    wM.color.set(s.waterColor); poolM.color.set(s.waterColor);
+    const fall = showerHead.y - 0.1;
+    drops.forEach(([a, b, c, d], i) => {
+      if (s.water <= 0) { m4.makeScale(0, 0, 0); water.setMatrixAt(i, m4); return; }
+      const ph = (t * (2.2 + c) + d) % 1; // 0 at head -> 1 at floor
+      const ang = a * Math.PI * 2, spread = 0.02 + ph * (0.12 + b * 0.08);
+      pv.set(showerHead.x + ph * 0.32 + Math.cos(ang) * spread * 0.5, showerHead.y - ph * fall, showerHead.z + Math.sin(ang) * spread);
+      m4.compose(pv, q, sc.set(1, 1, 1)); water.setMatrixAt(i, m4);
+    });
+    water.instanceMatrix.needsUpdate = true; wM.opacity = 0.65 * Math.min(1, s.water);
+    poolM.opacity = 0.85 * Math.min(1, s.water * 1.5); swirlTex.rotation = -t * 3; swirlTex.center.set(0.5, 0.5);
+    bubbles.forEach((b, i) => { const c = (t * (1.3 + i * 0.17) + i * 0.31) % 1; b.visible = s.gurgle > 0.05; b.position.set(drain.x + Math.cos(i * 2.4) * 0.06 * c, drain.y + 0.01 + c * 0.05 * s.gurgle, drain.z + Math.sin(i * 2.4) * 0.06 * c); b.scale.setScalar((0.5 + Math.sin(c * Math.PI)) * s.gurgle); });
+    puffs.forEach((sp, i) => { const c = (t * 0.07 + i / puffs.length) % 1; const a = i * 2.39; sp.position.set(-0.45 + Math.cos(a) * (0.5 + c * 0.6), 0.5 + c * 2.0, -1.0 + Math.sin(a) * 0.3 + c * 0.9); sp.scale.setScalar(0.5 + c * 1.1); sp.material.opacity = Math.sin(c * Math.PI) * 0.4 * s.steam; });
+    doorPivot.rotation.y = s.doorShake * 0.02 * Math.sin(t * 70); door.position.x = s.doorShake * 0.006 * Math.sin(t * 53);
+    spot.intensity = 14 * (1 - s.bulbFlicker * (Math.sin(t * 37) > 0.3 ? 0.6 : 0));
+  };
+  Object.assign(g.userData, { showerHead, knobPos: knobG.position.clone(), drain, ledgeTop, window: winG.position.clone(), curtainEdge: new THREE.Vector3(tx1, 1.2, tz1 + 0.04), door: new THREE.Vector3(X1 - 0.03, 1.2, 0.89) });
+  return g;
+}

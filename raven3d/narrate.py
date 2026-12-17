@@ -1,4 +1,4 @@
-# python3 narrate.py day01 [voice]  -> build/<day>_vo.wav (narration placed on the timeline) + <day>/vo_timed.json
+# python3 narrate.py day01 [voice]   (vo.json rows: [id, start, end, caption, spoken text or null, voice override])  -> build/<day>_vo.wav (narration placed on the timeline) + <day>/vo_timed.json
 import json, sys, numpy as np, soundfile as sf
 from kokoro_onnx import Kokoro
 day = sys.argv[1]; voice = sys.argv[2] if len(sys.argv) > 2 else "af_heart"
@@ -10,10 +10,10 @@ def trim(a):  # cut leading/trailing silence
 total = max(s[2] for s in segs) + 2
 mix = np.zeros(int(total * SR), dtype=np.float32); out = []
 for s in segs:
-    sid, start, end, text = s[:4]; say = s[4] if len(s) > 4 else text
+    sid, start, end, text = s[:4]; say = (s[4] if len(s) > 4 else None) or text; v = s[5] if len(s) > 5 else voice
     slot = end - start; speed = 1.1
     while True:
-        a, sr = k.create(say, voice=voice, speed=speed, lang="en-us"); a = trim(a)
+        a, sr = k.create(say, voice=v, speed=speed, lang="en-us"); a = trim(a)
         if len(a) / SR <= slot or speed >= 1.45: break
         speed = round(speed + 0.05, 2)
     dur = len(a) / SR
