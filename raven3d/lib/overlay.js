@@ -1,0 +1,147 @@
+// 2D overlay (TikTok-style captions, phone UI, stats + poll cards), drawn as SVG on top of the 3D canvas.
+export const W = 1080, H = 1920;
+export const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+export const lin = (t, a, b) => clamp((t - a) / (b - a));
+export const smooth = (t, a, b) => { const x = lin(t, a, b); return x * x * (3 - 2 * x); };
+export const outBack = (t, a, b) => { const x = lin(t, a, b), c = 1.9; return x === 0 ? 0 : 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
+export const win = (t, a, b, f = 0.15) => smooth(t, a, a + f) * (1 - smooth(t, b - f, b));
+const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+
+// ---- auto captions from narration lines: [{start, dur, text}] -> 2-4 word chunks ----
+const HL = { raven: '#c77dff', "raven's": '#c77dff', ashley: '#ff8fb8', tyler: '#ff5a5a', bri: '#ffd23b', damien: '#7aa7ff', today: '#ffd23b', you: '#ffd23b', thirty: '#ffd23b', flies: '#9cdb5a', teeth: '#e8d25a', biohazard: '#9cdb5a', vanilla: '#ffd9a0', 'a.': '#ff3b5c', 'b.': '#3bc9ff', 'c.': '#ffd23b', 'd.': '#7dff8a', was: '#ff3b5c', basement: '#9cdb5a' };
+export function buildCaptions(lines) {
+  const out = [];
+  for (const L of lines) {
+    const words = L.text.split(/\s+/);
+    const chunks = []; let cur = [];
+    words.forEach((w, i) => { cur.push(w); const end = /[.,?!…]$/.test(w); if (cur.length >= 3 || end || i === words.length - 1) { chunks.push(cur.join(' ')); cur = []; } });
+    const total = chunks.reduce((a, c) => a + c.length + 4, 0), speak = L.dur - 0.25;
+    let t = L.start;
+    chunks.forEach(c => { const d = speak * (c.length + 4) / total; out.push({ a: t, b: t + d, text: c }); t += d; });
+  }
+  return out;
+}
+export function captions(t, caps, y = 360) {
+  const c = caps.find(c => t >= c.a && t < c.b + 0.05);
+  if (!c) return '';
+  const pop = 0.75 + 0.25 * outBack(t, c.a, c.a + 0.18);
+  const words = c.text.toUpperCase().split(' ');
+  const size = words.join(' ').length > 16 ? 86 : 100;
+  const spans = words.map(w => { const k = w.toLowerCase().replace(/[,!?…"]/g, ''); return `<tspan fill="${HL[k] || HL[k.replace(/\.$/, '')] || '#fff'}">${esc(w)} </tspan>`; }).join('');
+  return `<g transform="translate(510 ${y}) scale(${pop})"><text x="0" y="0" font-size="${size}" text-anchor="middle" stroke="#000" stroke-width="${size * 0.17}" stroke-linejoin="round" paint-order="stroke" style="font-family:Anton, 'Noto Color Emoji'">${spans}</text></g>`;
+}
+
+export function nameTag(t, a, b, name, sub, x, y, col) {
+  const v = outBack(t, a, a + 0.3) * (1 - smooth(t, b - 0.2, b));
+  if (v <= 0) return '';
+  return `<g transform="translate(${x} ${y}) scale(${v})">
+    <rect x="-130" y="-58" width="260" height="96" rx="20" fill="${col}"/>
+    <text x="0" y="-10" font-size="46" text-anchor="middle" fill="#fff" style="font-family:Anton">${esc(name)}</text>
+    <text x="0" y="26" font-size="26" text-anchor="middle" fill="#fff" style="font-family:Inter;font-weight:700">${esc(sub)}</text>
+    <path d="M-14 38 L0 58 L14 38 Z" fill="${col}"/></g>`;
+}
+
+export function sparkles(t, x, y, seed) {
+  let s = '';
+  for (let i = 0; i < 4; i++) {
+    const ph = (t * 1.3 + i * 0.25 + seed) % 1, k = Math.sin(ph * Math.PI);
+    const dx = Math.cos(i * 2.3 + seed) * 120, dy = Math.sin(i * 1.7 + seed) * 120;
+    s += `<path transform="translate(${x + dx} ${y + dy}) scale(${k * 1.2})" d="M0 -22 L5 -5 L22 0 L5 5 L0 22 L-5 5 L-22 0 L-5 -5 Z" fill="#fff8d0" opacity="${k}"/>`;
+  }
+  return s;
+}
+
+export function callout(t, a, b, text, tx, ty, px, py, rot = 0) {
+  const v = outBack(t, a, a + 0.35) * (1 - smooth(t, b - 0.2, b));
+  if (v <= 0) return '';
+  const len = smooth(t, a, a + 0.3);
+  return `<g opacity="${clamp(v)}">
+    <line x1="${tx}" y1="${ty}" x2="${tx + (px - tx) * len}" y2="${ty + (py - ty) * len}" stroke="#ff3b5c" stroke-width="7" stroke-linecap="round"/>
+    <circle cx="${px}" cy="${py}" r="${12 * len}" fill="#ff3b5c"/>
+    <g transform="translate(${tx} ${ty}) rotate(${rot}) scale(${v})">
+      <text x="0" y="12" font-size="50" text-anchor="middle" fill="#fff" stroke="#ff3b5c" stroke-width="14" stroke-linejoin="round" paint-order="stroke" style="font-family:Marker, 'Noto Color Emoji'">${esc(text)}</text>
+    </g></g>`;
+}
+
+export function phone(t, t0, t1, msgs, contact) {
+  const inT = outBack(t, t0, t0 + 0.5), out = smooth(t, t1 - 0.4, t1);
+  if (inT <= 0 || out >= 1) return '';
+  const y = 1960 - (1960 - 800) * inT + out * 1300;
+  let shake = 0;
+  msgs.forEach(([at, , me]) => { if (!me && t > at && t < at + 0.25) shake = Math.sin((t - at) * 120) * 10 * (1 - (t - at) / 0.25); });
+  let s = `<g transform="translate(${150 + shake} ${y})">
+    <rect x="-10" y="-10" width="800" height="1010" rx="70" fill="#0a0a0c"/>
+    <rect width="780" height="990" rx="62" fill="#f2f2f7"/>
+    <rect x="300" y="18" width="180" height="40" rx="20" fill="#0a0a0c"/>
+    <rect y="70" width="780" height="150" fill="#e9e9ef"/>
+    <circle cx="390" cy="122" r="38" fill="#2b2b30"/><text x="390" y="136" font-size="40" text-anchor="middle">🖤</text>
+    <text x="390" y="198" font-size="30" text-anchor="middle" fill="#111" style="font-family:Inter;font-weight:600">${esc(contact)}</text>
+    <text x="40" y="132" font-size="48" fill="#0a84ff" style="font-family:Inter">‹</text>`;
+  let my = 270;
+  msgs.forEach(([at, txt, me]) => {
+    const k = outBack(t, at, at + 0.3);
+    if (k <= 0) {
+      if (!me && t > at - 0.6 && t < at) s += `<g transform="translate(40 ${my})"><rect width="130" height="74" rx="37" fill="#e5e5ea"/>` + [0, 1, 2].map(d => `<circle cx="${38 + d * 27}" cy="37" r="9" fill="#8e8e93" opacity="${0.4 + 0.6 * Math.abs(Math.sin(t * 8 + d))}"/>`).join('') + `</g>`;
+      return;
+    }
+    const lines = txt.length > 26 ? [txt.slice(0, txt.lastIndexOf(' ', 26)), txt.slice(txt.lastIndexOf(' ', 26) + 1)] : [txt];
+    const w = Math.min(700, Math.max(...lines.map(l => l.length)) * 20 + 90), h = 40 + lines.length * 44;
+    const x = me ? 740 - w : 40;
+    s += `<g transform="translate(${x + (me ? w : 0)} ${my}) scale(${k}) translate(${me ? -w : 0} 0)">
+      <rect width="${w}" height="${h}" rx="40" fill="${me ? '#0a84ff' : '#e5e5ea'}"/>` +
+      lines.map((l, i) => `<text x="${w / 2}" y="${58 + i * 44}" font-size="36" text-anchor="middle" fill="${me ? '#fff' : '#111'}" style="font-family:Inter, 'Noto Color Emoji'">${esc(l)}</text>`).join('') + `</g>`;
+    my += h + 22;
+  });
+  const nd = msgs.notDelivered;
+  if (nd && t > nd) s += `<text x="740" y="${my + 12}" font-size="28" text-anchor="end" fill="#ff3b30" opacity="${smooth(t, nd, nd + 0.15)}" style="font-family:Inter;font-weight:700">❗ Not Delivered</text>`;
+  return s + '</g>';
+}
+
+export function statsCard(t, a, b, rows, title, sub) {
+  const v = outBack(t, a, a + 0.4) * (1 - smooth(t, b - 0.3, b));
+  if (v <= 0) return '';
+  let s = `<g transform="translate(510 1150) scale(${v}) translate(-410 -330)">
+    <rect width="820" height="660" rx="40" fill="#120c18" opacity=".93" stroke="#c77dff" stroke-width="5"/>
+    <text x="410" y="100" font-size="70" text-anchor="middle" fill="#fff" style="font-family:Anton">${esc(title)}</text>
+    <text x="410" y="148" font-size="32" text-anchor="middle" fill="#a28bb5" style="font-family:Inter;font-weight:700">${esc(sub)}</text>`;
+  rows.forEach(([name, val], i) => {
+    const y = 210 + i * 105, f = smooth(t, a + 0.4 + i * 0.25, a + 1.0 + i * 0.25);
+    const flick = val === 0 ? (Math.sin(t * 20) > 0 ? 1 : 0.4) : 1;
+    s += `<text x="60" y="${y + 34}" font-size="42" fill="#fff" style="font-family:Anton">${name}</text>
+      <rect x="400" y="${y}" width="340" height="46" rx="23" fill="#2a2033"/>
+      <rect x="400" y="${y}" width="${Math.max(18, 340 * val / 100) * f}" height="46" rx="23" fill="#ff3b5c"/>
+      <text x="740" y="${y + 38}" font-size="38" text-anchor="end" fill="#ff8095" opacity="${flick}" style="font-family:Anton">${Math.round(val * f)}%</text>`;
+  });
+  return s + '</g>';
+}
+
+export function pollCard(t, a, opts, title1, title2, header, footer, voiceTimes, cta) {
+  const v = outBack(t, a, a + 0.45);
+  if (v <= 0) return '';
+  const cols = ['#ff3b5c', '#3bc9ff', '#ffd23b', '#7dff8a'];
+  const n = opts.length, rowH = n <= 2 ? 190 : 120, gap = n <= 2 ? 50 : 30, top = 350;
+  const footY = top + n * (rowH + gap) + 90, Hc = footY + 110;
+  let s = `<g transform="translate(510 1090) scale(${v}) translate(-420 ${-Hc / 2})">
+    <rect width="840" height="${Hc}" rx="46" fill="#0f0a14" opacity=".94" stroke="#c77dff" stroke-width="5"/>
+    <text x="420" y="110" font-size="56" text-anchor="middle" fill="#c77dff" style="font-family:Anton">${esc(header)}</text>
+    <text x="420" y="200" font-size="74" text-anchor="middle" fill="#fff" style="font-family:Anton">${esc(title1)}</text>
+    <text x="420" y="285" font-size="74" text-anchor="middle" fill="#fff" style="font-family:Anton">${esc(title2)}</text>`;
+  opts.forEach(([L, txt, emo], i) => {
+    const at = voiceTimes[i];
+    const k = outBack(t, at, at + 0.35);
+    if (k <= 0) return;
+    const y = top + i * (rowH + gap), cy = y + rowH / 2, glow = win(t, at, at + 1.4, 0.2);
+    const fs = n <= 2 ? 66 : 54;
+    s += `<g transform="translate(420 ${cy}) scale(${k * (1 + 0.04 * glow)}) translate(-420 ${-cy})">
+      <rect x="40" y="${y}" width="760" height="${rowH}" rx="${rowH / 2}" fill="${glow > 0.05 ? cols[i] : '#1e1626'}" fill-opacity="${glow > 0.05 ? 0.25 * glow : 1}" stroke="${cols[i]}" stroke-width="6"/>
+      <circle cx="${40 + rowH / 2}" cy="${cy}" r="${rowH * 0.36}" fill="${cols[i]}"/>
+      <text x="${40 + rowH / 2}" y="${cy + fs * 0.36}" font-size="${fs + 6}" text-anchor="middle" fill="#0f0a14" style="font-family:Anton">${L}</text>
+      <text x="${60 + rowH}" y="${cy + fs * 0.36}" font-size="${fs}" fill="#fff" style="font-family:Anton">${txt}</text>
+      <text x="770" y="${cy + fs * 0.4}" font-size="${fs + 10}" text-anchor="end" style="font-family:'Noto Color Emoji'">${emo}</text></g>`;
+  });
+  const fa = voiceTimes[n], pulse = 1 + 0.05 * Math.sin(t * 7), k = smooth(t, fa, fa + 0.3);
+  s += `<g opacity="${k}" transform="translate(420 ${footY}) scale(${pulse}) translate(-420 ${-footY})">
+      <text x="420" y="${footY}" font-size="66" text-anchor="middle" fill="#ffd23b" style="font-family:Anton, 'Noto Color Emoji'">${esc(cta)}</text></g>
+    <text x="420" y="${footY + 62}" font-size="32" text-anchor="middle" fill="#a28bb5" opacity="${k}" style="font-family:Inter, 'Noto Color Emoji';font-weight:700">${esc(footer)}</text>`;
+  return s + '</g>';
+}
