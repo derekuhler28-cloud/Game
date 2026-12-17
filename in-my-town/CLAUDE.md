@@ -175,7 +175,7 @@ in front; make decoration fx.
 | 07 | Toast | Finn (teen boy) | bm_george, 1.16, 1.13 | — | 82.8 s |
 | 08 | The Frozen Hour | Zoe (girl) | af_kore, 1.12, 1.10 | new kid: am_puck 1.20 | 65.9 s |
 | 09 | The Turtle Town | Kai (boy) | am_michael:0.5+am_puck:0.5, 1.14, 1.10 | Gladys the turtle: af_aoede 0.80, speed 0.85 | 69.9 s |
-| 10 | The Lost Things | June (girl) | af_sarah, 1.12, 1.06 | lost boy: am_puck 1.34 | see finished/ |
+| 10 | The Lost Things | June (girl) | af_sarah, 1.12, 1.06 | lost boy: am_puck 1.34 | 74.5 s |
 
 Pitch is a rubberband pitch-shift factor with tempo kept, and speed is Kokoro's speaking rate.
 To keep a character sounding the same in a sequel, reuse their exact voice line from this table.
