@@ -109,6 +109,37 @@ export class Story {
     const k = this.seek(T);
     return checkScene(this.stage.world, k.allows);
   }
+
+  // Is the main character (the narrator) on screen at time T? Checks the head and the chest against the frame
+  // (with a margin) and casts a ray from the camera to see if anything solid is in front of them.
+  visibility(T) {
+    const k = this.seek(T);
+    const main = this.data.story.narrator, cam = this.stage.camera;
+    cam.updateMatrixWorld(true); this.stage.world.updateMatrixWorld(true);
+    const mine = k.people.filter(p => p.speaker === main && p.root.visible !== false);
+    if (!mine.length) return { ok: false, why: 'not in shot' };
+    const solids = []; const walk = (o, on) => { on = on && o.visible !== false; if (!on) return; if (o.isMesh && !o.userData.fx && o.material && !(o.material.opacity < .9) && !o.material.transparent) solids.push(o); for (const c of o.children) walk(c, on); }; walk(this.stage.world, true);
+    const rc = new THREE.Raycaster(), v = new THREE.Vector3(), best = { ok: false, why: 'off screen' };
+    for (const p of mine) {
+      let vis = true; for (let o = p.root; o; o = o.parent) if (o.visible === false) vis = false;
+      if (!vis) continue;
+      const own = new Set(); p.root.traverse(m => own.add(m));
+      for (const [part, dy] of [['head', .5], ['torso', .5]]) {
+        const l = p.limbs[part]; if (!l) continue;
+        const bb = new THREE.Box3().setFromObject(l.p); bb.getCenter(v);
+        const c = v.clone().project(cam);
+        if (c.z > 1 || Math.abs(c.x) > .92 || Math.abs(c.y) > .95) continue;
+        const sz = bb.getSize(new THREE.Vector3()).y / Math.max(.01, v.distanceTo(cam.position)) / Math.tan(cam.fov * Math.PI / 360) * 960;
+        rc.set(cam.position, v.clone().sub(cam.position).normalize());
+        const d = v.distanceTo(cam.position);
+        const hit = rc.intersectObjects(solids, false).find(h => h.distance < d - .05 && !own.has(h.object));
+        if (hit) { best.why = 'hidden by ' + (hit.object.userData.col || hit.object.name || 'something'); continue; }
+        if (sz < 22) { best.why = 'tiny'; continue; }
+        return { ok: true, part, px: Math.round(sz) };
+      }
+    }
+    return best;
+  }
 }
 
 class ShotCtx {

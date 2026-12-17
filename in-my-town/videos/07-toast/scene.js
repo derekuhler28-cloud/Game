@@ -217,7 +217,7 @@ export default function (S, L) {
     const cn = can('TOAST', '#ff8a1f'); cn.rotation.y = CANF; cn.traverse(m => m.userData.fx = true); k.add(cn);
     const held = can('TOAST', '#ff8a1f'); held.scale.setScalar(.9); const hu = heldUp(k, finn, held, { ry: CANF });
     k.shadow(0, 0, -2, 8);
-    k.cam([{ t: 0, pos: [-.3, 1.5, -.2], look: [.3, .7, -2.6], fov: 50 }, { t: (tP - .02) / k.dur, pos: [-.2, 1.3, -.5], look: [.3, .6, -2.6], fov: 50 }, { t: tP / k.dur, pos: [.2, 1.6, 2.4], look: [0, 1.4, -1.2], fov: 46 }, { t: 1, pos: [.2, 1.6, 2.2], look: [0, 1.4, -1.2], fov: 46 }]);
+    k.cam([{ t: 0, pos: [-2.7, 1.3, -2.0], look: [.35, .65, -2.6], fov: 50 }, { t: (tP - .02) / k.dur, pos: [-2.4, 1.2, -2.05], look: [.35, .6, -2.6], fov: 48 }, { t: tP / k.dur, pos: [.2, 1.6, 2.4], look: [0, 1.4, -1.2], fov: 46 }, { t: 1, pos: [.2, 1.6, 2.2], look: [0, 1.4, -1.2], fov: 46 }]);
     return t => {
       const drop = ease.out(clamp((t - tT + .7) / .4));
       cn.position.set(-.1, .3 * (1 - drop), -2.8); cn.visible = t < tP;

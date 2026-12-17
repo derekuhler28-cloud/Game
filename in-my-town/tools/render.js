@@ -3,6 +3,7 @@
 //   node tools/render.js <slug> --report            shot list + sound cues -> out/cues.json, out/shots.json
 //   node tools/render.js <slug> --stills 1.5,20      still frames -> out/stills/   (--stills shots = middle of every shot)
 //   node tools/render.js <slug> --check [--step 1]   collision check on every frame -> out/collisions.json
+//   node tools/render.js <slug> --visible            is the main character on screen in every frame -> out/visibility.json
 //   node tools/render.js <slug> --video [--workers 2] [--from s --to s]  frames -> out/video.mp4 (no audio)
 const { chromium } = require('playwright');
 const http = require('http'), fs = require('fs'), path = require('path'), { spawn } = require('child_process');
@@ -80,6 +81,25 @@ async function main() {
     for (const h of hits) { const k = h.a + ' x ' + h.b; const e = by.get(k) || { n: 0, depth: 0, t0: h.t, t1: h.t }; e.n++; e.depth = Math.max(e.depth, h.depth); e.t1 = h.t; by.set(k, e); }
     console.log(`collision check: ${n} frames, ${hits.length} hits`);
     for (const [k, e] of by) console.log(`  ${k}: ${e.n} frames, max ${e.depth}m, ${e.t0}s-${e.t1}s`);
+    await browser.close();
+  }
+  if (opt('visible')) {
+    // the main character must be on screen in every shot: sample every 3rd frame, report gaps over 0.3 s
+    const { browser, page } = await openPage(port);
+    const dur = await page.evaluate('IMT.duration');
+    const rep = await page.evaluate('IMT.report()');
+    const bad = [];
+    const vf = Math.round(+opt('from', 0) * FPS), vt = Math.ceil(Math.min(+opt('to', dur), dur) * FPS);
+    for (let f = vf; f < vt; f += 3) {
+      const t = f / FPS; const r = await page.evaluate(([t]) => IMT.visibility(t), [t]);
+      if (!r.ok) bad.push({ t: +t.toFixed(2), why: r.why });
+    }
+    const runs = [];
+    for (const b of bad) { const l = runs[runs.length - 1]; if (l && b.t - l.t1 < .15 && l.why === b.why) l.t1 = b.t; else runs.push({ t0: b.t, t1: b.t, why: b.why }); }
+    const long = runs.filter(r => r.t1 - r.t0 >= .3);
+    for (const r of long) { const s = rep.filter(s => s.t0 <= r.t0).pop(); console.log(`  ${r.t0.toFixed(2)}-${r.t1.toFixed(2)}s  ${r.why}  (shot ${s.i} "${s.name}")`); }
+    console.log(`visibility check: ${long.length} gaps`);
+    fs.writeFileSync(path.join(OUT, 'visibility.json'), JSON.stringify(long, null, 1));
     await browser.close();
   }
   if (opt('video')) await renderVideo(port);

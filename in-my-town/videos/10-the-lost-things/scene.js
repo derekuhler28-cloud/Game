@@ -271,11 +271,11 @@ export default function (S, L) {
     town(k);
     const p1 = pile(k, 0, -2.2, 1.1, 41, 'pileA');
     const boy = k.person('boy', { x: 0, z: -2.2, face: .2, floor: p1.top }); dino(boy);
-    const june = k.person('june', { x: .9, z: 1.2, face: -.4 });
+    const june = k.person('june', { x: .7, z: -.2, face: -.5 });
     const tD = k.at('dinosaur');
     const rawr = label(k, 'RAWR', '#5fd068', -.8, 2.9, -2.2, .3);
     k.shadow(0, 0, -1, 8);
-    k.cam([{ t: 0, pos: [1.6, 1.6, 2.4], look: [.3, 1.4, -1.4], fov: 50 }, { t: (tD - .1) / k.dur, pos: [1.2, 1.9, .8], look: [0, 1.6, -2.2], fov: 50 }, { t: 1, pos: [-.4, 2.0, .6], look: [0, 1.65, -2.3], fov: 50 }]);
+    k.cam([{ t: 0, pos: [1.9, 1.6, 1.4], look: [-.1, 1.6, -2.2], fov: 50 }, { t: 1, pos: [1.6, 1.75, .9], look: [-.1, 1.65, -2.2], fov: 50 }]);
     return t => {
       boy.set(k.T, merge(pose.sit(), { armL: { out: .3 }, armR: { out: .3 } }, { head: { yaw: Math.sin(t * 1.5) * .4 }, face: { mouth: 'o', eyes: 'open' } }));
       june.set(k.T, { face: { mouth: 'o', eyes: 'wide', brows: 'up' } });
@@ -289,11 +289,11 @@ export default function (S, L) {
     town(k);
     const p1 = pile(k, 0, -2.2, 1.1, 41, 'pileA');
     const boy = k.person('boy', { x: 0, z: -2.2, face: .35, floor: p1.top }); dino(boy);
-    const june = k.person('june', { x: .9, z: 1.2, face: -.4 });
+    const june = k.person('june', { x: -1.95, z: -3.15, face: .95 });
     const folk = [[-2.2, .2, .9], [-1.4, 1.6, 2.4], [2.4, -.2, -1.2], [2.8, 1.4, -2.0]].map(([x, z, f], i) => { const p = k.person(townsperson(1100 + i, { hat: 'helmet' }), { x, z, face: f }); p.base = [x, z]; return p; });
     const tL = k.at("I'm lost"), tB = k.at('backed away');
     k.shadow(0, 0, -.5, 10);
-    k.cam([{ t: 0, pos: [.9, 2.3, 1.4], look: [0, 1.95, -2.2], fov: 46 }, { t: (tB - .2) / k.dur, pos: [.9, 2.3, 1.7], look: [0, 1.95, -2.2], fov: 48 }, { t: 1, pos: [.4, 3.0, 6.4], look: [0, 1.0, -.6], fov: 56 }]);
+    k.cam([{ t: 0, pos: [.6, 2.2, 1.9], look: [-.75, 1.5, -2.6], fov: 48 }, { t: (tB - .2) / k.dur, pos: [.6, 2.2, 2.3], look: [-.75, 1.5, -2.6], fov: 50 }, { t: 1, pos: [.4, 3.0, 6.4], look: [0, 1.0, -.6], fov: 56 }]);
     return t => {
       boy.set(k.T, merge(pose.sit(), { armL: { out: .3 }, armR: { out: .3 } }, { face: t > tL ? { mouth: Math.sin(k.T * 12) > 0 ? 'o' : 'frown', brows: 'sad', eyes: 'open' } : { mouth: 'flat', brows: 'sad' } }));
       june.set(k.T, { face: { mouth: 'o', brows: 'up' } });
@@ -342,7 +342,7 @@ export default function (S, L) {
     const tP = k.at('porch light');
     const ring = sparkle(k, 13); ring.position.set(0, 1.6, 2.4);
     k.shadow(0, 0, 0, 12);
-    k.cam([{ t: 0, pos: [1.7, 1.5, 5.4], look: [0, 1.4, 1.2], fov: 50 }, { t: 1, pos: [.4, 1.9, 8.0], look: [0, 1.7, -2], fov: 56 }]);
+    k.cam([{ t: 0, pos: [1.7, 1.5, 5.4], look: [-.25, 1.4, 1.2], fov: 56 }, { t: 1, pos: [.4, 1.9, 8.0], look: [0, 1.7, -2], fov: 56 }]);
     return t => {
       june.set(k.T, merge({ armL: { fwd: .25, out: .16 } }, { face: { mouth: 'o', eyes: 'wide' } }));
       boy.set(k.T, merge({ armR: { fwd: .25, out: .26 } }, { face: { mouth: 'smile', eyes: 'open' } }));
@@ -404,7 +404,7 @@ export default function (S, L) {
     const tears = [-1, 1].map(s2 => { const b = burst({ n: 8, colors: ['#9fd8ff'], speed: .4, gravity: 3, life: .7, size: .04, seed: 20 + s2 }); k.add(b); return b; });
     const hearts = [0, 1].map(i => label(k, '♥', '#ff6b9a', -.3 + i * .6, 2.4, -1.0, .3));
     k.shadow(0, 0, -1, 8);
-    k.cam([{ t: 0, pos: [2.4, 1.5, 1.6], look: [.1, 1.2, -1.1], fov: 50 }, { t: 1, pos: [2.0, 1.4, 1.1], look: [.1, 1.1, -1.1], fov: 48 }]);
+    k.cam([{ t: 0, pos: [2.4, 1.5, 1.6], look: [.45, 1.2, -1.1], fov: 52 }, { t: 1, pos: [2.1, 1.4, 1.2], look: [.45, 1.1, -1.1], fov: 52 }]);
     return t => {
       const hugB = ease.inOut(span(t, tC - .4, tC + .2)), hugJ = ease.inOut(span(t, tH, tH + .4));
       mom.set(k.T, merge({ armL: { fwd: .85 * hugB - .35 * hugJ, out: .3 * hugB + .6 * hugJ }, armR: { fwd: .85 * hugB, out: .3 * hugB } }, { torso: { lean: .08 * hugB }, face: t > tC ? { mouth: 'grin', eyes: 'closed', brows: 'sad' } : { mouth: 'o', eyes: 'wide' } }));

@@ -197,7 +197,7 @@ export default function (S, L) {
     const mask = box(.36, .09, .02, '#222', { r: 0 }); mask.userData.fx = true; k.add(mask);
     const sg = sign('RACCOONS!', 1.8, .5, '#ffffff', '#e53935'); sg.position.set(-1.4, 2.6, -.6); sg.rotation.z = .08; k.add(sg, { col: 'rsign' });
     k.shadow(0, 0, -.4, 8);
-    k.cam([{ t: 0, pos: [2.9, 1.9, -.05], look: [.1, 1.6, -.2], fov: 48 }, { t: (tN - .1) / k.dur, pos: [2.8, 1.9, .1], look: [.1, 1.6, -.2], fov: 48 }, { t: (tR - .5) / k.dur, pos: [1.2, 2.4, 5.8], look: [-.4, 1.8, -.6], fov: 56 }, { t: 1, pos: [.2, 2.0, 5.4], look: [-.8, 1.4, -.4], fov: 56 }]);
+    k.cam([{ t: 0, pos: [2.9, 1.9, -.05], look: [.2, 1.6, -.05], fov: 48 }, { t: (tN - .1) / k.dur, pos: [2.8, 1.9, .1], look: [.2, 1.6, -.05], fov: 48 }, { t: (tR - .5) / k.dur, pos: [1.2, 2.4, 5.8], look: [-.4, 1.8, -.6], fov: 56 }, { t: 1, pos: [.2, 2.0, 5.4], look: [-.8, 1.4, -.4], fov: 56 }]);
     return t => {
       mayor.set(0, merge({ armL: { out: .3 }, armR: { out: .3 } }, { face: { mouth: t > tR ? 'scream' : 'flat' }, noBlink: true }));
       const draw = ease.inOut(span(t, .2, .7));
@@ -317,13 +317,13 @@ export default function (S, L) {
     night(k, { z: -9 });
     lamp(k, .9, -1.6, PI, 'l1');
     const kid = k.person('newkid', { x: .55, z: -.6, face: -.5 });
-    const zoe = k.person('zoe', { x: -.8, z: .4, face: 2.2 });
+    const zoe = k.person('zoe', { x: -.6, z: .3, face: 1.75 });
     stache(zoe);
     const mk = marker(PURPLE); const hm = holdFx(k, kid, mk);
     const tM = k.at('purple marker');
     const gl = glow(PURPLE, .6, 0); k.add(gl);
     k.shadow(0, 0, -.4, 8);
-    k.cam([{ t: 0, pos: [-1.6, 1.3, 2.8], look: [.3, 1.05, -.5], fov: 50 }, { t: 1, pos: [-1.2, 1.2, 2.2], look: [.35, .95, -.5], fov: 46 }]);
+    k.cam([{ t: 0, pos: [2.3, 1.35, 3.3], look: [-.1, 1.05, -.15], fov: 52 }, { t: 1, pos: [2.1, 1.3, 3.0], look: [-.1, 1.0, -.15], fov: 52 }]);
     return t => {
       const up = ease.inOut(span(t, tM - .5, tM));
       kid.set(k.T, merge({ armR: { fwd: 1.4 * up + .2, out: .05 } }, { face: { mouth: 'grin', eyes: 'happy' } }));
@@ -342,7 +342,7 @@ export default function (S, L) {
     stache(zoe);
     const tZ = k.at('me too');
     k.shadow(0, 0, -.3, 8);
-    k.cam([{ t: 0, pos: [-1.0, 1.2, 2.6], look: [.35, 1.05, -.3], fov: 46 }, { t: (tZ - .3) / k.dur, pos: [-.9, 1.2, 2.5], look: [.3, 1.05, -.3], fov: 46 }, { t: (tZ + .2) / k.dur, pos: [.9, 1.2, 2.6], look: [-.3, 1.05, -.3], fov: 46 }, { t: 1, pos: [0, 1.3, 3.4], look: [0, 1.0, -.3], fov: 50 }]);
+    k.cam([{ t: 0, pos: [-1.1, 1.2, 2.8], look: [.05, 1.05, -.3], fov: 48 }, { t: (tZ - .3) / k.dur, pos: [-1.0, 1.2, 2.7], look: [.05, 1.05, -.3], fov: 48 }, { t: (tZ + .2) / k.dur, pos: [.9, 1.2, 2.6], look: [-.3, 1.05, -.3], fov: 46 }, { t: 1, pos: [0, 1.3, 3.4], look: [0, 1.0, -.3], fov: 50 }]);
     return t => {
       kid.set(k.T, { face: { mouth: t < tZ ? 'smile' : 'grin', eyes: t < tZ ? 'open' : 'happy', brows: t < tZ ? 'sad' : 'up' } });
       zoe.set(k.T, merge(t > tZ ? pose.point('R', -.6) : {}, { face: { mouth: t > tZ ? 'grin' : 'o', eyes: t > tZ ? 'happy' : 'wide' } }));
@@ -386,8 +386,8 @@ export default function (S, L) {
     const mk = marker(PURPLE); const hm = holdFx(k, kid, mk);
     const tP = k.at('one problem');
     k.shadow(0, 0, -.2, 8);
-    const cpos = d => [fw[0] * d, 2.05, -.4 + fw[1] * d];
-    k.cam([{ t: 0, pos: cpos(3.3), look: [0, 1.85, -.4], fov: 46 }, { t: (tP - .3) / k.dur, pos: cpos(3.1), look: [0, 1.85, -.4], fov: 46 }, { t: 1, pos: cpos(3.9), look: [fw[0] * .6, 1.6, -.4 + fw[1] * .6], fov: 52 }]);
+    const cpos = (d, s = -.3) => [fw[0] * d + pp[0] * s, 2.05, -.4 + fw[1] * d + pp[1] * s];
+    k.cam([{ t: 0, pos: cpos(3.6), look: cpos(0, -.2).map((v, i) => i === 1 ? 1.75 : v), fov: 50 }, { t: (tP - .3) / k.dur, pos: cpos(3.4), look: cpos(0, -.2).map((v, i) => i === 1 ? 1.75 : v), fov: 50 }, { t: 1, pos: cpos(4.2), look: cpos(.6, -.2).map((v, i) => i === 1 ? 1.5 : v), fov: 54 }]);
     return t => {
       mayor.set(0, merge({ armL: { out: .3 }, armR: { out: .3 } }, { face: { mouth: 'flat' }, noBlink: true }));
       const p = t > tP;

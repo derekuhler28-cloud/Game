@@ -169,8 +169,8 @@ export default function (S, L) {
     k.add(block(1.6, .24, .9, '#c8a165', { x: 2.7, z: -1.4 }), { col: 'step' });
     for (let i = 0; i < 4; i++) { const f = flower(['#ff6b9a', '#ffd23f', '#ff9a3c'][i % 3]); f.position.set(-3.2 + i * .9, 0, -1.6); k.add(f, { col: 'fl' + i }); }
     const mom = k.person('mom', { x: -1.7, z: .2, face: .25 });
-    const theo = k.person('theo', { x: 0, z: .7, face: 0 });
-    const sam = k.person('sam', { x: 1.6, z: .4, face: -.3 });
+    const theo = k.person('theo', { x: .5, z: .25, face: 0 });
+    const sam = k.person('sam', { x: 2.0, z: .45, face: -.3 });
     const mw = weather(k, mom, 'sun', { gap: .7 });
     const tw = weather(k, theo, 'storm', { seed: 7, face: true });
     const sw = weather(k, sam, 'snow', { gap: .75 });
@@ -178,8 +178,9 @@ export default function (S, L) {
     const hats = []; for (let i = 0; i < 6; i++) { const hc = ['#ff7043', '#5fd068', '#ffd23f', '#ab47bc', '#3fa7ff', '#ec407a'][i]; const h = group(k.world, 2.7 + (i % 2) * .04, .24 + i * .12, -1.4); block(.46, .12, .42, hc, { parent: h, r: .04 }); box(.3, .04, .2, hc, { parent: h, y: .02, z: .3, r: .02 }); h.rotation.y = i * .35; h.traverse(m => { if (m.isMesh) collider(m, 'hats', false); }); hats.push(h); }
     const tS = k.at('My best friend'), tH = k.at('lot of hats');
     k.shadow(0, 0, 0, 10);
-    k.cam([{ t: 0, pos: [-1.6, 1.9, 5.4], look: [-1.4, 2.0, 0], fov: 46 }, { t: (tS - .3) / k.dur, pos: [-1.4, 1.9, 5.4], look: [-1.2, 2.0, 0], fov: 46 },
-      { t: (tS + .5) / k.dur, pos: [1.0, 1.9, 5.6], look: [1.0, 2.0, 0], fov: 46 }, { t: (tH - .1) / k.dur, pos: [1.2, 1.9, 5.6], look: [1.2, 1.9, 0], fov: 46 }, { t: 1, pos: [2.6, 1.6, 4.4], look: [2.4, 1.1, -.8], fov: 46 }]);
+    k.cam([{ t: 0, pos: [-1.0, 1.9, 6.4], look: [-.6, 1.9, 0], fov: 46 }, { t: (tS - .3) / k.dur, pos: [-.8, 1.9, 6.4], look: [-.5, 1.9, 0], fov: 46 },
+      { t: (tS + .5) / k.dur, pos: [1.1, 1.9, 6.4], look: [1.0, 1.9, 0], fov: 46 }, { t: (tH - .1) / k.dur, pos: [1.2, 1.9, 6.4], look: [1.1, 1.8, 0], fov: 46 },
+      { t: (tH - .08) / k.dur, pos: [-1.2, 1.5, 5.0], look: [2.0, 1.0, -1.4], fov: 48 }, { t: 1, pos: [-1.0, 1.5, 4.7], look: [2.0, 1.0, -1.4], fov: 48 }]);
     return t => {
       mom.set(k.T, merge(pose.wave(k.T, 'L', 6), { face: { mouth: 'grin', eyes: 'happy' } }));
       theo.set(k.T, { head: { yaw: t < tS ? -.4 : .4 }, face: { mouth: 'smile', look: [t < tS ? -1 : 1, 0] } });
@@ -428,10 +429,10 @@ export default function (S, L) {
     // town houses down the hill, all switching on
     const town = [[-7, 9], [-2.5, 12], [3, 10], [7.5, 12.5], [-5, 15], [1, 16]].map(([x, z], i) => litHouse(k, x, z, { col: 't' + i, ry: PI, wall: ['#ffd9b0', '#cfe8ff', '#d8f5c8', '#ffd2dc', '#fff3b0', '#e8d0ff'][i] }));
     // the unplugged lamp on the hilltop
-    const lamp = L.lamp(false); lamp.position.set(-1.6, top, sz + 3.0); k.add(lamp, { col: 'lamp' });
-    const cord = box(.03, .02, 1.1, '#222', { x: -1.6, y: top + .011, z: sz + 3.65, r: 0, cast: false }); k.add(cord);
-    const lampGlow = glow('#ffe9a8', 1.6, .6); lampGlow.position.set(-1.6, top + 1.0, sz + 3.0); k.add(lampGlow);
-    const lampLight = pointLight('#ffd98a', 0, 5); lampLight.position.set(-1.6, top + 1.1, sz + 3.0); k.light(lampLight);
+    const lamp = L.lamp(false); lamp.position.set(-.8, top, sz + 3.0); k.add(lamp, { col: 'lamp' });
+    const cord = box(.03, .02, 1.1, '#222', { x: -.8, y: top + .011, z: sz + 3.65, r: 0, cast: false }); k.add(cord);
+    const lampGlow = glow('#ffe9a8', 1.6, .6); lampGlow.position.set(-.8, top + 1.0, sz + 3.0); k.add(lampGlow);
+    const lampLight = pointLight('#ffd98a', 0, 5); lampLight.position.set(-.8, top + 1.1, sz + 3.0); k.light(lampLight);
     let big = null;
     const flash = pointLight('#e9d5ff', 0, 40); flash.position.set(0, top + 6, sz + 1); k.light(flash);
     k.shake(0, .5, .2);
@@ -441,7 +442,8 @@ export default function (S, L) {
       { t: (tL - .2) / k.dur, pos: [3.4, top + 1.8, sz + 7.6], look: [0, top + 4, sz], fov: 58 },
       { t: (tL + .6) / k.dur, pos: [-1.0, top + 4.5, sz - 3], look: [0, 1, 10], fov: 56 },
       { t: (tE - .1) / k.dur, pos: [-1.0, top + 4.4, sz - 2.6], look: [0, 1, 10], fov: 56 },
-      { t: 1, pos: [-.4, top + 1.6, sz + 5.4], look: [-1.4, top + .9, sz + 2.8], fov: 50 }]);
+      { t: (tE + .2) / k.dur, pos: [-1.0, top + 4.4, sz - 2.5], look: [0, 1, 10], fov: 56 },
+      { t: (tE + .22) / k.dur, pos: [-.2, top + 1.6, sz + 7.4], look: [-.2, top + 1.0, sz + 3], fov: 50 }, { t: 1, pos: [-.1, top + 1.6, sz + 7.0], look: [-.2, top + 1.0, sz + 3], fov: 50 }]);
     return t => {
       theo.set(k.T, merge(t < 1.2 ? pose.point('R', 1.6) : pose.cheer(k.T), { face: t < 1.2 ? { mouth: 'scream', brows: 'focus', eyes: 'squint' } : { mouth: 'grin', eyes: 'happy' } }));
       tw.update(k.T, t > 1.2 ? 'happy' : 'grump');

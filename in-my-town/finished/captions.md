@@ -1,0 +1,53 @@
+# In My Town — post captions
+
+Each entry has a title, a short caption and 3–5 hashtags, ready to paste into Instagram Reels or YouTube Shorts.
+
+## 01 The Egg
+**Title:** In my town, every baby gets an egg
+**Caption:** Everyone's egg hatches on their 18th birthday. Mine didn't… until it did. 🐉
+**Hashtags:** #InMyTown #Animation #Dragon #Storytime #Shorts
+
+## 02 The Gold Shadow
+**Title:** In my town, shadows leave at sunset
+**Caption:** Every shadow walks into the woods at night. Mine came back gold. 👑
+**Hashtags:** #InMyTown #Animation #Shadow #Storytime #Shorts
+
+## 03 The Number
+**Title:** In my town, everyone has a number
+**Caption:** Nobody knows what the number over your head counts. I found out the hard way. 🧶
+**Hashtags:** #InMyTown #Animation #Grandma #Storytime #Shorts
+
+## 04 The Anchor
+**Title:** In my town, gravity turns off at 3
+**Caption:** One minute a day, everything floats. Except me. ⚓
+**Hashtags:** #InMyTown #Animation #Gravity #Storytime #Shorts
+
+## 05 The Storm Kid
+**Title:** In my town, everyone has their own weather
+**Caption:** My mom is sunny. My best friend is a rainbow. I got a thunderstorm. ⛈️
+**Hashtags:** #InMyTown #Animation #Weather #Storytime #Shorts
+
+## 06 The Red Door
+**Title:** In my town, there's one door you can't open
+**Caption:** Ours is red, it's in the basement, and one night it knocked back. 🚪
+**Hashtags:** #InMyTown #Animation #Mystery #Storytime #Shorts
+
+## 07 Toast
+**Title:** In my town, superpowers come from a vending machine
+**Caption:** My friends got super strength and flight. My can said TOAST. Read the small print. 🍞
+**Hashtags:** #InMyTown #Animation #Superpowers #Storytime #Shorts
+
+## 08 The Frozen Hour
+**Title:** In my town, time stops at midnight
+**Caption:** For one hour, everybody freezes. Everybody except me… I thought. 🕛
+**Hashtags:** #InMyTown #Animation #Midnight #Storytime #Shorts
+
+## 09 The Turtle Town
+**Title:** In my town, the view changes every day
+**Caption:** My whole town lives on the back of a 1,000-year-old turtle. She was lonely. 🐢
+**Hashtags:** #InMyTown #Animation #Turtle #Storytime #Shorts
+
+## 10 The Lost Things
+**Title:** In my town, it rains socks
+**Caption:** Every lost thing in the world lands here on Tuesdays. Then a lost kid fell out of the sky. 🧦
+**Hashtags:** #InMyTown #Animation #LostAndFound #Storytime #Shorts

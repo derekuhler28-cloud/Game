@@ -39,6 +39,7 @@ async function boot() {
     cues: () => ({ duration: S.duration, sfx: S.cues, music: S.musicSecs, palette: story.music || null }),
     frame: (T, type = 'image/jpeg', qual = .93) => { draw(T); return out.toDataURL(type, qual); },
     collisions: (T) => S.collisions(T),
+    visibility: (T) => S.visibility(T),
     chunks: () => cap.chunks.map(c => ({ t0: c.t0, text: c.words.map(w => w.w).join(' ') })),
   };
   window.ready = true;

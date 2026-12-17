@@ -103,13 +103,15 @@ export default function (S, L) {
   S.shot('In my town', k => {
     k.palette(DUSK);
     const doors = town(k, false, { spots: [[-7, -6.5], [0, -7.5], [7, -6.5]], mine: 1 });
-    const ivy = k.person('ivy', { x: 1.2, z: 1.2, face: -.3 });
+    const ivy = k.person('ivy', { x: -1.8, z: 2.6, face: PI / 2 });
     const km = keyMark(k, ivy);
     const signs = doors.map((d, i) => { const s = sign('NO!', .8, .4, '#ffffff', RED); s.position.copy(d.position).add(new THREE.Vector3(.22, 2.25, 0)); s.rotation.y = PI / 2; k.add(s, { col: 'nosign' + i }); return s; });
     k.shadow(0, 0, -2, 16);
-    k.cam([{ pos: [-3.5, 3.6, 8.4], look: [-2.5, 1.6, -5], fov: 54 }, { pos: [2.4, 2.4, 6.8], look: [2.8, 1.4, -4.6], fov: 50 }]);
+    k.cam([{ pos: [-2.4, 2.6, 8.6], look: [-2.2, 1.5, -5], fov: 54 }, { pos: [1.8, 2.3, 7.6], look: [2.0, 1.4, -4.6], fov: 52 }]);
     return t => {
-      ivy.set(k.T, merge(pose.point('R', .2), { head: { yaw: .3 }, face: { mouth: 'smile', brows: 'up' } }));
+      const u = span(t, 0, k.dur);
+      ivy.root.position.x = lerp(-1.8, 1.6, u);
+      ivy.set(k.T, merge(pose.walk(k.T * 6.5, .4), { head: { yaw: -.6 }, face: { mouth: 'smile', brows: 'up' } }));
       km.setGlow(.3);
     };
   });
@@ -122,7 +124,7 @@ export default function (S, L) {
     const ivy = k.person('ivy', { x: -3.3, z: .8, face: 0, floor: 1.6 });
     const km = keyMark(k, ivy);
     k.shadow(0, 0, -1, 10);
-    k.cam([{ t: 0, pos: [.4, 1.9, 3.8], look: [-3.0, 2.0, 1.0], fov: 60 }, { t: .45, pos: [.8, 1.8, 3.7], look: [-2.4, 1.2, 1.2], fov: 60 }, { t: 1, pos: [1.1, 1.7, 3.6], look: [-1.25, 1.1, -1.2], fov: 62 }]);
+    k.cam([{ t: 0, pos: [.4, 1.9, 3.8], look: [-3.0, 2.0, 1.0], fov: 60 }, { t: .45, pos: [.8, 1.8, 3.7], look: [-2.8, 1.4, 1.8], fov: 60 }, { t: 1, pos: [1.1, 1.7, 3.6], look: [-1.25, 1.1, -1.2], fov: 62 }]);
     return t => {
       // down the stairs, one step every 0.4 s, from step 4 to the floor
       const n = Math.floor(t / .28), step = 4 - n;
@@ -140,12 +142,12 @@ export default function (S, L) {
     k.palette(DAY);
     basement(k, { bulb: 3 });
     const dr = redWall(k);
-    const ivy = k.person('ivy', { x: -1.2, z: -1.6, face: .6 });
+    const ivy = k.person('ivy', { x: -.75, z: -2.45, face: .5 });
     const km = keyMark(k, ivy);
     const tK = k.at('keyhole');
     const q = text3D('?', .5, GOLD, { ei: .6 }); q.position.set(.15, 1.25, -3.25); k.add(q); q.traverse(m => m.userData.fx = true);
     k.shadow(0, 0, -2, 8);
-    k.cam([{ t: 0, pos: [0, 1.5, 1.8], look: [0, 1.2, -3.5], fov: 50 }, { t: (tK - .3) / k.dur, pos: [.2, 1.2, -1.4], look: [.2, 1.1, -3.6], fov: 46 }, { t: 1, pos: [.25, 1.1, -2.1], look: [.25, 1.1, -3.6], fov: 44 }]);
+    k.cam([{ t: 0, pos: [0, 1.5, 1.8], look: [-.2, 1.2, -3.5], fov: 50 }, { t: (tK - .3) / k.dur, pos: [.3, 1.35, -.2], look: [-.4, 1.1, -3.6], fov: 58 }, { t: 1, pos: [.3, 1.3, -.5], look: [-.4, 1.1, -3.6], fov: 58 }]);
     return t => {
       ivy.set(k.T, merge(pose.shrug(), { head: { yaw: -.6 }, face: { mouth: 'flat', brows: 'up', look: [-1, 0] } }));
       km.setGlow(.3);
@@ -177,13 +179,13 @@ export default function (S, L) {
     k.palette(DAY);
     basement(k, { bulb: 2.5 });
     const dr = redWall(k);
-    const ivy = k.person('ivy', { x: -2.6, z: -2.2, face: PI / 2 });
+    const ivy = k.person('ivy', { x: -1.5, z: -2.2, face: PI / 2 });
     const km = keyMark(k, ivy);
     const tG = k.at('it glows');
     k.shadow(0, 0, -2, 9);
-    k.cam([{ pos: [0, 1.6, 3.4], look: [0, 1.2, -3], fov: 52 }, { pos: [0, 1.5, 2.8], look: [0, 1.2, -3], fov: 50 }]);
+    k.cam([{ pos: [0, 1.6, 3.4], look: [0, 1.2, -3], fov: 56 }, { pos: [0, 1.5, 3.0], look: [0, 1.2, -3], fov: 56 }]);
     return t => {
-      const w = walkPath(ivy, [[-2.6, -2.2], [1.8, -2.2]], t, 0, k.dur, { stride: 1.0 });
+      const w = walkPath(ivy, [[-1.5, -2.2], [1.5, -2.2]], t, 0, k.dur, { stride: 1.0 });
       const near = 1 - clamp(Math.abs(ivy.root.position.x) / 2.2);
       ivy.set(k.T, merge(pose.walk(w.phase, .4), { head: { yaw: -.5 * near }, face: { mouth: t > tG ? 'o' : 'smile', eyes: t > tG ? 'wide' : 'open', look: [-near, 0] } }));
       const g = Math.max(near, t > tG ? .7 : 0); dr.setGlow(g * (.85 + .15 * Math.sin(k.T * 8))); km.setGlow(g);
@@ -220,7 +222,7 @@ export default function (S, L) {
     const tP = k.at('Very politely');
     const flash = pointLight('#fff1c0', 3, 7); k.light(flash);
     k.shadow(0, 0, -1, 9);
-    k.cam([{ pos: [1.8, 1.7, 2.6], look: [-1.3, 1.3, -2.4], fov: 60 }, { pos: [1.6, 1.6, 2.2], look: [-1.1, 1.3, -2.6], fov: 58 }]);
+    k.cam([{ pos: [1.8, 1.7, 2.6], look: [-1.3, 1.3, -2.2], fov: 60 }, { pos: [1.6, 1.6, 2.2], look: [-1.3, 1.3, -2.2], fov: 58 }]);
     return t => {
       knock(dr, t, kn);
       bangs.forEach(([b, s]) => { b.visible = t > s && t < s + .5; b.scale.setScalar(Math.max(.01, ease.back(clamp((t - s) / .15)))); });
@@ -293,10 +295,10 @@ export default function (S, L) {
     basement(k, { night: true, bulb: 1.4 });
     basement(k, { zs: -1, night: true, bulb: 1.6 });
     const dr = redWall(k); dr.userData.panel.rotation.y = 1.7;
-    const ivy = k.person('ivy', { x: .05, z: -2.45, face: PI });
+    const ivy = k.person('ivy', { x: .6, z: -2.45, face: PI + .25 });
     const km = keyMark(k, ivy);
     k.shadow(0, 0, -5, 12);
-    k.cam([{ pos: [.5, 2.15, -.6], look: [-.1, 1.0, -7], fov: 56 }, { pos: [.4, 2.1, -1.2], look: [-.5, 1.0, -8], fov: 56 }]);
+    k.cam([{ pos: [.1, 1.75, .1], look: [.3, .9, -7], fov: 58 }, { pos: [.05, 1.7, -.2], look: [.25, .9, -8], fov: 58 }]);
     return t => {
       ivy.set(k.T, merge({ head: { yaw: Math.sin(t * 1.4) * .3 } }, { face: { mouth: 'o', eyes: 'wide', brows: 'up' } }));
       km.setGlow(.6); dr.setGlow(.4);
@@ -310,10 +312,10 @@ export default function (S, L) {
     basement(k, { zs: -1, night: true, bulb: 1.8 });
     const dr = redWall(k); dr.userData.panel.rotation.y = 1.7;
     const tB = k.at('broken bike');
-    const ivy = k.person('ivy', { x: .6, z: -5.5, face: PI / 2 + .3 });
+    const ivy = k.person('ivy', { x: .5, z: -5.75, face: PI / 2 + .3 });
     const km = keyMark(k, ivy);
     k.shadow(0, 0, -6, 12);
-    k.cam([{ t: 0, pos: [-2.6, 1.8, -5.8], look: [2.9, 1.0, -5.0], fov: 58 }, { t: (tB - .2) / k.dur, pos: [-2.6, 1.8, -5.9], look: [2.6, .9, -5.4], fov: 58 }, { t: 1, pos: [-2.4, 1.6, -6.4], look: [1.6, .5, -8.7], fov: 58 }]);
+    k.cam([{ t: 0, pos: [-2.6, 1.8, -5.8], look: [2.9, 1.0, -5.0], fov: 58 }, { t: (tB - .2) / k.dur, pos: [-2.6, 1.8, -5.9], look: [2.6, .9, -5.4], fov: 58 }, { t: (tB + .1) / k.dur, pos: [-2.6, 1.8, -5.9], look: [2.5, .9, -5.6], fov: 58 }, { t: (tB + .12) / k.dur, pos: [2.5, 1.25, -10.3], look: [.8, .9, -6.2], fov: 54 }, { t: 1, pos: [2.4, 1.25, -10.1], look: [.8, .9, -6.2], fov: 52 }]);
     return t => {
       ivy.root.rotation.y = t > tB ? lerp(PI / 2 + .3, PI * .75, ease.inOut(clamp((t - tB) / .5))) : PI / 2 + .3;
       ivy.set(k.T, { face: { mouth: 'o', eyes: 'wide', brows: 'up' } }); km.setGlow(.5); dr.setGlow(.4);
@@ -326,12 +328,12 @@ export default function (S, L) {
     basement(k, { night: true, bulb: 1.4 });
     basement(k, { zs: -1, night: true, bulb: 1.8 });
     const dr = redWall(k); dr.userData.panel.rotation.y = 1.7;
-    const ivy = k.person('ivy', { x: 0, z: -2.1, face: PI });
+    const ivy = k.person('ivy', { x: .35, z: -2.1, face: PI - .15 });
     const iv2 = k.person('ivy2', { x: 0, z: -3.75, face: 0 });
     const km = keyMark(k, ivy), km2 = keyMark(k, iv2);
     const tHair = k.at('Same hair'), tPj = k.at('same pajamas'), tHand = k.at('glowing hand');
     k.shadow(0, 0, -3.6, 10);
-    k.cam([{ t: 0, pos: [1.3, 1.55, -.2], look: [0, 1.15, -3.75], fov: 48 }, { t: tHair / k.dur, pos: [1.0, 1.5, -.9], look: [0, 1.4, -3.75], fov: 40 }, { t: (tPj + .3) / k.dur, pos: [1.0, 1.3, -.9], look: [0, .9, -3.6], fov: 46 }, { t: 1, pos: [2.4, 1.3, -1.6], look: [0, 1.0, -2.9], fov: 50 }]);
+    k.cam([{ t: 0, pos: [1.3, 1.55, -.2], look: [0, 1.15, -3.75], fov: 48 }, { t: tHair / k.dur, pos: [1.4, 1.5, -.6], look: [-.1, 1.35, -3.4], fov: 44 }, { t: (tPj + .3) / k.dur, pos: [1.4, 1.3, -.6], look: [-.1, .9, -3.4], fov: 46 }, { t: 1, pos: [2.6, 1.3, -.8], look: [.1, 1.0, -2.9], fov: 50 }]);
     return t => {
       const hand = ease.inOut(span(t, tHand - .4, tHand + .2));
       ivy.set(k.T, merge({ armR: { fwd: 1.3 * hand, out: -.05 } }, { face: { mouth: 'o', eyes: 'wide', brows: 'up' } }));
@@ -350,7 +352,7 @@ export default function (S, L) {
     const iv2 = k.person('ivy2', { x: .05, z: -2.6, face: 0 });
     const km = keyMark(k, ivy), km2 = keyMark(k, iv2);
     k.shadow(0, 0, -3.6, 10);
-    k.cam([{ pos: [2.2, 1.5, -.1], look: [0, 1.2, -2.4], fov: 50 }, { pos: [2.0, 1.45, -.3], look: [0, 1.25, -2.4], fov: 46 }]);
+    k.cam([{ pos: [2.4, 1.5, .4], look: [-.3, 1.2, -2.0], fov: 50 }, { pos: [2.2, 1.45, .2], look: [-.3, 1.25, -2.0], fov: 48 }]);
     return t => {
       ivy.set(k.T, { face: { mouth: 'flat', eyes: 'wide', brows: 'up' } });
       iv2.root.position.z = lerp(-3.75, -2.6, ease.inOut(clamp(t / 1.0)));
@@ -369,7 +371,7 @@ export default function (S, L) {
     const iv2 = k.person('ivy2', { x: .05, z: -2.6, face: 0 });
     const km = keyMark(k, ivy), km2 = keyMark(k, iv2);
     k.shadow(0, 0, -3.6, 10);
-    k.cam([{ pos: [.75, 1.45, -.1], look: [.05, 1.3, -2.75], fov: 40 }, { pos: [.7, 1.45, -.3], look: [.05, 1.3, -2.75], fov: 36 }]);
+    k.cam([{ pos: [1.0, 1.45, .3], look: [-.2, 1.3, -2.4], fov: 44 }, { pos: [.95, 1.45, .1], look: [-.2, 1.3, -2.4], fov: 42 }]);
     return t => {
       ivy.set(k.T, { face: { mouth: 'flat', eyes: 'wide', brows: 'up' } });
       iv2.set(k.T, merge(pose.point('L', 0), { face: { mouth: 'smile', brows: 'up' } }));
@@ -467,7 +469,7 @@ export default function (S, L) {
   S.shot('We both have straight', k => {
     k.palette(NIGHT);
     const doors = town(k, true, { spots: [[-7, -6.5], [0, -7.5], [7, -6.5], [-12, -2], [12, -2]], mine: 1 });
-    const ivy = k.person('ivy', { x: 0, z: 1.2, face: 0 });
+    const ivy = k.person('ivy', { x: 0, z: 1.2, face: .3 });
     const km = keyMark(k, ivy);
     const tK = k.at('every other door'), tL = k.at('last night');
     const card = group(); block(.62, .44, .03, '#ffffff', { parent: card, r: .02 }); const ta = text3D('AAAA', .12, '#2fb36b', { ei: .3 }); ta.position.set(0, .14, .02); card.add(ta); ta.traverse(m => m.userData.fx = true);
@@ -475,7 +477,7 @@ export default function (S, L) {
     card.traverse(m => { if (m.isMesh && !m.userData.fx) collider(m, 'card', true); }); k.allow('card', ivy.id + ':*');
     const bangs = doors.map((d, i) => { const b = text3D('KNOCK', .35, '#ffffff', { ei: .7 }); b.position.copy(d.position).add(new THREE.Vector3(.6, 2.3, 0)); b.rotation.y = .6; k.add(b); b.traverse(m => m.userData.fx = true); return b; });
     k.shadow(0, 0, -2, 16);
-    k.cam([{ t: 0, pos: [0, 1.4, 4.0], look: [0, 1.2, 1.2], fov: 46 }, { t: (tL - .1) / k.dur, pos: [0, 1.5, 4.4], look: [0, 1.3, 1.2], fov: 48 }, { t: (tK + .4) / k.dur, pos: [0, 3.4, 9.6], look: [0, 1.6, -3], fov: 56 }, { t: 1, pos: [0, 3.2, 9.0], look: [0, 1.6, -3], fov: 56 }]);
+    k.cam([{ t: 0, pos: [0, 1.4, 4.0], look: [0, 1.2, 1.2], fov: 46 }, { t: (tL - .1) / k.dur, pos: [0, 1.5, 4.4], look: [0, 1.3, 1.2], fov: 48 }, { t: (tK + .4) / k.dur, pos: [1.3, 1.25, 3.8], look: [-1.6, 2.2, -4], fov: 60 }, { t: 1, pos: [1.25, 1.25, 3.6], look: [-1.6, 2.2, -4], fov: 60 }]);
     return t => {
       ivy.set(k.T, merge(t > tL ? {} : L.CARRY, { face: t > tK ? { mouth: 'o', eyes: 'wide', brows: 'up' } : { mouth: 'grin', eyes: 'happy' } }));
       card.visible = t < tL;

@@ -65,14 +65,14 @@ export default function (S, L) {
     k.add(block(26, .02, 14, '#e2d6c0', { z: -3, r: 0 }));
     const c = clock(k, 0, -8, 6);
     street(k, { n: 4, z: -13, seed: 41, spacing: 8 });
-    const folk = crowd(k, 8, { x: [-6, 6], z: [-4, 1.5], gap: 1.8, seed: 4, avoid: [[1.2, 1.6, 1.4]] });
-    const ruby = k.person('ruby', { x: 1.2, z: 1.6, face: -.3 });
+    const folk = crowd(k, 8, { x: [-6, 6], z: [-4, 1.5], gap: 1.8, seed: 4, avoid: [[.6, 0, 1.6]] });
+    const ruby = k.person('ruby', { x: .6, z: 0, face: .45 });
     k.shadow(0, 0, -2, 12);
-    k.cam([{ pos: [0, 2.2, 9], look: [0, 4, -7], fov: 48 }, { pos: [0, 3.5, 5], look: [0, 4.9, -8], fov: 44 }]);
+    k.cam([{ pos: [0, 2.0, 9], look: [0, 3.8, -7], fov: 48 }, { pos: [.3, 1.7, 6.8], look: [0, 4.3, -8], fov: 46 }]);
     return t => {
       c.mm.rotation.z = -t * .05;
       folk.forEach(p => { const w = Math.sin(k.T * 1.2 + p.seed); p.set(k.T, { head: { pitch: -.3 }, face: { mouth: 'smile' } }); });
-      ruby.set(k.T, { head: { pitch: -.35, yaw: .2 }, face: { mouth: 'smile' } });
+      ruby.set(k.T, { head: { pitch: -.3, yaw: -.5 }, face: { mouth: 'smile' } });
     };
   });
 
@@ -95,10 +95,11 @@ export default function (S, L) {
       const sl = streetlight(); sl.position.set(x, 0, z); k.add(sl, { col: 'post' + i });
       return k.person(townsperson(110 + i, { age: i === 2 ? 'kid' : 'adult' }), { x: x + .45, z, face: -PI / 2 });
     });
+    const ruby = k.person('ruby', { x: -.75, z: .5, face: .35 });
     const tB = k.at('A bell rings'), tG = k.at('grabs onto');
     const rings = L.waves('#ffe14a', { n: 3, size: 1.6, period: .6 }); rings.position.set(-2.6, 2.6, -2.1); k.add(rings);
     k.shadow(0, 0, -1, 10);
-    k.cam([{ t: 0, pos: [-2, 2.6, 4.5], look: [-2.4, 2.6, -2.5], fov: 44 }, { t: tB / k.dur, pos: [-1.8, 2.6, 4.5], look: [-2.4, 2.6, -2.5], fov: 44 }, { t: 1, pos: [1.6, 2.2, 6.4], look: [1, 1.2, -.6], fov: 46 }]);
+    k.cam([{ t: 0, pos: [-.6, 1.9, 6.0], look: [-2.2, 2.4, -2.5], fov: 46 }, { t: tB / k.dur, pos: [-.4, 1.9, 6.1], look: [-2.0, 2.3, -2.5], fov: 46 }, { t: 1, pos: [1.4, 2.0, 6.6], look: [.2, 1.3, -.6], fov: 48 }]);
     return t => {
       const ring = t > tB;
       bell.rotation.z = ring ? Math.sin(t * 14) * .35 * Math.max(0, 1 - (t - tB) / 3) : 0;
@@ -107,6 +108,7 @@ export default function (S, L) {
         const g = span(t, tG - .2 + i * .1, tG + .3 + i * .1);
         p.set(k.T, merge(g > 0 ? { armL: { fwd: 1.4 * g, out: .45 * g }, armR: { fwd: 1.4 * g, out: -.05 * g } } : {}, { face: g > .5 ? { mouth: 'o', eyes: 'wide', brows: 'up' } : { mouth: 'smile' } }));
       });
+      ruby.set(k.T, { head: { yaw: t > tG ? .5 : -.55, pitch: t > tG ? 0 : -.2 }, face: { mouth: t > tG ? 'flat' : 'smile', brows: t > tG ? 'down' : 'up' } });
     };
   });
 
@@ -116,7 +118,7 @@ export default function (S, L) {
     ground(k, '#8fd07a', { tile: 3 });
     const r = road(60, 4); r.rotation.y = PI / 2; r.position.z = 1; k.add(r);
     const cars = [['#e94b3c', -3.4, .8], ['#3fa7ff', .4, 1.4], ['#ffd23f', -1.2, -1]].map(([c, x, z], i) => { const cc = car(c); cc.position.set(x, 0, z); cc.rotation.y = i * .4; k.add(cc, { col: 'car' + i, dyn: true }); return cc; });
-    const cows = [[3.2, 4.4], [.6, 5.8]].map(([x, z], i) => { const c = quadruped('cow', { name: 'cow' + i }); c.place(x, z, i ? -.8 : .7); k.add(c.root); return c; });
+    const cows = [[3.6, 3.6], [-.6, 4.0]].map(([x, z], i) => { const c = quadruped('cow', { name: 'cow' + i }); c.place(x, z, i ? -.8 : .7); k.add(c.root); return c; });
     const nb = lowHouse(12); nb.position.set(13, 0, -6); nb.rotation.y = -.3; k.add(nb, { col: 'nhouse' });
     // Carl's tree with a little deck
     const TX = 8, TZ = -2.5;
@@ -128,17 +130,21 @@ export default function (S, L) {
     const mail = group(k.world, TX + 1.1, 3.07, TZ + 1.88); block(.3, .3, .3, '#3fa7ff', { parent: mail }); mail.traverse(m => { if (m.isMesh) collider(m, 'mail', false); });
     const carl = k.person('carl', { x: TX - .1, z: TZ + 1.35, face: -.2, floor: 3.07 });
     const tC = k.at('Cows float'), tN = k.at('My neighbor Carl'), tL = k.at('lives in a tree');
+    const ruby = k.person('ruby', { x: -1.5, z: 5.7, face: PI / 2 });
     k.shadow(3, 1, 0, 16);
-    k.cam([{ t: 0, pos: [-1.4, 1.6, 9], look: [-1.4, 1.8, 0], fov: 50 },
+    k.cam([{ t: 0, pos: [-1.2, 1.5, 9.6], look: [-1.0, 2.0, 0], fov: 50 },
       { t: (tC - .1) / k.dur, pos: [-.8, 2.0, 9.5], look: [-1, 2.8, 0], fov: 50 },
-      { t: (tC + .4) / k.dur, pos: [3.5, 2.0, 11.5], look: [4.4, 2.6, 4.6], fov: 50 },
-      { t: (tN + .2) / k.dur, pos: [4.6, 2.2, 11.5], look: [5.2, 2.8, 4], fov: 50 },
-      { t: tL / k.dur, pos: [6.2, 3.8, 5.6], look: [TX, 4.3, TZ + 1.2], fov: 46 },
-      { t: 1, pos: [6.6, 4.2, 4.6], look: [TX, 4.5, TZ + 1.2], fov: 44 }]);
+      { t: (tC + .4) / k.dur, pos: [.6, 1.9, 11.8], look: [.6, 2.4, 4.4], fov: 52 },
+      { t: (tN + .2) / k.dur, pos: [2.0, 2.0, 11.8], look: [2.4, 2.6, 4], fov: 52 },
+      { t: tL / k.dur, pos: [2.2, 1.5, 11.6], look: [TX - .6, 3.6, TZ + 1.2], fov: 48 },
+      { t: 1, pos: [2.6, 1.6, 11.2], look: [TX - .6, 3.8, TZ + 1.2], fov: 46 }]);
     return t => {
       cars.forEach((c, i) => { c.position.y = .3 + span(t, .1, 1.2) * (1.2 + i * .6) + (1 + Math.sin(k.T * 1.5 + i)) * .06; c.rotation.z = Math.sin(k.T + i) * .12; c.rotation.x = Math.sin(k.T * .8 + i) * .08; });
       cows.forEach((c, i) => c.set(k.T, { ground: false, y: .2 + span(t, tC - .2, tC + 1) * (1.4 + i * .8) + (1 + Math.sin(k.T * 1.3 + i)) * .05, walk: k.T * 3, amp: .25, pitch: -.2 }));
       carl.set(k.T, merge(pose.wave(k.T, 'R', 6), { face: { mouth: 'grin', eyes: 'happy' } }));
+      const wk = span(t, 0, k.dur - .6);
+      ruby.root.position.x = lerp(-1.5, 4.6, wk);
+      ruby.set(k.T, merge(wk < 1 ? pose.walk(k.T * 6.5, .45) : {}, { head: { yaw: t > tL ? .3 : -.6, pitch: t > tN ? -.25 : 0 }, face: { mouth: 'smile' } }));
     };
   });
 
@@ -216,11 +222,11 @@ export default function (S, L) {
     const kids = [];
     const R = rng(8);
     for (let i = 0; i < 12; i++) { const x = -5 + (i % 6) * 2, z = -6 + Math.floor(i / 6) * 2.4 + R.range(-.3, .3); kids.push([k.person(townsperson(180 + i, { age: 'kid' }), { x, z, face: R.range(-.4, .4) }), R.range(4, 8), R.range(0, .8)]); }
-    const ruby = k.person('ruby', { x: .9, z: 1.8, face: PI });
+    const ruby = k.person('ruby', { x: 1.8, z: 3.6, face: .3 });
     k.shadow(0, 0, -2, 16);
     k.shake(tBr + .1, .25, .04);
-    k.cam([{ t: 0, pos: [3.8, 1.8, 6.6], look: [3.2, 2.4, 3], fov: 42 }, { t: (tTh - .1) / k.dur, pos: [3.6, 2.0, 5.8], look: [3.2, 2.4, 3], fov: 40 },
-      { t: (tTh + .3) / k.dur, pos: [0, 1.4, 8.5], look: [0, 2, -4], fov: 50 }, { t: 1, pos: [0, 1.0, 8], look: [0, 5.5, -4], fov: 54 }]);
+    k.cam([{ t: 0, pos: [1.2, 1.2, 8.4], look: [2.8, 2.4, 3], fov: 50 }, { t: (tTh - .1) / k.dur, pos: [1.3, 1.3, 7.8], look: [2.8, 2.4, 3], fov: 48 },
+      { t: (tTh + .3) / k.dur, pos: [.8, 1.4, 10], look: [.4, 2, -4], fov: 50 }, { t: 1, pos: [.8, 1.0, 9.5], look: [.4, 5.5, -4], fov: 54 }]);
     return t => {
       const br = t > tBr;
       bell.rotation.z = Math.sin(t * 3) * .05;
@@ -229,7 +235,7 @@ export default function (S, L) {
       piece.visible = br;
       piece.position.set(3.45, Math.max(.16, 2.2 - 4.9 * ft * ft), 2.4); piece.rotation.z = Math.min(ft * 4, PI / 2);
       kids.forEach(([p, y, d], i) => floatSet(p, k.T, span(t, tU - 1.5 + d, tU + 1.5 + d, ease.in) * y + .02, i, span(t, tU - 1.5 + d, tU - 1 + d) > .5 ? {} : { face: { mouth: 'smile' } }));
-      ruby.set(k.T, { head: { pitch: -.4 }, face: { mouth: 'o', eyes: 'wide', brows: 'up' } });
+      ruby.set(k.T, { head: { pitch: t > tTh ? -.4 : -.15, yaw: t > tTh ? -.3 : .7 }, face: t > tBr ? { mouth: 'o', eyes: 'wide', brows: 'up' } : { mouth: 'smile' } });
     };
   });
 
@@ -243,10 +249,12 @@ export default function (S, L) {
     const pot = bowl('#d8d8e0', '#ff9a3c'); L.carry(ll, pot, { fit: true, hy: .3 });
     const tL = k.at('The lunch lady');
     k.shadow(0, 0, 0, 10);
-    k.cam([{ t: 0, pos: [-1, 2.6, 6.5], look: [-1, 3.2, -1.5], fov: 48 }, { t: (tL - .1) / k.dur, pos: [-.6, 3.4, 6.5], look: [-.8, 4.2, -1.5], fov: 48 }, { t: (tL + .3) / k.dur, pos: [1.4, 3.0, 5.6], look: [1.2, 3.2, .6], fov: 44 }, { t: 1, pos: [1.4, 3.6, 5.2], look: [1.2, 3.9, .6], fov: 44 }]);
+    const ruby = k.person('ruby', { x: -.3, z: 1.6, face: .2 });
+    k.cam([{ t: 0, pos: [-1, 1.3, 7.2], look: [-1, 3.0, -1.5], fov: 54 }, { t: (tL - .1) / k.dur, pos: [-.6, 1.3, 7.2], look: [-.8, 3.8, -1.5], fov: 54 }, { t: (tL + .3) / k.dur, pos: [2.4, 1.1, 7.4], look: [1.0, 2.6, .6], fov: 56 }, { t: 1, pos: [2.4, 1.2, 7.0], look: [1.0, 3.3, .6], fov: 56 }]);
     return t => {
       floatSet(t1, k.T, span(t, 0, 1.2) * 3.4, 1, { face: { mouth: 'scream', eyes: 'wide', brows: 'up' } });
       floatSet(t2, k.T, span(t, .3, 1.6) * 4.2, 2, { face: { mouth: 'o', eyes: 'wide', brows: 'up' } });
+      ruby.set(k.T, { head: { pitch: -.45, yaw: t > tL ? .5 : -.4 }, face: { mouth: 'o', eyes: 'wide', brows: 'up' } });
       ll.set(k.T, merge(L.CARRY, { legL: { fwd: .3 + Math.sin(k.T * 2) * .2 }, legR: { fwd: -.2 }, y: span(t, tL, tL + 1.6) * 2.8 + .25, ground: false, face: { mouth: 'o', eyes: 'wide', brows: 'worried' } }));
     };
   });
@@ -261,9 +269,11 @@ export default function (S, L) {
     const big = text3D('60', 1.2, RED, { ei: .6 }); big.position.set(0, 3.1, -7.4); k.add(big); big.traverse(m => m.userData.fx = true);
     const tH = k.at('Hard.');
     k.shadow(0, 0, -2, 14);
-    k.cam([{ pos: [0, 2, 10], look: [0, 4.2, -3], fov: 56 }, { pos: [0, 2.2, 9], look: [0, 4.8, -3], fov: 56 }]);
+    const ruby = k.person('ruby', { x: .8, z: 4.2, face: -.35 });
+    k.cam([{ pos: [0, 1.2, 10.4], look: [0, 3.6, -3], fov: 56 }, { pos: [0, 1.3, 9.6], look: [0, 4.2, -3], fov: 56 }]);
     return t => {
       fl.forEach(([p, y], i) => floatSet(p, k.T, y + Math.sin(k.T + i) * .2, i, { face: { mouth: 'scream', eyes: 'wide', brows: 'up' } }));
+      ruby.set(k.T, { head: { pitch: -.4, yaw: .25 }, face: { mouth: t > tH ? 'flat' : 'o', eyes: 'wide', brows: t > tH ? 'focus' : 'up' } });
       big.scale.setScalar(1 + .08 * Math.abs(Math.sin(t * PI)));
       if (t > tH) { big.position.y = 3.1 + Math.sin(t * 40) * .03; }
     };
@@ -316,7 +326,7 @@ export default function (S, L) {
     chain.forEach(p => k.allow('rope*', p.id + ':arm*'));
     const dir = new THREE.Vector3(0, 1, -.4).normalize();
     k.shadow(0, 2, 0, 12);
-    k.cam([{ pos: [4.5, 2.6, 5], look: [0, 3.6, -.5], fov: 52 }, { pos: [5.5, 3.4, 6.4], look: [0, 5.0, -.8], fov: 56 }]);
+    k.cam([{ pos: [4.6, 1.4, 5.4], look: [0, 3.2, -.5], fov: 54 }, { pos: [5.6, 1.7, 6.8], look: [0, 4.6, -.8], fov: 56 }]);
     return t => {
       ruby.set(k.T, merge({ armL: { fwd: 2.5, out: .1 }, armR: { fwd: 2.5, out: .1 } }, { torso: { lean: -.1 }, face: { mouth: 'flat', brows: 'focus' } }));
       ruby.root.updateMatrixWorld(true);
@@ -400,13 +410,15 @@ export default function (S, L) {
     splat.traverse(m => m.userData.fx = true);
     const drops = burst({ n: 30, colors: ['#ff9a3c', '#ffb86b'], speed: 2.5, gravity: 6, life: 1, seed: 6 }); drops.position.set(-.3, .2, .9); k.add(drops);
     k.shadow(0, 0, -1, 10);
-    k.cam([{ t: 0, pos: [0, 2.4, 8.4], look: [0, 1.2, -2], fov: 48 }, { t: tS / k.dur, pos: [0, 2.2, 7.4], look: [0, 1, -1.5], fov: 48 }, { t: 1, pos: [.3, 1.6, 3.6], look: [-.1, .4, .6], fov: 44 }]);
+    const ruby = k.person('ruby', { x: -1.05, z: .6, face: .9 });
+    k.cam([{ t: 0, pos: [0, 2.4, 8.4], look: [0, 1.2, -2], fov: 48 }, { t: tS / k.dur, pos: [0, 2.2, 7.4], look: [0, 1, -1.5], fov: 48 }, { t: 1, pos: [1.8, 1.5, 4.0], look: [-.5, .6, .8], fov: 50 }]);
     return t => {
       folk.forEach(p => p.set(k.T, merge(pose.cheer(k.T + p.seed), { face: { mouth: 'grin', eyes: 'happy' } })));
       const fall = span(t, tS - .7, tS, ease.in);
       pot.position.y = .34 + (1 - fall) * 6; pot.visible = fall < .98; pot.rotation.x = fall * PI; pot.rotation.z = fall * .4;
       splat.visible = t > tS; splat.scale.setScalar(Math.max(.01, ease.out(clamp((t - tS) / .25))));
       drops.update(t - tS);
+      ruby.set(k.T, merge(t > tS ? { torso: { lean: -.08 } } : pose.cheer(k.T), { head: { pitch: t > tS ? .35 : -.1, yaw: t > tS ? .45 : 0 }, face: t > tS ? { mouth: 'o', eyes: 'wide', brows: 'up' } : { mouth: 'grin', eyes: 'happy' } }));
       ll.set(k.T, merge(t > tS ? { armL: { out: .6, fwd: .9 }, armR: { out: .6, fwd: .9 } } : {}, { head: { pitch: t > tS ? .4 : -.2 }, face: t > tS ? { mouth: 'frown', brows: 'sad', eyes: 'open' } : { mouth: 'smile' } }));
     };
   });
@@ -419,10 +431,10 @@ export default function (S, L) {
     const bronze = k.person({ ...RUBY, name: 'bronze', look: 'bronze', speaker: null }, { x: 0, z: -3, face: 0, floor: .8 });
     const bolts = [[-.55, -.55], [.55, -.55], [-.55, .55], [.55, .55]].map(([x, z]) => { const b = bolt(1.4); b.position.set(x, .8, -3 + z); k.add(b); b.traverse(m => m.userData.fx = true); return b; });
     const plaque = sign('RUBY', .9, .3, '#b07a3a', '#ffffff'); plaque.position.set(0, .45, -2.27); k.add(plaque); plaque.traverse(m => m.userData.fx = true);
-    const ruby = k.person('ruby', { x: 1.6, z: -1.6, face: -.6 });
+    const ruby = k.person('ruby', { x: 1.3, z: -2.0, face: -.35 });
     const tB = k.at("It's bolted");
     k.shadow(0, 0, -2, 8);
-    k.cam([{ t: 0, pos: [0, 1.6, 4.2], look: [0, 1.6, -3], fov: 46 }, { t: (tB - .1) / k.dur, pos: [.4, 1.7, 3.4], look: [0, 1.5, -3], fov: 46 }, { t: (tB + .2) / k.dur, pos: [.8, 1.5, -.8], look: [.3, .85, -2.6], fov: 40 }, { t: 1, pos: [.7, 1.4, -1.1], look: [.3, .85, -2.6], fov: 38 }]);
+    k.cam([{ t: 0, pos: [.2, 1.6, 4.4], look: [.3, 1.6, -3], fov: 46 }, { t: (tB - .1) / k.dur, pos: [.7, 1.7, 3.6], look: [.4, 1.5, -3], fov: 46 }, { t: (tB + .2) / k.dur, pos: [2.2, 1.2, .6], look: [.4, .8, -2.6], fov: 42 }, { t: 1, pos: [2.1, 1.15, .3], look: [.4, .8, -2.6], fov: 40 }]);
     return t => {
       bronze.set(k.T, merge(pose.cheer(0), { face: { mouth: 'grin', eyes: 'happy' }, noBlink: true }));
       ruby.set(k.T, merge(pose.point('L', .2), { head: { yaw: -.2 }, face: { mouth: 'grin', eyes: 'happy' } }));

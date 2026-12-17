@@ -105,12 +105,14 @@ export default function (S, L) {
     const adult = k.person(townsperson(303, { age: 'adult' }), { x: 1, z: -1 });
     const old = k.person(townsperson(304, { age: 'adult', spec: { hair: { style: 'balding', color: '#e0e0e0' } } }), { x: 3.0, z: -1 });
     const tb = tag(k, baby, '0', { color: ZERO });
+    const leo1 = k.person('leo', { x: -1.25, z: -.1, face: -.6 });
     const tk = tag(k, kid, ['12', '19', '27']), ta = tag(k, adult, ['340', '355', '371']), to = tag(k, old, ['2,816', '2,830', '2,851']);
     const tN = k.at('Nobody knows');
     const q = text3D('?', .7, GOLD, { ei: 1 }); q.position.set(0, 3.4, -1.6); k.add(q); q.traverse(m => m.userData.fx = true);
     k.shadow(0, 0, -1, 9);
-    k.cam([{ t: 0, pos: [-2.2, 1.6, 2.4], look: [-2.2, 1.2, -1], fov: 44 }, { t: .45, pos: [.2, 2.3, 6.2], look: [.4, 1.6, -1], fov: 48 }, { t: 1, pos: [.4, 2.6, 7.2], look: [.4, 2, -1], fov: 48 }]);
+    k.cam([{ t: 0, pos: [-2.3, 1.6, 2.6], look: [-1.6, 1.2, -1], fov: 46 }, { t: .45, pos: [.2, 2.3, 6.2], look: [-.2, 1.6, -1], fov: 54 }, { t: 1, pos: [.4, 2.6, 7.2], look: [-.2, 2, -1], fov: 54 }]);
     return t => {
+      leo1.set(k.T, { head: { yaw: -.3 }, face: { mouth: 'smile', eyes: 'happy' } });
       baby.set(k.T, merge(pose.cheer(k.T), { face: { mouth: 'grin', eyes: 'happy' } }));
       const step = Math.min(2, Math.floor(t / .9));
       const idx = t < tN ? step : 2, since = idx === 2 ? Math.min(1.8, tN) : idx * .9;
@@ -130,10 +132,12 @@ export default function (S, L) {
     m.talkEnabled = false;
     const tm = tag(k, m, '9,002', { color: GOLD, size: .34, gap: .25 });
     const tH = k.at('His is');
+    const leo2 = k.person('leo', { x: .35, z: 1.8, face: PI + .2 });
     const sp2 = burst({ n: 30, colors: ['#fff3b0', GOLD], glow: true, speed: 2, life: 2, seed: 3 }); k.add(sp2);
     k.shadow(0, 0, -1, 9);
-    k.cam([{ t: 0, pos: [0, 2.9, 6.8], look: [0, 2.6, -1.5], fov: 46 }, { t: 1, pos: [0, 3.3, 4.8], look: [0, 3.2, -1.5], fov: 44 }]);
+    k.cam([{ t: 0, pos: [0, 2.9, 6.8], look: [0, 2.6, -1.5], fov: 46 }, { t: 1, pos: [0, 2.4, 5.6], look: [0, 2.9, -1.5], fov: 46 }]);
     return t => {
+      leo2.set(k.T, { head: { pitch: -.25 }, face: { mouth: 'flat', brows: 'up' } });
       m.set(k.T, merge(t > tH ? { armL: { out: .3, fwd: 1.2 }, armR: { out: .3, fwd: 1.2 } } : pose.wave(k.T, 'R', 5), { torso: { lean: t > tH ? -.08 : 0 }, face: { mouth: 'grin', eyes: t > tH ? 'happy' : 'open' } }));
       tm.update(t);
       sp2.position.copy(tm.position); sp2.update(t - tH);
@@ -146,6 +150,7 @@ export default function (S, L) {
     ground(k, '#9fd486', { tile: 3 });
     const sch = building({ w: 8, d: 5, h: 5, color: '#ffe0a0', sign: 'SCHOOL', signFg: '#3f7be0' }); sch.position.set(-4, 0, -6); k.add(sch, { col: 'school' });
     const te = k.person('teacher', { x: -3.2, z: -2, face: .3 });
+    const leoA = k.person('leo', { x: -2.15, z: -.85, face: -.5 }), leoB = k.person('leo', { x: 4.5, z: -.9, face: .3 });
     const tt = tag(k, te, '400', { size: .3 });
     // used car lot next door
     k.add(block(9, .02, 7, '#9a9aa6', { x: 5.5, z: -4, r: 0 }));
@@ -158,8 +163,10 @@ export default function (S, L) {
     const tG = k.at('The guy who'), tA = k.at('a million');
     const coins = burst({ n: 40, colors: ['#ffd23f', '#ffe9a0'], speed: 3, gravity: -4, life: 2, seed: 7 }); k.add(coins);
     k.shadow(1, 0, -3, 14);
-    k.cam([{ t: 0, pos: [-2.6, 1.9, 2.4], look: [-3.2, 1.9, -2], fov: 44 }, { t: (tG - .1) / k.dur, pos: [-2.4, 1.9, 2.4], look: [-3.0, 1.9, -2], fov: 44 }, { t: (tG + .6) / k.dur, pos: [4.6, 2.2, 3.0], look: [5.2, 2.2, -2.2], fov: 46 }, { t: 1, pos: [4.8, 2.5, 3.6], look: [5.2, 2.5, -2.2], fov: 46 }]);
+    k.cam([{ t: 0, pos: [-2.4, 1.9, 2.8], look: [-2.75, 1.8, -2], fov: 46 }, { t: (tG - .1) / k.dur, pos: [-2.2, 1.9, 2.8], look: [-2.6, 1.8, -2], fov: 46 }, { t: (tG + .6) / k.dur, pos: [4.6, 2.2, 3.0], look: [5.2, 2.2, -2.2], fov: 46 }, { t: 1, pos: [4.8, 2.5, 3.6], look: [5.2, 2.5, -2.2], fov: 46 }]);
     return t => {
+      leoA.root.visible = t < tG + .25; leoB.root.visible = t >= tG + .25;
+      leoA.set(k.T, { head: { yaw: -.2 }, face: { mouth: 'smile' } }); leoB.set(k.T, { head: { yaw: .5 }, face: { mouth: t > tA ? 'o' : 'smile', brows: 'up' } });
       te.set(k.T, merge(pose.point('L', .5), { head: { yaw: -.3 }, face: { mouth: 'smile' } }));
       cg.set(k.T, merge({ armL: { out: 1.2, fwd: .6 }, armR: { out: 1.2, fwd: .6 } }, { face: { mouth: 'grin', eyes: 'happy', brows: 'up' } }));
       tt.update(t); tg.update(t);
@@ -201,7 +208,7 @@ export default function (S, L) {
     const mt = tag(k, mayor, '9,002', { color: GOLD, size: .26 });
     const tM = k.at('The mayor');
     k.shadow(0, 0, 0, 10);
-    k.cam([{ t: 0, pos: [-.8, 1.8, 6], look: [-.8, 1.2, 0], fov: 46 }, { t: tM / k.dur, pos: [-.4, 1.8, 6], look: [-.4, 1.2, 0], fov: 46 }, { t: 1, pos: [1.8, 1.7, 5], look: [1.4, 1.3, .3], fov: 44 }]);
+    k.cam([{ t: 0, pos: [-.8, 1.8, 6], look: [-.8, 1.2, 0], fov: 46 }, { t: tM / k.dur, pos: [-.4, 1.8, 6], look: [-.4, 1.2, 0], fov: 46 }, { t: 1, pos: [1.8, 1.7, 5], look: [.8, 1.3, .3], fov: 44 }]);
     return t => {
       const mt0 = tM - .4;
       kids.forEach((p, i) => p.set(k.T, merge(i < 2 ? pose.point('R', .1) : pose.point('L', .1), { torso: { lean: Math.abs(Math.sin(k.T * 9 + i)) * .1 }, face: { mouth: 'grin', eyes: 'happy' } })));
@@ -222,9 +229,9 @@ export default function (S, L) {
     const sp = speechStage(k, -3);
     const m = k.person('mayor', { x: 0, z: -2.6, face: 0, floor: .84 });
     const mt = tag(k, m, '9,002', { color: GOLD, size: .3 });
-    const folk = crowd(k, 14, { x: [-5, 5], z: [1, 6], gap: 1.5, seed: 7, face: PI, avoid: [[.8, 5.2, 1.2]] });
+    const folk = crowd(k, 14, { x: [-5, 5], z: [1, 6], gap: 1.5, seed: 7, face: PI, avoid: [[-1.0, 5.0, 1.2]] });
     const tags = folk.map(p => tag(k, p, folkNum(p.seed + 70), { face: PI }));
-    const leo = k.person('leo', { x: .8, z: 5.2, face: PI });
+    const leo = k.person('leo', { x: -1.0, z: 5.0, face: PI });
     const lt = tag(k, leo, '0', { color: ZERO, face: PI });
     k.shadow(0, 0, 0, 14);
     k.cam([{ pos: [-4, 4.8, 11.5], look: [0, 2, -2], fov: 50 }, { pos: [-2.6, 4.4, 10], look: [0, 2.2, -2.5], fov: 48 }]);
@@ -243,9 +250,12 @@ export default function (S, L) {
     speechStage(k, -3);
     const m = k.person('mayor', { x: 0, z: -2.6, face: 0, floor: .84 });
     const mt = tag(k, m, '9,002', { color: GOLD, size: .3 });
+    const leo = k.person('leo', { x: -1.0, z: .6, face: PI + .3 });
+    const lt = { update() {} };
     k.shadow(0, 0, -2, 8);
-    k.cam([{ pos: [-.6, 2.9, 2.6], look: [0, 2.6, -2.6], fov: 42 }, { pos: [-.3, 2.9, 1.8], look: [0, 2.7, -2.6], fov: 40 }]);
+    k.cam([{ pos: [-.9, 1.5, 3.2], look: [-.15, 2.3, -2.6], fov: 50 }, { pos: [-.7, 1.6, 2.7], look: [-.15, 2.4, -2.6], fov: 50 }]);
     return t => {
+      leo.set(k.T, { head: { pitch: -.3 }, face: { mouth: 'flat', eyes: 'squint' } }); lt.update(t);
       m.set(k.T, merge({ armR: { out: .35, fwd: 1.5 + Math.sin(k.T * 4) * .15 }, armL: { fwd: .5, out: .2 } }, { torso: { lean: -.05 }, face: { mouth: 'smile', brows: 'up', eyes: 'happy' } }));
       mt.update(t);
     };
@@ -259,17 +269,20 @@ export default function (S, L) {
     const m = k.person('mayor', { x: 0, z: -2.6, face: 0, floor: .84 });
     const mt = tag(k, m, ['9,002', '9,003', '9,004'], { color: GOLD, size: .34 });
     const sw = sweat(k, m);
+    const leo = k.person('leo', { x: late ? -1.15 : -.8, z: .5, face: PI + .25 });
+    const lt = { update() {} };
     const g = ph => S.timeOf(ph, 0) - k.t0;
     const t3 = g('Nine thousand and three') - .25, t4 = g('Nine thousand and four') - .25, tC = g("that's just");
     k.shadow(0, 0, -2, 8);
-    if (!late) k.cam([{ pos: [0, 3.6, 3.8], look: [0, 3.55, -2.6], fov: 42 }, { pos: [0, 3.5, 3.1], look: [0, 3.45, -2.6], fov: 42 }]);
-    else k.cam([{ pos: [-1.6, 3.3, 3.0], look: [0, 3.3, -2.6], fov: 44 }, { pos: [-1.0, 3.25, 2.3], look: [0, 3.25, -2.6], fov: 42 }]);
+    if (!late) k.cam([{ pos: [-.6, 1.7, 3.6], look: [-.15, 2.9, -2.6], fov: 54 }, { pos: [-.55, 1.75, 3.3], look: [-.15, 3.0, -2.6], fov: 54 }]);
+    else k.cam([{ pos: [-1.4, 1.7, 3.4], look: [-.2, 2.9, -2.6], fov: 54 }, { pos: [-1.1, 1.75, 3.0], look: [-.2, 2.9, -2.6], fov: 54 }]);
     k.shake(t3, .3, .05); k.shake(t4, .3, .07);
     return t => {
       mt.show(t >= t4 ? 2 : t >= t3 ? 1 : 0, t >= t4 ? t4 : t >= t3 ? t3 : -9);
       const nerv = span(t, t3, t3 + .5);
       m.set(k.T, merge(t > tC && t < t4 ? { armR: { out: .4, fwd: 1.3 }, armL: { out: .4, fwd: 1.3 } } : { armL: { out: .3, fwd: .4 + .3 * Math.sin(k.T * 8) * nerv }, armR: { out: .3, fwd: .4 } }, { head: { pitch: -.25 * nerv * (t < tC ? 1 : .3) }, face: { mouth: t > t4 ? 'wobbly' : t > tC ? 'smile' : nerv > .3 ? 'o' : 'smile', brows: nerv > .3 ? 'worried' : 'neutral', eyes: t > t4 ? 'wide' : 'open', look: [0, t < tC ? 1 : 0] } }));
-      mt.update(t);
+      mt.update(t); lt.update(t);
+      leo.set(k.T, { head: { pitch: -.3 }, face: { mouth: t > t4 ? 'grin' : 'flat', eyes: t > t3 ? 'squint' : 'open', brows: t > t3 ? 'down' : 'neutral' } });
       sw(k.T, nerv + span(t, t4, t4 + .5));
     };
   };

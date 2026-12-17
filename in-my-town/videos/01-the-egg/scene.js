@@ -85,11 +85,12 @@ export default function (S, L) {
     room(k, { w: 16, d: 11, h: 4.5, floor: '#cfeee2', wall: '#fff4e4', window: [4, 2.6] });
     shelfRow(k, -2, -3.2, 9, 1); shelfRow(k, -2, -.4, 9, 2);
     k.add(sign('NURSERY', 3, .7, '#ff8fb1', '#ffffff'), {}).position.set(-2, 3.4, -5.3);
-    const n = k.person('nurse', { x: 3.4, z: -1.6, face: -PI / 2 });
+    const n = k.person('nurse', { x: 3.0, z: 1.2, face: -PI / 2 });
     const e = myEgg(.5); carry(n, e);
+    const m = k.person('milo', { x: -.6, z: 2.0, face: .7 });
     k.shadow(0, 0, -1, 10);
-    k.cam([{ pos: [-6, 2.6, 4.5], look: [-3, .9, -1.4], fov: 46 }, { pos: [1.5, 2.2, 3.8], look: [2.2, 1, -1.6], fov: 46 }]);
-    return t => { const w = walkPath(n, [[4.6, 1.3], [1.6, 1.3]], t, .2, 2.4); n.set(k.T, merge(w.moving ? pose.walk(w.phase, .35) : {}, CARRY, { face: { mouth: 'smile' } })); };
+    k.cam([{ pos: [-.7, 2.2, 5.6], look: [.2, 1.2, -1.2], fov: 50 }, { pos: [-.3, 2.0, 5.4], look: [.4, 1.1, -1.0], fov: 50 }]);
+    return t => { const w = walkPath(n, [[3.0, 1.2], [1.1, 1.2]], t, .2, 2.4); n.set(k.T, merge(w.moving ? pose.walk(w.phase, .35) : {}, CARRY, { face: { mouth: 'smile' } })); m.set(k.T, { head: { yaw: .3 }, face: { mouth: 'smile', eyes: 'happy' } }); };
   });
 
   // 1. The nurse hands it to you before your mom even holds you.
@@ -144,7 +145,8 @@ export default function (S, L) {
   S.shot('And on your eighteenth', k => {
     k.palette(DAY);
     yard(k, false);
-    const girl = k.person(townsperson(41, { age: 'teen', girl: true, hat: 'party', spec: { hatColor: '#ff5fa2' } }), { x: 0, z: 0 });
+    const girl = k.person(townsperson(41, { age: 'teen', girl: true, hat: 'party', spec: { hatColor: '#ff5fa2' } }), { x: .4, z: 0 });
+    const milo3 = k.person('milo', { x: -.68, z: .6, face: .7 });
     const e = egg('#ffe3f0', .5, { spots: '#ff8fb1', seed: 3 });
     const cg = carry(girl, e);
     const b = burst({ n: 40, colors: ['#ffe3f0', '#fff6a8', '#ff8fb1'], speed: 3.5, seed: 4 }); k.add(b);
@@ -153,9 +155,10 @@ export default function (S, L) {
     const tH = k.at('hatches');
     const cr = crack(e.userData.mesh, .5, 6);
     k.shadow(0, 0, 0, 6);
-    k.cam([{ pos: [0, 2.6, 3.6], look: [0, 1.4, 0], fov: 40 }, { pos: [0, 2.45, 3.1], look: [0, 1.45, 0], fov: 40 }]);
+    k.cam([{ pos: [-.1, 2.4, 4.0], look: [-.05, 1.4, 0], fov: 44 }, { pos: [-.1, 2.3, 3.5], look: [-.05, 1.45, 0], fov: 44 }]);
     return t => {
       const hatched = t >= tH;
+      milo3.set(k.T, { head: { yaw: .2, pitch: .25 }, face: hatched ? { mouth: 'grin', eyes: 'happy' } : { mouth: 'o', brows: 'up' } });
       e.visible = !hatched;
       const sh = t > .3 && !hatched ? Math.abs(Math.sin(t * 30)) * .02 * span(t, .3, tH) : 0;
       e.position.y = e.userData.baseY ??= e.position.y; e.position.y = e.userData.baseY + sh;
@@ -180,13 +183,14 @@ export default function (S, L) {
     street(k, { n: 3, z: -10, seed: 4 });
     const r = reveal(k, '#8d93a3', 'COMMON', -.4, -2.6, { size: .42, ty: 2.7 });
     const dad = k.person('dad', { x: -.4, z: -1, face: .2 });
-    const ch = quadruped; // keep linter quiet
+    const m4 = k.person('milo', { x: 1.25, z: .7, face: -.9 });
     const chick = bird('chicken'); chick.place(.7, -.4, -.5); k.add(chick.root);
     k.shadow(0, 0, -1, 7);
     const tD = k.at('My dad');
-    k.cam([{ t: 0, pos: [0, 3.4, 5], look: [-.3, 3.2, -1.4], fov: 44 }, { t: tD / k.dur, pos: [0, 3.0, 5.2], look: [-.3, 2.6, -1.4], fov: 44 }, { t: 1, pos: [.6, 1.4, 3.6], look: [0, .9, -.8], fov: 42 }]);
+    k.cam([{ t: 0, pos: [.3, 2.2, 5.6], look: [.1, 2.4, -1.4], fov: 50 }, { t: tD / k.dur, pos: [.4, 2.1, 5.6], look: [.2, 2.0, -1.4], fov: 50 }, { t: 1, pos: [.9, 1.6, 5.0], look: [.3, 1.0, -.8], fov: 50 }]);
     return t => {
       r.update(t);
+      m4.set(k.T, { head: { pitch: t < tD ? -.3 : 0 }, face: { mouth: 'smile', eyes: t > tD ? 'happy' : 'open' } });
       dad.set(k.T, merge(t > tD ? { armR: { fwd: 1.55, out: .1 } } : {}, { face: { mouth: 'grin', eyes: t > tD ? 'happy' : 'open' } }));
       chick.set(k.T, { pitch: Math.max(0, Math.sin(k.T * 5)) * .5 });
     };
@@ -199,14 +203,16 @@ export default function (S, L) {
     street(k, { n: 3, z: -10, seed: 7, x: 3 });
     const r = reveal(k, '#3fa7ff', 'RARE', 0, -2.6, { size: .55, ty: 2.7 });
     const sis = k.person('sis', { x: -.45, z: -1, face: .25 });
+    const m5 = k.person('milo', { x: -1.15, z: .95, face: .9 });
     const fox = quadruped('fox', { look: 'ice', name: 'icefox' }); fox.place(.75, -.6, -.6); k.add(fox.root);
     const snow = precip({ n: 70, area: [5, 4.5, 3], kind: 'snow', color: '#dff6ff', glow: true, size: .06, speed: .5 }); snow.position.set(0, 0, -.8); k.add(snow);
     const fl = k.light(pointLight('#7fd6ff', 4, 4)); fl.position.set(.8, 1, .2);
     k.shadow(0, 0, -1, 7);
     const tS = k.at('My sister');
-    k.cam([{ t: 0, pos: [0, 3.3, 5], look: [0, 3.1, -1.4], fov: 44 }, { t: tS / k.dur, pos: [0, 2.9, 5.2], look: [0, 2.5, -1.4], fov: 44 }, { t: 1, pos: [.9, 1.2, 3.4], look: [.3, .7, -.8], fov: 42 }]);
+    k.cam([{ t: 0, pos: [-.4, 2.2, 5.6], look: [-.2, 2.4, -1.4], fov: 50 }, { t: tS / k.dur, pos: [-.4, 2.1, 5.6], look: [-.2, 2.0, -1.4], fov: 50 }, { t: 1, pos: [-.3, 1.6, 4.8], look: [-.2, 1.0, -.8], fov: 50 }]);
     return t => {
       r.update(t); snow.update(t);
+      m5.set(k.T, merge(t > tS ? { armL: { out: 1.2, fwd: .2 } } : {}, { face: { mouth: t > tS ? 'o' : 'smile', brows: 'up' } }));
       sis.set(k.T, merge(t > tS ? pose.cheer(k.T) : {}, { face: { mouth: 'grin', eyes: 'happy' } }));
       fox.set(k.T, { wag: 6, yaw: -.3 });
     };
@@ -218,12 +224,13 @@ export default function (S, L) {
     ground(k, '#7cc96b', { tile: 3 });
     const r = reveal(k, '#b04dff', 'EPIC', 0, -2.8, { size: .6, ty: 3.0, w: 1.8 });
     const boy = k.person(townsperson(77, { age: 'teen', girl: false }), { x: -.6, z: -1.1, face: .3 });
+    const m6 = k.person('milo', { x: 1.2, z: 1.2, face: -1.0 });
     const wolf = quadruped('wolf', { color: '#8a4dff', color2: '#e3c8ff', name: 'epicwolf' }); wolf.place(.8, -.9, -.4); k.add(wolf.root);
     wolf.root.traverse(m => { if (m.isMesh && m.material.color && m.material.color.getHexString() === '8a4dff') m.material = mat('#8a4dff', { emissive: '#6a1dff', ei: .45 }); });
     const sp = burst({ n: 40, colors: ['#e3b8ff', '#b04dff'], glow: true, speed: 2.4, gravity: -.5, life: 3, seed: 9 }); sp.position.set(0, .3, -1.3); k.add(sp);
     k.shadow(0, 0, -1, 7);
-    k.cam([{ pos: [-.4, .5, 4.6], look: [.1, 1.7, -1], fov: 48 }, { pos: [.6, .6, 4.0], look: [.2, 2.0, -1], fov: 48 }]);
-    return t => { r.update(t); sp.update(t); boy.set(k.T, merge(pose.point('R', .5), { face: { mouth: 'open', eyes: 'wide', brows: 'up' } })); wolf.set(k.T, { pitch: -.4, wag: 4 }); };
+    k.cam([{ pos: [-.4, .6, 5.2], look: [.8, 1.7, -1], fov: 52 }, { pos: [.3, .7, 4.8], look: [.8, 1.9, -1], fov: 52 }]);
+    return t => { r.update(t); sp.update(t); m6.set(k.T, { head: { pitch: -.2 }, face: { mouth: 'o', eyes: 'wide', brows: 'up' } }); boy.set(k.T, merge(pose.point('R', .5), { face: { mouth: 'open', eyes: 'wide', brows: 'up' } })); wolf.set(k.T, { pitch: -.4, wag: 4 }); };
   });
 
   // 7. And a Legendary? Nobody's seen one in a hundred years.
@@ -241,10 +248,11 @@ export default function (S, L) {
     for (let i = 0; i < 6; i++) k.add(box(.02, .9, .02, '#d8d8e8', { x: .7 - i * .03, y: 2.4 - i * .05, z: -.38, rz: .5 + i * .18, r: 0, m: { opacity: .5 }, cast: false }));
     const dust = precip({ n: 90, area: [3, 4, 3], kind: 'snow', color: '#ffe8b0', glow: true, size: .03, speed: .15 }); dust.position.set(0, .2, -1); k.add(dust);
     const l = k.light(pointLight('#ffd27a', 5, 7)); l.position.set(0, 3.5, 0);
+    const m7 = k.person('milo', { x: .85, z: .7, face: PI + .6 });
     k.shadow(0, 0, -1, 5);
     const tN = k.at("Nobody's");
-    k.cam([{ pos: [0, 2.4, 5.2], look: [0, 2.2, -1], fov: 44 }, { pos: [0, 2.0, 3.4], look: [0, 1.8, -1], fov: 44 }]);
-    return t => { dust.update(t); q.rotation.y = t * 1.2; lab.scale.setScalar(Math.max(.01, ease.back(clamp(t / .35)))); q.visible = t < tN + .4 || Math.sin(t * 12) > 0; };
+    k.cam([{ pos: [.3, 2.2, 5.0], look: [.2, 2.0, -1], fov: 48 }, { pos: [.3, 2.0, 3.9], look: [.25, 1.8, -1], fov: 48 }]);
+    return t => { dust.update(t); m7.set(k.T, { head: { pitch: -.15 }, face: { mouth: 'o', eyes: 'wide' } }); q.rotation.y = t * 1.2; lab.scale.setScalar(Math.max(.01, ease.back(clamp(t / .35)))); q.visible = t < tN + .4 || Math.sin(t * 12) > 0; };
   });
 
   // 8. But I'm a little different. I can hear the eggs.
@@ -317,6 +325,7 @@ export default function (S, L) {
       const g = glow(WAVE, 2.4, .35); g.position.y = .4; pad.add(g);
     }
     crit[0].root.scale.setScalar(.85); crit[1].root.scale.setScalar(1.3); crit[0].root.rotation.y = .5;
+    const m10 = k.person(MILO5, { x: -.65, z: -.1, face: .15 });
     crit[2].root.scale.setScalar(1.35);
     // angry brows for the goose
     const gh = crit[2].joints.head.p;
@@ -330,6 +339,8 @@ export default function (S, L) {
         rings[i].update(k.T, t > tw[i] - .2 ? .9 : .2);
         eggs[i].position.y = .8 + (t > tw[i] && t < tw[i] + .4 ? Math.abs(Math.sin(t * 40)) * .03 : 0);
       }
+      const ci = tw.filter(x => t > x).length - 1;
+      m10.set(k.T, merge(ci >= 0 ? pose.point('L', .7) : {}, { head: { yaw: ci >= 0 ? -.3 + ci * .3 : 0, pitch: -.2 }, face: { mouth: ci === 2 ? 'o' : 'grin', eyes: 'happy', brows: 'up' } }));
       crit[0].set(k.T, { floor: 0, pitch: -.5 });
       crit[1].set(k.T, { floor: 0, y: Math.abs(Math.sin(k.T * 6)) * .15 });
       crit[2].set(k.T, { floor: 0, flap: true, flapSpeed: 18, neckPitch: .5, pitch: -.6 });
@@ -415,7 +426,7 @@ export default function (S, L) {
     const ppl = crowd(k, 12, { x: [-6, 6], z: [-4, 3], seed: 8, gap: 1.3, avoid: [[0, -1.5, 1.6], [-.95, -1.2, 1.2], [-3.6, -5, 1]], look: [0, -1.5] });
     const tN = k.at('And nothing'), tP = k.at('People started');
     k.shadow(0, 0, -2, 10);
-    k.cam([{ t: 0, pos: [-3.6, 4.9, -1.5], look: [-3.6, 4.9, -5], fov: 40 }, { t: tN / k.dur, pos: [-2.4, 3.6, 1], look: [-.5, 1.6, -2], fov: 44 }, { t: 1, pos: [0, 3.2, 7.5], look: [0, 1.2, -1], fov: 46 }]);
+    k.cam([{ t: 0, pos: [-.2, 1.9, 1.4], look: [-3.4, 3.6, -5], fov: 50 }, { t: tN / k.dur, pos: [-2.4, 3.6, 1], look: [-.5, 1.6, -2], fov: 44 }, { t: 1, pos: [0, 3.2, 7.5], look: [0, 1.2, -1], fov: 46 }]);
     return t => {
       const u = clamp(t / .9);
       ck.mm.rotation.z = -(1 - ease.out(u)) * .9; ck.hh.rotation.z = -(1 - ease.out(u)) * .08;
@@ -485,9 +496,11 @@ export default function (S, L) {
     const pupil = box(.05, .07, .02, '#1a1030', { parent: eye, z: .005, r: 0, cast: false }); pupil.userData.fx = true;
     const gl = glow(GOLD, .8, .35); gl.position.set(.02, ph + .5, .3); k.add(gl);
     const tA = k.at('are they');
+    const m17 = k.person('milo', { x: -.88, z: .12, face: .95 });
     k.shadow(0, 0, 0, 3);
-    k.cam([{ pos: [.25, ph + .55, 1.6], look: [0, ph + .45, 0], fov: 35 }, { pos: [.1, ph + .52, 1.05], look: [0, ph + .45, 0], fov: 35 }]);
+    k.cam([{ pos: [.4, 1.75, 2.4], look: [-.45, 1.6, 0], fov: 46 }, { pos: [.35, 1.75, 2.1], look: [-.45, 1.6, 0], fov: 46 }]);
     return t => {
+      m17.set(k.T, { head: { pitch: .2, yaw: .45 }, face: t > tA ? { mouth: 'o', eyes: 'wide', brows: 'up' } : { mouth: 'flat', brows: 'sad' } });
       const o = span(t, tA - .5, tA);
       eye.scale.set(1, Math.max(.05, o * (((k.T % 2) < .12) ? .2 : 1)), 1);
       pupil.position.x = Math.sin(t * 2) * .02;
@@ -510,7 +523,7 @@ export default function (S, L) {
     const dust = burst({ n: 30, colors: ['#7a5a3a', '#5a4a3a'], speed: 1.5, seed: 3, life: 1.2, floor: 0 }); dust.position.set(0, .05, -1.5); k.add(dust);
     k.shadow(0, 0, -1, 6);
     k.shake(0, k.dur, .12);
-    k.cam([{ pos: [-1.2, 1.4, 4.2], look: [-.3, 1.2, -1], fov: 44 }, { pos: [-1.6, 1.2, 4.8], look: [-.3, 1.4, -1], fov: 46 }]);
+    k.cam([{ pos: [-1.2, 1.4, 4.2], look: [-.7, 1.2, -1], fov: 48 }, { pos: [-1.6, 1.2, 4.8], look: [-.8, 1.4, -1], fov: 50 }]);
     return t => {
       const c = span(t, tC - .2, tC + .5);
       rays.forEach((b, i) => { b.scale.set(1, Math.max(.01, c), 1); b.setOpacity(.5 * c); });
@@ -570,9 +583,11 @@ export default function (S, L) {
     const dr = dragon({ size: 1, color: '#e2553a', belly: '#ffd56b', wing: '#ff9f43' }); dr.place(0, -7, 0); k.add(dr.root);
     const tS = k.at('really, really shy');
     const l = k.light(pointLight('#ffd9a0', 5, 14)); l.position.set(3, 5, 0);
+    const m21 = k.person('milo', { x: 1.5, z: 1.4, face: PI - .25 });
     k.shadow(0, 0, -4, 10);
-    k.cam([{ pos: [3.5, 4.8, 4.5], look: [0, 4.2, -2.8], fov: 44 }, { pos: [6.5, 4.6, 6], look: [0, 4.0, -3], fov: 46 }]);
+    k.cam([{ pos: [3.0, 1.7, 4.8], look: [-.2, 3.8, -4], fov: 50 }, { pos: [4.0, 1.6, 5.8], look: [-.2, 3.8, -4], fov: 52 }]);
     return t => {
+      m21.set(k.T, { head: { pitch: -.45 }, face: t > tS ? { mouth: 'grin', brows: 'up' } : { mouth: 'o', eyes: 'wide' } });
       const hide = span(t, tS - .4, tS + .5);
       dr.set(k.T, {
         wings: .3 * (1 - hide), eyes: hide > .5 ? 'happy' : 'open', blush: hide > .3, headPitch: .15 + .2 * hide, headYaw: -.35 * hide, neck: .1 * hide,
@@ -597,11 +612,11 @@ export default function (S, L) {
     k.add(block(1.0, .15, .8, '#d9534f', { x: 3.4, y: 0, z: 3.9, ry: -.3 }), { col: 'rubble' });
     const dr = dragon({ size: .85, color: '#e2553a', belly: '#ffd56b', wing: '#ff9f43' }); dr.place(0, -2.4, 0); dr.floor = H + .15; k.add(dr.root);
     const zz = zzz('#ffffff'); k.add(zz);
-    const fam = [k.person('mom', { x: -1.4, z: 1.5, face: 0 }), k.person('milo', { x: 0, z: 1.8, face: 0 }), k.person('dad', { x: 1.4, z: 1.5, face: 0 })];
-    const l = k.light(pointLight('#ffcf8a', 4, 8)); l.position.set(0, 2.2, 1.5);
+    const fam = [k.person('mom', { x: -1.4, z: 3.7, face: 0 }), k.person('milo', { x: 0, z: 4.0, face: 0 }), k.person('dad', { x: 1.4, z: 3.7, face: 0 })];
+    const l = k.light(pointLight('#ffcf8a', 4, 8)); l.position.set(0, 2.2, 5.5);
     const tW = k.at('We no longer');
     k.shadow(0, 0, 0, 8);
-    k.cam([{ t: 0, pos: [9, 8, 14], look: [0, 3.5, -1], fov: 46 }, { t: tW / k.dur, pos: [7, 7.5, 12], look: [0, 3.6, -1], fov: 46 }, { t: 1, pos: [.4, 7.2, 7.8], look: [0, 1.6, 1.2], fov: 50 }]);
+    k.cam([{ t: 0, pos: [9, 8, 14], look: [0, 3.5, -1], fov: 46 }, { t: tW / k.dur, pos: [7, 7.5, 12], look: [0, 3.6, -1], fov: 46 }, { t: 1, pos: [.4, 6.2, 10.2], look: [0, 1.8, 3.2], fov: 50 }]);
     return t => {
       const snore = Math.sin(k.T * 2.2) * .5 + .5;
       dr.set(k.T, { wings: 0, eyes: 'closed', legsFwd: true, headPitch: .35, neck: .3, tail: .05 });

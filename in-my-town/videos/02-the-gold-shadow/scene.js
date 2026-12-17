@@ -85,14 +85,16 @@ export default function (S, L) {
     const spec = townsperson(21, { age: 'adult' });
     const man = k.person(spec, { x: 0, z: 0, face: 0 });
     const sh = shadowBuddy(k, spec, -.05, -.8, 0);
+    const nova = k.person('nova', { x: 1.3, z: -1.5, face: .3 });
     const tUp = k.at('get up');
     k.shadow(0, 0, -1, 7);
-    k.cam([{ pos: [3.2, 1.3, 3.4], look: [0, 1, -.8], fov: 44 }, { pos: [2.6, 1.6, 3.8], look: [0, 1.4, -.8], fov: 44 }]);
+    k.cam([{ pos: [3.2, 1.3, 3.4], look: [.7, 1, -1.1], fov: 44 }, { pos: [2.6, 1.6, 3.8], look: [.7, 1.4, -1.1], fov: 44 }]);
     return t => {
       const u = span(t, tUp - .2, tUp + .9);
       peel(sh, u);
       sh.set(k.T, { face: { mouth: u > .8 ? 'smirk' : 'flat', eyes: u > .5 ? 'open' : 'closed' }, head: { yaw: -.6 * span(t, tUp + 1, tUp + 1.4) } });
       man.set(k.T, { head: { yaw: span(t, tUp + .3, tUp + .8) * .2 }, face: { mouth: 'smile', eyes: 'open' } });
+      nova.set(k.T, { head: { yaw: -.6 }, face: { mouth: t > tUp ? 'o' : 'smile', brows: 'up', look: [-.6, 0] } });
     };
   });
 
@@ -105,10 +107,12 @@ export default function (S, L) {
     const xs = [-2.6, -.9, .9, 2.6];
     const owners = specs.map((sp, i) => k.person(sp, { x: xs[i], z: 2, face: 0 }));
     const shs = specs.map((sp, i) => shadowBuddy(k, sp, xs[i], 1.3, 0));
+    const nova = k.person('nova', { x: 3.6, z: 3.6, face: .58 });
     const tS = k.at('stretch'), tW = k.at('and walk');
     k.shadow(0, 0, 0, 10);
-    k.cam([{ pos: [5.5, 3.2, 6.5], look: [0, .6, 1.6], fov: 46 }, { pos: [6, 3.8, 6.5], look: [0, 1, -3], fov: 48 }]);
+    k.cam([{ pos: [5.5, 3.2, 6.5], look: [.6, .6, 1.6], fov: 50 }, { pos: [6, 3.8, 6.5], look: [0, 1, -3], fov: 50 }]);
     return t => {
+      nova.set(k.T, merge(t > tW ? pose.point('R', .2) : {}, { head: { yaw: -.45 }, face: { mouth: 'o', brows: 'up', look: [-.6, 0] } }));
       owners.forEach(o => o.set(k.T, { face: { mouth: 'smile' } }));
       shs.forEach((s, i) => {
         const u = span(t, .1 + i * .12, .9 + i * .12);
@@ -129,6 +133,7 @@ export default function (S, L) {
     const spec = townsperson(31, { age: 'adult', girl: true });
     const lady = k.person(spec, { x: .3, z: 0, face: .2 });
     const sh = shadowBuddy(k, spec, -3.5, -3, 0);
+    const nova = k.person('nova', { x: 1.6, z: 1.6, face: .35 });
     const tF = k.at('under your feet');
     k.shadow(0, 0, -1, 8);
     k.cam([{ pos: [3.2, 2.2, 5.2], look: [-.4, .8, -1], fov: 46 }, { pos: [2.6, 2.4, 4.4], look: [-.2, .5, -.6], fov: 46 }]);
@@ -139,6 +144,7 @@ export default function (S, L) {
       peel(sh, u);
       sh.set(k.T, merge(w.moving ? pose.walk(w.phase, .4) : {}, { face: { mouth: 'smile', eyes: u < .6 ? 'closed' : 'open' } }));
       lady.set(k.T, merge({ armR: { out: 2.4, fwd: .5 } }, { head: { pitch: -.1 }, face: { mouth: 'o', eyes: 'sleep' } }));
+      nova.set(k.T, { head: { yaw: -.6 }, face: { mouth: 'smile', eyes: 'happy', look: [-.6, 0] } });
     };
   });
 
@@ -236,7 +242,7 @@ export default function (S, L) {
     woods(k, 30, 13, -6, 16, 3.5);
     const specs = [91, 92, 93].map(s => townsperson(s, { age: 'adult' }));
     const shs = specs.map((sp, i) => k.person(shadowOf(sp), { x: -1.5 + i * 1.5, z: 0 }));
-    const nova = k.person('nova', { x: 0, z: 4 });
+    const nova = k.person('nova', { x: .6, z: 3.6 });
     const l = k.light(pointLight('#ffd27a', 3, 6)); l.position.set(0, 2.5, 4);
     const tI = k.at('I followed');
     k.shadow(0, 0, 0, 10);
@@ -244,7 +250,7 @@ export default function (S, L) {
     return t => {
       shs.forEach((s, i) => { const w = walkPath(s, [[-1.5 + i * 1.5, -.5 + i * .4], [-1.2 + i * 1.2, -9]], t, 0, k.dur + 4); s.set(k.T, merge(pose.walk(w.phase, .4), { face: { mouth: 'flat' } })); });
       const sneak = t > tI;
-      const w = walkPath(nova, [[.2, 5], [.1, 2.2]], t, tI - .6, k.dur + 1, { stride: .5 });
+      const w = walkPath(nova, [[.6, 3.6], [.1, 2.2]], t, tI - .6, k.dur + 1, { stride: .5 });
       nova.set(k.T, merge(w.moving ? pose.walk(w.phase, .3) : {}, { torso: { lean: .15 }, armL: { fwd: .6, out: .2 }, armR: { fwd: .6, out: .2 }, head: { yaw: sneak ? Math.sin(t * 2) * .4 : .3 }, face: { mouth: sneak ? 'flat' : 'smirk', brows: 'focus', eyes: 'squint' } }));
     };
   });
@@ -258,11 +264,14 @@ export default function (S, L) {
     const sch = building({ w: 7, d: 4, h: 4.4, color: '#17172a', roofColor: '#0c0c18', lit: 1.8, winColor: '#ffd24a', doorColor: '#0c0c18', sign: 'SCHOOL', signBg: '#0c0c18', signFg: '#ffd24a' });
     sch.position.set(8, 0, -14); sch.rotation.y = -.5; k.add(sch, { col: 'school' });
     lanternRow(k, [[-2, -3], [2, -3], [-1.5, 1], [1.8, 1.5]]);
-    const nova = k.person('nova', { x: 0, z: 4, face: PI });
+    const nova = k.person('nova', { x: -.9, z: 2.5, face: PI });
     const tH = k.at('Shadow houses'), tS = k.at('Shadow school');
     k.shadow(0, 0, -2, 14);
-    k.cam([{ t: 0, pos: [0, 1.6, 7], look: [0, 1.8, -4], fov: 50 }, { t: tH / k.dur, pos: [-1, 3, 6.5], look: [-3, 1.6, -6], fov: 50 }, { t: tS / k.dur, pos: [0, 3.2, 5], look: [5, 2.2, -11], fov: 46 }, { t: 1, pos: [1.5, 3, 3], look: [7, 2.6, -13], fov: 42 }]);
-    return t => nova.set(k.T, merge(pose.armsOut(.5), { face: { mouth: 'o', eyes: 'wide', brows: 'up' } }));
+    k.cam([{ t: 0, pos: [0, 1.6, 7], look: [0, 1.8, -4], fov: 50 }, { t: tH / k.dur, pos: [-1, 3, 6.5], look: [-3, 1.6, -6], fov: 50 }, { t: tS / k.dur, pos: [0, 2.4, 5.2], look: [5, 2.2, -11], fov: 48 }, { t: 1, pos: [0, 2.0, 4.4], look: [6, 2.4, -12], fov: 46 }]);
+    return t => {
+      const w = walkPath(nova, [[-.9, 2.5], [1.2, 1.0]], t, tH + .2, tS - .1, { stride: .6 });
+      nova.set(k.T, merge(w.moving ? pose.walk(w.phase, .3) : pose.armsOut(.5), { face: { mouth: 'o', eyes: 'wide', brows: 'up' } }));
+    };
   });
 
   // 11. Shadow dogs, walking shadow people.
@@ -278,9 +287,11 @@ export default function (S, L) {
       const p = k.person(shadowOf(townsperson(seed, { age })), { x: path[0][0], z: path[0][1] }); ps.push([p, path]);
       if (pet) { const d = quadruped('dog', { look: 'shadow', name: 'sdog' + i }); k.add(d.root); dogs.push([d, path]); }
     });
+    const nova = k.person('nova', { x: .3, z: 4.4, face: 0 });
     k.shadow(0, 0, 0, 12);
-    k.cam([{ pos: [-1, 1.2, 8], look: [0, .9, 1], fov: 44 }, { pos: [1, 1.3, 7.5], look: [.5, .9, 1], fov: 44 }]);
+    k.cam([{ pos: [-.6, 1.2, 8], look: [.2, .9, 1], fov: 44 }, { pos: [0, 1.3, 7.6], look: [0, .9, 1], fov: 44 }]);
     return t => {
+      nova.set(k.T, { head: { yaw: Math.sin(t * 1.5) * .5 }, face: { mouth: 'o', eyes: 'wide', brows: 'up', look: [Math.sin(t * 1.5), 0] } });
       ps.forEach(([p, path], i) => { const w = walkPath(p, path, t, 0, k.dur + 2); p.set(k.T, merge(pose.walk(w.phase, .4), i < 2 ? { armR: { fwd: .5, out: .1 } } : {}, { face: { mouth: 'smile' } })); });
       dogs.forEach(([d, path], i) => {
         const sx = Math.sign(path[1][0] - path[0][0]);
@@ -304,10 +315,12 @@ export default function (S, L) {
     lanternRow(k, [[-2.6, -.6], [2.6, -.6]]);
     const gsC = k.person({ ...GOLDN, name: 'gsh12c', hat: 'crown', hatColor: '#ffe37a' }, { x: 0, z: -1.55, face: 0, floor: .9 });
     const tC = k.at('Wearing a crown');
+    const nova = k.person('nova', { x: .9, z: 2.3, face: PI + .3 });
     k.shadow(0, 0, -1, 7);
-    k.cam([{ t: 0, pos: [0, 2.8, 8], look: [0, 1.4, -1.5], fov: 44 }, { t: tC / k.dur, pos: [0, 2.0, 4.6], look: [0, 1.6, -1.5], fov: 42 }, { t: 1, pos: [0, 2.0, 3.6], look: [0, 1.85, -1.5], fov: 40 }]);
+    k.cam([{ t: 0, pos: [0, 2.8, 8], look: [0, 1.4, -1.5], fov: 44 }, { t: tC / k.dur, pos: [.9, 1.9, 4.8], look: [0, 1.6, -1.5], fov: 44 }, { t: 1, pos: [.9, 1.75, 4.1], look: [0, 1.8, -1.5], fov: 44 }]);
     return t => {
       const c = t > tC;
+      nova.set(k.T, { head: { pitch: -.1 }, face: { mouth: c ? 'o' : 'flat', eyes: 'wide', brows: 'up' } });
       gs.root.visible = !c; gsC.root.visible = c;
       const P = merge(pose.sit(), { armL: { fwd: .5, out: .25 }, armR: { fwd: .5, out: .25 }, face: { mouth: c ? 'smirk' : 'flat', eyes: 'open', brows: c ? 'up' : 'neutral' } });
       gs.set(k.T, P); gsC.set(k.T, P);
@@ -324,21 +337,20 @@ export default function (S, L) {
     const th = throne('#7a7a8c'); th.scale.x = 1.3; th.position.set(0, .3, -5.8); k.add(th, { col: 'throne' });
     const gs = k.person({ ...GOLDN, name: 'gsh13', hat: 'crown', hatColor: '#ffe37a' }, { x: 0, z: -5.55, face: 0, floor: .9 });
     const crowdP = crowd(k, 14, { x: [-4.5, 4.5], z: [-3.2, 1.2], gap: 1.25, seed: 13, face: PI, person: { spec: { look: 'shadow' } } });
-    const nova = k.person('nova', { x: 0, z: 4.2, face: PI });
+    const nova = k.person('nova', { x: 6.0, z: .3, face: -PI / 2 + .2 });
     const tT = k.at('Then they turned'), tB = k.at('bowed again');
     k.shadow(0, 0, -1, 12);
-    k.cam([{ t: 0, pos: [5, 3.6, 2], look: [0, 1.2, -3], fov: 48 }, { t: tT / k.dur, pos: [4.5, 3.2, 3], look: [0, 1.1, -1], fov: 48 }, { t: 1, pos: [-2.2, 2.0, -4.0], look: [0, 1.1, 3], fov: 50 }]);
+    k.cam([{ t: 0, pos: [8.6, 3.0, 4.4], look: [2.6, 1.2, -2.4], fov: 50 }, { t: tT / k.dur, pos: [8.6, 2.8, 4.4], look: [4.4, 1.1, -1.6], fov: 50 }, { t: 1, pos: [8.6, 1.8, 1.8], look: [2.4, 1.1, -1.2], fov: 52 }]);
     return t => {
       gs.set(k.T, merge(pose.sit(), { face: { mouth: 'smile' } }));
       crowdP.forEach((p, i) => {
         const turn = span(t, tT + i * .03, tT + .6 + i * .03);
-        p.root.rotation.y = lerp(PI, 0, turn);
+        p.root.rotation.y = lerp(PI, Math.atan2(6.0 - p.root.position.x, .3 - p.root.position.z), turn);
         const bow1 = span(t, .1, .5) * (1 - span(t, tT - .5, tT - .1));
         const bow2 = span(t, tB - .1, tB + .4);
         const b = Math.max(bow1, bow2);
         p.set(k.T, { torso: { lean: .5 * b }, armL: { fwd: .25 * b }, armR: { fwd: .25 * b }, head: { pitch: .2 * b }, face: { mouth: 'flat', eyes: b > .5 ? 'closed' : 'open' } });
       });
-      nova.root.rotation.y = PI;
       nova.set(k.T, { head: { yaw: 0 }, face: { mouth: t > tT ? 'o' : 'flat', eyes: t > tT ? 'wide' : 'open', brows: 'up' } });
     };
   });
@@ -440,10 +452,12 @@ export default function (S, L) {
     const kid = k.person(spec, { x: -.3, z: .6, face: 0 });
     const sh = k.person(shadowOf(spec), { x: .4, z: -.6, face: 0 });
     sh.root.traverse(m => { if (m.isMesh) m.castShadow = false; });
+    const nova = k.person('nova', { x: -.85, z: 1.5, face: .35 });
     const tD = k.at("Don't worry");
     k.shadow(0, 0, 0, 7);
-    k.cam([{ pos: [0, 1.4, 4.6], look: [0, 1, -.2], fov: 42 }, { pos: [0, 1.3, 3.8], look: [0, 1, -.2], fov: 42 }]);
+    k.cam([{ pos: [0, 1.4, 4.6], look: [-.35, 1, -.2], fov: 50 }, { pos: [-.2, 1.3, 4.2], look: [-.35, 1, -.2], fov: 50 }]);
     return t => {
+      nova.set(k.T, { head: { yaw: t > tD ? 0 : .5 }, face: { mouth: t > tD ? 'grin' : 'smile', eyes: t > tD ? 'happy' : 'open' } });
       const a = Math.max(0, Math.sin(k.T * 2.2)) * 2.4;
       const late = Math.max(0, Math.sin((k.T - .55) * 2.2)) * 2.4;
       kid.set(k.T, { armR: { out: a, fwd: .1 }, head: { yaw: t > tD ? 0 : .6 * span(t, .8, 1.3) }, face: { mouth: t > tD ? 'smile' : 'o', eyes: t > tD ? 'happy' : 'wide' } });

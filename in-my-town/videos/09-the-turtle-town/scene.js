@@ -83,7 +83,7 @@ export default function (S, L) {
     const l1 = label(k, 'MONDAY', '#ffffff', 0, top + 5, 24, 1.1), l2 = label(k, 'TUESDAY', '#ffffff', 0, top + 5, 24, 1.1);
     l1.rotation.y = PI; l2.rotation.y = PI;
     k.shadow(0, top, 3, 12);
-    k.cam([{ t: 0, pos: [-1.2, top + 1.6, 1.6], look: [.3, top + .9, 5.7], fov: 52 }, { t: (tM - .2) / k.dur, pos: [1.4, top + 2.4, 1.4], look: [.3, top + 1.2, 14], fov: 56 }, { t: 1, pos: [1.2, top + 2.4, 1.8], look: [.3, top + 1.0, 16], fov: 58 }]);
+    k.cam([{ t: 0, pos: [-.3, top + 1.6, 1.4], look: [.4, top + .9, 5.7], fov: 52 }, { t: (tM - .2) / k.dur, pos: [1.4, top + 2.4, 1.4], look: [.3, top + 1.2, 14], fov: 56 }, { t: 1, pos: [1.2, top + 2.4, 1.8], look: [.3, top + 1.0, 16], fov: 58 }]);
     return t => {
       const ocean = t > tT;
       land.visible = !ocean; sea.visible = ocean; mts.visible = !ocean; waves.forEach((w, i) => { w.visible = ocean; w.scale.x = 1 + .3 * Math.sin(k.T * 2 + i); });
@@ -97,11 +97,11 @@ export default function (S, L) {
   S.shot('Because my town', k => {
     k.palette({ ...DAY, fog: ['#d2ecff', 90, 420] });
     const G = gladys(k);
-    const kai = k.person('kai', { x: 0, z: 3, face: 0, floor: G.top });
-    const me = label(k, 'ME', '#ffd23f', 0, G.top + 2.4, 3, .5);
-    const arrow = block(.25, .7, .25, '#ffd23f', { y: G.top + 1.55, z: 3, r: .05, m: { emissive: '#ffb300', ei: .6 } }); arrow.userData.fx = true; k.add(arrow);
+    const kai = k.person('kai', { x: -1.0, z: 3.4, face: .2, floor: G.top });
+    const me = label(k, 'ME', '#ffd23f', -1.0, G.top + 2.4, 3.4, .5);
+    const arrow = block(.25, .7, .25, '#ffd23f', { x: -1.0, y: G.top + 1.55, z: 3.4, r: .05, m: { emissive: '#ffb300', ei: .6 } }); arrow.userData.fx = true; k.add(arrow);
     k.shadow(0, G.top, 0, 20);
-    k.cam([{ t: 0, pos: [2.2, G.top + 2.2, 8], look: [0, G.top + 1, 2.5], fov: 54 }, { t: .45, pos: [9, G.top + 6, 22], look: [0, G.top - 1, 2], fov: 50 }, { t: 1, pos: [36, 20, 44], look: [0, 6, 4], fov: 48 }]);
+    k.cam([{ t: 0, pos: [2.2, G.top + 2.2, 8], look: [-.8, G.top + 1, 2.8], fov: 54 }, { t: .45, pos: [9, G.top + 6, 22], look: [0, G.top - 1, 2], fov: 50 }, { t: 1, pos: [36, 20, 44], look: [0, 6, 4], fov: 48 }]);
     return t => {
       G.set(k.T, { walk: k.T * 1.2 });
       kai.set(k.T, merge(pose.wave(k.T, 'R', 7), { face: { mouth: 'grin', eyes: 'happy' } }));
@@ -218,7 +218,7 @@ export default function (S, L) {
     const tM = k.at('The mayor yelled'), tC = k.at('did not care');
     const folk = [[-1.9, -2.6], [1.9, -2.8], [-1.9, 1.6], [2.6, 2.9], [.6, -3.0]].map(([x, z], i) => k.person(townsperson(970 + i), { x, z, face: rng(i + 1)() * 6, floor: G.top }));
     const mayor = k.person('mayor', { x: -.6, z: -.2, face: .5, floor: G.top });
-    const kai = k.person('kai', { x: 1.5, z: 1.6, face: -.7, floor: G.top });
+    const kai = k.person('kai', { x: .6, z: 2.4, face: -.5, floor: G.top });
     const dots = label(k, '...', '#ffffff', -.1, G.top + .5, .6, .4);
     k.shadow(0, G.top, -.5, 12);
     k.cam([{ t: 0, pos: [0, G.top + 3.0, 8.2], look: [0, G.top + 1.0, -1.4], fov: 56 }, { t: (tM - .2) / k.dur, pos: [.4, G.top + 2.6, 7.4], look: [-.2, G.top + 1.0, -.8], fov: 54 }, { t: 1, pos: [.8, G.top + 1.9, 5.0], look: [-.1, G.top + .8, -.2], fov: 52 }]);
@@ -316,9 +316,9 @@ export default function (S, L) {
     const kai = k.person('kai', { x: 0, z: G.headZ - .4, face: -.1, floor: hy });
     const tS = k.at('eating a sandwich'), tW = k.at('waving');
     const kz = G.headZ - .4, dx = 0 - mp.x, dz = kz - mp.z, dl = Math.hypot(dx, dz), ux = dx / dl, uz = dz / dl;
-    const cpos = [ux * 3.8 + uz * .8, hy + 1.1, kz + uz * 3.8 - ux * .8];
+    const cpos = [ux * 3.0 + uz * .5, hy + 1.6, kz + uz * 3.0 - ux * .5];
     k.shadow(mp.x, mp.y, mp.z, 8);
-    k.cam([{ t: 0, pos: cpos, look: [mp.x, mp.y + .5, mp.z], fov: 30 }, { t: 1, pos: cpos, look: [mp.x, mp.y + .5, mp.z], fov: 26 }]);
+    k.cam([{ t: 0, pos: cpos, look: [mp.x, mp.y + .3, mp.z], fov: 36 }, { t: 1, pos: cpos, look: [mp.x, mp.y + .35, mp.z], fov: 32 }]);
     return t => {
       G.set(k.T, { walk: 0 }); H.set(k.T, { walk: 0 });
       mina.set(k.T, merge(SIT, { armL: { fwd: t > tS && t < tW ? 1.9 : .9 } }, t > tW ? pose.wave(k.T, 'R', 8) : {}, { face: { mouth: t > tS && t < tW ? 'o' : 'grin', eyes: 'happy' } }));
@@ -356,7 +356,7 @@ export default function (S, L) {
     const hi = label(k, 'HI!', '#ffd23f', 0, hy + 2.6, G.faceZ + 2.0, .9);
     const H = himTurtle(k, -6, 52, PI);
     k.shadow(0, hy, G.faceZ, 12);
-    k.cam([{ t: 0, pos: [3.2, hy + 1.4, G.faceZ + 3.2], look: [0, hy + .8, G.headZ - .4], fov: 50 }, { t: (tN - .02) / k.dur, pos: [3.0, hy + 1.4, G.faceZ + 3.4], look: [0, hy + .8, G.headZ - .4], fov: 50 }, { t: tN / k.dur, pos: [44, 28, 38], look: [10, 4, 0], fov: 50 }, { t: 1, pos: [40, 26, 46], look: [10, 4, 4], fov: 50 }]);
+    k.cam([{ t: 0, pos: [3.2, hy + 1.4, G.faceZ + 3.2], look: [0, hy + .8, G.headZ - .4], fov: 50 }, { t: (tN - .02) / k.dur, pos: [3.0, hy + 1.4, G.faceZ + 3.4], look: [0, hy + .8, G.headZ - .4], fov: 50 }, { t: tN / k.dur, pos: [-4.0, hy + 1.5, G.headZ + 1.2], look: [12, hy - 2, G.headZ - 6], fov: 54 }, { t: 1, pos: [-4.6, hy + 1.8, G.headZ + 1.6], look: [12, hy - 2, G.headZ - 6], fov: 56 }]);
     return t => {
       const side = t > tN;
       if (side) { H.g.position.set(20, 0, 0); H.g.rotation.y = 0; } else { H.g.position.set(-6, 0, 52); H.g.rotation.y = PI; }
