@@ -287,7 +287,7 @@ export function makePerson(o) {
   // arms
   const arms = [];
   for (const s of [-1, 1]) {
-    const sh = new THREE.Group(); sh.position.set(s * (fem ? 0.175 : 0.215) * (o.hoodie ? 1.1 : 1), 0.46, 0); chest.add(sh);
+    const sh = new THREE.Group(); sh.position.set(s * (o.hoodie ? 0.235 : fem ? 0.175 : 0.215), 0.46, 0); chest.add(sh);
     const shoulderBall = mesh(new THREE.SphereGeometry(o.hoodie ? 0.068 : 0.05, 20, 16), sleeveM); sh.add(shoulderBall);
     sh.add(capsule(o.hoodie ? 0.064 : 0.048, 0.26, sleeveM));
     const el = new THREE.Group(); el.position.y = -0.3; sh.add(el);
@@ -334,15 +334,29 @@ export function makePerson(o) {
     });
     arms.forEach(({ sh, el, hand, s }) => {
       const p = ph + (s > 0 ? 0 : Math.PI);
-      let rx = -Math.sin(p) * 0.4 * w, rz = s * 0.1, ex = -0.25 - 0.15 * w;
+      const rest = o.hoodie ? 0.21 : 0.1;
+      let rx = -Math.sin(p) * 0.4 * w, rz = s * rest, ex = -0.25 - 0.15 * w;
       // hand to nose (right hand = s>0 ... use left side s<0 for variety)
       if (s > 0 && st.noseHold) { const k = st.noseHold; rx = rx * (1 - k) - 1.35 * k; rz = rz * (1 - k) + (-0.35) * k; ex = ex * (1 - k) - 1.95 * k; }
       if (s < 0 && st.wave) { const k = st.wave; rx = rx * (1 - k) - 1.4 * k; rz = rz * (1 - k) - 0.25 * k; ex = ex * (1 - k) - (1.4 + Math.sin(t * 14) * 0.35) * k; }
       if (st.armsCross) { const k = st.armsCross; rx = rx * (1 - k) - 0.55 * k; rz = rz * (1 - k) + s * 0.05 * k; ex = ex * (1 - k) - 1.9 * k; }
+      if (st.sit) { rx = rx - 0.5 * st.sit; ex = ex - 1.05 * st.sit; rz = rz - s * 0.12 * st.sit; } // hands resting on the lap
       if (st.phoneUp && s > 0) { const k = st.phoneUp; rx = rx * (1 - k) - 1.0 * k; rz = rz * (1 - k) - 0.35 * k; ex = ex * (1 - k) - 1.5 * k; }
-      if (st.sit && !st.phoneUp) { rx = rx - 0.35 * st.sit; ex = ex - 0.6 * st.sit; }
+      
       sh.rotation.set(rx, 0, rz); el.rotation.set(ex, 0, 0);
     });
+    // plant feet: find the lowest shoe sole and shift the body so it rests exactly on the floor
+    root.updateMatrixWorld(true);
+    let low = Infinity;
+    legs.forEach(({ ft }) => { for (const z of [-0.04, 0.05, 0.13]) low = Math.min(low, ft.localToWorld(new THREE.Vector3(0, -0.058, z)).y); });
+    const offFeet = root.position.y - low;
+    let off = offFeet;
+    if (st.sit && st.seatY !== undefined) { // blend between resting on the seat and standing on the floor
+      const offSeat = st.seatY - hips.localToWorld(new THREE.Vector3(0, -0.12, 0)).y;
+      off = offFeet + (offSeat - offFeet) * st.sit;
+      off = Math.max(off, offFeet); // never push the feet through the floor
+    }
+    hips.position.y += off;
     // eyes: blink + look
     const bc = (t + o.seed * 0.37 + st.blinkOff) % 3.7;
     const blink = bc < 0.15 ? Math.sin(bc / 0.15 * Math.PI) : 0;
@@ -356,7 +370,8 @@ export function makePerson(o) {
     const cq = Math.round(st.cry * 8) / 8;
     if (cq !== lastCry && o.smear) { lastCry = cq; paintFace(o, cq); }
   }
-  return { root, head, chest, hips, arms, legs, update, opts: o };
+  const meta = { prof, depth: o.hoodie ? 0.78 : 0.7, armR: o.hoodie ? 0.064 : 0.048, foreR: o.hoodie ? 0.058 : 0.04, thighR: fem ? 0.072 : 0.078 };
+  return { root, head, chest, hips, arms, legs, update, opts: o, meta };
 }
 
 // Flies orbiting a world-space point

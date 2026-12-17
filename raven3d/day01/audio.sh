@@ -2,14 +2,9 @@
 # Builds build/day01_audio.m4a: narration (piper TTS) + synthesized score/SFX. Run from raven3d/.
 set -e
 D=75; VO=build/vo
-# narration start times (must match VO table in index.html)
-declare -A AT=([hook]=0.3 [popular]=5.2 [then]=14.6 [raven]=17.4 [goth]=23.0 [teeth]=26.9 [damien]=31.2 [was]=34.6 [dump]=36.0 [words]=40.6 [room]=45.0 [today]=52.9 [thirty]=56.0 [poll]=63.0 [cta]=70.2)
-inputs=(); filt=""; i=0; labels=""
-for id in hook popular then raven goth teeth damien was dump words room today thirty poll cta; do
-  inputs+=(-i $VO/$id.wav); ms=$(python3 -c "print(int(${AT[$id]}*1000))")
-  filt+="[$i]adelay=${ms}|${ms},apad=whole_dur=$D[v$i];"; labels+="[v$i]"; i=$((i+1))
-done
-filt+="${labels}amix=inputs=$i:normalize=0,volume=1.6,highpass=f=80,acompressor=threshold=0.2:ratio=3,asplit=2[vo][vo2];"
+# narration: build/day01_vo.wav, already placed on the timeline by narrate.py (Kokoro TTS)
+inputs=(-i build/day01_vo.wav); i=1
+filt="[0]apad=whole_dur=$D,atrim=0:$D,volume=1.5,highpass=f=70,acompressor=threshold=0.2:ratio=3,asplit=2[vo][vo2];"
 MEL_MINOR="if(eq(ld(0),0),659.25,if(eq(ld(0),1),523.25,if(eq(ld(0),2),440,if(eq(ld(0),3),523.25,if(eq(ld(0),4),587.33,if(eq(ld(0),5),493.88,if(eq(ld(0),6),392,493.88)))))))"
 MEL_MAJOR="if(eq(ld(0),0),523.25,if(eq(ld(0),1),659.25,if(eq(ld(0),2),783.99,if(eq(ld(0),3),659.25,if(eq(ld(0),4),698.46,if(eq(ld(0),5),880,if(eq(ld(0),6),783.99,659.25)))))))"
 A="s=44100:d=$D"

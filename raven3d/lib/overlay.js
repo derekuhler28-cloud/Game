@@ -34,6 +34,7 @@ export function captions(t, caps, y = 360) {
 export function nameTag(t, a, b, name, sub, x, y, col) {
   const v = outBack(t, a, a + 0.3) * (1 - smooth(t, b - 0.2, b));
   if (v <= 0) return '';
+  if (y < 520) y = 560; x = Math.min(Math.max(x, 170), 900); // keep inside the frame / TikTok safe zone
   return `<g transform="translate(${x} ${y}) scale(${v})">
     <rect x="-130" y="-58" width="260" height="96" rx="20" fill="${col}"/>
     <text x="0" y="-10" font-size="46" text-anchor="middle" fill="#fff" style="font-family:Anton">${esc(name)}</text>

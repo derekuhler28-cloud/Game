@@ -121,7 +121,7 @@ export function makeBedroom() {
   const hb = mesh(new THREE.BoxGeometry(1.6, 0.9, 0.08), mat('#120c14', .5)); hb.position.set(0, 0.6, -1.03); bed.add(hb);
   const mat1 = mesh(new THREE.BoxGeometry(1.5, 0.2, 2.0), mat('#5a5560', .9)); mat1.position.y = 0.45; bed.add(mat1);
   const blanketGeo = new THREE.PlaneGeometry(1.7, 1.6, 40, 40); { const p = blanketGeo.attributes.position; for (let i = 0; i < p.count; i++) { const x = p.getX(i), y = p.getY(i); const edge = Math.max(Math.abs(x) - 0.7, 0) * 1.5; p.setZ(i, 0.06 * Math.sin(x * 9 + y * 4) + 0.05 * Math.cos(y * 11) - edge * 0.4 + 0.04 * Math.sin(x * 23)); } blanketGeo.computeVertexNormals(); }
-  const blanket = mesh(blanketGeo, mat('#2a1a33', .95, { side: THREE.DoubleSide })); blanket.rotation.x = -Math.PI / 2; blanket.position.set(0, 0.6, 0.15); bed.add(blanket);
+  const blanket = mesh(blanketGeo, mat('#2a1a33', .95, { side: THREE.DoubleSide })); blanket.rotation.x = -Math.PI / 2; blanket.position.set(0, 0.6, -0.12); bed.add(blanket);
   const pillow = mesh(new THREE.SphereGeometry(0.3, 24, 16), mat('#8a8590', .95)); pillow.scale.set(1.3, 0.35, 0.7); pillow.position.set(-0.2, 0.62, -0.75); pillow.rotation.z = 0.2; bed.add(pillow);
   // clutter
   const R = rng(11);

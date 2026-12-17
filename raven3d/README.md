@@ -1,6 +1,6 @@
 # Raven's Glow-Up (3D, 30-day series)
 
-A 3D animated TikTok/Reels series made entirely in code (three.js), with a text-to-speech narrator (piper) and an ffmpeg soundtrack. Raven is a goth girl who completely let herself go. Her boyfriend Damien dumped her for Ashley, the popular girl. Every day viewers vote between **2 options** (A or B) in the comments on what she fixes next, and over 30 days she glows up.
+A 3D animated TikTok/Reels series made entirely in code (three.js), with a natural AI narrator voice (Kokoro TTS, voice `af_heart`) and an ffmpeg soundtrack. Raven is a goth girl who completely let herself go. Her boyfriend Damien dumped her for Ashley, the popular girl. Every day viewers vote between **2 options** (A or B) in the comments on what she fixes next, and over 30 days she glows up.
 
 ## Cast
 | Character | Look |
@@ -23,13 +23,15 @@ A 3D animated TikTok/Reels series made entirely in code (three.js), with a text-
 
 ## Making a video
 ```bash
-npm install                       # three.js
-pip install piper-tts             # narrator voice; voices go in voices/ (see below)
-# narration: write lines in build/vo/lines.txt, then generate each line with piper (en_US-lessac-high)
-bash day01/audio.sh               # mixes narration + music + SFX -> build/day01_audio.m4a
-node render.js day01 build/part1.mp4 --from 0 --to 40   # renders frames headless (run halves in parallel)
-node render.js day01 build/part2.mp4 --from 40 --to 80
-# stills for checking: node render.js day01 <outDir> --stills 5,20,47
+npm install                                  # three.js
+pip install kokoro-onnx soundfile            # narrator
+# voice model files go in voices/ (not committed): kokoro-v1.0.onnx + voices-v1.0.bin from
+# github.com/thewh1teagle/kokoro-onnx/releases (model-files-v1.0)
+python3 narrate.py day01 af_heart            # day01/vo.json -> build/day01_vo.wav + day01/vo_timed.json
+bash day01/audio.sh                          # narration + music + SFX -> build/day01_audio.m4a
+node check.js day01                          # scans the whole video for bodies clipping through each other / the set
+node render.js day01 build/part1.mp4 --from 0 --to 38    # render (two halves in parallel)
+node render.js day01 build/part2.mp4 --from 38 --to 75
 ```
-Voice model: `en_US-lessac-high` from huggingface.co/rhasspy/piper-voices (not committed; about 110 MB).
-Open `day01/index.html` through any local web server to watch a live preview in the browser.
+Narrator options (samples in `voice-samples/`): `af_heart` (default), `af_bella`, `am_puck`, `am_michael`, `bf_emma` (British).
+Each line in `vo.json` is `[id, start, end, caption text, optional spoken text]`, and `narrate.py` speeds up a line if it doesn't fit its slot.

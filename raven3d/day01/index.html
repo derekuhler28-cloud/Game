@@ -22,28 +22,13 @@ import { makeFlies, makeStink } from '../lib/people.js';
 import { makeRaven, makeAshley, makeBri, makeTyler, makeDamien } from '../lib/cast.js';
 import { makeHallway, makeBedroom } from '../lib/sets.js';
 import * as O from '../lib/overlay.js';
+import { checkPeople, checkSet } from '../lib/collide.js';
 const { smooth, lin, clamp, win, outBack, W, H } = O;
 
 await Promise.all(['Anton', 'Marker', 'Goth'].map(f => document.fonts.load(`40px ${f}`)));
 
 // ---------------- narration timing (must match audio.sh) ----------------
-const VO = [
-  ['hook', 0.3, 4.51, "This girl hasn't showered in eleven days. And her boyfriend just dumped her for it."],
-  ['popular', 5.2, 8.49, 'Meet the popular kids. Ashley. Tyler. Bri. Perfect hair, perfect skin. They probably smell like vanilla.'],
-  ['then', 14.6, 1.14, "And then... there's Raven."],
-  ['raven', 17.4, 4.97, 'Greasy hair. Eyeliner from last Tuesday. And three flies that pay rent.'],
-  ['goth', 23.0, 3.41, 'She calls it goth. Everyone else calls it a biohazard.'],
-  ['teeth', 26.9, 3.34, "And her teeth? Yeah. We don't talk about her teeth."],
-  ['damien', 31.2, 3.04, "This is Damien. Raven's boyfriend of two years."],
-  ['was', 34.6, 0.46, 'Was.'],
-  ['dump', 36.0, 3.76, 'He dumped her by text, in front of the whole school. For Ashley.'],
-  ['words', 40.6, 3.07, 'His exact words? You smell like a wet basement.'],
-  ['room', 45.0, 6.34, "Raven hasn't left her room since. Just her, the rain, and the flies. The flies never leave."],
-  ['today', 52.9, 1.83, 'But that changes. Today.'],
-  ['thirty', 56.0, 6.36, "For the next thirty days, you control Raven's glow-up. Every day, the top comment decides what she does next."],
-  ['poll', 63.0, 6.53, 'So what does she fix first? A. Finally take a shower. Or B. Brush those nasty teeth.'],
-  ['cta', 70.2, 2.66, 'Comment A or B. Raven is counting on you.'],
-];
+const VO = await (await fetch('vo_timed.json')).json(); // [id, start, duration, text] written by narrate.py
 window.VO = VO;
 const CAPS = O.buildCaptions(VO.map(([, start, dur, text]) => ({ start, dur, text })));
 const DURATION = 75;
@@ -116,20 +101,20 @@ function frameInner(t, final) {
       tyler.update({ walk: wt.walk, phase: wt.phase + 1, noseHold: react, lean: -0.08 * react, headYaw: -0.2 * react }, t);
       bri.update({ walk: wb.walk, phase: wb.phase + 2, noseHold: smooth(t, 22.8, 23.6), lean: -0.1 * react, headRoll: 0.1 * react }, t);
     } else { // after cut: Ashley waits by the lockers, Tyler + Bri off to the side
-      wa = walker([[31, 0.5, 1.3], [37.4, 0.5, 1.3], [44.5, 0.1, -4.4]], t, 0.62);
+      wa = walker([[31, 0.88, 1.3], [37.4, 0.88, 1.3], [44.5, 0.88, -4.4]], t, 0.62);
       place(ashley, wa, t < 37.4 ? -Math.PI / 2 - 0.4 : Math.PI);
       ashley.update({ walk: wa.walk, phase: wa.phase, armsCross: t < 36 ? 1 : 0, smile: 1, headYaw: t > 38.6 && t < 40 ? -1.6 * win(t, 38.6, 40, 0.3) : 0, wave: win(t, 38.8, 40, 0.3) }, t);
-      tyler.root.position.set(1.0, 0, 2.6); tyler.root.rotation.y = -2.4; tyler.update({ armsCross: 1, headYaw: 0.3 }, t);
-      bri.root.position.set(1.15, 0, 2.0); bri.root.rotation.y = -2.2; bri.update({ noseHold: 0, armsCross: 1 }, t);
+      tyler.root.position.set(0.55, 0, 2.75); tyler.root.rotation.y = -2.4; tyler.update({ armsCross: 1, headYaw: 0.3 }, t);
+      bri.root.position.set(0.85, 0, 2.05); bri.root.rotation.y = -2.2; bri.update({ noseHold: 0, armsCross: 1 }, t);
     }
     // Raven shuffles in from the far end
-    const rw = walker([[0, 0, -14], [13.4, 0, -14], [29.2, 0, -0.9], [30.0, 0, -0.9], [31.4, -0.6, 0.15], [99, -0.6, 0.15]], t, 0.5);
+    const rw = walker([[0, 0, -14], [13.4, 0, -14], [29.2, 0, -0.9], [30.0, 0, -0.9], [30.9, -0.12, -0.45], [31.4, -0.34, 0.15], [99, -0.34, 0.15]], t, 0.5);
     const ravenYaw = t > 31.4 ? -Math.PI / 2 : t > 36 ? Math.PI : null;
-    place(ravenH, rw, t > 37.6 ? Math.PI : t > 31.4 ? -Math.PI / 2 : null);
+    place(ravenH, rw, t > 37.6 ? Math.PI : t > 31.15 ? -Math.PI / 2 : null);
     const rSad = smooth(t, 34.8, 36.5);
-    ravenH.update({ walk: rw.walk, phase: rw.phase, hunch: 1 - 0.4 * smooth(t, 30, 31.5) + 0.6 * rSad, sad: rSad, headPitch: t > 26.9 && t < 30.4 ? -0.18 * win(t, 26.9, 30.4, 0.4) : 0, lookY: t > 26.9 && t < 30.4 ? 0.6 : 0, headYaw: t > 37.6 && t < 44 ? 0.15 * Math.sin(t) : 0 }, t);
+    ravenH.update({ walk: rw.walk, phase: rw.phase, armsCross: smooth(t, 36.6, 37.4), hunch: 1 - 0.4 * smooth(t, 30, 31.5) + 0.6 * rSad, sad: rSad, headPitch: t > 26.9 && t < 30.4 ? -0.18 * win(t, 26.9, 30.4, 0.4) : 0, lookY: t > 26.9 && t < 30.4 ? 0.6 : 0, headYaw: t > 37.6 && t < 44 ? 0.15 * Math.sin(t) : 0 }, t);
     // Damien leaning on the lockers, then leaves with Ashley
-    const dw = walker([[0, -1.12, 0.15], [35.2, -1.12, 0.15], [37.4, 0.2, 1.3], [44.5, -0.25, -4.2]], t, 0.66);
+    const dw = walker([[0, -0.95, 0.15], [35.2, -0.95, 0.15], [36.2, -0.75, 0.9], [37.4, 0.31, 1.4], [44.5, 0.31, -4.2]], t, 0.66);
     if (t < 31) damien.root.position.set(0, 0, 50);
     else place(damien, dw, t < 35.2 ? Math.PI / 2 : null);
     damien.update({ walk: dw.walk, phase: dw.phase, armsCross: t < 34.6 ? 1 : 0, headYaw: t > 34.5 && t < 35.2 ? -0.8 * smooth(t, 34.5, 34.9) : 0, noseHold: win(t, 33.0, 34.6, 0.3) }, t);
@@ -152,12 +137,12 @@ function frameInner(t, final) {
       const k = smooth(t, 26.8, 30.6);
       camPos.set(rh.x + 0.05, rh.y - 0.03, rh.z + 0.95 - 0.25 * k); camTgt.set(rh.x, rh.y - 0.05, rh.z); fov = 30;
     } else if (t < 35.9) { // two-shot with Damien
-      camPos.set(-0.88 + 0.08 * smooth(t, 30.6, 35.9), 1.42, 3.0 - 0.25 * smooth(t, 30.6, 35.9)); camTgt.set(-0.86, 1.22, 0.1); fov = 36;
+      camPos.set(-0.7 + 0.08 * smooth(t, 30.6, 35.9), 1.42, 3.0 - 0.25 * smooth(t, 30.6, 35.9)); camTgt.set(-0.68, 1.22, 0.1); fov = 36;
     } else if (t < 40.4) { // behind Raven: Damien + Ashley walk off together
-      camPos.set(-0.2, 1.55, 1.75); camTgt.set(-0.2, 1.15, -3.5); fov = 42;
+      camPos.set(-0.1, 1.55, 1.75); camTgt.set(0.0, 1.15, -3.5); fov = 42;
     } else { // Raven's sad face
       const k = smooth(t, 40.4, 44.5);
-      camPos.set(-0.6, 1.42, -1.35 + 0.2 * k); camTgt.set(-0.6, 1.3, 0.15); fov = 34;
+      camPos.set(-0.3, 1.42, -1.35 + 0.2 * k); camTgt.set(-0.3, 1.3, 0.15); fov = 34;
     }
     scene = hall;
 
@@ -188,17 +173,17 @@ function frameInner(t, final) {
     const lightsOn = smooth(t, 53.4, 53.8);
     bedroom.update(t, flash * 0.9, lightsOn);
     const sit = 1 - smooth(t, 55.6, 56.8);
-    ravenR.root.position.set(0.5, 0, -0.02 + 0.25 * (1 - sit)); ravenR.root.rotation.y = 0;
+    ravenR.root.position.set(0.5, 0, -0.37 + 0.55 * smooth(t, 55.2, 55.9)); ravenR.root.rotation.y = 0;
     const cry = smooth(t, 45.5, 50.5) * (1 - 0.3 * smooth(t, 53, 55));
     const lookUp = smooth(t, 52.9, 53.5);
-    ravenR.update({ sit, phoneUp: (1 - lookUp) * sit, sad: (1 - lookUp * 0.6) * 1, cry, hunch: 0.7 * (1 - lookUp) + 0.2, headPitch: 0.35 * (1 - lookUp) - 0.05 * lookUp, lookY: -0.5 * (1 - lookUp), lookX: 0 }, t);
+    ravenR.update({ sit, seatY: 0.555, phoneUp: (1 - lookUp) * sit, sad: (1 - lookUp * 0.6) * 1, cry, hunch: 0.7 * (1 - lookUp) + 0.2, headPitch: 0.35 * (1 - lookUp) - 0.05 * lookUp, lookY: -0.5 * (1 - lookUp), lookX: 0 }, t);
     const rh = headPos(ravenR);
     fliesR.update(rh, t); stinkR.update(V(rh.x, rh.y - 0.45, rh.z), t, t > 52.8 && t < 55.6 ? 0 : 0.45);
     const ph = phoneMesh.getWorldPosition(new THREE.Vector3());
     phoneGlow.position.copy(ph).add(V(0, 0.1, 0.1)); phoneGlow.intensity = 1.2 * (1 - lookUp);
     if (t < 52.8) { // slow push on Raven crying on her bed
       const k = smooth(t, 44.5, 52.8);
-      camPos.set(1.4 - 0.8 * k, 1.35 - 0.1 * k, 2.6 - 1.2 * k); camTgt.set(0.5, 1.0 + 0.05 * k, -0.05); fov = 40 - 6 * k;
+      camPos.set(1.4 - 0.8 * k, 1.45 - 0.1 * k, 2.3 - 1.2 * k); camTgt.set(0.5, 1.12 + 0.05 * k, -0.4); fov = 40 - 6 * k;
     } else if (t < 55.6) { // TODAY: punch in
       const punch = Math.exp(-(t - 52.9) * 3) * 0.08;
       camPos.set(rh.x + 0.05, rh.y + 0.02, rh.z + 0.85 - 0.25 * smooth(t, 53.2, 55.6) - punch); camTgt.set(rh.x, rh.y - 0.04, rh.z); fov = 32;
@@ -239,6 +224,12 @@ function frameInner(t, final) {
 
 // two passes: the first poses everything, the second reads up-to-date world positions for camera + labels
 function frame(t) { frameInner(t, false); frameInner(t, true); }
+Object.assign(ashley, { name: 'Ashley' }); Object.assign(tyler, { name: 'Tyler' }); Object.assign(bri, { name: 'Bri' }); Object.assign(damien, { name: 'Damien' }); Object.assign(ravenH, { name: 'Raven' }); Object.assign(ravenR, { name: 'Raven(room)' });
+const hallTest = (pt, r) => { let d = Math.abs(pt.x) + r - 1.24; if (Math.abs(pt.z - (-3)) < 0.5) d = Math.abs(pt.x) + r - 1.62; return Math.max(d, -pt.y + r - 0.03); };
+const bedTest = (pt, r) => { const bx = 0.55, bz = -1.25; const dx = 0.8 + r - Math.abs(pt.x - bx), dz = 1.05 + r - Math.abs(pt.z - bz), dy = 0.55 + r - pt.y; return Math.max(0, Math.min(dx, dz, dy)) || Math.max(0, -pt.y + r - 0.03); };
+window.checkCollisions = (t) => { frameInner(t, false); frameInner(t, false); hall.updateMatrixWorld(true); room.updateMatrixWorld(true);
+  if (t < 44.5) return [...checkPeople([ashley, tyler, bri, damien, ravenH], t), ...checkSet([ashley, tyler, bri, damien, ravenH], hallTest)];
+  return checkSet([ravenR], bedTest); };
 window.DURATION = DURATION;
 window.renderAt = frame;
 // compile both scenes once so the first frames aren't slow
