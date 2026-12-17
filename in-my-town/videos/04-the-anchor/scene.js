@@ -404,7 +404,7 @@ export default function (S, L) {
     return t => {
       folk.forEach(p => p.set(k.T, merge(pose.cheer(k.T + p.seed), { face: { mouth: 'grin', eyes: 'happy' } })));
       const fall = span(t, tS - .7, tS, ease.in);
-      pot.position.y = .26 + (1 - fall) * 6; pot.visible = t < tS + .04; pot.rotation.x = fall * PI; pot.rotation.z = fall * .4;
+      pot.position.y = .34 + (1 - fall) * 6; pot.visible = fall < .98; pot.rotation.x = fall * PI; pot.rotation.z = fall * .4;
       splat.visible = t > tS; splat.scale.setScalar(Math.max(.01, ease.out(clamp((t - tS) / .25))));
       drops.update(t - tS);
       ll.set(k.T, merge(t > tS ? { armL: { out: .6, fwd: .9 }, armR: { out: .6, fwd: .9 } } : {}, { head: { pitch: t > tS ? .4 : -.2 }, face: t > tS ? { mouth: 'frown', brows: 'sad', eyes: 'open' } : { mouth: 'smile' } }));

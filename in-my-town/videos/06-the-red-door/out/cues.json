@@ -1,0 +1,178 @@
+{
+ "duration": 81.74,
+ "sfx": [
+  {
+   "name": "magic",
+   "t": 15.001,
+   "gain": 0.6
+  },
+  {
+   "name": "chime",
+   "t": 18.72,
+   "gain": 1
+  },
+  {
+   "name": "knock",
+   "t": 24.802,
+   "gain": 1
+  },
+  {
+   "name": "knock",
+   "t": 25.607,
+   "gain": 1
+  },
+  {
+   "name": "knock",
+   "t": 25.957,
+   "gain": 1
+  },
+  {
+   "name": "knock",
+   "t": 26.687,
+   "gain": 0.6
+  },
+  {
+   "name": "knock",
+   "t": 27.087,
+   "gain": 0.6
+  },
+  {
+   "name": "knock",
+   "t": 27.487,
+   "gain": 0.6
+  },
+  {
+   "name": "knock",
+   "t": 29.337,
+   "gain": 1
+  },
+  {
+   "name": "knock",
+   "t": 29.637,
+   "gain": 1
+  },
+  {
+   "name": "knock",
+   "t": 29.937,
+   "gain": 1
+  },
+  {
+   "name": "whisper",
+   "t": 30.415,
+   "gain": 0.5
+  },
+  {
+   "name": "door",
+   "t": 36.232,
+   "gain": 1
+  },
+  {
+   "name": "magic",
+   "t": 36.432,
+   "gain": 0.6
+  },
+  {
+   "name": "gasp",
+   "t": 43.481,
+   "gain": 0.6
+  },
+  {
+   "name": "chime2",
+   "t": 47.254,
+   "gain": 1
+  },
+  {
+   "name": "crash",
+   "t": 54.905,
+   "gain": 0.4
+  },
+  {
+   "name": "gasp",
+   "t": 54.905,
+   "gain": 1
+  },
+  {
+   "name": "ding",
+   "t": 61.83,
+   "gain": 1
+  },
+  {
+   "name": "coin",
+   "t": 63.212,
+   "gain": 1
+  },
+  {
+   "name": "slidedown",
+   "t": 64.077,
+   "gain": 0.5
+  },
+  {
+   "name": "tada",
+   "t": 65.299,
+   "gain": 0.5
+  },
+  {
+   "name": "paper",
+   "t": 70.964,
+   "gain": 1
+  },
+  {
+   "name": "paper",
+   "t": 71.844,
+   "gain": 1
+  },
+  {
+   "name": "ding",
+   "t": 73.571,
+   "gain": 1
+  },
+  {
+   "name": "knock",
+   "t": 77.264,
+   "gain": 1
+  },
+  {
+   "name": "knock",
+   "t": 77.464,
+   "gain": 1
+  },
+  {
+   "name": "knock",
+   "t": 77.714,
+   "gain": 1
+  },
+  {
+   "name": "knock",
+   "t": 78.364,
+   "gain": 1
+  },
+  {
+   "name": "magic",
+   "t": 79.514,
+   "gain": 1
+  }
+ ],
+ "music": [
+  {
+   "at": 0,
+   "mood": "mystery",
+   "t": 0
+  },
+  {
+   "at": "Last Friday",
+   "mood": "spooky",
+   "t": 28.117
+  },
+  {
+   "at": "We both screamed",
+   "mood": "comedy",
+   "t": 54.805
+  },
+  {
+   "at": "But last night",
+   "mood": "mystery",
+   "t": 74.904
+  }
+ ],
+ "palette": null
+}

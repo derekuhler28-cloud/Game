@@ -1,0 +1,183 @@
+{
+ "duration": 82.76599999999999,
+ "sfx": [
+  {
+   "name": "machine",
+   "t": 2.51,
+   "gain": 0.5
+  },
+  {
+   "name": "coin",
+   "t": 5.415,
+   "gain": 1
+  },
+  {
+   "name": "clunk",
+   "t": 6.315,
+   "gain": 1
+  },
+  {
+   "name": "ding",
+   "t": 10.583,
+   "gain": 0.6
+  },
+  {
+   "name": "whoosh",
+   "t": 11.973,
+   "gain": 1
+  },
+  {
+   "name": "rumble",
+   "t": 14.991,
+   "gain": 0.4
+  },
+  {
+   "name": "waves",
+   "t": 17.691,
+   "gain": 0.5
+  },
+  {
+   "name": "coin",
+   "t": 21.51,
+   "gain": 1
+  },
+  {
+   "name": "rumble",
+   "t": 23.243,
+   "gain": 1
+  },
+  {
+   "name": "zap",
+   "t": 24.554,
+   "gain": 1
+  },
+  {
+   "name": "machine",
+   "t": 27.073,
+   "gain": 1
+  },
+  {
+   "name": "slidedown",
+   "t": 27.473,
+   "gain": 0.5
+  },
+  {
+   "name": "clunk",
+   "t": 29.872,
+   "gain": 1
+  },
+  {
+   "name": "sizzle",
+   "t": 34.315,
+   "gain": 1
+  },
+  {
+   "name": "ding",
+   "t": 34.615,
+   "gain": 1
+  },
+  {
+   "name": "aww",
+   "t": 36.956,
+   "gain": 0.4
+  },
+  {
+   "name": "freeze",
+   "t": 41.395,
+   "gain": 1
+  },
+  {
+   "name": "wind",
+   "t": 42.565,
+   "gain": 0.6
+  },
+  {
+   "name": "ice",
+   "t": 45.449,
+   "gain": 1
+  },
+  {
+   "name": "ice",
+   "t": 47.075,
+   "gain": 1
+  },
+  {
+   "name": "ice",
+   "t": 49.705,
+   "gain": 1
+  },
+  {
+   "name": "sizzle",
+   "t": 54.97,
+   "gain": 0.6
+  },
+  {
+   "name": "splash",
+   "t": 60.847,
+   "gain": 0.6
+  },
+  {
+   "name": "chime",
+   "t": 61.047,
+   "gain": 0.5
+  },
+  {
+   "name": "splash",
+   "t": 14.251,
+   "gain": 0.5
+  },
+  {
+   "name": "chime2",
+   "t": 67.722,
+   "gain": 1
+  },
+  {
+   "name": "sizzle",
+   "t": 71.789,
+   "gain": 0.5
+  },
+  {
+   "name": "paper",
+   "t": 75.771,
+   "gain": 1
+  },
+  {
+   "name": "tada",
+   "t": 80.628,
+   "gain": 0.6
+  }
+ ],
+ "music": [
+  {
+   "at": 0,
+   "mood": "bouncy",
+   "t": 0
+  },
+  {
+   "at": "So I put in my coin",
+   "mood": "tense",
+   "t": 21.23
+  },
+  {
+   "at": "I touch bread",
+   "mood": "comedy",
+   "t": 33.075
+  },
+  {
+   "at": "Then came the Big Freeze",
+   "mood": "sad",
+   "t": 40.655
+  },
+  {
+   "at": "So I put one hand",
+   "mood": "heroic",
+   "t": 58.387
+  },
+  {
+   "at": "Then I made everybody",
+   "mood": "warm",
+   "t": 71.189
+  }
+ ],
+ "palette": null
+}
