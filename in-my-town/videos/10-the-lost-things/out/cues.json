@@ -1,0 +1,158 @@
+{
+ "duration": 74.503,
+ "sfx": [
+  {
+   "name": "whoosh",
+   "t": 1.01,
+   "gain": 0.5
+  },
+  {
+   "name": "pop",
+   "t": 1.25,
+   "gain": 1
+  },
+  {
+   "name": "ding",
+   "t": 7.725,
+   "gain": 0.5
+  },
+  {
+   "name": "paper",
+   "t": 8.556,
+   "gain": 1
+  },
+  {
+   "name": "pop",
+   "t": 9.858,
+   "gain": 0.5
+  },
+  {
+   "name": "knock",
+   "t": 11.942,
+   "gain": 0.5
+  },
+  {
+   "name": "swoosh",
+   "t": 14.352,
+   "gain": 0.4
+  },
+  {
+   "name": "chime",
+   "t": 16.098,
+   "gain": 1
+  },
+  {
+   "name": "chime2",
+   "t": 19.004,
+   "gain": 0.5
+  },
+  {
+   "name": "chime",
+   "t": 21.314,
+   "gain": 0.5
+  },
+  {
+   "name": "aww",
+   "t": 23.14,
+   "gain": 0.4
+  },
+  {
+   "name": "aww",
+   "t": 26.629,
+   "gain": 0.4
+  },
+  {
+   "name": "paper",
+   "t": 28.271,
+   "gain": 1
+  },
+  {
+   "name": "clunk",
+   "t": 29.371,
+   "gain": 0.6
+  },
+  {
+   "name": "tada",
+   "t": 31.335,
+   "gain": 0.4
+  },
+  {
+   "name": "whoosh",
+   "t": 35.839,
+   "gain": 1
+  },
+  {
+   "name": "clunk",
+   "t": 37.363,
+   "gain": 1
+  },
+  {
+   "name": "rumble",
+   "t": 37.363,
+   "gain": 0.5
+  },
+  {
+   "name": "gasp",
+   "t": 45.792,
+   "gain": 1
+  },
+  {
+   "name": "chime",
+   "t": 51.282,
+   "gain": 0.6
+  },
+  {
+   "name": "chime2",
+   "t": 52.411,
+   "gain": 1
+  },
+  {
+   "name": "door",
+   "t": 60.615,
+   "gain": 1
+  },
+  {
+   "name": "aww",
+   "t": 62.795,
+   "gain": 0.5
+  },
+  {
+   "name": "whoosh",
+   "t": 68.218,
+   "gain": 1
+  },
+  {
+   "name": "clunk",
+   "t": 4.659,
+   "gain": 1
+  },
+  {
+   "name": "slidedown",
+   "t": 72.25,
+   "gain": 0.5
+  }
+ ],
+ "music": [
+  {
+   "at": 0,
+   "mood": "bouncy",
+   "t": 0
+  },
+  {
+   "at": "Then last Tuesday",
+   "mood": "mystery",
+   "t": 34.719
+  },
+  {
+   "at": "But I just held",
+   "mood": "sweet",
+   "t": 49.522
+  },
+  {
+   "at": "The next Tuesday",
+   "mood": "comedy",
+   "t": 66.798
+  }
+ ],
+ "palette": null
+}

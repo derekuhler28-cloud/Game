@@ -219,7 +219,7 @@ export function backdrop(k, style = 'town', o = {}) {
   if (o.lit === false) setLit(false);
   // far hills, faded by the haze
   const fogC = new THREE.Color((pal.fog || [pal.mid || '#bfe6ff'])[0]);
-  for (let i = 0; i < 9; i++) {
+  for (let i = 0; i < (o.hills === false ? 0 : 9); i++) {
     const a = i / 9 * Math.PI * 2 + R.range(-.2, .2), rr = R.range(85, 110);
     const hc = night ? '#24305c' : shade('#7fae7a', R.range(.85, 1.05)).getStyle();
     const m = W.mountain(R.range(26, 40), hc, night ? '#3a4a80' : '#eef4f0'); m.position.set(cx + Math.sin(a) * rr, 0, cz + Math.cos(a) * rr);

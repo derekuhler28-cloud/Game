@@ -1,0 +1,133 @@
+{
+ "duration": 69.863,
+ "sfx": [
+  {
+   "name": "whoosh",
+   "t": 3.049,
+   "gain": 0.5
+  },
+  {
+   "name": "waves",
+   "t": 5.125,
+   "gain": 0.6
+  },
+  {
+   "name": "rumble",
+   "t": 7.892,
+   "gain": 0.6
+  },
+  {
+   "name": "chime",
+   "t": 8.978,
+   "gain": 0.5
+  },
+  {
+   "name": "whisper",
+   "t": 15.145,
+   "gain": 0.6
+  },
+  {
+   "name": "aww",
+   "t": 19.999,
+   "gain": 0.4
+  },
+  {
+   "name": "ding",
+   "t": 24.564,
+   "gain": 0.6
+  },
+  {
+   "name": "rumble",
+   "t": 26.83,
+   "gain": 1
+  },
+  {
+   "name": "thunder",
+   "t": 27.03,
+   "gain": 0.4
+  },
+  {
+   "name": "gasp",
+   "t": 31.154,
+   "gain": 1
+  },
+  {
+   "name": "honk",
+   "t": 32.651,
+   "gain": 0.5
+  },
+  {
+   "name": "step",
+   "t": 37.195,
+   "gain": 1
+  },
+  {
+   "name": "step",
+   "t": 37.655,
+   "gain": 1
+  },
+  {
+   "name": "step",
+   "t": 39.175,
+   "gain": 1
+  },
+  {
+   "name": "whisper",
+   "t": 44.5,
+   "gain": 0.5
+  },
+  {
+   "name": "chime2",
+   "t": 48.037,
+   "gain": 1
+  },
+  {
+   "name": "pop",
+   "t": 54.226,
+   "gain": 0.5
+  },
+  {
+   "name": "aww",
+   "t": 58.627,
+   "gain": 0.5
+  },
+  {
+   "name": "tada",
+   "t": 64.449,
+   "gain": 0.5
+  },
+  {
+   "name": "ding",
+   "t": 67.474,
+   "gain": 0.6
+  }
+ ],
+ "music": [
+  {
+   "at": 0,
+   "mood": "adventure",
+   "t": 0
+  },
+  {
+   "at": "Then one morning",
+   "mood": "tense",
+   "t": 25.81
+  },
+  {
+   "at": "So I packed",
+   "mood": "adventure",
+   "t": 35.575
+  },
+  {
+   "at": "And on the horizon",
+   "mood": "magic",
+   "t": 46.717
+  },
+  {
+   "at": "Gladys had been looking",
+   "mood": "sweet",
+   "t": 55.474
+  }
+ ],
+ "palette": null
+}

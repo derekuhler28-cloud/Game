@@ -1,0 +1,110 @@
+[
+ {
+  "i": 0,
+  "name": "In my town",
+  "t0": 0,
+  "dur": 5.2
+ },
+ {
+  "i": 1,
+  "name": "every Tuesday at noon",
+  "t0": 5.2,
+  "dur": 4.22
+ },
+ {
+  "i": 2,
+  "name": "So many umbrellas",
+  "t0": 9.42,
+  "dur": 4.15
+ },
+ {
+  "i": 3,
+  "name": "Most people just sweep",
+  "t0": 13.57,
+  "dur": 3.41
+ },
+ {
+  "i": 4,
+  "name": "When I touch a lost thing",
+  "t0": 16.98,
+  "dur": 2.94
+ },
+ {
+  "i": 5,
+  "name": "This key?",
+  "t0": 19.92,
+  "dur": 4.22
+ },
+ {
+  "i": 6,
+  "name": "This sock?",
+  "t0": 24.14,
+  "dur": 3.73
+ },
+ {
+  "i": 7,
+  "name": "So I send it all back",
+  "t0": 27.87,
+  "dur": 2.9
+ },
+ {
+  "i": 8,
+  "name": "I've returned nine",
+  "t0": 30.77,
+  "dur": 3.82
+ },
+ {
+  "i": 9,
+  "name": "Then last Tuesday",
+  "t0": 34.6,
+  "dur": 4.72
+ },
+ {
+  "i": 10,
+  "name": "It was a kid",
+  "t0": 39.32,
+  "dur": 3.5
+ },
+ {
+  "i": 11,
+  "name": "He looked at me",
+  "t0": 42.82,
+  "dur": 3.97
+ },
+ {
+  "i": 12,
+  "name": "Nobody had ever seen",
+  "t0": 46.79,
+  "dur": 5.26
+ },
+ {
+  "i": 13,
+  "name": "And I saw it all",
+  "t0": 52.05,
+  "dur": 4.13
+ },
+ {
+  "i": 14,
+  "name": "His mom, standing",
+  "t0": 56.18,
+  "dur": 3.99
+ },
+ {
+  "i": 15,
+  "name": "And when she opened",
+  "t0": 60.18,
+  "dur": 3.56
+ },
+ {
+  "i": 16,
+  "name": "That's the most important",
+  "t0": 63.73,
+  "dur": 2.94
+ },
+ {
+  "i": 17,
+  "name": "The next Tuesday",
+  "t0": 66.68,
+  "dur": 7.83
+ }
+]

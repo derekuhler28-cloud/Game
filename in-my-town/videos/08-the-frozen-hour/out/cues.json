@@ -1,0 +1,163 @@
+{
+ "duration": 65.913,
+ "sfx": [
+  {
+   "name": "bell",
+   "t": 2.17,
+   "gain": 1
+  },
+  {
+   "name": "freeze",
+   "t": 4.366,
+   "gain": 1
+  },
+  {
+   "name": "flap",
+   "t": 5.392,
+   "gain": 0.4
+  },
+  {
+   "name": "pop",
+   "t": 8.294,
+   "gain": 1
+  },
+  {
+   "name": "whoosh",
+   "t": 11.484,
+   "gain": 0.5
+  },
+  {
+   "name": "chime",
+   "t": 15.057,
+   "gain": 0.5
+  },
+  {
+   "name": "paper",
+   "t": 17.198,
+   "gain": 1
+  },
+  {
+   "name": "pop",
+   "t": 19.27,
+   "gain": 0.6
+  },
+  {
+   "name": "slide",
+   "t": 20.662,
+   "gain": 0.5
+  },
+  {
+   "name": "drumroll",
+   "t": 21.762,
+   "gain": 0.4
+  },
+  {
+   "name": "honk",
+   "t": 24.192,
+   "gain": 0.5
+  },
+  {
+   "name": "wind",
+   "t": 30.061,
+   "gain": 0.5
+  },
+  {
+   "name": "swoosh",
+   "t": 33.078,
+   "gain": 0.4
+  },
+  {
+   "name": "gasp",
+   "t": 35.289,
+   "gain": 1
+  },
+  {
+   "name": "ding",
+   "t": 36.612,
+   "gain": 0.5
+  },
+  {
+   "name": "door",
+   "t": 40.994,
+   "gain": 1
+  },
+  {
+   "name": "step",
+   "t": 41.394,
+   "gain": 1
+  },
+  {
+   "name": "chime2",
+   "t": 45.894,
+   "gain": 0.5
+  },
+  {
+   "name": "chime",
+   "t": 49.653,
+   "gain": 0.6
+  },
+  {
+   "name": "aww",
+   "t": 53.461,
+   "gain": 0.4
+  },
+  {
+   "name": "bell",
+   "t": 1.41,
+   "gain": 0.5
+  },
+  {
+   "name": "slide",
+   "t": 59.22,
+   "gain": 0.5
+  },
+  {
+   "name": "slidedown",
+   "t": 61.03,
+   "gain": 0.5
+  },
+  {
+   "name": "gasp",
+   "t": 62.887,
+   "gain": 1
+  },
+  {
+   "name": "tada",
+   "t": 64.007,
+   "gain": 0.5
+  }
+ ],
+ "music": [
+  {
+   "at": 0,
+   "mood": "mystery",
+   "t": 0
+  },
+  {
+   "at": "But I don't freeze",
+   "mood": "bouncy",
+   "t": 9.413
+  },
+  {
+   "at": "But I thought I was",
+   "mood": "sad",
+   "t": 25.418
+  },
+  {
+   "at": "Then last night",
+   "mood": "tense",
+   "t": 31.458
+  },
+  {
+   "at": "It was the new kid",
+   "mood": "sweet",
+   "t": 47.311
+  },
+  {
+   "at": "This morning",
+   "mood": "comedy",
+   "t": 62.207
+  }
+ ],
+ "palette": null
+}
