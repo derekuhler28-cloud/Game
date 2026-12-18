@@ -1,0 +1,111 @@
+{
+ "title": "The Exact Wish",
+ "accent": "#ff8a3d",
+ "narrator": "noah",
+ "voices": {
+  "noah": {
+   "voice": "am_echo",
+   "pitch": 1.2,
+   "speed": 1.0
+  }
+ },
+ "lines": [
+  {
+   "s": "noah",
+   "text": "In my town, birthday wishes come true."
+  },
+  {
+   "s": "noah",
+   "text": "Exactly. Word for word."
+  },
+  {
+   "s": "noah",
+   "text": "So you have to be very careful."
+  },
+  {
+   "pause": 0.25
+  },
+  {
+   "s": "noah",
+   "text": "My cousin wished for a million dollars."
+  },
+  {
+   "s": "noah",
+   "text": "He got a million dollars. In toy money."
+  },
+  {
+   "s": "noah",
+   "text": "Last year, my dad wished to be taller."
+  },
+  {
+   "s": "noah",
+   "text": "Now he is. But only on Tuesdays."
+  },
+  {
+   "s": "noah",
+   "text": "My grandma wished she could fly."
+  },
+  {
+   "s": "noah",
+   "text": "Now she can. But only one inch off the ground."
+  },
+  {
+   "pause": 0.25
+  },
+  {
+   "s": "noah",
+   "text": "So this year, I wrote my wish down first. I practiced it for a whole week."
+  },
+  {
+   "s": "noah",
+   "text": "I blew out the candles and said,"
+  },
+  {
+   "s": "noah",
+   "text": "I wish for a dog as big as a house."
+  },
+  {
+   "s": "noah",
+   "text": "Everybody held their breath."
+  },
+  {
+   "pause": 0.25
+  },
+  {
+   "s": "noah",
+   "text": "And I got one."
+  },
+  {
+   "s": "noah",
+   "text": "A dog as big as a house."
+  },
+  {
+   "s": "noah",
+   "text": "Her name is Biscuit."
+  },
+  {
+   "s": "noah",
+   "text": "She can't fit through the door, so she sleeps in the backyard."
+  },
+  {
+   "s": "noah",
+   "text": "When she wags her tail, the leaves fall off the trees."
+  },
+  {
+   "s": "noah",
+   "text": "When she barks, car alarms go off all over town."
+  },
+  {
+   "s": "noah",
+   "text": "But she's the best dog in the world."
+  },
+  {
+   "pause": 0.25
+  },
+  {
+   "s": "noah",
+   "text": "My mom says next year, I'm wishing for a bigger backyard."
+  }
+ ],
+ "tail": 2.0
+}

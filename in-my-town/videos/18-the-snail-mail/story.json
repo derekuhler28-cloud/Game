@@ -1,0 +1,103 @@
+{
+ "title": "The Snail Mail",
+ "accent": "#e85d9a",
+ "narrator": "rosa",
+ "voices": {
+  "rosa": {
+   "voice": "bf_lily",
+   "pitch": 1.12,
+   "speed": 1.0
+  }
+ },
+ "lines": [
+  {
+   "s": "rosa",
+   "text": "In my town, the mail comes by snail."
+  },
+  {
+   "s": "rosa",
+   "text": "Real snails. Small and very slow."
+  },
+  {
+   "s": "rosa",
+   "text": "A letter to your neighbor takes about three weeks."
+  },
+  {
+   "s": "rosa",
+   "text": "A birthday card usually shows up on your next birthday."
+  },
+  {
+   "s": "rosa",
+   "text": "Nobody minds."
+  },
+  {
+   "pause": 0.25
+  },
+  {
+   "s": "rosa",
+   "text": "But I had a problem."
+  },
+  {
+   "s": "rosa",
+   "text": "I wrote a letter to my best friend Tom."
+  },
+  {
+   "s": "rosa",
+   "text": "It said, sorry I broke your kite."
+  },
+  {
+   "s": "rosa",
+   "text": "That was two months ago."
+  },
+  {
+   "s": "rosa",
+   "text": "The snail is still on our sidewalk."
+  },
+  {
+   "pause": 0.25
+  },
+  {
+   "s": "rosa",
+   "text": "Every day after school, I check on him."
+  },
+  {
+   "s": "rosa",
+   "text": "His name is Sir Slowly."
+  },
+  {
+   "s": "rosa",
+   "text": "I bring him lettuce. I tell him he's doing great."
+  },
+  {
+   "s": "rosa",
+   "text": "Yesterday, he moved one whole sidewalk square."
+  },
+  {
+   "pause": 0.25
+  },
+  {
+   "s": "rosa",
+   "text": "So yesterday, I picked up Sir Slowly, very gently, and I carried him all the way to Tom's house."
+  },
+  {
+   "s": "rosa",
+   "text": "Tom read the letter and smiled."
+  },
+  {
+   "s": "rosa",
+   "text": "Then he gave me a letter too."
+  },
+  {
+   "s": "rosa",
+   "text": "It said, sorry I lost your kite."
+  },
+  {
+   "pause": 0.25
+  },
+  {
+   "s": "rosa",
+   "text": "Turns out, his snail was stuck on the sidewalk too."
+  }
+ ],
+ "tail": 2.0
+}

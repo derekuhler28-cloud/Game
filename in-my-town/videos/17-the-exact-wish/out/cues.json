@@ -1,0 +1,113 @@
+{
+ "duration": 59.375,
+ "sfx": [
+  {
+   "name": "tada",
+   "t": 1.81,
+   "gain": 0.4
+  },
+  {
+   "name": "coin",
+   "t": 8.805,
+   "gain": 0.5
+  },
+  {
+   "name": "aww",
+   "t": 11.729,
+   "gain": 0.4
+  },
+  {
+   "name": "swoosh",
+   "t": 15.446,
+   "gain": 0.5
+  },
+  {
+   "name": "flap",
+   "t": 20.515,
+   "gain": 0.5
+  },
+  {
+   "name": "ding",
+   "t": 21.935,
+   "gain": 0.4
+  },
+  {
+   "name": "paper",
+   "t": 24.793,
+   "gain": 0.5
+  },
+  {
+   "name": "whoosh",
+   "t": 28.585,
+   "gain": 0.5
+  },
+  {
+   "name": "drumroll",
+   "t": 33.521,
+   "gain": 0.4
+  },
+  {
+   "name": "rumble",
+   "t": 35.665,
+   "gain": 1
+  },
+  {
+   "name": "chime",
+   "t": 39.975,
+   "gain": 0.5
+  },
+  {
+   "name": "wind",
+   "t": 44.786,
+   "gain": 0.4
+  },
+  {
+   "name": "honk",
+   "t": 48.787,
+   "gain": 0.5
+  },
+  {
+   "name": "aww",
+   "t": 51.608,
+   "gain": 0.4
+  },
+  {
+   "name": "pop",
+   "t": 56.196,
+   "gain": 0.4
+  }
+ ],
+ "music": [
+  {
+   "at": 0,
+   "mood": "party",
+   "t": 0
+  },
+  {
+   "at": "My cousin",
+   "mood": "comedy",
+   "t": 7.485
+  },
+  {
+   "at": "So this year",
+   "mood": "magic",
+   "t": 23.933
+  },
+  {
+   "at": "Everybody held",
+   "mood": "tense",
+   "t": 33.061
+  },
+  {
+   "at": "Her name is",
+   "mood": "bouncy",
+   "t": 39.195
+  },
+  {
+   "at": "My mom says",
+   "mood": "sweet",
+   "t": 53.716
+  }
+ ],
+ "palette": null
+}

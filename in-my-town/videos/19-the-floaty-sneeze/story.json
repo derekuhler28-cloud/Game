@@ -1,0 +1,115 @@
+{
+ "title": "The Floaty Sneeze",
+ "accent": "#2bb673",
+ "narrator": "omar",
+ "voices": {
+  "omar": {
+   "voice": "bm_daniel",
+   "pitch": 1.18,
+   "speed": 1.0
+  }
+ },
+ "lines": [
+  {
+   "s": "omar",
+   "text": "In my town, when you sneeze, things float."
+  },
+  {
+   "s": "omar",
+   "text": "A little sneeze lifts a spoon."
+  },
+  {
+   "s": "omar",
+   "text": "A big sneeze lifts a chair."
+  },
+  {
+   "s": "omar",
+   "text": "That's why nobody keeps pepper in the house."
+  },
+  {
+   "pause": 0.25
+  },
+  {
+   "s": "omar",
+   "text": "I'm allergic to cats. And my sister got a cat."
+  },
+  {
+   "s": "omar",
+   "text": "So our house is always a little bit floaty."
+  },
+  {
+   "s": "omar",
+   "text": "The forks live on the ceiling."
+  },
+  {
+   "s": "omar",
+   "text": "The goldfish bowl goes up and down."
+  },
+  {
+   "s": "omar",
+   "text": "My dad drinks his coffee standing on a chair."
+  },
+  {
+   "s": "omar",
+   "text": "The cat thinks this is all very normal."
+  },
+  {
+   "pause": 0.25
+  },
+  {
+   "s": "omar",
+   "text": "Then, at the town fair, the big hot air balloon got stuck."
+  },
+  {
+   "s": "omar",
+   "text": "It wouldn't go up."
+  },
+  {
+   "s": "omar",
+   "text": "The pilot tried everything. Hot air. More hot air. Yelling at it."
+  },
+  {
+   "s": "omar",
+   "text": "Everybody looked at me."
+  },
+  {
+   "pause": 0.25
+  },
+  {
+   "s": "omar",
+   "text": "So I hugged the cat."
+  },
+  {
+   "s": "omar",
+   "text": "Achoo!"
+  },
+  {
+   "s": "omar",
+   "text": "The balloon went straight up."
+  },
+  {
+   "s": "omar",
+   "text": "So did the mayor, the popcorn stand, and three cows."
+  },
+  {
+   "pause": 0.25
+  },
+  {
+   "s": "omar",
+   "text": "Everybody came back down eventually."
+  },
+  {
+   "s": "omar",
+   "text": "The cows landed in the pond. The popcorn landed everywhere."
+  },
+  {
+   "s": "omar",
+   "text": "The mayor gave me a medal, from about twenty feet up."
+  },
+  {
+   "s": "omar",
+   "text": "Mostly."
+  }
+ ],
+ "tail": 2.0
+}

@@ -1,0 +1,108 @@
+{
+ "duration": 56.647,
+ "sfx": [
+  {
+   "name": "pop",
+   "t": 1.57,
+   "gain": 0.4
+  },
+  {
+   "name": "waves",
+   "t": 5.731,
+   "gain": 0.3
+  },
+  {
+   "name": "splat",
+   "t": 12.888,
+   "gain": 0.5
+  },
+  {
+   "name": "chime",
+   "t": 15.099,
+   "gain": 0.5
+  },
+  {
+   "name": "pop",
+   "t": 17.554,
+   "gain": 0.5
+  },
+  {
+   "name": "aww",
+   "t": 19.686,
+   "gain": 0.4
+  },
+  {
+   "name": "wind",
+   "t": 22.32,
+   "gain": 0.4
+  },
+  {
+   "name": "whoosh",
+   "t": 38.677,
+   "gain": 0.5
+  },
+  {
+   "name": "swoosh",
+   "t": 39.897,
+   "gain": 1
+  },
+  {
+   "name": "splash",
+   "t": 41.137,
+   "gain": 1
+  },
+  {
+   "name": "tada",
+   "t": 42.413,
+   "gain": 0.4
+  },
+  {
+   "name": "chime2",
+   "t": 49.076,
+   "gain": 0.4
+  },
+  {
+   "name": "splat",
+   "t": 53.824,
+   "gain": 0.5
+  }
+ ],
+ "music": [
+  {
+   "at": 0,
+   "mood": "bouncy",
+   "t": 0
+  },
+  {
+   "at": "My cloud, Puff",
+   "mood": "comedy",
+   "t": 8.729
+  },
+  {
+   "at": "Then came",
+   "mood": "sad",
+   "t": 21.74
+  },
+  {
+   "at": "if anybody",
+   "mood": "tense",
+   "t": 32.515
+  },
+  {
+   "at": "So Puff floated",
+   "mood": "heroic",
+   "t": 38.197
+  },
+  {
+   "at": "Everybody ran",
+   "mood": "party",
+   "t": 42.413
+  },
+  {
+   "at": "problem?",
+   "mood": "comedy",
+   "t": 51.484
+  }
+ ],
+ "palette": null
+}

@@ -76,3 +76,28 @@ Each entry has a title, a short caption and 3–5 hashtags, ready to paste into 
 **Title:** In my town, echoes come back late
 **Caption:** In my town, echoes come back a day late. Mine come back a day EARLY… and one saved the whole town 🏞️📣
 **Hashtags:** #shorts #inmytown #animation #echo #canyon #plottwist #story #3danimation #storytime #kids
+
+## 16 The Pet Cloud
+**Title:** In my town, every kid gets a cloud
+**Caption:** In my town every kid gets their own little cloud. Mine rained soup, glitter and rubber ducks… until the hottest summer ever 🌥️🍋
+**Hashtags:** #shorts #inmytown #animation #cloud #lemonade #funny #story #3danimation #storytime #kids
+
+## 17 The Exact Wish
+**Title:** In my town, birthday wishes come true
+**Caption:** In my town, birthday wishes come true… word for word. So I wished for a dog as big as a house 🎂🐶🏠
+**Hashtags:** #shorts #inmytown #animation #birthday #wish #dog #funny #story #3danimation #storytime
+
+## 18 The Snail Mail
+**Title:** In my town, the mail comes by snail
+**Caption:** In my town the mail comes by snail. My sorry letter was stuck on the sidewalk for two months… so I carried the snail myself 🐌✉️
+**Hashtags:** #shorts #inmytown #animation #snail #friendship #wholesome #story #3danimation #storytime #kids
+
+## 19 The Floaty Sneeze
+**Title:** In my town, sneezes make things float
+**Caption:** In my town, when you sneeze, things float. I'm allergic to cats… and the hot air balloon was stuck 🤧🎈🐄
+**Hashtags:** #shorts #inmytown #animation #sneeze #hotairballoon #funny #story #3danimation #storytime #kids
+
+## 20 The Glowing Bread
+**Title:** In my town, the bread glows
+**Caption:** In my town, the bread glows. When the lighthouse went dark in a storm, Grandma and I baked the biggest loaf in the world 🍞💡🌊
+**Hashtags:** #shorts #inmytown #animation #bread #lighthouse #grandma #story #3danimation #storytime #wholesome

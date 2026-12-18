@@ -1,0 +1,99 @@
+{
+ "title": "The Pet Cloud",
+ "accent": "#3fb6e8",
+ "narrator": "mia",
+ "voices": {
+  "mia": {
+   "voice": "af_nova",
+   "pitch": 1.12,
+   "speed": 1.0
+  }
+ },
+ "lines": [
+  {
+   "s": "mia",
+   "text": "In my town, every kid gets a cloud."
+  },
+  {
+   "s": "mia",
+   "text": "A little one, that follows you around."
+  },
+  {
+   "s": "mia",
+   "text": "Most clouds rain on gardens, to help the flowers grow."
+  },
+  {
+   "pause": 0.25
+  },
+  {
+   "s": "mia",
+   "text": "My cloud, Puff, didn't rain. Not water, anyway."
+  },
+  {
+   "s": "mia",
+   "text": "On Monday, it rained soup."
+  },
+  {
+   "s": "mia",
+   "text": "On Tuesday, it rained glitter."
+  },
+  {
+   "s": "mia",
+   "text": "On Wednesday, it rained tiny rubber ducks."
+  },
+  {
+   "s": "mia",
+   "text": "My teacher was not happy about the glitter."
+  },
+  {
+   "pause": 0.25
+  },
+  {
+   "s": "mia",
+   "text": "Then came the hottest summer ever. No rain for weeks."
+  },
+  {
+   "s": "mia",
+   "text": "Every garden in town turned brown. Even the mayor's roses."
+  },
+  {
+   "s": "mia",
+   "text": "All the other clouds were too tired to rain."
+  },
+  {
+   "s": "mia",
+   "text": "The mayor said, if anybody has an idea, now is the time."
+  },
+  {
+   "s": "mia",
+   "text": "I looked up at Puff. Puff looked down at me."
+  },
+  {
+   "pause": 0.25
+  },
+  {
+   "s": "mia",
+   "text": "So Puff floated over the town, puffed up really big, and rained lemonade."
+  },
+  {
+   "s": "mia",
+   "text": "Everybody ran outside with cups."
+  },
+  {
+   "s": "mia",
+   "text": "The flowers loved it. The bees loved it even more."
+  },
+  {
+   "pause": 0.25
+  },
+  {
+   "s": "mia",
+   "text": "Now Puff is the most famous cloud in town."
+  },
+  {
+   "s": "mia",
+   "text": "The only problem? My whole town is very, very sticky."
+  }
+ ],
+ "tail": 2.0
+}

@@ -181,6 +181,11 @@ in front; make decoration fx.
 | 13 | The Pet Rock | Sami (boy) | am_eric, 1.18, 1.0 | — | 52.3 s |
 | 14 | The Walking Streets | Lily (girl) | bf_emma, 1.12, 1.0 | mailman: bm_lewis 1.0 | 54.6 s |
 | 15 | The Early Echo | Eli (boy) | am_adam, 1.2, 1.0 | — | 52.8 s |
+| 16 | The Pet Cloud | Mia (girl) | af_nova, 1.12, 1.0 | — | 56.7 s |
+| 17 | The Exact Wish | Noah (boy) | am_echo, 1.2, 1.0 | — | 59.4 s |
+| 18 | The Snail Mail | Rosa (girl) | bf_lily, 1.12, 1.0 | — | 56.0 s |
+| 19 | The Floaty Sneeze | Omar (boy) | bm_daniel, 1.18, 1.0 | — | 58.2 s |
+| 20 | The Glowing Bread | Bea (girl) | af_jessica, 1.12, 1.0 | — | 54.6 s |
 
 Pitch is a rubberband pitch-shift factor with tempo kept, and speed is Kokoro's speaking rate.
 To keep a character sounding the same in a sequel, reuse their exact voice line from this table.
@@ -196,4 +201,6 @@ To keep a character sounding the same in a sequel, reuse their exact voice line 
 - `span(t, a, b, e)` does not clamp with a custom easing like `x => x`; use `x => clamp(x)`.
 - Setting `position.y` on a `block()` mesh loses its `h/2` offset.
 - `room(k, { window: [x, y] })` needs an array. Braids hair collides with the torso; use curly or bob.
+- `quadruped()` returns a rig: `d.place(x, z, face); k.add(d.root); d.set(T, { wag, walk, pitch, yaw, ground, y })`. Scaling `d.root` works (17's giant dog).
+- `long` hair collides with the torso (like braids). Room scenes show the sky over the walls: add a ceiling box at y≈4.1 (fx, cast: false) when the camera looks up.
 - `verify.py` matches words with whisper, so numbers like "9000" may count as misses. That is fine.

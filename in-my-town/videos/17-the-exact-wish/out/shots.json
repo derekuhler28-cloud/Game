@@ -1,0 +1,80 @@
+[
+ {
+  "i": 0,
+  "name": "In my town",
+  "t0": 0,
+  "dur": 3.72
+ },
+ {
+  "i": 1,
+  "name": "Word for",
+  "t0": 3.72,
+  "dur": 3.64
+ },
+ {
+  "i": 2,
+  "name": "My cousin",
+  "t0": 7.37,
+  "dur": 5.31
+ },
+ {
+  "i": 3,
+  "name": "Last year",
+  "t0": 12.68,
+  "dur": 5.3
+ },
+ {
+  "i": 4,
+  "name": "My grandma",
+  "t0": 17.97,
+  "dur": 5.84
+ },
+ {
+  "i": 5,
+  "name": "So this year",
+  "t0": 23.81,
+  "dur": 4.51
+ },
+ {
+  "i": 6,
+  "name": "I blew out",
+  "t0": 28.32,
+  "dur": 4.62
+ },
+ {
+  "i": 7,
+  "name": "Everybody held",
+  "t0": 32.94,
+  "dur": 3.83
+ },
+ {
+  "i": 8,
+  "name": "A dog as",
+  "t0": 36.77,
+  "dur": 4.13
+ },
+ {
+  "i": 9,
+  "name": "She can't fit",
+  "t0": 40.9,
+  "dur": 3.49
+ },
+ {
+  "i": 10,
+  "name": "When she wags",
+  "t0": 44.39,
+  "dur": 3.28
+ },
+ {
+  "i": 11,
+  "name": "When she barks",
+  "t0": 47.67,
+  "dur": 5.93
+ },
+ {
+  "i": 12,
+  "name": "My mom says",
+  "t0": 53.6,
+  "dur": 5.78
+ }
+]

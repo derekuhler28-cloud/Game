@@ -1,0 +1,111 @@
+{
+ "title": "The Glowing Bread",
+ "accent": "#ffb627",
+ "narrator": "bea",
+ "voices": {
+  "bea": {
+   "voice": "af_jessica",
+   "pitch": 1.12,
+   "speed": 1.0
+  }
+ },
+ "lines": [
+  {
+   "s": "bea",
+   "text": "In my town, the bread glows."
+  },
+  {
+   "s": "bea",
+   "text": "My grandma bakes it every morning."
+  },
+  {
+   "s": "bea",
+   "text": "One loaf lights up a whole room."
+  },
+  {
+   "s": "bea",
+   "text": "We don't have lamps. We have toast."
+  },
+  {
+   "s": "bea",
+   "text": "At bedtime, you eat your night light, so you don't get scared."
+  },
+  {
+   "s": "bea",
+   "text": "And when you're done, it's dark, and you're full, and you're asleep."
+  },
+  {
+   "pause": 0.25
+  },
+  {
+   "s": "bea",
+   "text": "Then last winter, a big storm came."
+  },
+  {
+   "s": "bea",
+   "text": "The lighthouse went dark."
+  },
+  {
+   "s": "bea",
+   "text": "And a boat was lost out on the water."
+  },
+  {
+   "s": "bea",
+   "text": "Everybody stood on the beach with their little glowing rolls."
+  },
+  {
+   "s": "bea",
+   "text": "But it wasn't enough."
+  },
+  {
+   "pause": 0.25
+  },
+  {
+   "s": "bea",
+   "text": "Grandma said, we need the biggest loaf in the world."
+  },
+  {
+   "s": "bea",
+   "text": "So we baked all night, with every bag of flour in town."
+  },
+  {
+   "s": "bea",
+   "text": "It was as big as a car."
+  },
+  {
+   "s": "bea",
+   "text": "It took ten people and a horse to move it."
+  },
+  {
+   "s": "bea",
+   "text": "We rolled it up the hill, and put it on top of the lighthouse."
+  },
+  {
+   "pause": 0.25
+  },
+  {
+   "s": "bea",
+   "text": "The boat saw the light, and came home safe."
+  },
+  {
+   "s": "bea",
+   "text": "On board was the baker from the next town."
+  },
+  {
+   "s": "bea",
+   "text": "He said, your bread is amazing. Can I have the recipe?"
+  },
+  {
+   "s": "bea",
+   "text": "Everybody waited."
+  },
+  {
+   "pause": 0.25
+  },
+  {
+   "s": "bea",
+   "text": "Grandma said no."
+  }
+ ],
+ "tail": 2.0
+}
