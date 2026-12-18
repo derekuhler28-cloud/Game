@@ -180,7 +180,7 @@ in front; make decoration fx.
 | 12 | The Sleepy Moon | Ada (girl) | af_sky, 1.10, 1.0 | moon: bf_isabella 0.86, speed 0.88 | 53.9 s |
 | 13 | The Pet Rock | Sami (boy) | am_eric, 1.18, 1.0 | — | 52.3 s |
 | 14 | The Walking Streets | Lily (girl) | bf_emma, 1.12, 1.0 | mailman: bm_lewis 1.0 | 54.6 s |
-| 15 | The Early Echo | Eli (boy) | am_adam, 1.2, 1.0 | — | ~53 s |
+| 15 | The Early Echo | Eli (boy) | am_adam, 1.2, 1.0 | — | 52.8 s |
 
 Pitch is a rubberband pitch-shift factor with tempo kept, and speed is Kokoro's speaking rate.
 To keep a character sounding the same in a sequel, reuse their exact voice line from this table.
