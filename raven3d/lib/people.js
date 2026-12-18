@@ -114,6 +114,42 @@ function irisTexture(color) {
 
 // ---------- hair ----------
 function strand(points, radius) { return new THREE.TubeGeometry(new THREE.CatmullRomCurve3(points), 24, radius, 5, false); }
+function gridGeo(nu, nv, fn) { // parametric surface (u,v in 0..1) with uvs
+  const pos = [], uv = [], idx = [];
+  for (let j = 0; j <= nv; j++) for (let i = 0; i <= nu; i++) { const p = fn(i / nu, j / nv); pos.push(p.x, p.y, p.z); uv.push(i / nu, 1 - j / nv); }
+  for (let j = 0; j < nv; j++) for (let i = 0; i < nu; i++) { const a = j * (nu + 1) + i, b = a + 1, c = a + nu + 1, d = c + 1; idx.push(a, c, b, b, c, d); }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.setIndex(idx); g.computeVertexNormals(); return g;
+}
+// washed Raven: one smooth sculpted shell (blunt goth bob + straight fringe) instead of separate strands
+function sleekHair(o, r, sy, onHead, geos) {
+  const ss = (a, b, x) => { const k = Math.min(1, Math.max(0, (x - a) / (b - a))); return k * k * (3 - 2 * k); };
+  const ear = Math.PI * 0.55, R0 = 1.1, P0 = 0.84, len = (o.hairLen || 0.36);
+  const yEar = Math.cos(ear) * r * R0 * sy, yBot = -r * 1.0 - len * 0.72;
+  const shellPt = (u, v, k = 0) => {
+    const phi = P0 + u * (Math.PI * 2 - 2 * P0);
+    const edge = 1 - 0.12 * ss(0.06, 0, Math.min(u, 1 - u)); // tuck the face-side edges in
+    if (v < 0.5) { const th = 0.06 + (ear - 0.06) * (v / 0.5); return onHead(th, phi, (R0 + 0.025 * Math.sin(th) - k) * (1 - (1 - edge) * 0.6)); }
+    const w = (v - 0.5) / 0.5, front = Math.max(0, Math.cos(phi));
+    const rad = r * (R0 - k) * Math.sin(ear) * (1 + (0.5 - 0.15 * front) * Math.pow(w, 1.4)) * (1 - 0.12 * ss(0.85, 1, w)) * edge;
+    return new THREE.Vector3(Math.sin(phi) * rad, yEar + (yBot - yEar) * w + 0.02 * front * w, Math.cos(phi) * rad);
+  };
+  geos.push(gridGeo(72, 40, (u, v) => shellPt(u, v)));
+  // rounded rims so the edges never look paper-thin
+  const rim = []; for (let j = 0; j <= 20; j++) rim.push(shellPt(0, j / 20)); for (let i = 1; i <= 60; i++) rim.push(shellPt(i / 60, 1)); for (let j = 19; j >= 0; j--) rim.push(shellPt(1, j / 20));
+  geos.push(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(rim), 160, r * 0.028, 8, false));
+  // blunt straight fringe at brow height
+  const yb = 0.058, kb = 1.13;
+  const bangPt = (u, v) => { const phi = -1.0 + 2.0 * u; const kk = kb - 0.03 * Math.abs(phi); const thEnd = Math.acos(Math.min(0.99, yb / (r * kk * sy))); const th = 0.05 + (thEnd - 0.05) * v; return onHead(th, phi, kk + 0.02 * Math.sin(v * Math.PI) - 0.1 * ss(0.75, 1, v)); }; // fringe tip curls in to the forehead
+  geos.push(gridGeo(40, 16, bangPt));
+}
+let _hairStreaks = null;
+function hairStreakTex() { // subtle vertical streaks so the solid shell still reads as hair
+  if (_hairStreaks) return _hairStreaks;
+  const c = document.createElement('canvas'); c.width = 512; c.height = 64; const g = c.getContext('2d'); const R = rng(17);
+  g.fillStyle = '#d0d0d0'; g.fillRect(0, 0, 512, 64);
+  for (let i = 0; i < 260; i++) { const x = R() * 512, v = 150 + R() * 105; g.fillStyle = `rgb(${v},${v},${v})`; g.fillRect(x, 0, 1 + R() * 3, 64); }
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(3, 1); return (_hairStreaks = t);
+}
 function hairGeometry(o, r) {
   const R = rng(o.seed * 31 + 5), geos = [];
   const style = o.hair;
@@ -122,7 +158,8 @@ function hairGeometry(o, r) {
   // cap
   const cap = new THREE.SphereGeometry(r * 1.05, 48, 32, 0, Math.PI * 2, 0, Math.PI * (style === 'greasy' ? 0.56 : 0.5));
   cap.rotateX(style === 'greasy' ? -0.5 : -0.62); cap.scale(1, sy, 1); cap.translate(0, r * 0.03, -r * 0.03); geos.push(cap);
-  if (style === 'long' || style === 'greasy') {
+  if (style === 'greasy' && o.hairClean) { sleekHair(o, r, sy, onHead, geos); }
+  else if (style === 'long' || style === 'greasy') {
     const clean = style === 'greasy' && o.hairClean; // washed: more, finer, fluffier strands, same chopped cut
     const N = clean ? 130 : style === 'greasy' ? 70 : 170, len = (o.hairLen || 0.42);
     for (let i = 0; i < N; i++) {
@@ -280,7 +317,8 @@ export function makePerson(o) {
   }
   // hair
   const oily = o.hair === 'greasy' && !o.hairClean;
-  const hairM = new THREE.MeshStandardMaterial({ color: o.hairColor, roughness: oily ? 0.28 : 0.5, metalness: oily ? 0.15 : 0.05 });
+  const sleek = o.hair === 'greasy' && o.hairClean;
+  const hairM = new THREE.MeshStandardMaterial({ color: o.hairColor, roughness: oily ? 0.28 : sleek ? 0.42 : 0.5, metalness: oily ? 0.15 : 0.05, map: sleek ? hairStreakTex() : null, side: sleek ? THREE.DoubleSide : THREE.FrontSide });
   const hair = mesh(hairGeometry(o, r), hairM); head.add(hair);
   if (o.dandruff) {
     const fl = new THREE.InstancedMesh(new THREE.SphereGeometry(0.0025, 4, 3), mat('#fffaf0', .8), 80), R = rng(99), m4 = new THREE.Matrix4();
