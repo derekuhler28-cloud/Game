@@ -295,7 +295,8 @@ export function makeBathroom() {
   const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), sc = new THREE.Vector3(1, 1, 1), pv = new THREE.Vector3();
   const R0 = rng(77), drops = Array.from({ length: NW }, () => [R0(), R0(), R0(), R0()]);
   g.update = (t, s = {}) => {
-    s = Object.assign({ open: 1, water: 0, waterColor: '#7a5226', steam: 0, doorShake: 0, gurgle: 0, webOn: 1, knob: 0, bulbFlicker: 0 }, s);
+    s = Object.assign({ open: 1, water: 0, waterColor: '#7a5226', steam: 0, doorShake: 0, gurgle: 0, webOn: 1, knob: 0, bulbFlicker: 0, bubbleColor: '#3a2a15' }, s);
+    bubbles.forEach(b => b.material.color.set(s.bubbleColor));
     // curtain bunch: geometry anchored at its right edge
     const p = curtGeo.attributes.position, sx = 1 - 0.82 * s.open;
     for (let i = 0; i < p.count; i++) { const x = curtBase[i * 3], y = curtBase[i * 3 + 1]; const wav = Math.sin(x * (16 + 30 * s.open)) * (0.03 + 0.05 * s.open) + Math.sin(x * 5 + t * 1.3) * 0.01 * s.water; p.setXYZ(i, x * sx, y, wav + (y < -1.3 ? 0 : 0)); }

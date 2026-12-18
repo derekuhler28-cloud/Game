@@ -162,8 +162,11 @@ The `makeRaven({...})` settings in `lib/cast.js` go from 1 (gross) to 0 (fixed) 
 | Day | Poll shown | Winner | Notes / stats after | Flies left |
 | --- | --- | --- | --- | --- |
 | 1 | A shower / B teeth | **A shower** | Hygiene 2 · Confidence 1 · Rizz 0 · Self-Esteem 3 · 0/30 | 3 (Gerald, Kevin, Lil Steve) |
-| 2 | A brush teeth / B wash hair | *(waiting for votes)* | Showered: dirt and stink gone, fresh hoodie, hair still greasy (she says washing it is "a separate commitment"). Flies named; they fled to the window, then came back. Mom yelled through the door (offscreen). Ashley posted #BasementGirl (40.2K views), so Self-Esteem went DOWN. Hygiene 25 · Confidence 4 · Rizz 0 · Self-Esteem 2 · 1/30 | 3 |
+| 2 | A brush teeth / B wash hair | **B wash hair**, but the comments asked for everything, so she also brushed her teeth | Showered: dirt and stink gone, fresh hoodie, hair still greasy (she says washing it is "a separate commitment"). Flies named; they fled to the window, then came back. Mom yelled through the door (offscreen). Ashley posted #BasementGirl (40.2K views), so Self-Esteem went DOWN. Hygiene 25 · Confidence 4 · Rizz 0 · Self-Esteem 2 · 1/30 | 3 |
+| 3 | A clean room / B skincare | *(waiting for votes)* | "Everything shower": shampoo (half the bottle), conditioner (Lil Steve got stuck in it), and teeth brushed for 4 minutes (the toothbrush died). **Teeth are now white but still crooked with the gap**, kept bad on purpose for a later **braces** episode. Hair washed (same chopped cut, no longer greasy; the haircut is still Day 9 material). Smells like coconut; the flies didn't recognize her and now circle wider. Mom asked "who's in there with you?" Announcement: Masquerade + Battle of the Bands in 27 days; Void Screamers signed up, Ashley on vocals, and her story says "we've been working on these songs for SOOO long." Raven: "Those are... my songs." Hygiene 55 · Confidence 8 · Rizz 1 · Self-Esteem 4 · 2/30 | 3 |
 
-**Basic-hygiene items still left:** teeth, wash hair, clean room, laundry, sleep and food, skincare (shower done Day 2)
+**Basic-hygiene items still left:** clean room, laundry, sleep and food, skincare (shower Day 2; hair + teeth Day 3)
 
-**Model state for the next episode:** `makeRaven({ dirt: 0, stains: 0 })`, no stink. The Day 3 winner sets its knob to 0 (teeth: `teeth: 0`; hair: `grease: 0`). The Day 2 loser goes back in the Day 3 poll.
+**Teeth plan (viewer request):** teeth stay crooked with the gap until a **braces** episode (good Act 2 or 3 poll option, e.g. "get braces 🦷"), then a braces-off reveal near the finale.
+
+**Model state for the next episode:** `makeRaven({ dirt: 0, stains: 0, grease: 0, teeth: 0.5 })`, no stink (teeth 0.5 = white but crooked; `teeth: 0` = straight, after braces). Skincare later lowers `pimples`, `bags` and `smear`. The Day 3 loser goes back in the Day 4 poll.

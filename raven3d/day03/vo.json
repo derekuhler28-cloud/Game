@@ -1,0 +1,23 @@
+[
+  ["hook", 0.3, 4.5, "Day three. You voted to wash her hair. But the comments wanted... everything."],
+  ["combo", 4.6, 9.4, "So tonight, Raven attempts the ultimate combo. The everything shower."],
+  ["sham", 9.6, 14.4, "Step one. Shampoo. She used half the bottle. The bottle filed a complaint."],
+  ["rinse", 14.6, 19.6, "The first rinse came out gray. The second rinse... also gray. Gerald watched. Judging."],
+  ["cond", 19.8, 24.6, "Step two. Conditioner. Lil Steve got stuck in it. He's fine. Probably.", "Step two. Conditioner. Little Steve got stuck in it. He's fine. Probably."],
+  ["brush", 24.8, 30.4, "Step three. Teeth. She brushed for four whole minutes. The toothbrush did not survive."],
+  ["white", 30.6, 35.0, "The result? Whiter. Not straighter... just whiter. We'll deal with that later."],
+  ["reveal", 35.2, 41.9, "Clean hair. Clean-ish teeth. She smells like coconut. Raven has never smelled like coconut."],
+  ["flies", 42.1, 46.4, "The flies came back... and flew right past her. They didn't recognize her."],
+  ["mom", 46.6, 50.0, "MOM: Raven? Why does it smell like coconut? Who's in there with you?", "Raven? Why does it smell like coconut? Who's in there with you?", "af_sarah"],
+  ["raven", 50.2, 51.4, "RAVEN: It's me, Mom.", "It's me, Mom.", "af_nicole"],
+  ["phone", 51.6, 53.6, "Then her phone lit up."],
+  ["mask", 53.8, 58.6, "The Midnight Masquerade. Battle of the Bands. Twenty-seven days away."],
+  ["void", 58.8, 62.8, "And the Void Screamers are playing. With Ashley... singing."],
+  ["mine", 63.2, 65.4, "RAVEN: Those are... my songs.", "Those are... my songs.", "af_nicole"],
+  ["wait", 65.6, 67.6, "Wait. HER songs?"],
+  ["stats", 67.8, 71.5, "Hygiene? Almost human. Self-esteem? It's complicated."],
+  ["poll1", 71.7, 73.5, "So what's next?"],
+  ["pollA", 73.6, 76.0, "A. Clean that disgusting room."],
+  ["pollB", 76.1, 78.6, "Or B. A real skincare routine."],
+  ["cta", 78.7, 82.4, "Comment A or B. Lil Steve is begging.", "Comment A or B. Little Steve is begging."]
+]

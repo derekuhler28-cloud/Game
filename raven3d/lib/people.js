@@ -123,16 +123,17 @@ function hairGeometry(o, r) {
   const cap = new THREE.SphereGeometry(r * 1.05, 48, 32, 0, Math.PI * 2, 0, Math.PI * (style === 'greasy' ? 0.56 : 0.5));
   cap.rotateX(style === 'greasy' ? -0.5 : -0.62); cap.scale(1, sy, 1); cap.translate(0, r * 0.03, -r * 0.03); geos.push(cap);
   if (style === 'long' || style === 'greasy') {
-    const N = style === 'greasy' ? 70 : 170, len = (o.hairLen || 0.42);
+    const clean = style === 'greasy' && o.hairClean; // washed: more, finer, fluffier strands, same chopped cut
+    const N = clean ? 130 : style === 'greasy' ? 70 : 170, len = (o.hairLen || 0.42);
     for (let i = 0; i < N; i++) {
       const phi = Math.PI * 0.42 + (i / N) * Math.PI * 1.16 + (R() - .5) * 0.05; // around sides/back, skipping face
       const start = onHead(0.22 + R() * 0.15, phi, 1.0);
-      const out = onHead(Math.PI * 0.5, phi, 1.12 + R() * 0.05);
-      const clump = style === 'greasy' ? (R() - .5) * 0.04 : 0;
+      const out = onHead(Math.PI * 0.5, phi, (clean ? 1.17 : 1.12) + R() * 0.05);
+      const clump = clean ? (R() - .5) * 0.015 : style === 'greasy' ? (R() - .5) * 0.04 : 0;
       const pts = [start, onHead(Math.PI * 0.32, phi, 1.09), out,
         new THREE.Vector3(out.x * 1.02 + clump, -r * 1.4, out.z * 0.95),
         new THREE.Vector3(out.x * (style === 'greasy' ? 0.98 : 1.05) + clump, -r * 1.2 - len * (0.85 + R() * 0.3), out.z * 0.9)];
-      geos.push(strand(pts, style === 'greasy' ? r * (0.05 + R() * 0.03) : r * 0.032));
+      geos.push(strand(pts, clean ? r * (0.034 + R() * 0.014) : style === 'greasy' ? r * (0.05 + R() * 0.03) : r * 0.032));
     }
     // bangs
     const B = style === 'greasy' ? 22 : 26;
@@ -141,7 +142,7 @@ function hairGeometry(o, r) {
       if (style === 'greasy') { // blunt chopped bangs, uneven
         const phi = -0.7 + f * 1.4;
         const end = onHead(0.36 * Math.PI + R() * 0.08, phi, 1.1);
-        geos.push(strand([onHead(0.05, phi * 0.5, 1.03), onHead(0.25 * Math.PI, phi, 1.09), end], r * (0.06 + R() * 0.03)));
+        geos.push(strand([onHead(0.05, phi * 0.5, 1.03), onHead(0.25 * Math.PI, phi, clean ? 1.12 : 1.09), end], r * (clean ? 0.045 + R() * 0.015 : 0.06 + R() * 0.03)));
       } else { // side-swept
         const phi = -0.9 + f * 1.6;
         const end = onHead(0.3 * Math.PI + f * 0.12, phi + 0.5, 1.08);
@@ -267,16 +268,19 @@ export function makePerson(o) {
     const lipM = mat(o.lipColor || '#1d1018', 0.35);
     const ul = mesh(new THREE.TorusGeometry(0.03, 0.006, 8, 24, Math.PI), lipM, false); ul.scale.set(1, 0.45, 1); ul.position.y = 0.001; mouth.add(ul);
     const ll = mesh(new THREE.TorusGeometry(0.029, 0.007, 8, 24, Math.PI), lipM, false); ll.rotation.z = Math.PI; ll.scale.set(1, 0.42, 1); mouth.add(ll);
-    const teethM = mat(o.teeth > 0.5 ? '#d2b75a' : '#f3f0e4', 0.35);
+    // teeth: >0.75 yellow + crooked + gap, 0.25-0.75 white but still crooked + gap (pre-braces), <0.25 straight + white
+    const yellow = o.teeth > 0.75, crooked = o.teeth > 0.25, bend = yellow ? 1 : 0.65;
+    const teethM = mat(yellow ? '#d2b75a' : '#f6f4ec', yellow ? 0.35 : 0.22);
     [-0.016, -0.007, 0.002, 0.011, 0.02].forEach((x, i) => {
-      if (i === 2 && o.teeth > 0.5) return; // the gap
-      const tth = mesh(new THREE.BoxGeometry(0.0088, 0.012, 0.005), i === 3 && o.teeth > .5 ? mat('#a8924a', .4) : teethM, false);
-      tth.position.set(x, 0.0035, 0.009); tth.rotation.z = o.teeth > .5 ? [-0.25, 0.15, 0, -0.3, 0.2][i] : 0; mouth.add(tth);
+      if (i === 2 && crooked) return; // the gap
+      const tth = mesh(new THREE.BoxGeometry(0.0088, 0.012, 0.005), i === 3 && yellow ? mat('#a8924a', .4) : teethM, false);
+      tth.position.set(x, 0.0035 + (crooked && !yellow ? [0.001, -0.0012, 0, 0.0015, -0.001][i] : 0), 0.009 + (crooked && !yellow ? [0.0008, -0.0006, 0, 0.001, -0.0008][i] : 0)); tth.rotation.z = crooked ? [-0.25, 0.15, 0, -0.3, 0.2][i] * bend : 0; mouth.add(tth);
     });
     mouth.userData.lower = ll;
   }
   // hair
-  const hairM = new THREE.MeshStandardMaterial({ color: o.hairColor, roughness: o.hair === 'greasy' ? 0.28 : 0.5, metalness: o.hair === 'greasy' ? 0.15 : 0.05 });
+  const oily = o.hair === 'greasy' && !o.hairClean;
+  const hairM = new THREE.MeshStandardMaterial({ color: o.hairColor, roughness: oily ? 0.28 : 0.5, metalness: oily ? 0.15 : 0.05 });
   const hair = mesh(hairGeometry(o, r), hairM); head.add(hair);
   if (o.dandruff) {
     const fl = new THREE.InstancedMesh(new THREE.SphereGeometry(0.0025, 4, 3), mat('#fffaf0', .8), 80), R = rng(99), m4 = new THREE.Matrix4();
