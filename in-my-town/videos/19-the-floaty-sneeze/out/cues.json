@@ -1,0 +1,123 @@
+{
+ "duration": 58.245,
+ "sfx": [
+  {
+   "name": "pop",
+   "t": 3.594,
+   "gain": 0.4
+  },
+  {
+   "name": "whoosh",
+   "t": 5.069,
+   "gain": 0.5
+  },
+  {
+   "name": "aww",
+   "t": 8.243,
+   "gain": 0.3
+  },
+  {
+   "name": "cluck",
+   "t": 11.915,
+   "gain": 0.2
+  },
+  {
+   "name": "chime",
+   "t": 15.977,
+   "gain": 0.4
+  },
+  {
+   "name": "splash",
+   "t": 18.076,
+   "gain": 0.3
+  },
+  {
+   "name": "drumroll",
+   "t": 26.549,
+   "gain": 0.3
+  },
+  {
+   "name": "zap",
+   "t": 27.569,
+   "gain": 0.3
+  },
+  {
+   "name": "zap",
+   "t": 33.143,
+   "gain": 0.3
+  },
+  {
+   "name": "gasp",
+   "t": 35.41,
+   "gain": 0.4
+  },
+  {
+   "name": "thunder",
+   "t": 38.822,
+   "gain": 0.5
+  },
+  {
+   "name": "swoosh",
+   "t": 40.702,
+   "gain": 1
+  },
+  {
+   "name": "whoosh",
+   "t": 42.201,
+   "gain": 0.4
+  },
+  {
+   "name": "honk",
+   "t": 44.041,
+   "gain": 0.4
+  },
+  {
+   "name": "splash",
+   "t": 49.048,
+   "gain": 1
+  },
+  {
+   "name": "ding",
+   "t": 52.864,
+   "gain": 0.5
+  },
+  {
+   "name": "pop",
+   "t": 55.024,
+   "gain": 0.4
+  }
+ ],
+ "music": [
+  {
+   "at": 0,
+   "mood": "bouncy",
+   "t": 0
+  },
+  {
+   "at": "I'm allergic",
+   "mood": "comedy",
+   "t": 9.875
+  },
+  {
+   "at": "town fair",
+   "mood": "party",
+   "t": 26.549
+  },
+  {
+   "at": "It wouldn't",
+   "mood": "tense",
+   "t": 29.49
+  },
+  {
+   "at": "Achoo",
+   "mood": "epic",
+   "t": 38.822
+  },
+  {
+   "at": "came back",
+   "mood": "comedy",
+   "t": 45.883
+  }
+ ],
+ "palette": null
+}

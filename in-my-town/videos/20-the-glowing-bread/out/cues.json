@@ -1,0 +1,113 @@
+{
+ "duration": 54.592,
+ "sfx": [
+  {
+   "name": "chime",
+   "t": 1.19,
+   "gain": 0.4
+  },
+  {
+   "name": "ding",
+   "t": 8.018,
+   "gain": 0.5
+  },
+  {
+   "name": "pop",
+   "t": 9.787,
+   "gain": 0.4
+  },
+  {
+   "name": "snore",
+   "t": 14.119,
+   "gain": 0.4
+  },
+  {
+   "name": "thunder",
+   "t": 16.315,
+   "gain": 1
+  },
+  {
+   "name": "wind",
+   "t": 18.34,
+   "gain": 0.5
+  },
+  {
+   "name": "waves",
+   "t": 20.865,
+   "gain": 0.4
+  },
+  {
+   "name": "aww",
+   "t": 25.79,
+   "gain": 0.3
+  },
+  {
+   "name": "drumroll",
+   "t": 28.232,
+   "gain": 0.4
+  },
+  {
+   "name": "swoosh",
+   "t": 30.158,
+   "gain": 0.4
+  },
+  {
+   "name": "rumble",
+   "t": 35.291,
+   "gain": 0.4
+  },
+  {
+   "name": "tada",
+   "t": 39.208,
+   "gain": 0.5
+  },
+  {
+   "name": "bell",
+   "t": 42.19,
+   "gain": 0.4
+  },
+  {
+   "name": "gasp",
+   "t": 48.264,
+   "gain": 0.4
+  },
+  {
+   "name": "ding",
+   "t": 51.521,
+   "gain": 0.5
+  }
+ ],
+ "music": [
+  {
+   "at": 0,
+   "mood": "warm",
+   "t": 0
+  },
+  {
+   "at": "At bedtime",
+   "mood": "dreamy",
+   "t": 8.967
+  },
+  {
+   "at": "Then last",
+   "mood": "tense",
+   "t": 15.235
+  },
+  {
+   "at": "Grandma said,",
+   "mood": "heroic",
+   "t": 26.972
+  },
+  {
+   "at": "The boat saw",
+   "mood": "sweet",
+   "t": 40.91
+  },
+  {
+   "at": "Everybody waited",
+   "mood": "comedy",
+   "t": 49.221
+  }
+ ],
+ "palette": null
+}

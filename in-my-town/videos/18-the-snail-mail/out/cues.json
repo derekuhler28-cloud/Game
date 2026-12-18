@@ -1,0 +1,93 @@
+{
+ "duration": 56.006,
+ "sfx": [
+  {
+   "name": "chime",
+   "t": 1.65,
+   "gain": 0.4
+  },
+  {
+   "name": "ding",
+   "t": 7.398,
+   "gain": 0.4
+  },
+  {
+   "name": "pop",
+   "t": 10.837,
+   "gain": 0.4
+  },
+  {
+   "name": "paper",
+   "t": 16.193,
+   "gain": 0.5
+  },
+  {
+   "name": "aww",
+   "t": 21.582,
+   "gain": 0.4
+  },
+  {
+   "name": "chime2",
+   "t": 29.481,
+   "gain": 0.4
+  },
+  {
+   "name": "tada",
+   "t": 35.532,
+   "gain": 0.5
+  },
+  {
+   "name": "step",
+   "t": 40.877,
+   "gain": 0.4
+  },
+  {
+   "name": "paper",
+   "t": 43.504,
+   "gain": 0.5
+  },
+  {
+   "name": "gasp",
+   "t": 48.604,
+   "gain": 0.4
+  },
+  {
+   "name": "ding",
+   "t": 52.055,
+   "gain": 0.5
+  }
+ ],
+ "music": [
+  {
+   "at": 0,
+   "mood": "bouncy",
+   "t": 0
+  },
+  {
+   "at": "But I had",
+   "mood": "sad",
+   "t": 14.1
+  },
+  {
+   "at": "His name",
+   "mood": "sweet",
+   "t": 28.721
+  },
+  {
+   "at": "So yesterday",
+   "mood": "adventure",
+   "t": 37.217
+  },
+  {
+   "at": "Tom read",
+   "mood": "warm",
+   "t": 43.244
+  },
+  {
+   "at": "Turns out",
+   "mood": "comedy",
+   "t": 50.675
+  }
+ ],
+ "palette": null
+}

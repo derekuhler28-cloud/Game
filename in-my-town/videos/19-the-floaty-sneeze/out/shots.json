@@ -1,0 +1,86 @@
+[
+ {
+  "i": 0,
+  "name": "In my town",
+  "t0": 0,
+  "dur": 4.83
+ },
+ {
+  "i": 1,
+  "name": "A big",
+  "t0": 4.83,
+  "dur": 4.93
+ },
+ {
+  "i": 2,
+  "name": "I'm allergic",
+  "t0": 9.76,
+  "dur": 3.28
+ },
+ {
+  "i": 3,
+  "name": "So our house",
+  "t0": 13.04,
+  "dur": 4.8
+ },
+ {
+  "i": 4,
+  "name": "The goldfish",
+  "t0": 17.84,
+  "dur": 3.85
+ },
+ {
+  "i": 5,
+  "name": "standing on",
+  "t0": 21.68,
+  "dur": 4.31
+ },
+ {
+  "i": 6,
+  "name": "Then, at the",
+  "t0": 25.99,
+  "dur": 3.38
+ },
+ {
+  "i": 7,
+  "name": "It wouldn't",
+  "t0": 29.37,
+  "dur": 5.46
+ },
+ {
+  "i": 8,
+  "name": "Everybody looked",
+  "t0": 34.83,
+  "dur": 3.87
+ },
+ {
+  "i": 9,
+  "name": "Achoo",
+  "t0": 38.7,
+  "dur": 3.08
+ },
+ {
+  "i": 10,
+  "name": "So did the",
+  "t0": 41.78,
+  "dur": 3.56
+ },
+ {
+  "i": 11,
+  "name": "Everybody came",
+  "t0": 45.34,
+  "dur": 4.42
+ },
+ {
+  "i": 12,
+  "name": "The popcorn landed",
+  "t0": 49.77,
+  "dur": 5.14
+ },
+ {
+  "i": 13,
+  "name": "Mostly",
+  "t0": 54.9,
+  "dur": 3.34
+ }
+]
