@@ -1,0 +1,80 @@
+[
+ {
+  "i": 0,
+  "name": "In my town",
+  "t0": 0,
+  "dur": 3.63
+ },
+ {
+  "i": 1,
+  "name": "on Monday",
+  "t0": 3.63,
+  "dur": 4.58
+ },
+ {
+  "i": 2,
+  "name": "You shout today",
+  "t0": 8.21,
+  "dur": 3.14
+ },
+ {
+  "i": 3,
+  "name": "My echoes",
+  "t0": 11.35,
+  "dur": 3.26
+ },
+ {
+  "i": 4,
+  "name": "a whole day",
+  "t0": 14.61,
+  "dur": 3.7
+ },
+ {
+  "i": 5,
+  "name": "Last week",
+  "t0": 18.31,
+  "dur": 5.47
+ },
+ {
+  "i": 6,
+  "name": "Then on Friday",
+  "t0": 23.78,
+  "dur": 4.5
+ },
+ {
+  "i": 7,
+  "name": "So the next",
+  "t0": 28.28,
+  "dur": 3.23
+ },
+ {
+  "i": 8,
+  "name": "And everybody got",
+  "t0": 31.52,
+  "dur": 3.52
+ },
+ {
+  "i": 9,
+  "name": "fell into",
+  "t0": 35.03,
+  "dur": 3.8
+ },
+ {
+  "i": 10,
+  "name": "Now the whole",
+  "t0": 38.83,
+  "dur": 4.07
+ },
+ {
+  "i": 11,
+  "name": "Last night",
+  "t0": 42.91,
+  "dur": 4.79
+ },
+ {
+  "i": 12,
+  "name": "So today",
+  "t0": 47.7,
+  "dur": 5.08
+ }
+]

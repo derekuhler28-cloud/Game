@@ -1,0 +1,92 @@
+{
+ "title": "The Early Echo",
+ "accent": "#7c5cff",
+ "narrator": "eli",
+ "voices": {
+  "eli": {
+   "voice": "am_adam",
+   "pitch": 1.2,
+   "speed": 1.0
+  }
+ },
+ "lines": [
+  {
+   "s": "eli",
+   "text": "In my town, echoes come back late."
+  },
+  {
+   "s": "eli",
+   "text": "You yell hello at the canyon on Monday, and it yells back on Tuesday."
+  },
+  {
+   "s": "eli",
+   "text": "People use it like a phone. You shout today, and your grandma hears it tomorrow."
+  },
+  {
+   "pause": 0.25
+  },
+  {
+   "s": "eli",
+   "text": "My echoes are different. Mine come back early."
+  },
+  {
+   "s": "eli",
+   "text": "I hear them a whole day before I say them."
+  },
+  {
+   "s": "eli",
+   "text": "Mostly, it's confusing."
+  },
+  {
+   "s": "eli",
+   "text": "Last week, I heard myself yell, not the purple one!"
+  },
+  {
+   "s": "eli",
+   "text": "I still don't know what that was about."
+  },
+  {
+   "pause": 0.25
+  },
+  {
+   "s": "eli",
+   "text": "Then on Friday, the canyon yelled in my voice, everybody get off the bridge!"
+  },
+  {
+   "s": "eli",
+   "text": "So the next morning, I ran to the bridge, and I yelled it."
+  },
+  {
+   "s": "eli",
+   "text": "And everybody got off."
+  },
+  {
+   "s": "eli",
+   "text": "Ten seconds later, the old bridge fell into the river."
+  },
+  {
+   "s": "eli",
+   "text": "Nobody got hurt. Not even a little."
+  },
+  {
+   "pause": 0.25
+  },
+  {
+   "s": "eli",
+   "text": "Now the whole town listens to the canyon every night, just in case."
+  },
+  {
+   "s": "eli",
+   "text": "Last night, I heard myself say,"
+  },
+  {
+   "s": "eli",
+   "text": "Sorry, Mom. I didn't know it was the purple one."
+  },
+  {
+   "s": "eli",
+   "text": "So today, I'm staying away from anything purple."
+  }
+ ],
+ "tail": 2.0
+}

@@ -1,0 +1,108 @@
+{
+ "duration": 52.784,
+ "sfx": [
+  {
+   "name": "whoosh",
+   "t": 2.629,
+   "gain": 0.4
+  },
+  {
+   "name": "chime",
+   "t": 5.709,
+   "gain": 0.5
+  },
+  {
+   "name": "ding",
+   "t": 10.311,
+   "gain": 0.4
+  },
+  {
+   "name": "chime2",
+   "t": 13.548,
+   "gain": 1
+  },
+  {
+   "name": "whisper",
+   "t": 20.286,
+   "gain": 0.5
+  },
+  {
+   "name": "drumroll",
+   "t": 24.2,
+   "gain": 0.4
+  },
+  {
+   "name": "gasp",
+   "t": 26.66,
+   "gain": 0.5
+  },
+  {
+   "name": "step",
+   "t": 29.384,
+   "gain": 0.5
+  },
+  {
+   "name": "crack",
+   "t": 33.232,
+   "gain": 0.4
+  },
+  {
+   "name": "crack",
+   "t": 35.152,
+   "gain": 1
+  },
+  {
+   "name": "splash",
+   "t": 35.672,
+   "gain": 1
+  },
+  {
+   "name": "tada",
+   "t": 37.712,
+   "gain": 0.4
+  },
+  {
+   "name": "whisper",
+   "t": 44.835,
+   "gain": 0.5
+  },
+  {
+   "name": "pop",
+   "t": 49.64,
+   "gain": 0.4
+  }
+ ],
+ "music": [
+  {
+   "at": 0,
+   "mood": "adventure",
+   "t": 0
+  },
+  {
+   "at": "My echoes",
+   "mood": "mystery",
+   "t": 11.468
+  },
+  {
+   "at": "Then on Friday",
+   "mood": "tense",
+   "t": 23.9
+  },
+  {
+   "at": "fell into",
+   "mood": "heroic",
+   "t": 35.152
+  },
+  {
+   "at": "Now the whole",
+   "mood": "dreamy",
+   "t": 38.954
+  },
+  {
+   "at": "So today",
+   "mood": "comedy",
+   "t": 47.82
+  }
+ ],
+ "palette": null
+}
