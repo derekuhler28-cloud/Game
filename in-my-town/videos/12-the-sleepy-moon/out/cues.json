@@ -1,0 +1,108 @@
+{
+ "duration": 53.852,
+ "sfx": [
+  {
+   "name": "chime",
+   "t": 2.89,
+   "gain": 0.5
+  },
+  {
+   "name": "snore",
+   "t": 6.593,
+   "gain": 1
+  },
+  {
+   "name": "step",
+   "t": 9.638,
+   "gain": 0.3
+  },
+  {
+   "name": "whoosh",
+   "t": 12.312,
+   "gain": 0.4
+  },
+  {
+   "name": "gasp",
+   "t": 15.101,
+   "gain": 0.5
+  },
+  {
+   "name": "slide",
+   "t": 18.502,
+   "gain": 0.4
+  },
+  {
+   "name": "clunk",
+   "t": 20.57,
+   "gain": 0.5
+  },
+  {
+   "name": "swoosh",
+   "t": 22.09,
+   "gain": 0.5
+  },
+  {
+   "name": "aww",
+   "t": 22.57,
+   "gain": 0.4
+  },
+  {
+   "name": "whisper",
+   "t": 26.761,
+   "gain": 0.5
+  },
+  {
+   "name": "chime2",
+   "t": 35.28,
+   "gain": 1
+  },
+  {
+   "name": "choir",
+   "t": 37.129,
+   "gain": 0.4
+  },
+  {
+   "name": "tada",
+   "t": 42.685,
+   "gain": 0.5
+  },
+  {
+   "name": "ding",
+   "t": 48.12,
+   "gain": 1
+  },
+  {
+   "name": "pop",
+   "t": 50.378,
+   "gain": 0.4
+  }
+ ],
+ "music": [
+  {
+   "at": 0,
+   "mood": "dreamy",
+   "t": 0
+  },
+  {
+   "at": "Except one",
+   "mood": "mystery",
+   "t": 13.781
+  },
+  {
+   "at": "So I walked",
+   "mood": "sweet",
+   "t": 23.654
+  },
+  {
+   "at": "all the way",
+   "mood": "magic",
+   "t": 38.369
+  },
+  {
+   "at": "Every night, I",
+   "mood": "dreamy",
+   "t": 43.774
+  }
+ ],
+ "palette": null
+}

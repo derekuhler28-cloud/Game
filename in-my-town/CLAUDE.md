@@ -13,7 +13,7 @@ Chrome, voiced with Kokoro and finished with ffmpeg. The original brief is `IN-M
 4. **First person** narration: "In my town…", "I", "my".
 5. **The voice matches the main character's gender**, sounds natural and is free to use (Kokoro, Apache-2.0).
 6. **The main character is special and always on screen**, in every shot.
-7. **Longer than 1 minute**: aim for 65–85 s, never under 61 s.
+7. **Length**: 01–10 are 65–85 s. From 11 on, the user asked for **50–60 s** (YouTube Shorts); `verify.py`'s `long_enough` flag uses the old 61 s rule, so ignore it for these.
 8. **Every outdoor shot has a background town and atmosphere**: low-detail houses around the main set, trees,
    clouds, haze or fog, floating particles, and distant hills. The user asked for this on every video.
    `ground()` adds it automatically (see Backdrop below), so never switch it off for an outdoor shot.
@@ -24,7 +24,7 @@ word highlighted, kept out of the bottom 20% and away from the right edge. Quiet
 effects on big moments. Bright, toy-like look, and each town gets its own palette and accent colour.
 
 Story pattern for new plots: first person, a main character who is special, a voice that matches them, a twist or
-joke at the end, and more than a minute long.
+joke at the end, and 50–60 s long (the current length the user wants).
 
 ## Layout
 
@@ -176,6 +176,11 @@ in front; make decoration fx.
 | 08 | The Frozen Hour | Zoe (girl) | af_kore, 1.12, 1.10 | new kid: am_puck 1.20 | 65.9 s |
 | 09 | The Turtle Town | Kai (boy) | am_michael:0.5+am_puck:0.5, 1.14, 1.10 | Gladys the turtle: af_aoede 0.80, speed 0.85 | 69.9 s |
 | 10 | The Lost Things | June (girl) | af_sarah, 1.12, 1.06 | lost boy: am_puck 1.34 | 74.5 s |
+| 11 | The Summer Snowman | Max (boy) | am_liam, 1.16, 1.0 | Frank the snowman: am_santa 1.3 | 52.7 s |
+| 12 | The Sleepy Moon | Ada (girl) | af_sky, 1.10, 1.0 | moon: bf_isabella 0.86, speed 0.88 | 53.9 s |
+| 13 | The Pet Rock | Sami (boy) | am_eric, 1.18, 1.0 | — | 52.3 s |
+| 14 | The Walking Streets | Lily (girl) | bf_emma, 1.12, 1.0 | mailman: bm_lewis 1.0 | 54.6 s |
+| 15 | The Early Echo | Eli (boy) | am_adam, 1.2, 1.0 | — | ~53 s |
 
 Pitch is a rubberband pitch-shift factor with tempo kept, and speed is Kokoro's speaking rate.
 To keep a character sounding the same in a sequel, reuse their exact voice line from this table.
@@ -188,4 +193,7 @@ To keep a character sounding the same in a sequel, reuse their exact voice line 
 - Persons parented to a scaled group (dioramas, a turtle's back) snap to the floor in world space, so pass `floor`
   in the parent's units.
 - Kid dims: leg .46, torso .5, head .54. Small kid: leg .30, torso .40, head .48. Teen: leg .62, torso .6, head .55.
+- `span(t, a, b, e)` does not clamp with a custom easing like `x => x`; use `x => clamp(x)`.
+- Setting `position.y` on a `block()` mesh loses its `h/2` offset.
+- `room(k, { window: [x, y] })` needs an array. Braids hair collides with the torso; use curly or bob.
 - `verify.py` matches words with whisper, so numbers like "9000" may count as misses. That is fine.

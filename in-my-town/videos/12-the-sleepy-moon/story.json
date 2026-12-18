@@ -1,0 +1,97 @@
+{
+ "title": "The Sleepy Moon",
+ "accent": "#ffe58a",
+ "narrator": "ada",
+ "voices": {
+  "ada": {
+   "voice": "af_sky",
+   "pitch": 1.1,
+   "speed": 1.0
+  },
+  "moon": {
+   "voice": "bf_isabella",
+   "pitch": 0.86,
+   "speed": 0.88
+  }
+ },
+ "lines": [
+  {
+   "s": "ada",
+   "text": "In my town, the moon comes down every night to sleep in the park."
+  },
+  {
+   "s": "ada",
+   "text": "Around midnight, it floats down onto the big hill, and it snores. Softly. Like a cat."
+  },
+  {
+   "s": "ada",
+   "text": "Everybody tiptoes past."
+  },
+  {
+   "s": "ada",
+   "text": "And at sunrise, it floats back up."
+  },
+  {
+   "pause": 0.25
+  },
+  {
+   "s": "ada",
+   "text": "Except one morning, it didn't."
+  },
+  {
+   "s": "ada",
+   "text": "The sun came up, and the moon just lay there, hiding behind the slide."
+  },
+  {
+   "s": "ada",
+   "text": "The mayor tried a ladder. The firemen tried a rope. Nothing worked."
+  },
+  {
+   "s": "ada",
+   "text": "So I walked up the hill and asked it what was wrong."
+  },
+  {
+   "s": "ada",
+   "text": "It whispered,"
+  },
+  {
+   "s": "moon",
+   "text": "I had a bad dream. I don't want to go up alone."
+  },
+  {
+   "pause": 0.25
+  },
+  {
+   "s": "ada",
+   "text": "So I did what my dad does for me."
+  },
+  {
+   "s": "ada",
+   "text": "I sang it a song. The one about the duck."
+  },
+  {
+   "s": "ada",
+   "text": "And slowly, the moon started to rise, all the way up, glowing like a night light."
+  },
+  {
+   "pause": 0.25
+  },
+  {
+   "s": "ada",
+   "text": "Now I'm the moon's official babysitter."
+  },
+  {
+   "s": "ada",
+   "text": "Every night, I sing the duck song on the hill."
+  },
+  {
+   "s": "ada",
+   "text": "And every night, the moon asks for one more."
+  },
+  {
+   "s": "ada",
+   "text": "I'm starting to think there was never a bad dream."
+  }
+ ],
+ "tail": 2.0
+}

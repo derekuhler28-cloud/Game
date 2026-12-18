@@ -1,0 +1,118 @@
+{
+ "duration": 54.605,
+ "sfx": [
+  {
+   "name": "step",
+   "t": 1.25,
+   "gain": 0.5
+  },
+  {
+   "name": "ding",
+   "t": 3.827,
+   "gain": 1
+  },
+  {
+   "name": "bell",
+   "t": 5.707,
+   "gain": 0.4
+  },
+  {
+   "name": "paper",
+   "t": 7.778,
+   "gain": 0.5
+  },
+  {
+   "name": "honk",
+   "t": 12.325,
+   "gain": 0.3
+  },
+  {
+   "name": "step",
+   "t": 16.949,
+   "gain": 0.6
+  },
+  {
+   "name": "slide",
+   "t": 20.157,
+   "gain": 1
+  },
+  {
+   "name": "swoosh",
+   "t": 23.62,
+   "gain": 1
+  },
+  {
+   "name": "schoolbell",
+   "t": 27.469,
+   "gain": 0.4
+  },
+  {
+   "name": "honk",
+   "t": 31.822,
+   "gain": 0.4
+  },
+  {
+   "name": "waves",
+   "t": 32.862,
+   "gain": 0.5
+  },
+  {
+   "name": "pop",
+   "t": 35.898,
+   "gain": 0.4
+  },
+  {
+   "name": "gasp",
+   "t": 37.494,
+   "gain": 0.5
+  },
+  {
+   "name": "ding",
+   "t": 10.885,
+   "gain": 0.5
+  },
+  {
+   "name": "tada",
+   "t": 47.629,
+   "gain": 0.5
+  },
+  {
+   "name": "step",
+   "t": 51.649,
+   "gain": 0.6
+  }
+ ],
+ "music": [
+  {
+   "at": 0,
+   "mood": "magic",
+   "t": 0
+  },
+  {
+   "at": "and you wake",
+   "mood": "bouncy",
+   "t": 4.647
+  },
+  {
+   "at": "Except me",
+   "mood": "adventure",
+   "t": 13.538
+  },
+  {
+   "at": "Then last summer",
+   "mood": "party",
+   "t": 30.022
+  },
+  {
+   "at": "And when I turned",
+   "mood": "comedy",
+   "t": 37.134
+  },
+  {
+   "at": "Oh, thank",
+   "mood": "warm",
+   "t": 44.481
+  }
+ ],
+ "palette": null
+}

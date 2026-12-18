@@ -1,0 +1,113 @@
+{
+ "duration": 52.306,
+ "sfx": [
+  {
+   "name": "pop",
+   "t": 1.79,
+   "gain": 0.4
+  },
+  {
+   "name": "ding",
+   "t": 2.99,
+   "gain": 1
+  },
+  {
+   "name": "clunk",
+   "t": 7.776,
+   "gain": 0.4
+  },
+  {
+   "name": "chime",
+   "t": 11.049,
+   "gain": 0.3
+  },
+  {
+   "name": "slide",
+   "t": 15.743,
+   "gain": 1
+  },
+  {
+   "name": "swoosh",
+   "t": 17.22,
+   "gain": 1
+  },
+  {
+   "name": "step",
+   "t": 18.7,
+   "gain": 0.3
+  },
+  {
+   "name": "clunk",
+   "t": 24.687,
+   "gain": 0.3
+  },
+  {
+   "name": "clunk",
+   "t": 25.347,
+   "gain": 0.4
+  },
+  {
+   "name": "crack",
+   "t": 25.947,
+   "gain": 0.5
+  },
+  {
+   "name": "rumble",
+   "t": 31.863,
+   "gain": 0.5
+  },
+  {
+   "name": "rumble",
+   "t": 33.544,
+   "gain": 0.7
+  },
+  {
+   "name": "paper",
+   "t": 35.396,
+   "gain": 0.4
+  },
+  {
+   "name": "tada",
+   "t": 40.688,
+   "gain": 1
+  },
+  {
+   "name": "whoosh",
+   "t": 45.258,
+   "gain": 0.5
+  },
+  {
+   "name": "rumble",
+   "t": 49.097,
+   "gain": 0.8
+  }
+ ],
+ "music": [
+  {
+   "at": 0,
+   "mood": "bouncy",
+   "t": 0
+  },
+  {
+   "at": "But my rock",
+   "mood": "comedy",
+   "t": 12.966
+  },
+  {
+   "at": "And every night",
+   "mood": "mystery",
+   "t": 21.457
+  },
+  {
+   "at": "Turns out",
+   "mood": "epic",
+   "t": 38.022
+  },
+  {
+   "at": "Now it's",
+   "mood": "adventure",
+   "t": 41.978
+  }
+ ],
+ "palette": null
+}

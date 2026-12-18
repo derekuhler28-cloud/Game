@@ -1,0 +1,97 @@
+{
+ "title": "The Pet Rock",
+ "accent": "#ff9f43",
+ "narrator": "sami",
+ "voices": {
+  "sami": {
+   "voice": "am_eric",
+   "pitch": 1.18,
+   "speed": 1.0
+  }
+ },
+ "lines": [
+  {
+   "s": "sami",
+   "text": "In my town, every kid gets a pet rock."
+  },
+  {
+   "s": "sami",
+   "text": "On your seventh birthday, you pick one at the quarry. That's it. That's the pet."
+  },
+  {
+   "s": "sami",
+   "text": "They don't bark. They don't fetch. They just sit there."
+  },
+  {
+   "s": "sami",
+   "text": "My best friend's rock is named Steve. Steve has never done anything."
+  },
+  {
+   "pause": 0.25
+  },
+  {
+   "s": "sami",
+   "text": "But my rock was different."
+  },
+  {
+   "s": "sami",
+   "text": "When I walked away, it rolled after me."
+  },
+  {
+   "s": "sami",
+   "text": "When I threw a stick, it brought it back. Slowly."
+  },
+  {
+   "s": "sami",
+   "text": "Like, twenty minutes slowly."
+  },
+  {
+   "s": "sami",
+   "text": "And every night, it got a little bigger."
+  },
+  {
+   "s": "sami",
+   "text": "First it was the size of an egg. Then a melon. Then a car."
+  },
+  {
+   "s": "sami",
+   "text": "My mom said the rock was not sleeping in my room anymore."
+  },
+  {
+   "s": "sami",
+   "text": "So it slept in the yard. Then it took up the whole yard."
+  },
+  {
+   "s": "sami",
+   "text": "Then it took up the whole park."
+  },
+  {
+   "s": "sami",
+   "text": "The mayor put up a sign that said, please do not feed the rock."
+  },
+  {
+   "pause": 0.25
+  },
+  {
+   "s": "sami",
+   "text": "Turns out, my rock wasn't a rock."
+  },
+  {
+   "s": "sami",
+   "text": "It was a baby mountain."
+  },
+  {
+   "s": "sami",
+   "text": "Now it's the biggest thing in town, with snow on top, and everybody goes skiing on it."
+  },
+  {
+   "s": "sami",
+   "text": "And when I yell good boy from the bottom,"
+  },
+  {
+   "s": "sami",
+   "text": "the whole town shakes a little."
+  }
+ ],
+ "tail": 2.0
+}

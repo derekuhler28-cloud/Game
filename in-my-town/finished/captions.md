@@ -51,3 +51,28 @@ Each entry has a title, a short caption and 3–5 hashtags, ready to paste into 
 **Title:** In my town, it rains socks
 **Caption:** Every lost thing in the world lands here on Tuesdays. Then a lost kid fell out of the sky. 🧦
 **Hashtags:** #InMyTown #Animation #LostAndFound #Storytime #Shorts
+
+## 11 The Summer Snowman
+**Title:** In my town, snowmen come alive
+**Caption:** In my town, snowmen come alive… so in July I made one with a blender. Meet Frank ☃️🍦
+**Hashtags:** #shorts #inmytown #animation #snowman #icecream #funny #story #3danimation #storytime #kids
+
+## 12 The Sleepy Moon
+**Title:** In my town, the moon sleeps in the park
+**Caption:** In my town, the moon sleeps in the park. One morning it wouldn't go back up… so I sang it the duck song 🌙🦆
+**Hashtags:** #shorts #inmytown #animation #moon #bedtime #cute #story #3danimation #storytime #wholesome
+
+## 13 The Pet Rock
+**Title:** In my town, every kid gets a pet rock
+**Caption:** In my town every kid gets a pet rock. Mine fetched… slowly. Then it kept growing 🪨⛰️
+**Hashtags:** #shorts #inmytown #animation #petrock #funny #plottwist #story #3danimation #storytime #mountain
+
+## 14 The Walking Streets
+**Title:** In my town, the buildings walk
+**Caption:** In my town the buildings walk around every night… and now they follow me. Even to the beach 🏠🦵🏖️
+**Hashtags:** #shorts #inmytown #animation #walkingbuildings #funny #beach #story #3danimation #storytime #kids
+
+## 15 The Early Echo
+**Title:** In my town, echoes come back late
+**Caption:** In my town, echoes come back a day late. Mine come back a day EARLY… and one saved the whole town 🏞️📣
+**Hashtags:** #shorts #inmytown #animation #echo #canyon #plottwist #story #3danimation #storytime #kids

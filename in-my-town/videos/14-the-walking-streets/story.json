@@ -1,0 +1,105 @@
+{
+ "title": "The Walking Streets",
+ "accent": "#ff6fb5",
+ "narrator": "lily",
+ "voices": {
+  "lily": {
+   "voice": "bf_emma",
+   "pitch": 1.12,
+   "speed": 1.0
+  },
+  "mailman": {
+   "voice": "bm_lewis",
+   "pitch": 1.0,
+   "speed": 1.0
+  }
+ },
+ "lines": [
+  {
+   "s": "lily",
+   "text": "In my town, the streets move every night."
+  },
+  {
+   "s": "lily",
+   "text": "You go to bed next to the bakery, and you wake up next to the fire station."
+  },
+  {
+   "s": "lily",
+   "text": "Everybody gets a new map every morning. Everybody gets lost."
+  },
+  {
+   "s": "lily",
+   "text": "The mailman has been lost since Thursday."
+  },
+  {
+   "pause": 0.25
+  },
+  {
+   "s": "lily",
+   "text": "Except me. I never get lost."
+  },
+  {
+   "s": "lily",
+   "text": "Because wherever I walk, the streets walk with me."
+  },
+  {
+   "s": "lily",
+   "text": "If I want the library, the library slides over."
+  },
+  {
+   "s": "lily",
+   "text": "If I want ice cream, the ice cream shop scoots right up to my feet."
+  },
+  {
+   "s": "lily",
+   "text": "My teacher says I'm the only kid who has never been late. Not once."
+  },
+  {
+   "pause": 0.25
+  },
+  {
+   "s": "lily",
+   "text": "Then last summer, my family drove five hours to the beach."
+  },
+  {
+   "s": "lily",
+   "text": "We set up our umbrella."
+  },
+  {
+   "s": "lily",
+   "text": "We built a sandcastle."
+  },
+  {
+   "s": "lily",
+   "text": "And when I turned around, my whole town was right behind me."
+  },
+  {
+   "s": "lily",
+   "text": "The bakery. The school. The fire station. And the mailman."
+  },
+  {
+   "s": "lily",
+   "text": "He said,"
+  },
+  {
+   "s": "mailman",
+   "text": "Oh, thank goodness."
+  },
+  {
+   "pause": 0.25
+  },
+  {
+   "s": "lily",
+   "text": "So now, my town is a beach town."
+  },
+  {
+   "s": "lily",
+   "text": "Next summer, we're going camping."
+  },
+  {
+   "s": "lily",
+   "text": "The town is already packing."
+  }
+ ],
+ "tail": 2.0
+}

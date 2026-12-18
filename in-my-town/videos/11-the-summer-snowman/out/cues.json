@@ -1,0 +1,123 @@
+{
+ "duration": 52.725,
+ "sfx": [
+  {
+   "name": "chime",
+   "t": 1.29,
+   "gain": 1
+  },
+  {
+   "name": "swoosh",
+   "t": 6.55,
+   "gain": 0.4
+  },
+  {
+   "name": "step",
+   "t": 7.93,
+   "gain": 0.5
+  },
+  {
+   "name": "pop",
+   "t": 8.95,
+   "gain": 0.5
+  },
+  {
+   "name": "aww",
+   "t": 12.449,
+   "gain": 0.5
+  },
+  {
+   "name": "wind",
+   "t": 15.532,
+   "gain": 0.5
+  },
+  {
+   "name": "machine",
+   "t": 17.947,
+   "gain": 1
+  },
+  {
+   "name": "pop",
+   "t": 18.607,
+   "gain": 0.5
+  },
+  {
+   "name": "sizzle",
+   "t": 20.057,
+   "gain": 0.4
+  },
+  {
+   "name": "chime2",
+   "t": 22.002,
+   "gain": 1
+  },
+  {
+   "name": "ding",
+   "t": 23.935,
+   "gain": 0.5
+  },
+  {
+   "name": "pop",
+   "t": 25.882,
+   "gain": 0.5
+  },
+  {
+   "name": "door",
+   "t": 30.77,
+   "gain": 1
+  },
+  {
+   "name": "step",
+   "t": 37.533,
+   "gain": 0.4
+  },
+  {
+   "name": "ding",
+   "t": 41.316,
+   "gain": 1
+  },
+  {
+   "name": "tada",
+   "t": 43.301,
+   "gain": 0.5
+  },
+  {
+   "name": "coin",
+   "t": 47.361,
+   "gain": 1
+  },
+  {
+   "name": "sizzle",
+   "t": 49.438,
+   "gain": 0.6
+  }
+ ],
+ "music": [
+  {
+   "at": 0,
+   "mood": "bouncy",
+   "t": 0
+  },
+  {
+   "at": "Then in spring",
+   "mood": "sad",
+   "t": 10.429
+  },
+  {
+   "at": "So I made",
+   "mood": "comedy",
+   "t": 16.427
+  },
+  {
+   "at": "So now, Frank",
+   "mood": "warm",
+   "t": 30.77
+  },
+  {
+   "at": "Last week",
+   "mood": "party",
+   "t": 42.581
+  }
+ ],
+ "palette": null
+}
