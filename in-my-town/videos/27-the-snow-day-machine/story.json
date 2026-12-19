@@ -1,0 +1,132 @@
+{
+ "title": "The Snow Day Machine",
+ "accent": "#9fd8ff",
+ "narrator": "owen",
+ "style": "v2",
+ "voices": {
+  "owen": {
+   "voice": "am_fenrir",
+   "pitch": 1.17,
+   "speed": 1.0
+  }
+ },
+ "lines": [
+  {
+   "s": "owen",
+   "text": "In my town, it never snows."
+  },
+  {
+   "s": "owen",
+   "text": "Not once."
+  },
+  {
+   "s": "owen",
+   "text": "Not ever."
+  },
+  {
+   "s": "owen",
+   "text": "Not even a little flake."
+  },
+  {
+   "s": "owen",
+   "text": "Every winter, the other towns have snow days, and we just have school."
+  },
+  {
+   "pause": 0.3
+  },
+  {
+   "s": "owen",
+   "text": "So I built a snow machine."
+  },
+  {
+   "s": "owen",
+   "text": "I used an old fan, a bucket, and two hundred ice cubes."
+  },
+  {
+   "s": "owen",
+   "text": "I turned it on, and it worked!"
+  },
+  {
+   "s": "owen",
+   "text": "Snow came out."
+  },
+  {
+   "s": "owen",
+   "text": "Lots of snow."
+  },
+  {
+   "s": "owen",
+   "text": "Too much snow."
+  },
+  {
+   "pause": 0.3
+  },
+  {
+   "s": "owen",
+   "text": "It snowed on my house."
+  },
+  {
+   "s": "owen",
+   "text": "Only my house."
+  },
+  {
+   "s": "owen",
+   "text": "The rest of the street was sunny."
+  },
+  {
+   "s": "owen",
+   "text": "My neighbors came out in shorts to look."
+  },
+  {
+   "s": "owen",
+   "text": "My dad had to shovel the roof in his flip-flops."
+  },
+  {
+   "s": "owen",
+   "text": "The school bus couldn't even find our door."
+  },
+  {
+   "s": "owen",
+   "text": "So I had a snow day."
+  },
+  {
+   "s": "owen",
+   "text": "Just me."
+  },
+  {
+   "pause": 0.3
+  },
+  {
+   "s": "owen",
+   "text": "By lunch, all the kids in town were in my yard."
+  },
+  {
+   "s": "owen",
+   "text": "We built snowmen."
+  },
+  {
+   "s": "owen",
+   "text": "We had a giant snowball fight."
+  },
+  {
+   "s": "owen",
+   "text": "We made a sledding hill right by the mailbox."
+  },
+  {
+   "pause": 0.3
+  },
+  {
+   "s": "owen",
+   "text": "Now every kid in town comes to my house in winter."
+  },
+  {
+   "s": "owen",
+   "text": "My mom says the machine stays in the garage."
+  },
+  {
+   "s": "owen",
+   "text": "But she turns it on every Saturday.",
+   "gap": 1.0
+  }
+ ]
+}

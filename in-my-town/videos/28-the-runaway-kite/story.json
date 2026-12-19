@@ -1,0 +1,117 @@
+{
+ "title": "The Runaway Kite",
+ "accent": "#ff4d6d",
+ "narrator": "pia",
+ "style": "v2",
+ "voices": {
+  "pia": {
+   "voice": "af_aoede",
+   "pitch": 1.12,
+   "speed": 1.0
+  }
+ },
+ "lines": [
+  {
+   "s": "pia",
+   "text": "In my town, the wind is very strong."
+  },
+  {
+   "s": "pia",
+   "text": "So strong that every kite has a name, and a seat belt."
+  },
+  {
+   "s": "pia",
+   "text": "My kite is called Zippy."
+  },
+  {
+   "s": "pia",
+   "text": "He's red, and he's always in a hurry."
+  },
+  {
+   "s": "pia",
+   "text": "He has a long tail, and he loves to do loops."
+  },
+  {
+   "pause": 0.3
+  },
+  {
+   "s": "pia",
+   "text": "One windy morning, I was flying Zippy in the park."
+  },
+  {
+   "s": "pia",
+   "text": "Suddenly, a huge gust grabbed him, and grabbed me too."
+  },
+  {
+   "s": "pia",
+   "text": "Up we went."
+  },
+  {
+   "s": "pia",
+   "text": "Over the swings."
+  },
+  {
+   "s": "pia",
+   "text": "Over the school."
+  },
+  {
+   "s": "pia",
+   "text": "Over the town hall clock."
+  },
+  {
+   "s": "pia",
+   "text": "People waved from their windows."
+  },
+  {
+   "s": "pia",
+   "text": "Even the mayor waved."
+  },
+  {
+   "s": "pia",
+   "text": "A bird flew next to me and looked very confused."
+  },
+  {
+   "pause": 0.3
+  },
+  {
+   "s": "pia",
+   "text": "Then I saw it."
+  },
+  {
+   "s": "pia",
+   "text": "A little boy was stuck on top of the water tower, holding his balloon and crying."
+  },
+  {
+   "s": "pia",
+   "text": "Zippy swooped down."
+  },
+  {
+   "s": "pia",
+   "text": "I grabbed his hand."
+  },
+  {
+   "s": "pia",
+   "text": "And the three of us floated down, slowly, right into the town fountain."
+  },
+  {
+   "s": "pia",
+   "text": "Splash."
+  },
+  {
+   "pause": 0.3
+  },
+  {
+   "s": "pia",
+   "text": "Everybody cheered."
+  },
+  {
+   "s": "pia",
+   "text": "Now Zippy and I are the town's flying rescue team."
+  },
+  {
+   "s": "pia",
+   "text": "We just need to find a softer place to land.",
+   "gap": 1.0
+  }
+ ]
+}

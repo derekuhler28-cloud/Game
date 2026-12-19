@@ -1,0 +1,101 @@
+{
+ "title": "The Treasure Map",
+ "accent": "#e8b84a",
+ "narrator": "ella",
+ "style": "v2",
+ "voices": {
+  "ella": {
+   "voice": "bf_alice",
+   "pitch": 1.12,
+   "speed": 1.0
+  }
+ },
+ "lines": [
+  {
+   "s": "ella",
+   "text": "In my town, every kid gets a treasure map on their eighth birthday."
+  },
+  {
+   "s": "ella",
+   "text": "Most maps lead to small things."
+  },
+  {
+   "s": "ella",
+   "text": "A lost sock."
+  },
+  {
+   "s": "ella",
+   "text": "A shiny button."
+  },
+  {
+   "s": "ella",
+   "text": "My brother's map led to a very old sandwich."
+  },
+  {
+   "pause": 0.3
+  },
+  {
+   "s": "ella",
+   "text": "But my map was different."
+  },
+  {
+   "s": "ella",
+   "text": "It was huge, and very old, and covered in X's."
+  },
+  {
+   "s": "ella",
+   "text": "I followed the first X to the old oak tree."
+  },
+  {
+   "s": "ella",
+   "text": "Under the roots, there was a key."
+  },
+  {
+   "s": "ella",
+   "text": "The key opened a little box under the bridge."
+  },
+  {
+   "s": "ella",
+   "text": "Inside the box, there was another map."
+  },
+  {
+   "pause": 0.3
+  },
+  {
+   "s": "ella",
+   "text": "I followed it up the hill, past the bakery, all the way to my grandma's attic."
+  },
+  {
+   "s": "ella",
+   "text": "In the corner, there was a big wooden chest."
+  },
+  {
+   "s": "ella",
+   "text": "I opened it very slowly."
+  },
+  {
+   "pause": 0.3
+  },
+  {
+   "s": "ella",
+   "text": "Inside, there was a treasure map, with my grandma's name on it, from when she was eight."
+  },
+  {
+   "s": "ella",
+   "text": "She smiled and said, I hid it for you."
+  },
+  {
+   "s": "ella",
+   "text": "We followed her old map together."
+  },
+  {
+   "s": "ella",
+   "text": "It led to the kitchen."
+  },
+  {
+   "s": "ella",
+   "text": "Fresh cookies.",
+   "gap": 1.0
+  }
+ ]
+}

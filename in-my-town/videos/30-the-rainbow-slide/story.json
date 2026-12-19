@@ -1,0 +1,121 @@
+{
+ "title": "The Rainbow Slide",
+ "accent": "#b07cff",
+ "narrator": "zara",
+ "style": "v2",
+ "voices": {
+  "zara": {
+   "voice": "af_heart",
+   "pitch": 1.1,
+   "speed": 1.0
+  }
+ },
+ "lines": [
+  {
+   "s": "zara",
+   "text": "In my town, after it rains, the rainbows are solid."
+  },
+  {
+   "s": "zara",
+   "text": "You can climb them."
+  },
+  {
+   "s": "zara",
+   "text": "You can sit on them."
+  },
+  {
+   "s": "zara",
+   "text": "You can slide down them."
+  },
+  {
+   "s": "zara",
+   "text": "Some kids even bring pillows to sit on."
+  },
+  {
+   "s": "zara",
+   "text": "Every kid in town waits by the window for the sun to come out."
+  },
+  {
+   "pause": 0.3
+  },
+  {
+   "s": "zara",
+   "text": "Most rainbows are small."
+  },
+  {
+   "s": "zara",
+   "text": "You slide down in two seconds."
+  },
+  {
+   "s": "zara",
+   "text": "But one day, after a huge storm, the biggest rainbow ever came out."
+  },
+  {
+   "s": "zara",
+   "text": "It started in my backyard, and nobody could see where it ended."
+  },
+  {
+   "pause": 0.3
+  },
+  {
+   "s": "zara",
+   "text": "So I climbed up."
+  },
+  {
+   "s": "zara",
+   "text": "Higher than the trees."
+  },
+  {
+   "s": "zara",
+   "text": "Higher than the clouds."
+  },
+  {
+   "s": "zara",
+   "text": "Then I sat down, and I slid."
+  },
+  {
+   "s": "zara",
+   "text": "Down past the school."
+  },
+  {
+   "s": "zara",
+   "text": "Down past the farm."
+  },
+  {
+   "s": "zara",
+   "text": "Down past the mountains."
+  },
+  {
+   "s": "zara",
+   "text": "I slid for one whole hour."
+  },
+  {
+   "pause": 0.3
+  },
+  {
+   "s": "zara",
+   "text": "Finally, I landed in a big soft pile of leaves."
+  },
+  {
+   "s": "zara",
+   "text": "And guess where I was?"
+  },
+  {
+   "s": "zara",
+   "text": "My grandma's house, in the next town."
+  },
+  {
+   "s": "zara",
+   "text": "She was waiting with hot chocolate."
+  },
+  {
+   "s": "zara",
+   "text": "Now every time it rains, I pack a snack."
+  },
+  {
+   "s": "zara",
+   "text": "Just in case.",
+   "gap": 1.0
+  }
+ ]
+}

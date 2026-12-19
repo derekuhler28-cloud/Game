@@ -1,0 +1,121 @@
+{
+ "title": "The Talking Tree",
+ "accent": "#7bd36a",
+ "narrator": "jonah",
+ "style": "v2",
+ "voices": {
+  "jonah": {
+   "voice": "bm_george",
+   "pitch": 1.16,
+   "speed": 1.0
+  },
+  "tree": {
+   "voice": "am_onyx",
+   "pitch": 0.9,
+   "speed": 0.9
+  }
+ },
+ "lines": [
+  {
+   "s": "jonah",
+   "text": "In my town, there is a tree in the park that can talk."
+  },
+  {
+   "s": "jonah",
+   "text": "It's the oldest tree in the world."
+  },
+  {
+   "s": "jonah",
+   "text": "It tells the farmers when it will rain."
+  },
+  {
+   "s": "jonah",
+   "text": "It tells the mayor when the bridge needs fixing."
+  },
+  {
+   "s": "jonah",
+   "text": "It tells my dad where he left his keys."
+  },
+  {
+   "pause": 0.3
+  },
+  {
+   "s": "jonah",
+   "text": "But one day, I asked it a question nobody had ever asked."
+  },
+  {
+   "s": "jonah",
+   "text": "Are you okay?"
+  },
+  {
+   "s": "jonah",
+   "text": "The tree was quiet for a long time."
+  },
+  {
+   "pause": 0.3
+  },
+  {
+   "s": "tree",
+   "text": "I'm lonely."
+  },
+  {
+   "s": "tree",
+   "text": "Everybody talks to me."
+  },
+  {
+   "s": "tree",
+   "text": "Nobody talks with me."
+  },
+  {
+   "pause": 0.3
+  },
+  {
+   "s": "jonah",
+   "text": "So I came back the next day."
+  },
+  {
+   "s": "jonah",
+   "text": "And the next."
+  },
+  {
+   "s": "jonah",
+   "text": "I told it jokes."
+  },
+  {
+   "s": "jonah",
+   "text": "I read it my comic books."
+  },
+  {
+   "s": "jonah",
+   "text": "I told it all about my day."
+  },
+  {
+   "pause": 0.3
+  },
+  {
+   "s": "jonah",
+   "text": "Then, in the spring, I planted a little seed right next to it."
+  },
+  {
+   "s": "jonah",
+   "text": "It grew, and grew."
+  },
+  {
+   "s": "jonah",
+   "text": "Now there are two talking trees in the park."
+  },
+  {
+   "s": "jonah",
+   "text": "They talk all day long."
+  },
+  {
+   "s": "jonah",
+   "text": "Mostly, they tell each other jokes."
+  },
+  {
+   "s": "jonah",
+   "text": "Really bad ones.",
+   "gap": 1.0
+  }
+ ]
+}
