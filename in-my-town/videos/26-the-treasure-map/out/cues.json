@@ -1,0 +1,88 @@
+{
+ "duration": 52.877,
+ "sfx": [
+  {
+   "name": "tada",
+   "t": 3.11,
+   "gain": 0.5
+  },
+  {
+   "name": "pop",
+   "t": 6.664,
+   "gain": 0.4
+  },
+  {
+   "name": "ding",
+   "t": 8.184,
+   "gain": 0.4
+  },
+  {
+   "name": "splat",
+   "t": 11.681,
+   "gain": 0.4
+  },
+  {
+   "name": "paper",
+   "t": 15.362,
+   "gain": 0.6
+  },
+  {
+   "name": "chime",
+   "t": 22.66,
+   "gain": 0.5
+  },
+  {
+   "name": "clunk",
+   "t": 23.956,
+   "gain": 0.4
+  },
+  {
+   "name": "paper",
+   "t": 27.709,
+   "gain": 0.5
+  },
+  {
+   "name": "door",
+   "t": 37.451,
+   "gain": 0.4
+  },
+  {
+   "name": "choir",
+   "t": 39.998,
+   "gain": 0.4
+  },
+  {
+   "name": "aww",
+   "t": 45.467,
+   "gain": 0.3
+  },
+  {
+   "name": "tada",
+   "t": 50.353,
+   "gain": 0.5
+  }
+ ],
+ "music": [
+  {
+   "at": 0,
+   "mood": "bouncy",
+   "t": 0
+  },
+  {
+   "at": "But my map",
+   "mood": "adventure",
+   "t": 13.121
+  },
+  {
+   "at": "In the corner",
+   "mood": "mystery",
+   "t": 33.783
+  },
+  {
+   "at": "She smiled",
+   "mood": "sweet",
+   "t": 43.827
+  }
+ ],
+ "palette": null
+}

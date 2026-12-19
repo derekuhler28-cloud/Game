@@ -1,0 +1,68 @@
+[
+ {
+  "i": 0,
+  "name": "In my town",
+  "t0": 0,
+  "dur": 4.02
+ },
+ {
+  "i": 1,
+  "name": "Most maps",
+  "t0": 4.02,
+  "dur": 3.92
+ },
+ {
+  "i": 2,
+  "name": "A shiny button",
+  "t0": 7.94,
+  "dur": 5.06
+ },
+ {
+  "i": 3,
+  "name": "But my map",
+  "t0": 13,
+  "dur": 5.32
+ },
+ {
+  "i": 4,
+  "name": "I followed the first",
+  "t0": 18.32,
+  "dur": 5.12
+ },
+ {
+  "i": 5,
+  "name": "The key opened",
+  "t0": 23.44,
+  "dur": 5.64
+ },
+ {
+  "i": 6,
+  "name": "I followed it up",
+  "t0": 29.08,
+  "dur": 4.58
+ },
+ {
+  "i": 7,
+  "name": "In the corner",
+  "t0": 33.66,
+  "dur": 5.16
+ },
+ {
+  "i": 8,
+  "name": "Inside, there",
+  "t0": 38.82,
+  "dur": 4.89
+ },
+ {
+  "i": 9,
+  "name": "She smiled",
+  "t0": 43.71,
+  "dur": 4.79
+ },
+ {
+  "i": 10,
+  "name": "It led",
+  "t0": 48.5,
+  "dur": 4.38
+ }
+]
