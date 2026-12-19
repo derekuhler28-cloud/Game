@@ -1,0 +1,17 @@
+<!DOCTYPE html><html><body style="margin:0"><script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js","three/addons/":"/node_modules/three/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import {EffectComposer} from 'three/addons/postprocessing/EffectComposer.js';
+import {RenderPass} from 'three/addons/postprocessing/RenderPass.js';
+import {UnrealBloomPass} from 'three/addons/postprocessing/UnrealBloomPass.js';
+import {OutputPass} from 'three/addons/postprocessing/OutputPass.js';
+const W=1080,H=1920;const r=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});r.setSize(W,H);r.shadowMap.enabled=true;r.shadowMap.type=THREE.PCFSoftShadowMap;r.toneMapping=THREE.ACESFilmicToneMapping;document.body.appendChild(r.domElement);
+const s=new THREE.Scene();s.background=new THREE.Color(0x335577);const c=new THREE.PerspectiveCamera(55,W/H,0.1,500);c.position.set(0,8,25);c.lookAt(0,3,0);
+s.add(new THREE.HemisphereLight(0xffffff,0x444444,1));const d=new THREE.DirectionalLight(0xffffff,2);d.position.set(10,20,10);d.castShadow=true;d.shadow.mapSize.set(2048,2048);s.add(d);
+const g=new THREE.Mesh(new THREE.PlaneGeometry(200,200),new THREE.MeshStandardMaterial({color:0x55aa55}));g.rotation.x=-Math.PI/2;g.receiveShadow=true;s.add(g);
+for(let i=0;i<400;i++){const m=new THREE.Mesh(new THREE.BoxGeometry(1,1+Math.random()*4,1),new THREE.MeshStandardMaterial({color:Math.random()*0xffffff,emissive:i%20==0?0xffaa00:0}));m.position.set((Math.random()-.5)*60,1,(Math.random()-.5)*60);m.castShadow=m.receiveShadow=true;s.add(m);}
+const comp=new EffectComposer(r);comp.addPass(new RenderPass(s,c));comp.addPass(new UnrealBloomPass(new THREE.Vector2(W/2,H/2),0.8,0.4,0.85));comp.addPass(new OutputPass());
+const out=document.createElement('canvas');out.width=W;out.height=H;const ctx=out.getContext('2d');
+window.frame=(i)=>{c.position.x=Math.sin(i*.05)*10;c.lookAt(0,3,0);comp.render();ctx.drawImage(r.domElement,0,0);ctx.font='bold 90px sans-serif';ctx.fillStyle='#fff';ctx.fillText('TEST '+i,100,300);return out.toDataURL('image/jpeg',0.9);};
+window.ready=true;
+</script></body></html>
