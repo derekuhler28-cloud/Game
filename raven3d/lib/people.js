@@ -69,6 +69,11 @@ function paintFace(o, cry = 0) {
       g.fillStyle = '#fff3d0'; g.beginPath(); g.arc(px - 1, py - 1, 2, 0, 7); g.fill();
     });
   }
+  if (o.mask) { // spa clay mask over the face
+    blob(0, -0.12, 0.95, 250, 190, `rgba(126,168,110,${0.97 * o.mask})`, 0.92);
+    blob(-0.55, -0.1, 0.8, 90, 110, `rgba(126,168,110,${0.9 * o.mask})`, 0.9); blob(0.55, -0.1, 0.8, 90, 110, `rgba(126,168,110,${0.9 * o.mask})`, 0.9);
+    const Rm = rng(41); for (let i = 0; i < 90; i++) { const [px, py] = at((Rm() - .5) * 1.3, -0.6 + Rm() * 1.1, 0.8); g.fillStyle = `rgba(90,130,80,${0.25 * o.mask})`; g.beginPath(); g.arc(px, py, 2 + Rm() * 4, 0, 7); g.fill(); }
+  }
   if (cry > 0) { // mascara streaks
     g.strokeStyle = `rgba(15,8,15,${0.8 * cry})`; g.lineCap = 'round';
     [[-0.38, 0], [-0.28, 0.01], [0.4, 0]].forEach(([x, y], i) => {
@@ -273,7 +278,8 @@ export function makePerson(o) {
   const nose = mesh(new THREE.SphereGeometry(0.014 * nk, 24, 16), skinM); nose.scale.set(0.75, 1.9, 1); nose.position.set(0, -0.022, r * 1.0); head.add(nose);
   const tip = mesh(new THREE.SphereGeometry(0.0125 * nk, 20, 16), skinM); tip.scale.set(1.15, 0.9, 1); tip.position.set(0, -0.043, r * 1.07); head.add(tip);
   for (const s of [-1, 1]) { const al = mesh(new THREE.SphereGeometry(0.008 * nk, 12, 8), skinM); al.position.set(s * 0.012 * nk, -0.047, r * 1.03); head.add(al); }
-  if (o.nosePimple) { const z = mesh(new THREE.SphereGeometry(0.007, 12, 8), mat('#c23c33', .4)); z.position.set(0.006, -0.04, r * 1.165); head.add(z); }
+  let nosePimpleMesh = null;
+  if (o.nosePimple) { const z = mesh(new THREE.SphereGeometry(0.007, 12, 8), mat('#c23c33', .4)); z.position.set(0.006, -0.04, r * 1.165); head.add(z); nosePimpleMesh = z; }
   // eyes
   const iris = irisTexture(o.eye);
   const eyes = [], lids = [];
@@ -413,7 +419,9 @@ export function makePerson(o) {
     if (cq !== lastCry && o.smear) { lastCry = cq; paintFace(o, cq); }
   }
   const meta = { prof, depth: o.hoodie ? 0.78 : 0.7, armR: o.hoodie ? 0.064 : 0.048, foreR: o.hoodie ? 0.058 : 0.04, thighR: fem ? 0.072 : 0.078 };
-  return { root, head, chest, hips, arms, legs, update, opts: o, meta };
+  // change painted-face knobs at runtime (pimples, mask, blush, bags, smear)
+  const repaint = (changes) => { Object.assign(o, changes); paintFace(o, Math.max(0, lastCry)); if (nosePimpleMesh) nosePimpleMesh.visible = o.pimples > 0.85; };
+  return { root, head, chest, hips, arms, legs, update, repaint, opts: o, meta };
 }
 
 // Flies orbiting a world-space point

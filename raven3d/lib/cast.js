@@ -17,7 +17,7 @@ const letter = (ch, col) => logoTex(g => { g.fillStyle = col; g.font = 'bold 200
 export function makeRaven(k = {}) {
   k = Object.assign({ grease: 1, smear: 1, pimples: 1, teeth: 1, dirt: 1, stains: 1, bags: 1 }, k);
   return makePerson({
-    seed: 13, skin: k.dirt < .5 ? '#d6d6c8' : '#cfd1bf', eye: '#5b2a35', hairColor: k.grease > .5 ? '#14120f' : '#1a1622', hair: 'greasy', hairLen: 0.36, hairClean: k.grease < .5,
+    seed: 13, skin: k.pimples < .5 ? '#e4ded2' : k.dirt < .5 ? '#d6d6c8' : '#cfd1bf', eye: '#5b2a35', hairColor: k.grease > .5 ? '#14120f' : '#1a1622', hair: 'greasy', hairLen: 0.36, hairClean: k.grease < .5,
     top: '#1e1d22', topRough: .95, hoodie: true, pants: '#17161a', shoes: '#111', boots: true, build: 'f', height: 0.97,
     smear: k.smear, bags: k.bags, pimples: k.pimples, dirt: k.dirt, nosePimple: k.pimples > .5, mouthOpen: 1, teeth: k.teeth,
     stains: k.stains > .5, logo: skullLogo(), choker: true, earring: true, liner: true, droop: 0.1, noseSize: 1.1, greasySkin: k.grease > .5,
@@ -40,4 +40,10 @@ export const makeTyler = () => makePerson({
 export const makeDamien = () => makePerson({
   seed: 21, skin: '#e9c7a6', eye: '#4a6fa5', hairColor: '#0d0d12', hair: 'swoop', top: '#2b2b30', jacket: '#0e0e10', jacketRough: .3, sleeve: '#0e0e10',
   pants: '#141418', shoes: '#0b0b0b', boots: true, build: 'm', height: 1.06, lips: '#a86a62', contour: true, liner: true, droop: 0.15, earring: true,
+});
+
+// Milo: spa night-shift kid, keytar nerd, glasses (added by the scene)
+export const makeMilo = () => makePerson({
+  seed: 21, skin: '#c99272', eye: '#4a2e1a', hairColor: '#3b2416', hair: 'short', top: '#8fbf9f', shortSleeve: true,
+  pants: '#2e2e36', shoes: '#e9e4da', build: 'm', height: 1.02, lips: '#a8665a', smile: 1, droop: 0.08, blush: 'rgba(200,90,80,.18)',
 });

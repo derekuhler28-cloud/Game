@@ -323,3 +323,171 @@ export function makeBathroom() {
   Object.assign(g.userData, { showerHead, knobPos: knobG.position.clone(), drain, ledgeTop, window: winG.position.clone(), curtainEdge: new THREE.Vector3(tx1, 1.2, tz1 + 0.04), door: new THREE.Vector3(X1 - 0.03, 1.2, 0.89) });
   return g;
 }
+
+// ======================= NIGHT STREET (Day 4) =======================
+// Street runs along x. Road z -3.5..3.5 (surface y -0.12), sidewalks |z| 3.5..5.5 at y 0, lawns beyond.
+// North side (z<0): Raven's house at x=-6 (front face z=-8.5), more houses, the Moonlight Spa at x=30 (front z=-7.2).
+export function makeStreet() {
+  const g = new THREE.Group();
+  const R = rng(91);
+  // sky dome with stars + moon
+  const skyTex = canvasTex(1024, 512, (c, w, h) => { const gr = c.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, '#02030a'); gr.addColorStop(0.55, '#0b1230'); gr.addColorStop(1, '#2a2346'); c.fillStyle = gr; c.fillRect(0, 0, w, h); const Rs = rng(5); for (let i = 0; i < 700; i++) { c.fillStyle = `rgba(255,255,255,${0.2 + Rs() * 0.8})`; c.fillRect(Rs() * w, Rs() * h * 0.6, Rs() > .9 ? 2 : 1, Rs() > .9 ? 2 : 1); } });
+  const sky = new THREE.Mesh(new THREE.SphereGeometry(120, 32, 16), new THREE.MeshBasicMaterial({ map: skyTex, side: THREE.BackSide, fog: false })); sky.position.x = 15; g.add(sky);
+  const moon = new THREE.Mesh(new THREE.CircleGeometry(4, 32), new THREE.MeshBasicMaterial({ color: '#f1f0ff', fog: false })); moon.position.set(40, 45, -100); moon.lookAt(15, 1, 0); g.add(moon);
+  // ground
+  const grassTex = canvasTex(256, 256, (c, w, h) => { c.fillStyle = '#18251a'; c.fillRect(0, 0, w, h); const Rg = rng(3); for (let i = 0; i < 2500; i++) { c.fillStyle = `rgba(${Rg() > .5 ? '40,70,40' : '10,20,12'},.5)`; c.fillRect(Rg() * w, Rg() * h, 1, 3); } }, [40, 12]);
+  const ground = mesh(new THREE.PlaneGeometry(160, 60), mat('#fff', 1, { map: grassTex }), false); ground.rotation.x = -Math.PI / 2; ground.position.set(15, -0.005, 0); g.add(ground);
+  const roadTex = canvasTex(512, 256, (c, w, h) => { c.fillStyle = '#26262a'; c.fillRect(0, 0, w, h); const Rr = rng(8); for (let i = 0; i < 4000; i++) { const v = 25 + Rr() * 40; c.fillStyle = `rgb(${v},${v},${v + 3})`; c.fillRect(Rr() * w, Rr() * h, 2, 2); } c.fillStyle = '#c9a23a'; for (let x = 0; x < w; x += 128) c.fillRect(x, h / 2 - 4, 70, 8); c.fillStyle = 'rgba(0,0,0,.35)'; c.fillRect(120, 40, 160, 6); }, [20, 1]);
+  const road = mesh(new THREE.PlaneGeometry(160, 7), mat('#fff', .85, { map: roadTex }), false); road.rotation.x = -Math.PI / 2; road.position.set(15, -0.12, 0); g.add(road);
+  const walkTex = canvasTex(256, 256, (c, w, h) => { c.fillStyle = '#77736d'; c.fillRect(0, 0, w, h); const Rw = rng(4); for (let i = 0; i < 1500; i++) { c.fillStyle = `rgba(${Rw() > .5 ? 255 : 0},${Rw() > .5 ? 255 : 0},${Rw() > .5 ? 255 : 0},.05)`; c.fillRect(Rw() * w, Rw() * h, 2, 2); } c.fillStyle = 'rgba(30,30,30,.6)'; c.fillRect(0, 0, w, 3); c.fillRect(0, 0, 3, h); }, [80, 1]);
+  for (const s of [-1, 1]) {
+    const sw = mesh(new THREE.BoxGeometry(160, 0.12, 2), mat('#fff', .9, { map: walkTex })); sw.position.set(15, -0.06, s * 4.5); g.add(sw);
+    const curb = mesh(new THREE.BoxGeometry(160, 0.14, 0.15), mat('#8d8a84', .8)); curb.position.set(15, -0.06, s * 3.5); g.add(curb);
+  }
+  // houses
+  const houseCols = ['#4a4f63', '#5b4a44', '#3f5a52', '#6a6070', '#54524c', '#3b3f55'];
+  const winLit = new THREE.MeshBasicMaterial({ color: '#ffc979' }), winDark = new THREE.MeshStandardMaterial({ color: '#141a2c', roughness: .2, metalness: .3 }), winPurple = new THREE.MeshBasicMaterial({ color: '#b07dff' });
+  const trimM = mat('#d8d4cc', .7), roofM = mat('#25252c', .8), doorM = mat('#3a2418', .6);
+  const houses = {};
+  function house(x, side, col, opts = {}) {
+    const h = new THREE.Group(); const zf = side * 8.5; h.position.set(x, 0, zf); if (side > 0) h.rotation.y = Math.PI; g.add(h); // local: front face at z=0, body toward -z
+    const Wd = opts.w || 7, Dp = 6, Ht = 3.0;
+    const body = mesh(new THREE.BoxGeometry(Wd, Ht, Dp), mat(col, .85)); body.position.set(0, Ht / 2, -Dp / 2); h.add(body);
+    const shape = new THREE.Shape(); shape.moveTo(-Dp / 2 - 0.3, 0); shape.lineTo(Dp / 2 + 0.3, 0); shape.lineTo(0, 2.0); shape.closePath();
+    const roof = mesh(new THREE.ExtrudeGeometry(shape, { depth: Wd + 0.5, bevelEnabled: false }), roofM); roof.rotation.y = Math.PI / 2; roof.position.set(-Wd / 2 - 0.25, Ht, -Dp / 2); h.add(roof);
+    const door = new THREE.Group(); door.position.set(opts.doorX ?? 0, 0, 0.02); h.add(door);
+    const dPivot = new THREE.Group(); dPivot.position.x = -0.45; door.add(dPivot);
+    const dm = mesh(new THREE.BoxGeometry(0.9, 2.1, 0.06), opts.doorM || doorM); dm.position.set(0.45, 1.05, 0); dPivot.add(dm);
+    const dk = mesh(new THREE.SphereGeometry(0.035, 10, 8), mat('#c9b27a', .3, { metalness: .8 })); dk.position.set(0.8, 1.0, 0.05); dPivot.add(dk);
+    const frame = mesh(new THREE.BoxGeometry(1.1, 2.25, 0.04), trimM); frame.position.set(0, 1.1, -0.01); door.add(frame);
+    const porchBulb = new THREE.Mesh(new THREE.SphereGeometry(0.06, 10, 8), new THREE.MeshBasicMaterial({ color: opts.porch === false ? '#333' : '#ffd88a' })); porchBulb.position.set(0.75, 2.2, 0.08); door.add(porchBulb);
+    const step = mesh(new THREE.BoxGeometry(1.6, 0.15, 0.8), mat('#6d6a66', .9)); step.position.set(opts.doorX ?? 0, 0.075, 0.4); h.add(step);
+    (opts.windows || [[-2.2, 1.6, 'lit'], [2.2, 1.6, 'dark']]).forEach(([wx, wy, kind]) => {
+      const wg = mesh(new THREE.PlaneGeometry(1.1, 1.0), kind === 'lit' ? winLit : kind === 'purple' ? winPurple : winDark, false); wg.position.set(wx, wy, 0.015); h.add(wg);
+      const fr = mesh(new THREE.BoxGeometry(1.25, 1.15, 0.05), trimM); fr.position.set(wx, wy, 0.0); h.add(fr);
+      const mull = mesh(new THREE.BoxGeometry(0.04, 1.0, 0.06), trimM); mull.position.set(wx, wy, 0.02); h.add(mull);
+    });
+    // path to the sidewalk
+    const path = mesh(new THREE.BoxGeometry(1.1, 0.02, 3.0), mat('#6b6762', .9), false); path.position.set(opts.doorX ?? 0, 0.005, 1.5); h.add(path);
+    // bushes + tree
+    for (const bx of [-1.6, 1.6]) { const b = mesh(new THREE.SphereGeometry(0.45, 14, 10), mat('#1d3320', .9)); b.scale.y = 0.75; b.position.set((opts.doorX ?? 0) + bx, 0.3, 0.6); h.add(b); }
+    if (opts.tree !== false) { const tr = new THREE.Group(); tr.position.set(Wd / 2 + 1.2, 0, 1.5); h.add(tr); const trunk = mesh(new THREE.CylinderGeometry(0.12, 0.16, 1.6, 10), mat('#3a2a1e', .9)); trunk.position.y = 0.8; tr.add(trunk); const crown = mesh(new THREE.ConeGeometry(1.1, 2.8, 14), mat('#16281a', .9)); crown.position.y = 2.8; tr.add(crown); }
+    if (opts.fence) { for (let i = 0; i < 14; i++) { const p = mesh(new THREE.BoxGeometry(0.08, 0.9, 0.05), mat('#cfc9bd', .8)); p.position.set(-3.4 + i * 0.5, 0.45, 2.9); h.add(p); } const rail = mesh(new THREE.BoxGeometry(6.6, 0.06, 0.04), mat('#cfc9bd', .8)); rail.position.set(-0.15, 0.7, 2.88); h.add(rail); }
+    const mb = new THREE.Group(); mb.position.set((opts.doorX ?? 0) + 1.1, 0, 3.0); h.add(mb); const mp = mesh(new THREE.BoxGeometry(0.06, 1.0, 0.06), mat('#333')); mp.position.y = 0.5; mb.add(mp); const mbox = mesh(new THREE.BoxGeometry(0.22, 0.22, 0.42), mat(opts.mail || '#222', .5)); mbox.position.y = 1.08; mb.add(mbox);
+    return { group: h, door: dPivot };
+  }
+  houses.raven = house(-6, -1, '#2f2a3a', { windows: [[-2.2, 1.6, 'dark'], [2.2, 1.6, 'purple']], mail: '#5c2a6b', porch: false, doorM: mat('#1a1420', .5) });
+  house(6, -1, houseCols[1], { fence: true, windows: [[-2.2, 1.6, 'dark'], [2.2, 1.6, 'lit']] });
+  house(18, -1, houseCols[2], { windows: [[-2.2, 1.6, 'lit'], [2.2, 1.6, 'dark']] });
+  house(42, -1, houseCols[3]);
+  house(-18, -1, houseCols[4]);
+  [-10, 2, 14, 26, 38].forEach((x, i) => house(x, 1, houseCols[(i + 2) % 6], { windows: [[-2.2, 1.6, i % 2 ? 'lit' : 'dark'], [2.2, 1.6, i % 3 ? 'dark' : 'lit']] }));
+  // the Moonlight Spa (commercial, flat roof)
+  const spa = new THREE.Group(); spa.position.set(30, 0, -7.2); g.add(spa);
+  const sb = mesh(new THREE.BoxGeometry(8, 3.6, 6), mat('#2c2638', .8)); sb.position.set(0, 1.8, -3); spa.add(sb);
+  const glow = new THREE.MeshBasicMaterial({ color: '#e7c9ff' });
+  for (const wx of [-2.4, 2.4]) { const w = mesh(new THREE.PlaneGeometry(2.6, 1.8), glow, false); w.position.set(wx, 1.35, 0.02); spa.add(w); const f = mesh(new THREE.BoxGeometry(2.8, 2.0, 0.06), mat('#111', .4)); f.position.set(wx, 1.35, 0.0); spa.add(f); }
+  const sdoor = mesh(new THREE.PlaneGeometry(1.2, 2.2), new THREE.MeshBasicMaterial({ color: '#cfa8f5' }), false); sdoor.position.set(0, 1.1, 0.02); spa.add(sdoor);
+  const sdf = mesh(new THREE.BoxGeometry(1.35, 2.3, 0.06), mat('#111', .4)); sdf.position.set(0, 1.15, 0.0); spa.add(sdf);
+  const neonTex = canvasTex(1024, 256, (c, w, h) => { c.fillStyle = '#120a1c'; c.fillRect(0, 0, w, h); c.shadowColor = '#ff7ad9'; c.shadowBlur = 30; c.strokeStyle = '#ffb3ec'; c.lineWidth = 8; c.beginPath(); c.arc(130, 128, 70, 0.6, Math.PI * 2 - 0.6); c.stroke(); c.fillStyle = '#ffd6f5'; c.font = '120px Goth, serif'; c.fillText('Moonlight Spa', 230, 170); });
+  const neonM = new THREE.MeshBasicMaterial({ map: neonTex }); const neon = mesh(new THREE.PlaneGeometry(6, 1.5), neonM, false); neon.position.set(0, 3.05, 0.05); spa.add(neon);
+  const openTex = canvasTex(256, 96, (c, w, h) => { c.fillStyle = '#05050a'; c.fillRect(0, 0, w, h); c.shadowColor = '#5cf2ff'; c.shadowBlur = 18; c.fillStyle = '#9ff8ff'; c.font = '58px Anton'; c.textAlign = 'center'; c.fillText('OPEN 24/7', w / 2, 68); });
+  const openSign = mesh(new THREE.PlaneGeometry(1.1, 0.42), new THREE.MeshBasicMaterial({ map: openTex }), false); openSign.position.set(2.4, 1.6, 0.04); spa.add(openSign);
+  const spaLight = new THREE.PointLight('#ff9ce6', 6, 9, 1.6); spaLight.position.set(0, 2.6, 1.6); spa.add(spaLight);
+  // streetlights (north side) with real spotlights
+  const lights = new THREE.Group(); g.add(lights);
+  const poleM = mat('#2b2b30', .5, { metalness: .6 });
+  [-12, 0, 12, 24, 36].forEach((x) => {
+    const sl = new THREE.Group(); sl.position.set(x, 0, -5.25); g.add(sl);
+    const pole = mesh(new THREE.CylinderGeometry(0.07, 0.09, 5, 10), poleM); pole.position.y = 2.5; sl.add(pole);
+    const arm = mesh(new THREE.BoxGeometry(0.08, 0.08, 1.6), poleM); arm.position.set(0, 4.95, 0.75); sl.add(arm);
+    const head = mesh(new THREE.BoxGeometry(0.4, 0.12, 0.6), poleM); head.position.set(0, 4.88, 1.45); sl.add(head);
+    const bulb = new THREE.Mesh(new THREE.BoxGeometry(0.3, 0.02, 0.45), new THREE.MeshBasicMaterial({ color: '#ffe2a8' })); bulb.position.set(0, 4.81, 1.45); sl.add(bulb);
+    const sp = new THREE.SpotLight('#ffd9a0', 40, 14, 0.85, 0.6, 1.4); sp.position.set(x, 4.75, -3.8); sp.target.position.set(x, 0, -4.6); lights.add(sp, sp.target);
+  });
+  // parked cars (south curb)
+  function car(x, col, flip) {
+    const c = new THREE.Group(); c.position.set(x, -0.12, 2.5); if (flip) c.rotation.y = Math.PI; g.add(c);
+    const bm = mat(col, .35, { metalness: .5 });
+    const b = mesh(new THREE.BoxGeometry(4.2, 0.7, 1.8), bm); b.position.y = 0.6; c.add(b);
+    const cab = mesh(new THREE.BoxGeometry(2.3, 0.6, 1.65), bm); cab.position.set(-0.2, 1.22, 0); c.add(cab);
+    const glass = mesh(new THREE.BoxGeometry(2.32, 0.42, 1.67), mat('#0b0f18', .1, { metalness: .6 })); glass.position.set(-0.2, 1.25, 0); c.add(glass);
+    for (const [wx, wz] of [[-1.35, 0.85], [1.35, 0.85], [-1.35, -0.85], [1.35, -0.85]]) { const w = mesh(new THREE.CylinderGeometry(0.34, 0.34, 0.25, 18), mat('#111', .7)); w.rotation.x = Math.PI / 2; w.position.set(wx, 0.34, wz); c.add(w); }
+    for (const s of [-1, 1]) { const tl = new THREE.Mesh(new THREE.BoxGeometry(0.04, 0.12, 0.3), new THREE.MeshBasicMaterial({ color: '#5a0d0d' })); tl.position.set(-2.11, 0.7, s * 0.65); c.add(tl); }
+  }
+  car(4, '#6b1d24', false); car(19, '#2b3a55', true); car(33, '#c9c4b8', false);
+  // moonlight + ambient
+  const hemi = new THREE.HemisphereLight('#4a5aa8', '#141826', 1.7); lights.add(hemi);
+  const moonL = new THREE.DirectionalLight('#a8b8ff', 1.7); moonL.position.set(20, 30, 20); moonL.target.position.set(0, 0, -4);
+  moonL.castShadow = true; moonL.shadow.mapSize.set(2048, 2048); Object.assign(moonL.shadow.camera, { left: -8, right: 8, top: 8, bottom: -8, near: 1, far: 80 }); moonL.shadow.bias = -0.0006; moonL.shadow.normalBias = 0.03;
+  lights.add(moonL, moonL.target);
+  g.update = (t, focusX) => { // keep the moon shadow box around the action; flicker the neon a little
+    moonL.position.set(focusX + 20, 30, 20); moonL.target.position.set(focusX, 0, -4);
+    neonM.color.setScalar(Math.sin(t * 37) > 0.93 ? 0.5 : 1);
+  };
+  g.userData = { ravenDoor: houses.raven.door, spaDoor: new THREE.Vector3(30, 0, -7.2) };
+  return g;
+}
+
+// ======================= MOONLIGHT SPA INTERIOR (Day 4) =======================
+// room x -3..3, z -3..3, height 2.8. Counter at z 0.9 (Milo behind at z 0.3). Facial chair at (1.5, -1.3), facing +z. Round mirror on the left wall at z -0.8.
+export function makeSpa() {
+  const g = new THREE.Group();
+  const Wd = 6, D = 6, Ht = 2.8;
+  const wallTex = canvasTex(256, 256, (c, w, h) => { c.fillStyle = '#d9c8ea'; c.fillRect(0, 0, w, h); c.strokeStyle = 'rgba(255,255,255,.35)'; c.lineWidth = 2; for (let i = 0; i < 8; i++) { c.beginPath(); c.arc(128, 128, 20 + i * 20, 0, 7); c.stroke(); } }, [4, 2]);
+  const wallM = mat('#fff', .9, { map: wallTex });
+  const wall = (w, h, x, y, z, ry) => { const m = mesh(new THREE.PlaneGeometry(w, h), wallM, false); m.position.set(x, y, z); m.rotation.y = ry; g.add(m); };
+  wall(Wd, Ht, 0, Ht / 2, -D / 2, 0); wall(Wd, Ht, 0, Ht / 2, D / 2, Math.PI); wall(D, Ht, -Wd / 2, Ht / 2, 0, Math.PI / 2); wall(D, Ht, Wd / 2, Ht / 2, 0, -Math.PI / 2);
+  const woodTex = canvasTex(512, 512, (c, w, h) => { for (let i = 0; i < 8; i++) { c.fillStyle = `hsl(30, 25%, ${62 + (i * 37 % 7)}%)`; c.fillRect(0, i * 64, w, 64); c.fillStyle = 'rgba(0,0,0,.15)'; c.fillRect(0, i * 64, w, 2); } }, [3, 3]);
+  const floor = mesh(new THREE.PlaneGeometry(Wd, D), mat('#fff', .5, { map: woodTex }), false); floor.rotation.x = -Math.PI / 2; g.add(floor);
+  const ceil = mesh(new THREE.PlaneGeometry(Wd, D), mat('#f3eef7', 1), false); ceil.rotation.x = Math.PI / 2; ceil.position.y = Ht; g.add(ceil);
+  const rug = mesh(new THREE.CircleGeometry(1.3, 40), mat('#f4eef8', 1), false); rug.rotation.x = -Math.PI / 2; rug.position.set(-0.6, 0.006, -0.6); g.add(rug);
+  // reception counter
+  const counter = new THREE.Group(); counter.position.set(0, 0, 0.9); g.add(counter);
+  const cb = mesh(new THREE.BoxGeometry(2.2, 1.0, 0.5), mat('#3b2c4a', .5)); cb.position.y = 0.5; counter.add(cb);
+  const ct = mesh(new THREE.BoxGeometry(2.35, 0.06, 0.62), mat('#f3f0f2', .2)); ct.position.y = 1.03; counter.add(ct);
+  const logoTex = canvasTex(512, 128, (c, w, h) => { c.fillStyle = '#3b2c4a'; c.fillRect(0, 0, w, h); c.fillStyle = '#f2d7ff'; c.font = '64px Goth, serif'; c.textAlign = 'center'; c.fillText('Moonlight Spa', w / 2, 84); });
+  const logo = mesh(new THREE.PlaneGeometry(1.6, 0.4), mat('#fff', .6, { map: logoTex }), false); logo.position.set(0, 0.6, 0.255); counter.add(logo);
+  const bell = mesh(new THREE.SphereGeometry(0.04, 12, 8, 0, Math.PI * 2, 0, Math.PI / 2), mat('#d9b85a', .2, { metalness: .9 })); bell.position.set(0.7, 1.06, 0.1); counter.add(bell);
+  for (let i = 0; i < 3; i++) { const cd = mesh(new THREE.CylinderGeometry(0.035, 0.035, 0.07 + i * 0.03, 12), mat('#f2e6d0', .8)); cd.position.set(-0.85 + i * 0.09, 1.06 + (0.07 + i * 0.03) / 2, 0.05); counter.add(cd); const fl = new THREE.Mesh(new THREE.SphereGeometry(0.012, 8, 6), new THREE.MeshBasicMaterial({ color: '#ffcf6a' })); fl.scale.y = 1.8; fl.position.set(-0.85 + i * 0.09, 1.06 + 0.07 + i * 0.03 + 0.02, 0.05); counter.add(fl); }
+  // facial chair (recliner) at (1.5, -1.3)
+  const chair = new THREE.Group(); chair.position.set(1.5, 0, -1.3); g.add(chair);
+  const cushM = mat('#f7f2ec', .9), baseM = mat('#cbbad9', .5);
+  const base = mesh(new THREE.BoxGeometry(0.75, 0.3, 0.8), baseM); base.position.set(0, 0.15, 0.05); chair.add(base);
+  const seat = mesh(new THREE.BoxGeometry(0.78, 0.18, 0.7), cushM); seat.position.set(0, 0.39, 0.08); chair.add(seat);
+  const back = new THREE.Group(); back.position.set(0, 0.45, -0.18); back.rotation.x = -0.5; chair.add(back);
+  const bp = mesh(new THREE.BoxGeometry(0.72, 0.95, 0.14), cushM); bp.position.set(0, 0.5, -0.12); back.add(bp);
+  const hr = mesh(new THREE.BoxGeometry(0.4, 0.22, 0.12), cushM); hr.position.set(0, 1.08, -0.1); back.add(hr);
+  for (const s of [-1, 1]) { const arm = mesh(new THREE.BoxGeometry(0.1, 0.16, 0.7), baseM); arm.position.set(s * 0.44, 0.58, 0.05); chair.add(arm); }
+  // steamer next to the chair
+  const steamer = new THREE.Group(); steamer.position.set(2.15, 0, -0.75); g.add(steamer);
+  const sp1 = mesh(new THREE.CylinderGeometry(0.025, 0.025, 1.3, 10), mat('#ddd', .3, { metalness: .6 })); sp1.position.y = 0.65; steamer.add(sp1);
+  const sh = mesh(new THREE.SphereGeometry(0.12, 16, 12), mat('#f4f4f4', .3)); sh.position.y = 1.35; steamer.add(sh);
+  const noz = mesh(new THREE.CylinderGeometry(0.02, 0.04, 0.25, 10), mat('#f4f4f4', .3)); noz.rotation.z = Math.PI / 2 + 0.4; noz.rotation.y = 0.9; noz.position.set(-0.13, 1.3, -0.1); steamer.add(noz);
+  const sbase = mesh(new THREE.CylinderGeometry(0.2, 0.22, 0.05, 16), mat('#ddd', .3)); sbase.position.y = 0.025; steamer.add(sbase);
+  // round mirror on the left wall
+  const mirTex = canvasTex(256, 256, (c, w, h) => { const gr = c.createLinearGradient(0, 0, w, h); gr.addColorStop(0, '#d9e4f0'); gr.addColorStop(1, '#8e9bb0'); c.fillStyle = gr; c.fillRect(0, 0, w, h); c.fillStyle = 'rgba(255,255,255,.35)'; c.fillRect(40, 0, 20, h); c.fillRect(75, 0, 8, h); });
+  const mir = mesh(new THREE.CircleGeometry(0.55, 40), mat('#fff', .1, { map: mirTex, metalness: .3 }), false); mir.rotation.y = Math.PI / 2; mir.position.set(-2.985, 1.55, -0.8); g.add(mir);
+  const mf = mesh(new THREE.TorusGeometry(0.57, 0.035, 10, 40), mat('#d9b85a', .25, { metalness: .9 })); mf.rotation.y = Math.PI / 2; mf.position.set(-2.98, 1.55, -0.8); g.add(mf);
+  // shelves with bottles + plants
+  const shelf = new THREE.Group(); shelf.position.set(-0.4, 0, -2.95); g.add(shelf);
+  for (let k = 0; k < 2; k++) { const sb = mesh(new THREE.BoxGeometry(1.8, 0.04, 0.25), mat('#f3f0f2', .4)); sb.position.set(0, 1.2 + k * 0.45, 0.13); shelf.add(sb); const cols = ['#ffb3d1', '#b3e6d1', '#f7e3b0', '#c9b3ff', '#ffffff']; for (let i = 0; i < 7; i++) { const b = mesh(new THREE.CylinderGeometry(0.04, 0.045, 0.16 + (i % 3) * 0.04, 12), mat(cols[(i + k) % 5], .3)); b.position.set(-0.75 + i * 0.25, 1.22 + k * 0.45 + 0.09, 0.13); shelf.add(b); } }
+  const plant = (x, z, s = 1) => { const p = new THREE.Group(); p.position.set(x, 0, z); p.scale.setScalar(s); g.add(p); const pot = mesh(new THREE.CylinderGeometry(0.22, 0.17, 0.45, 16), mat('#f2efe8', .6)); pot.position.y = 0.22; p.add(pot); for (let i = 0; i < 9; i++) { const l = mesh(new THREE.SphereGeometry(0.16, 10, 8), mat('#3f7a4c', .7)); l.scale.set(0.5, 1.4, 0.25); const a = i * 0.7; l.position.set(Math.cos(a) * 0.12, 0.7 + (i % 3) * 0.12, Math.sin(a) * 0.12); l.rotation.set(Math.sin(a) * 0.5, a, Math.cos(a) * 0.5); p.add(l); } };
+  plant(-2.6, -2.6, 1.2); plant(2.6, 2.5); plant(-2.6, 2.4);
+  // neon "breathe" sign on the back wall
+  const brTex = canvasTex(512, 128, (c, w, h) => { c.fillStyle = 'rgba(0,0,0,0)'; c.clearRect(0, 0, w, h); c.shadowColor = '#ff8fe0'; c.shadowBlur = 20; c.fillStyle = '#ffd1f2'; c.font = '86px Marker, sans-serif'; c.textAlign = 'center'; c.fillText('breathe ✨', w / 2, 92); });
+  const br = mesh(new THREE.PlaneGeometry(1.4, 0.35), new THREE.MeshBasicMaterial({ map: brTex, transparent: true }), false); br.position.set(1.4, 2.15, -2.97); g.add(br);
+  // steam puffs from the steamer
+  const puffTex = canvasTex(128, 128, (c, w, h) => { const gr = c.createRadialGradient(64, 64, 0, 64, 64, 64); gr.addColorStop(0, 'rgba(255,255,255,.8)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); c.fillStyle = gr; c.fillRect(0, 0, w, h); });
+  const puffs = []; for (let i = 0; i < 14; i++) { const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: puffTex, transparent: true, opacity: 0, depthWrite: false })); g.add(s); puffs.push(s); }
+  // lights
+  const lights = new THREE.Group(); g.add(lights);
+  lights.add(new THREE.HemisphereLight('#fff1fb', '#6a5a7a', 1.1));
+  for (const [x, z] of [[0, 0.6], [1.5, -1.0], [-1.5, -0.8]]) { const pl = new THREE.PointLight('#ffe1c4', 3.2, 6, 1.5); pl.position.set(x, 2.5, z); lights.add(pl); const shade = mesh(new THREE.ConeGeometry(0.2, 0.22, 20, 1, true), mat('#f2d7ff', .5, { side: THREE.DoubleSide, emissive: '#ffd9b0', emissiveIntensity: .6 })); shade.position.set(x, 2.55, z); g.add(shade); const cord = mesh(new THREE.CylinderGeometry(0.005, 0.005, 0.25), mat('#333')); cord.position.set(x, 2.7, z); g.add(cord); }
+  const key = new THREE.SpotLight('#fff2e6', 7, 8, 0.7, 0.5, 1.4); key.position.set(0.8, 2.7, 1.2); key.target.position.set(1.0, 0.8, -1.0); key.castShadow = true; key.shadow.mapSize.set(1024, 1024); key.shadow.bias = -0.0008; key.shadow.normalBias = 0.02; lights.add(key, key.target);
+  g.update = (t, steamAmt = 0) => {
+    puffs.forEach((sp, i) => { const c = (t * 0.45 + i / puffs.length) % 1; sp.position.set(2.0 - c * 0.55, 1.3 + c * 0.35, -0.85 - c * 0.35); sp.scale.setScalar(0.12 + c * 0.45); sp.material.opacity = Math.sin(c * Math.PI) * 0.32 * steamAmt; });
+  };
+  g.userData = { chair: chair.position.clone(), mirror: new THREE.Vector3(-2.98, 1.55, -0.8) };
+  return g;
+}
