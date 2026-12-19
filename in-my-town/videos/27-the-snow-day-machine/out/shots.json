@@ -1,0 +1,68 @@
+[
+ {
+  "i": 0,
+  "name": "In my town",
+  "t0": 0,
+  "dur": 5.21
+ },
+ {
+  "i": 1,
+  "name": "Every winter",
+  "t0": 5.21,
+  "dur": 4.32
+ },
+ {
+  "i": 2,
+  "name": "So I built",
+  "t0": 9.53,
+  "dur": 5.17
+ },
+ {
+  "i": 3,
+  "name": "I turned it on",
+  "t0": 14.7,
+  "dur": 5.39
+ },
+ {
+  "i": 4,
+  "name": "It snowed on",
+  "t0": 20.09,
+  "dur": 4.31
+ },
+ {
+  "i": 5,
+  "name": "My neighbors",
+  "t0": 24.4,
+  "dur": 4.97
+ },
+ {
+  "i": 6,
+  "name": "The school bus",
+  "t0": 29.37,
+  "dur": 5.07
+ },
+ {
+  "i": 7,
+  "name": "By lunch",
+  "t0": 34.44,
+  "dur": 4.02
+ },
+ {
+  "i": 8,
+  "name": "We had a giant",
+  "t0": 38.46,
+  "dur": 4.62
+ },
+ {
+  "i": 9,
+  "name": "Now every kid",
+  "t0": 43.08,
+  "dur": 2.99
+ },
+ {
+  "i": 10,
+  "name": "My mom says",
+  "t0": 46.07,
+  "dur": 5.8
+ }
+]

@@ -1,0 +1,80 @@
+[
+ {
+  "i": 0,
+  "name": "In my town",
+  "t0": 0,
+  "dur": 3.5
+ },
+ {
+  "i": 1,
+  "name": "You can climb",
+  "t0": 3.5,
+  "dur": 4.09
+ },
+ {
+  "i": 2,
+  "name": "Some kids",
+  "t0": 7.59,
+  "dur": 3.58
+ },
+ {
+  "i": 3,
+  "name": "waits by the window",
+  "t0": 11.17,
+  "dur": 3.13
+ },
+ {
+  "i": 4,
+  "name": "Most rainbows",
+  "t0": 14.29,
+  "dur": 3.43
+ },
+ {
+  "i": 5,
+  "name": "But one day",
+  "t0": 17.72,
+  "dur": 4.3
+ },
+ {
+  "i": 6,
+  "name": "It started",
+  "t0": 22.03,
+  "dur": 3.84
+ },
+ {
+  "i": 7,
+  "name": "So I climbed",
+  "t0": 25.86,
+  "dur": 4.04
+ },
+ {
+  "i": 8,
+  "name": "Then I sat",
+  "t0": 29.9,
+  "dur": 3.33
+ },
+ {
+  "i": 9,
+  "name": "Down past the farm",
+  "t0": 33.23,
+  "dur": 3.04
+ },
+ {
+  "i": 10,
+  "name": "I slid for",
+  "t0": 36.27,
+  "dur": 5.06
+ },
+ {
+  "i": 11,
+  "name": "And guess where",
+  "t0": 41.33,
+  "dur": 5.68
+ },
+ {
+  "i": 12,
+  "name": "Now every time",
+  "t0": 47.01,
+  "dur": 5.1
+ }
+]

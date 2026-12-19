@@ -1,0 +1,98 @@
+{
+ "duration": 56.047000000000004,
+ "sfx": [
+  {
+   "name": "chime",
+   "t": 2.87,
+   "gain": 0.4
+  },
+  {
+   "name": "rumble",
+   "t": 8.151,
+   "gain": 0.3
+  },
+  {
+   "name": "clunk",
+   "t": 10.624,
+   "gain": 0.3
+  },
+  {
+   "name": "ding",
+   "t": 14.303,
+   "gain": 0.5
+  },
+  {
+   "name": "wind",
+   "t": 22,
+   "gain": 0.4
+  },
+  {
+   "name": "aww",
+   "t": 28.392,
+   "gain": 0.3
+  },
+  {
+   "name": "pop",
+   "t": 31.11,
+   "gain": 0.4
+  },
+  {
+   "name": "pop",
+   "t": 32.203,
+   "gain": 0.4
+  },
+  {
+   "name": "paper",
+   "t": 36.004,
+   "gain": 0.5
+  },
+  {
+   "name": "chime2",
+   "t": 40.508,
+   "gain": 0.4
+  },
+  {
+   "name": "choir",
+   "t": 43.914,
+   "gain": 0.4
+  },
+  {
+   "name": "tada",
+   "t": 46.395,
+   "gain": 0.4
+  },
+  {
+   "name": "drumroll",
+   "t": 50.631,
+   "gain": 0.3
+  },
+  {
+   "name": "slidedown",
+   "t": 53.766,
+   "gain": 0.4
+  }
+ ],
+ "music": [
+  {
+   "at": 0,
+   "mood": "warm",
+   "t": 0
+  },
+  {
+   "at": "But one day",
+   "mood": "sad",
+   "t": 15.533
+  },
+  {
+   "at": "So I came back",
+   "mood": "sweet",
+   "t": 29.79
+  },
+  {
+   "at": "Now there are two",
+   "mood": "bouncy",
+   "t": 45.715
+  }
+ ],
+ "palette": null
+}

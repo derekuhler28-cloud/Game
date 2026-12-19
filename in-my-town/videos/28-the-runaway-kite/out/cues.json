@@ -1,0 +1,103 @@
+{
+ "duration": 51.205,
+ "sfx": [
+  {
+   "name": "wind",
+   "t": 0.85,
+   "gain": 0.5
+  },
+  {
+   "name": "ding",
+   "t": 4.383,
+   "gain": 0.4
+  },
+  {
+   "name": "pop",
+   "t": 6.127,
+   "gain": 0.4
+  },
+  {
+   "name": "whoosh",
+   "t": 10.911,
+   "gain": 0.5
+  },
+  {
+   "name": "wind",
+   "t": 14.959,
+   "gain": 0.6
+  },
+  {
+   "name": "gasp",
+   "t": 17.199,
+   "gain": 0.5
+  },
+  {
+   "name": "swoosh",
+   "t": 18.12,
+   "gain": 0.4
+  },
+  {
+   "name": "bell",
+   "t": 22.372,
+   "gain": 0.5
+  },
+  {
+   "name": "flap",
+   "t": 26.659,
+   "gain": 0.5
+  },
+  {
+   "name": "whisper",
+   "t": 34.654,
+   "gain": 0.3
+  },
+  {
+   "name": "swoosh",
+   "t": 35.818,
+   "gain": 0.5
+  },
+  {
+   "name": "splash",
+   "t": 42.197,
+   "gain": 0.7
+  },
+  {
+   "name": "tada",
+   "t": 43.805,
+   "gain": 0.5
+  },
+  {
+   "name": "aww",
+   "t": 48.56,
+   "gain": 0.3
+  }
+ ],
+ "music": [
+  {
+   "at": 0,
+   "mood": "bouncy",
+   "t": 0
+  },
+  {
+   "at": "Suddenly",
+   "mood": "adventure",
+   "t": 14.959
+  },
+  {
+   "at": "Then I saw",
+   "mood": "tense",
+   "t": 29.755
+  },
+  {
+   "at": "Zippy swooped",
+   "mood": "heroic",
+   "t": 35.558
+  },
+  {
+   "at": "Now Zippy",
+   "mood": "comedy",
+   "t": 44.709
+  }
+ ],
+ "palette": null
+}

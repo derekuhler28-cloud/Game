@@ -1,0 +1,88 @@
+{
+ "duration": 52.11,
+ "sfx": [
+  {
+   "name": "chime",
+   "t": 2.83,
+   "gain": 0.4
+  },
+  {
+   "name": "slide",
+   "t": 6.511,
+   "gain": 0.5
+  },
+  {
+   "name": "pop",
+   "t": 8.967,
+   "gain": 0.4
+  },
+  {
+   "name": "slidedown",
+   "t": 16.826,
+   "gain": 0.4
+  },
+  {
+   "name": "thunder",
+   "t": 19.025,
+   "gain": 0.5
+  },
+  {
+   "name": "choir",
+   "t": 20.165,
+   "gain": 0.5
+  },
+  {
+   "name": "whoosh",
+   "t": 29.127,
+   "gain": 0.4
+  },
+  {
+   "name": "slide",
+   "t": 31.044,
+   "gain": 0.5
+  },
+  {
+   "name": "swoosh",
+   "t": 35.467,
+   "gain": 0.4
+  },
+  {
+   "name": "splat",
+   "t": 40.219,
+   "gain": 0.5
+  },
+  {
+   "name": "chime2",
+   "t": 43.022,
+   "gain": 0.4
+  },
+  {
+   "name": "ding",
+   "t": 49.849,
+   "gain": 0.4
+  }
+ ],
+ "music": [
+  {
+   "at": 0,
+   "mood": "dreamy",
+   "t": 0
+  },
+  {
+   "at": "But one day",
+   "mood": "magic",
+   "t": 17.845
+  },
+  {
+   "at": "So I climbed",
+   "mood": "adventure",
+   "t": 25.985
+  },
+  {
+   "at": "Finally",
+   "mood": "sweet",
+   "t": 38.439
+  }
+ ],
+ "palette": null
+}

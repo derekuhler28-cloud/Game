@@ -1,0 +1,113 @@
+{
+ "duration": 51.870000000000005,
+ "sfx": [
+  {
+   "name": "wind",
+   "t": 0.83,
+   "gain": 0.3
+  },
+  {
+   "name": "schoolbell",
+   "t": 8.529,
+   "gain": 0.4
+  },
+  {
+   "name": "clunk",
+   "t": 11.757,
+   "gain": 0.4
+  },
+  {
+   "name": "ice",
+   "t": 13.737,
+   "gain": 0.5
+  },
+  {
+   "name": "machine",
+   "t": 14.94,
+   "gain": 0.5
+  },
+  {
+   "name": "whoosh",
+   "t": 16.431,
+   "gain": 0.5
+  },
+  {
+   "name": "freeze",
+   "t": 18.789,
+   "gain": 0.5
+  },
+  {
+   "name": "chime",
+   "t": 21.655,
+   "gain": 0.4
+  },
+  {
+   "name": "gasp",
+   "t": 25.599,
+   "gain": 0.4
+  },
+  {
+   "name": "honk",
+   "t": 29.586,
+   "gain": 0.5
+  },
+  {
+   "name": "tada",
+   "t": 32.293,
+   "gain": 0.5
+  },
+  {
+   "name": "pop",
+   "t": 37.405,
+   "gain": 0.5
+  },
+  {
+   "name": "splat",
+   "t": 39.155,
+   "gain": 0.5
+  },
+  {
+   "name": "slidedown",
+   "t": 40.776,
+   "gain": 0.5
+  },
+  {
+   "name": "chime2",
+   "t": 43.378,
+   "gain": 0.4
+  },
+  {
+   "name": "machine",
+   "t": 48.977,
+   "gain": 0.4
+  }
+ ],
+ "music": [
+  {
+   "at": 0,
+   "mood": "sad",
+   "t": 0
+  },
+  {
+   "at": "So I built",
+   "mood": "bouncy",
+   "t": 9.647
+  },
+  {
+   "at": "It snowed on",
+   "mood": "comedy",
+   "t": 20.212
+  },
+  {
+   "at": "By lunch",
+   "mood": "party",
+   "t": 34.558
+  },
+  {
+   "at": "My mom says",
+   "mood": "sweet",
+   "t": 46.189
+  }
+ ],
+ "palette": null
+}
