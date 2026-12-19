@@ -1,5 +1,6 @@
 // The stage: renderer, camera, sky, lights, fog, shadows. One per page.
-import { THREE, W, H, mat, box, collider, clamp } from './core.js';
+import { THREE, W, H, mat, box, collider, clamp, STYLE } from './core.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 
 export class Stage {
   constructor(canvas) {
@@ -32,6 +33,13 @@ export class Stage {
     this.fill = new THREE.DirectionalLight(0xffffff, 0.35); this.scene.add(this.fill);
     this.scene.fog = new THREE.Fog(0xbfe6ff, 40, 220);
     this.sunDir = new THREE.Vector3(.5, 1, .6).normalize();
+    if (STYLE.v2) {
+      // soft studio reflections on the plastic, and a sharper shadow map
+      const pm = new THREE.PMREMGenerator(r);
+      this.scene.environment = pm.fromScene(new RoomEnvironment(), .04).texture;
+      this.scene.environmentIntensity = .25;
+      this.sun.shadow.mapSize.set(4096, 4096); this.sun.shadow.radius = 3;
+    }
   }
 
   // palette: { top, mid, bot, fog:[color,near,far], sun:{color,i,dir:[x,y,z]}, hemi:{sky,ground,i}, fill, stars, exposure }
@@ -49,6 +57,7 @@ export class Stage {
     this.hemi.color.set(hm.sky ?? '#ffffff'); this.hemi.groundColor.set(hm.ground ?? '#8a9a7a'); this.hemi.intensity = hm.i ?? 1.1;
     this.fill.intensity = p.fill ?? .35; this.fill.color.set(p.fillColor ?? '#cfe0ff');
     this.renderer.toneMappingExposure = p.exposure ?? 1.05;
+    if (STYLE.v2) this.scene.environmentIntensity = p.env ?? .25;
     this.palette = p;
   }
 

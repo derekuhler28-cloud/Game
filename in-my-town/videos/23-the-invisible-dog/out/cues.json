@@ -1,0 +1,88 @@
+{
+ "duration": 56.458,
+ "sfx": [
+  {
+   "name": "chime",
+   "t": 1.87,
+   "gain": 0.5
+  },
+  {
+   "name": "whoosh",
+   "t": 4.676,
+   "gain": 0.5
+  },
+  {
+   "name": "bell",
+   "t": 7.289,
+   "gain": 0.4
+  },
+  {
+   "name": "splash",
+   "t": 21.896,
+   "gain": 0.6
+  },
+  {
+   "name": "gasp",
+   "t": 26.859,
+   "gain": 0.5
+  },
+  {
+   "name": "step",
+   "t": 29.796,
+   "gain": 0.4
+  },
+  {
+   "name": "clunk",
+   "t": 32.863,
+   "gain": 0.6
+  },
+  {
+   "name": "splat",
+   "t": 36.442,
+   "gain": 0.7
+  },
+  {
+   "name": "ding",
+   "t": 45.16,
+   "gain": 0.5
+  },
+  {
+   "name": "tada",
+   "t": 48.724,
+   "gain": 0.6
+  },
+  {
+   "name": "aww",
+   "t": 53.132,
+   "gain": 0.3
+  }
+ ],
+ "music": [
+  {
+   "at": 0,
+   "mood": "bouncy",
+   "t": 0
+  },
+  {
+   "at": "It sounds",
+   "mood": "comedy",
+   "t": 10.547
+  },
+  {
+   "at": "Then on Saturday",
+   "mood": "tense",
+   "t": 25.019
+  },
+  {
+   "at": "The mayor gave",
+   "mood": "heroic",
+   "t": 43.52
+  },
+  {
+   "at": "Now everybody",
+   "mood": "bouncy",
+   "t": 50.126
+  }
+ ],
+ "palette": null
+}

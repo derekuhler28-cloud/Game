@@ -1,0 +1,105 @@
+{
+ "title": "The Giant Pumpkin",
+ "accent": "#ff9a1f",
+ "narrator": "nora",
+ "style": "v2",
+ "voices": {
+  "nora": {
+   "voice": "af_alloy",
+   "pitch": 1.12,
+   "speed": 1.0
+  }
+ },
+ "lines": [
+  {
+   "s": "nora",
+   "text": "In my town, everybody grows a pumpkin for the fall fair."
+  },
+  {
+   "s": "nora",
+   "text": "The biggest pumpkin wins a blue ribbon."
+  },
+  {
+   "s": "nora",
+   "text": "My grandpa won it forty years in a row."
+  },
+  {
+   "s": "nora",
+   "text": "This year, it was my turn."
+  },
+  {
+   "pause": 0.3
+  },
+  {
+   "s": "nora",
+   "text": "I planted one tiny seed."
+  },
+  {
+   "s": "nora",
+   "text": "I watered it every morning."
+  },
+  {
+   "s": "nora",
+   "text": "I sang it songs every night."
+  },
+  {
+   "s": "nora",
+   "text": "On Monday, it was the size of a ball."
+  },
+  {
+   "s": "nora",
+   "text": "On Wednesday, the size of a car."
+  },
+  {
+   "s": "nora",
+   "text": "On Friday, it was bigger than our house."
+  },
+  {
+   "pause": 0.3
+  },
+  {
+   "s": "nora",
+   "text": "We couldn't get it to the fair."
+  },
+  {
+   "s": "nora",
+   "text": "So the fair came to us."
+  },
+  {
+   "s": "nora",
+   "text": "The judges climbed a ladder to measure it."
+  },
+  {
+   "s": "nora",
+   "text": "The mayor said it was the biggest pumpkin in history."
+  },
+  {
+   "s": "nora",
+   "text": "I won the blue ribbon."
+  },
+  {
+   "pause": 0.3
+  },
+  {
+   "s": "nora",
+   "text": "But what do you do with a pumpkin that big?"
+  },
+  {
+   "s": "nora",
+   "text": "So the whole town helped."
+  },
+  {
+   "s": "nora",
+   "text": "We carved a door, cut some windows, and added a slide."
+  },
+  {
+   "s": "nora",
+   "text": "Now it's the best clubhouse in town."
+  },
+  {
+   "s": "nora",
+   "text": "And we have pumpkin pie for the next ten years.",
+   "gap": 1.0
+  }
+ ]
+}

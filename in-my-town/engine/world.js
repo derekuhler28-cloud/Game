@@ -1,6 +1,6 @@
 // Buildings, nature and props. Everything is blocks, everything static unless the scene animates it.
 // Builders return a THREE.Group. Pass col:'name' to k.add(...) to make a prop solid for the collision check.
-import { THREE, box, block, group, mat, canvasTex, rng, collider, colliderAll, fx, shade } from './core.js';
+import { THREE, box, block, group, mat, canvasTex, rng, collider, colliderAll, fx, shade, STYLE } from './core.js';
 import { TTFLoader } from 'three/addons/loaders/TTFLoader.js';
 import { Font } from 'three/addons/loaders/FontLoader.js';
 import { TextGeometry } from 'three/addons/geometries/TextGeometry.js';
@@ -49,6 +49,7 @@ export function ground(k, color = '#7cc96b', o = {}) {
   const tex = canvasTex(64, 64, (g) => {
     g.fillStyle = color; g.fillRect(0, 0, 64, 64);
     g.fillStyle = shade(color, o.check ?? .94).getStyle(); g.fillRect(0, 0, 32, 32); g.fillRect(32, 32, 32, 32);
+    if (STYLE.v2) { g.fillStyle = shade(color, 1.07).getStyle(); g.fillRect(0, 0, 64, 1); g.fillRect(0, 0, 1, 64); g.fillRect(0, 32, 64, 1); g.fillRect(32, 0, 1, 64); }
   });
   tex.wrapS = tex.wrapT = THREE.RepeatWrapping; tex.repeat.set(size / (o.tile || 4), size / (o.tile || 4));
   const m = new THREE.Mesh(new THREE.BoxGeometry(size, 1, size), new THREE.MeshStandardMaterial({ map: tex, roughness: .95 }));

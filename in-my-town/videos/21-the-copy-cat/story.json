@@ -1,0 +1,124 @@
+{
+ "title": "The Copy Cat",
+ "accent": "#ff8fb8",
+ "narrator": "luna",
+ "style": "v2",
+ "voices": {
+  "luna": {
+   "voice": "af_river",
+   "pitch": 1.12,
+   "speed": 1.0
+  }
+ },
+ "lines": [
+  {
+   "s": "luna",
+   "text": "In my town, every cat copies one person."
+  },
+  {
+   "s": "luna",
+   "text": "Whatever you do, your cat does too."
+  },
+  {
+   "s": "luna",
+   "text": "My neighbor's cat waters the plants."
+  },
+  {
+   "s": "luna",
+   "text": "The baker's cat rolls dough."
+  },
+  {
+   "s": "luna",
+   "text": "My cat, Pickles, copies me."
+  },
+  {
+   "pause": 0.3
+  },
+  {
+   "s": "luna",
+   "text": "When I brush my teeth, Pickles brushes his teeth."
+  },
+  {
+   "s": "luna",
+   "text": "When I jump rope, Pickles jumps rope."
+  },
+  {
+   "s": "luna",
+   "text": "When I do a cartwheel, Pickles falls over."
+  },
+  {
+   "s": "luna",
+   "text": "Every time."
+  },
+  {
+   "pause": 0.3
+  },
+  {
+   "s": "luna",
+   "text": "Then came the school talent show."
+  },
+  {
+   "s": "luna",
+   "text": "I was going to dance."
+  },
+  {
+   "s": "luna",
+   "text": "But on stage, my legs froze."
+  },
+  {
+   "s": "luna",
+   "text": "I couldn't move at all."
+  },
+  {
+   "s": "luna",
+   "text": "The whole school was staring."
+  },
+  {
+   "pause": 0.3
+  },
+  {
+   "s": "luna",
+   "text": "Then I saw Pickles next to me, frozen in the exact same pose."
+  },
+  {
+   "s": "luna",
+   "text": "And I laughed."
+  },
+  {
+   "s": "luna",
+   "text": "So he laughed."
+  },
+  {
+   "s": "luna",
+   "text": "I did a little spin."
+  },
+  {
+   "s": "luna",
+   "text": "So he did a little spin."
+  },
+  {
+   "s": "luna",
+   "text": "Before I knew it, we were dancing together."
+  },
+  {
+   "pause": 0.3
+  },
+  {
+   "s": "luna",
+   "text": "We won first prize."
+  },
+  {
+   "s": "luna",
+   "text": "Now Pickles and I practice every day."
+  },
+  {
+   "s": "luna",
+   "text": "He still can't do a cartwheel."
+  },
+  {
+   "s": "luna",
+   "text": "But neither can I, really.",
+   "gap": 1.0
+  }
+ ]
+}

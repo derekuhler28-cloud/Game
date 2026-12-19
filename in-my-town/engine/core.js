@@ -4,6 +4,8 @@ import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.j
 export { THREE };
 
 export const W = 1080, H = 1920, FPS = 30;
+// Look of the video. v2 (videos 21+): avatar-style people, softer rounded blocks, plastic shine, env light.
+export const STYLE = { v2: false };
 
 // ---------- math ----------
 export const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
@@ -49,7 +51,7 @@ export function mat(color, o = {}) {
   let m;
   if (o.basic) m = new THREE.MeshBasicMaterial({ color, transparent: o.opacity != null, opacity: o.opacity ?? 1, side: o.side ?? THREE.FrontSide, depthWrite: o.depthWrite ?? true, blending: o.additive ? THREE.AdditiveBlending : THREE.NormalBlending, fog: o.fog ?? true });
   else m = new THREE.MeshStandardMaterial({
-    color, roughness: o.rough ?? 0.72, metalness: o.metal ?? 0,
+    color, roughness: o.rough ?? (STYLE.v2 ? 0.5 : 0.72), metalness: o.metal ?? 0,
     emissive: o.emissive ?? 0x000000, emissiveIntensity: o.ei ?? 1,
     transparent: o.opacity != null, opacity: o.opacity ?? 1, depthWrite: o.depthWrite ?? (o.opacity == null),
     flatShading: !!o.flat, side: o.side ?? THREE.FrontSide,
@@ -61,10 +63,12 @@ export function mat(color, o = {}) {
 // ---------- geometry ----------
 const geoCache = new Map();
 export function boxGeo(w, h, d, r = null) {
-  const R = r == null ? Math.min(0.035, Math.min(w, h, d) * 0.18) : r;
-  const key = [w, h, d, R].map(v => v.toFixed(4)).join(',');
+  const v2 = STYLE.v2;
+  const R = r == null ? (v2 ? Math.min(0.08, Math.min(w, h, d) * 0.24) : Math.min(0.035, Math.min(w, h, d) * 0.18)) : r;
+  const seg = v2 ? 3 : 2;
+  const key = [w, h, d, R].map(v => v.toFixed(4)).join(',') + ':' + seg;
   if (geoCache.has(key)) return geoCache.get(key);
-  const g = R > 0.002 ? new RoundedBoxGeometry(w, h, d, 2, R) : new THREE.BoxGeometry(w, h, d);
+  const g = R > 0.002 ? new RoundedBoxGeometry(w, h, d, seg, R) : new THREE.BoxGeometry(w, h, d);
   g.computeBoundingBox();
   geoCache.set(key, g);
   return g;

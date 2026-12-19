@@ -1,0 +1,93 @@
+{
+ "duration": 50.825,
+ "sfx": [
+  {
+   "name": "pop",
+   "t": 1.15,
+   "gain": 0.5
+  },
+  {
+   "name": "swoosh",
+   "t": 6.075,
+   "gain": 0.5
+  },
+  {
+   "name": "paper",
+   "t": 13.896,
+   "gain": 0.6
+  },
+  {
+   "name": "splat",
+   "t": 19.876,
+   "gain": 0.6
+  },
+  {
+   "name": "whoosh",
+   "t": 21.496,
+   "gain": 0.5
+  },
+  {
+   "name": "wind",
+   "t": 24.813,
+   "gain": 0.5
+  },
+  {
+   "name": "gasp",
+   "t": 30.325,
+   "gain": 0.4
+  },
+  {
+   "name": "ding",
+   "t": 32.966,
+   "gain": 0.5
+  },
+  {
+   "name": "pop",
+   "t": 36.438,
+   "gain": 0.7
+  },
+  {
+   "name": "slidedown",
+   "t": 37.098,
+   "gain": 0.4
+  },
+  {
+   "name": "aww",
+   "t": 39.922,
+   "gain": 0.5
+  },
+  {
+   "name": "tada",
+   "t": 43.592,
+   "gain": 0.6
+  },
+  {
+   "name": "snore",
+   "t": 47.769,
+   "gain": 0.3
+  }
+ ],
+ "music": [
+  {
+   "at": 0,
+   "mood": "bouncy",
+   "t": 0
+  },
+  {
+   "at": "But I",
+   "mood": "sad",
+   "t": 15.647
+  },
+  {
+   "at": "Then one",
+   "mood": "tense",
+   "t": 24.433
+  },
+  {
+   "at": "The balloon popped",
+   "mood": "sweet",
+   "t": 36.098
+  }
+ ],
+ "palette": null
+}

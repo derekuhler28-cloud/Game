@@ -1,0 +1,132 @@
+{
+ "title": "The Bouncy Town",
+ "accent": "#7ad7ff",
+ "narrator": "jay",
+ "style": "v2",
+ "voices": {
+  "jay": {
+   "voice": "am_puck",
+   "pitch": 1.2,
+   "speed": 1.0
+  }
+ },
+ "lines": [
+  {
+   "s": "jay",
+   "text": "In my town, the ground is bouncy."
+  },
+  {
+   "s": "jay",
+   "text": "Every sidewalk, every street, every backyard."
+  },
+  {
+   "s": "jay",
+   "text": "You don't walk to school."
+  },
+  {
+   "s": "jay",
+   "text": "You bounce."
+  },
+  {
+   "s": "jay",
+   "text": "Grown-ups bounce to work with their coffee."
+  },
+  {
+   "s": "jay",
+   "text": "My grandma bounces to the store with her shopping bags."
+  },
+  {
+   "s": "jay",
+   "text": "Even the mailman bounces, and the letters go everywhere."
+  },
+  {
+   "pause": 0.3
+  },
+  {
+   "s": "jay",
+   "text": "But I couldn't bounce."
+  },
+  {
+   "s": "jay",
+   "text": "Not even a little."
+  },
+  {
+   "s": "jay",
+   "text": "Every time I jumped, I landed with a flop."
+  },
+  {
+   "s": "jay",
+   "text": "The other kids bounced over houses."
+  },
+  {
+   "s": "jay",
+   "text": "I bounced over a pebble."
+  },
+  {
+   "pause": 0.3
+  },
+  {
+   "s": "jay",
+   "text": "Then one windy day, a little kitten floated up on a balloon."
+  },
+  {
+   "s": "jay",
+   "text": "Higher and higher."
+  },
+  {
+   "s": "jay",
+   "text": "Everybody jumped for it."
+  },
+  {
+   "s": "jay",
+   "text": "Too high."
+  },
+  {
+   "s": "jay",
+   "text": "Too fast."
+  },
+  {
+   "pause": 0.3
+  },
+  {
+   "s": "jay",
+   "text": "Then I had an idea."
+  },
+  {
+   "s": "jay",
+   "text": "I lay down flat in the middle of the park."
+  },
+  {
+   "s": "jay",
+   "text": "The balloon popped, and the kitten fell, right on my tummy."
+  },
+  {
+   "s": "jay",
+   "text": "Plop."
+  },
+  {
+   "s": "jay",
+   "text": "Soft and safe."
+  },
+  {
+   "pause": 0.3
+  },
+  {
+   "s": "jay",
+   "text": "Turns out, I'm not bad at bouncing."
+  },
+  {
+   "s": "jay",
+   "text": "I'm the best at catching."
+  },
+  {
+   "s": "jay",
+   "text": "Now I'm the town's official landing pad."
+  },
+  {
+   "s": "jay",
+   "text": "And the kitten sleeps on my tummy every afternoon.",
+   "gap": 1.0
+  }
+ ]
+}

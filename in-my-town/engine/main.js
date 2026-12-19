@@ -8,6 +8,7 @@ import * as world from './world.js';
 import * as fxm from './fx.js';
 import * as animals from './animals.js';
 import * as kit from './kit.js';
+import * as v2kit from './v2kit.js';
 
 const q = new URLSearchParams(location.search);
 const slug = q.get('video');
@@ -18,10 +19,11 @@ async function boot() {
   await document.fonts.load('92px "Luckiest Guy"');
   await world.loadFont();
   const [story, words, env] = await Promise.all([j(base + 'story.json'), j(base + 'out/words.json'), j(base + 'out/env.json')]);
+  core.STYLE.v2 = story.style === 'v2';
   const stage = new Stage(document.getElementById('gl'));
   const S = new Story(stage, { story, words, env });
   const mod = await import(base + 'scene.js?v=' + Date.now());
-  const lib = { ...core, ...people, ...world, ...fxm, ...animals, ...kit, S };
+  const lib = { ...core, ...people, ...world, ...fxm, ...animals, ...kit, ...v2kit, S };
   mod.default(S, lib);
   S.finalize();
   const out = document.getElementById('out'); const g = out.getContext('2d');

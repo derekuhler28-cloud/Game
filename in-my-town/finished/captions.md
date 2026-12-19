@@ -101,3 +101,53 @@ Each entry has a title, a short caption and 3–5 hashtags, ready to paste into 
 **Title:** In my town, the bread glows
 **Caption:** In my town, the bread glows. When the lighthouse went dark in a storm, Grandma and I baked the biggest loaf in the world 🍞💡🌊
 **Hashtags:** #shorts #inmytown #animation #bread #lighthouse #grandma #story #3danimation #storytime #wholesome
+
+## 21 The Copy Cat
+**Title:** In my town, every cat copies one person
+**Caption:** My cat copies everything I do… so when I froze on stage at the talent show, so did he 🐱💃
+**Hashtags:** #shorts #inmytown #animation #cat #talentshow #funny #story #3danimation #storytime #kids
+
+## 22 The Bouncy Town
+**Title:** In my town, the ground is bouncy
+**Caption:** Everybody bounces… except me. Turns out I'm the best at catching 🐈🎈
+**Hashtags:** #shorts #inmytown #animation #bouncy #kitten #funny #story #3danimation #storytime #kids
+
+## 23 The Invisible Dog
+**Title:** In my town, every pet has a superpower
+**Caption:** My dog is invisible. Nobody believed me, until a thief tripped over nothing 🐶🏆
+**Hashtags:** #shorts #inmytown #animation #dog #superpower #funny #story #3danimation #storytime #kids
+
+## 24 The Giant Pumpkin
+**Title:** In my town, the biggest pumpkin wins
+**Caption:** One tiny seed. By Friday it was bigger than our house 🎃🏠
+**Hashtags:** #shorts #inmytown #animation #pumpkin #fallfair #wholesome #story #3danimation #storytime #kids
+
+## 25 The Robot Babysitter
+**Title:** In my town, robots do everything
+**Caption:** My robot babysitter said no fun. Then I taught him pillow forts, dance parties and cookies 🤖🍪
+**Hashtags:** #shorts #inmytown #animation #robot #babysitter #funny #story #3danimation #storytime #kids
+
+## 26 The Treasure Map
+**Title:** In my town, every kid gets a treasure map
+**Caption:** My map led to my grandma's attic… and her own map from when she was eight 🗺️🍪
+**Hashtags:** #shorts #inmytown #animation #treasure #grandma #wholesome #story #3danimation #storytime #kids
+
+## 27 The Snow Day Machine
+**Title:** In my town, it never snows
+**Caption:** I built a snow machine. It snowed on my house, and only my house ❄️🏠
+**Hashtags:** #shorts #inmytown #animation #snowday #winter #funny #story #3danimation #storytime #kids
+
+## 28 The Runaway Kite
+**Title:** In my town, every kite has a seat belt
+**Caption:** A gust of wind took my kite, and me, right over the whole town 🪁🌬️
+**Hashtags:** #shorts #inmytown #animation #kite #rescue #adventure #story #3danimation #storytime #kids
+
+## 29 The Talking Tree
+**Title:** In my town, there's a tree that can talk
+**Caption:** Everybody talks to the tree. I was the first to ask if it was okay 🌳💬
+**Hashtags:** #shorts #inmytown #animation #tree #friendship #wholesome #story #3danimation #storytime #kids
+
+## 30 The Rainbow Slide
+**Title:** In my town, the rainbows are solid
+**Caption:** After the biggest storm ever, I slid down a rainbow for one whole hour 🌈🛝
+**Hashtags:** #shorts #inmytown #animation #rainbow #slide #adventure #story #3danimation #storytime #kids

@@ -162,6 +162,18 @@ in front; make decoration fx.
   use over-the-shoulder only when the thing they look at matters more.
 - Keep faces out of the caption band (around 60–65% down the frame) when possible.
 
+## v2 style (videos 21 on: avatar look)
+
+The user asked for a better, Roblox-avatar-ish blocky look from 21 on, without changing 01–20. Put `"style": "v2"`
+in `story.json`. That turns on `core.STYLE.v2`: avatar proportions (`DIMS2` in people.js), rounded boxes, softer
+roughness, RoomEnvironment lighting and a faint grid on the ground. Older videos render exactly as before.
+
+`engine/v2kit.js` has helpers for v2 scenes: `outdoor(k, P, {grass, r0, tile, bd})` (palette + ground + backdrop),
+`ceiling(k, w, d, y, c)` (returns the mesh), `label(k, str, color, x, y, z, s, ry)` 3D pop-up words,
+`pop(o, t, t0, t1)` scale them in and out, `fxAll(obj)`, `inHand(person, 'L'|'R', obj, dy)`, `handPos`, `catSpec`,
+`bowExtra(color)` (a hair bow; girls get a bob or bun plus a bow so they read as girls), `tent`, `hay`.
+Copy a recent scene (21–30) as a starting point.
+
 ## Videos and voices
 
 | # | Title | Main character | Narrator voice | Other speaking voices | Length |
@@ -186,6 +198,16 @@ in front; make decoration fx.
 | 18 | The Snail Mail | Rosa (girl) | bf_lily, 1.12, 1.0 | — | 56.0 s |
 | 19 | The Floaty Sneeze | Omar (boy) | bm_daniel, 1.18, 1.0 | — | 58.2 s |
 | 20 | The Glowing Bread | Bea (girl) | af_jessica, 1.12, 1.0 | — | 54.6 s |
+| 21 | The Copy Cat | Luna (girl) | af_river, 1.12, 1.0 | — | 53.0 s |
+| 22 | The Bouncy Town | Jay (boy) | am_puck, 1.2, 1.0 | — | 50.8 s |
+| 23 | The Invisible Dog | Ben (boy) | bm_fable, 1.15, 1.0 | — | 56.5 s |
+| 24 | The Giant Pumpkin | Nora (girl) | af_alloy, 1.12, 1.0 | — | 52.1 s |
+| 25 | The Robot Babysitter | Kip (boy) | am_michael, 1.14, 1.0 | — | 55.7 s |
+| 26 | The Treasure Map | Ella (girl) | bf_alice, 1.12, 1.0 | — | 52.9 s |
+| 27 | The Snow Day Machine | Owen (boy) | am_fenrir, 1.17, 1.0 | — | 51.9 s |
+| 28 | The Runaway Kite | Pia (girl) | af_aoede, 1.12, 1.0 | — | 51.2 s |
+| 29 | The Talking Tree | Jonah (boy) | bm_george, 1.16, 1.0 | tree: am_onyx 0.9, speed 0.9 | 56.1 s |
+| 30 | The Rainbow Slide | Zara (girl) | af_heart, 1.1, 1.0 | — | 52.1 s |
 
 Pitch is a rubberband pitch-shift factor with tempo kept, and speed is Kokoro's speaking rate.
 To keep a character sounding the same in a sequel, reuse their exact voice line from this table.
@@ -204,3 +226,7 @@ To keep a character sounding the same in a sequel, reuse their exact voice line 
 - `quadruped()` returns a rig: `d.place(x, z, face); k.add(d.root); d.set(T, { wag, walk, pitch, yaw, ground, y })`. Scaling `d.root` works (17's giant dog).
 - `long` hair collides with the torso (like braids). Room scenes show the sky over the walls: add a ceiling box at y≈4.1 (fx, cast: false) when the camera looks up.
 - `verify.py` matches words with whisper, so numbers like "9000" may count as misses. That is fine.
+- The collision check also tests a person against themselves (own arm against own torso): lower `fwd`, or drop `twist`.
+- Don't reuse an option name for two meanings (in 28, `o.face` was both a face expression and a yaw, giving NaN rotations and invisible people).
+- To lip-sync something that isn't a person (a talking tree), read `S.data.env.speakers[name][Math.floor(T * S.data.env.fps)]`.
+- A sitting person on the ground needs `pose.sit()` with `ground: false, y: ~.38`, or the legs go into the ground.

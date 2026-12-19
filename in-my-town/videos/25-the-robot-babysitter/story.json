@@ -1,0 +1,128 @@
+{
+ "title": "The Robot Babysitter",
+ "accent": "#4fd1c5",
+ "narrator": "kip",
+ "style": "v2",
+ "voices": {
+  "kip": {
+   "voice": "am_michael",
+   "pitch": 1.14,
+   "speed": 1.0
+  }
+ },
+ "lines": [
+  {
+   "s": "kip",
+   "text": "In my town, robots do everything."
+  },
+  {
+   "s": "kip",
+   "text": "They deliver the mail."
+  },
+  {
+   "s": "kip",
+   "text": "They cut the grass."
+  },
+  {
+   "s": "kip",
+   "text": "They sweep the streets."
+  },
+  {
+   "s": "kip",
+   "text": "So when my parents went out for dinner, they got me a robot babysitter."
+  },
+  {
+   "pause": 0.3
+  },
+  {
+   "s": "kip",
+   "text": "His name was Bolt."
+  },
+  {
+   "s": "kip",
+   "text": "He was very tall, very shiny, and very serious."
+  },
+  {
+   "s": "kip",
+   "text": "He said, bedtime is at eight."
+  },
+  {
+   "s": "kip",
+   "text": "No candy."
+  },
+  {
+   "s": "kip",
+   "text": "No games."
+  },
+  {
+   "s": "kip",
+   "text": "No fun."
+  },
+  {
+   "pause": 0.3
+  },
+  {
+   "s": "kip",
+   "text": "But Bolt had never babysat before."
+  },
+  {
+   "s": "kip",
+   "text": "So I showed him how to make a pillow fort."
+  },
+  {
+   "s": "kip",
+   "text": "He made a pillow castle."
+  },
+  {
+   "s": "kip",
+   "text": "I showed him how to have a dance party."
+  },
+  {
+   "s": "kip",
+   "text": "He played the music so loud the windows shook."
+  },
+  {
+   "s": "kip",
+   "text": "I showed him how to bake cookies."
+  },
+  {
+   "s": "kip",
+   "text": "He made one thousand cookies."
+  },
+  {
+   "pause": 0.3
+  },
+  {
+   "s": "kip",
+   "text": "Then the front door opened."
+  },
+  {
+   "s": "kip",
+   "text": "Mom and Dad stared at the castle."
+  },
+  {
+   "s": "kip",
+   "text": "And the cookies."
+  },
+  {
+   "s": "kip",
+   "text": "And the robot dancing in my pajamas."
+  },
+  {
+   "pause": 0.3
+  },
+  {
+   "s": "kip",
+   "text": "Now Bolt babysits every weekend."
+  },
+  {
+   "s": "kip",
+   "text": "Last week, I caught him sneaking a cookie."
+  },
+  {
+   "s": "kip",
+   "text": "Turns out, robots like fun too.",
+   "gap": 1.0
+  }
+ ]
+}

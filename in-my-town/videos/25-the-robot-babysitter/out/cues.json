@@ -1,0 +1,108 @@
+{
+ "duration": 55.72,
+ "sfx": [
+  {
+   "name": "machine",
+   "t": 1.23,
+   "gain": 0.35
+  },
+  {
+   "name": "ding",
+   "t": 3.462,
+   "gain": 0.4
+  },
+  {
+   "name": "swoosh",
+   "t": 5.778,
+   "gain": 0.4
+  },
+  {
+   "name": "clunk",
+   "t": 12.888,
+   "gain": 0.5
+  },
+  {
+   "name": "chime",
+   "t": 15.163,
+   "gain": 0.4
+  },
+  {
+   "name": "ding",
+   "t": 18.382,
+   "gain": 0.5
+  },
+  {
+   "name": "clunk",
+   "t": 21.435,
+   "gain": 0.5
+  },
+  {
+   "name": "pop",
+   "t": 28.356,
+   "gain": 0.5
+  },
+  {
+   "name": "rumble",
+   "t": 33.616,
+   "gain": 0.5
+  },
+  {
+   "name": "tada",
+   "t": 37.183,
+   "gain": 0.5
+  },
+  {
+   "name": "door",
+   "t": 39.514,
+   "gain": 0.6
+  },
+  {
+   "name": "gasp",
+   "t": 41.59,
+   "gain": 0.5
+  },
+  {
+   "name": "chime2",
+   "t": 48.469,
+   "gain": 0.4
+  },
+  {
+   "name": "ding",
+   "t": 50.608,
+   "gain": 0.5
+  },
+  {
+   "name": "tada",
+   "t": 53.366,
+   "gain": 0.5
+  }
+ ],
+ "music": [
+  {
+   "at": 0,
+   "mood": "bouncy",
+   "t": 0
+  },
+  {
+   "at": "His name",
+   "mood": "comedy",
+   "t": 12.228
+  },
+  {
+   "at": "He made a pillow",
+   "mood": "party",
+   "t": 27.956
+  },
+  {
+   "at": "Then the front",
+   "mood": "comedy",
+   "t": 39.174
+  },
+  {
+   "at": "Now Bolt",
+   "mood": "sweet",
+   "t": 47.229
+  }
+ ],
+ "palette": null
+}

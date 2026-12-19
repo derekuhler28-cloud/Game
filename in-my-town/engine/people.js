@@ -8,7 +8,7 @@
 //    so no rotated corner can enter the parent. (joint compensation)
 //  * After posing, the whole person is lifted so the lowest point sits exactly on the floor.
 //  * Head turning is limited while an arm is raised next to the head.
-import { THREE, box, group, mat, canvasTex, clamp, lerp, rng, noise1, collider } from './core.js';
+import { THREE, box, group, mat, canvasTex, clamp, lerp, rng, noise1, collider, STYLE, boxGeo } from './core.js';
 
 export const DIMS = {
   kid:   { legL: .46, legW: .21, legD: .26, hipX: .135, torW: .52, torH: .50, torD: .32, armL: .48, armW: .16, armD: .19, armGap: .05, headW: .56, headH: .54, headD: .52 },
@@ -17,6 +17,16 @@ export const DIMS = {
   big:   { legL: .62, legW: .27, legD: .32, hipX: .17,  torW: .78, torH: .70, torD: .48, armL: .62, armW: .19, armD: .22, armGap: .05, headW: .60, headH: .58, headD: .56 },
   small: { legL: .30, legW: .17, legD: .20, hipX: .11,  torW: .42, torH: .40, torD: .27, armL: .36, armW: .13, armD: .15, armGap: .06, headW: .50, headH: .48, headD: .46 },
   baby:  { legL: .16, legW: .13, legD: .15, hipX: .08,  torW: .32, torH: .30, torD: .22, armL: .24, armW: .11, armD: .12, armGap: .03, headW: .44, headH: .42, headD: .40 },
+};
+
+// v2 avatar proportions: legs side by side under a square torso, chunky arms right beside it, round-cornered head.
+export const DIMS2 = {
+  kid:   { legL: .52, legW: .25, legD: .25, hipX: .125, torW: .50, torH: .52, torD: .25, armL: .52, armW: .23, armD: .24, armGap: .015, headW: .44, headH: .42, headD: .42 },
+  teen:  { legL: .66, legW: .27, legD: .27, hipX: .135, torW: .54, torH: .60, torD: .27, armL: .60, armW: .25, armD: .26, armGap: .015, headW: .46, headH: .44, headD: .44 },
+  adult: { legL: .70, legW: .29, legD: .29, hipX: .145, torW: .58, torH: .66, torD: .29, armL: .66, armW: .27, armD: .28, armGap: .015, headW: .48, headH: .46, headD: .46 },
+  big:   { legL: .66, legW: .32, legD: .34, hipX: .20,  torW: .80, torH: .70, torD: .44, armL: .64, armW: .28, armD: .30, armGap: .015, headW: .50, headH: .48, headD: .48 },
+  small: { legL: .34, legW: .20, legD: .20, hipX: .10,  torW: .40, torH: .40, torD: .22, armL: .40, armW: .19, armD: .20, armGap: .015, headW: .40, headH: .38, headD: .38 },
+  baby:  { legL: .18, legW: .14, legD: .15, hipX: .07,  torW: .30, torH: .30, torD: .20, armL: .26, armW: .13, armD: .14, armGap: .01,  headW: .36, headH: .34, headD: .34 },
 };
 
 let lipSource = () => 0;          // (speaker, T) -> 0..1
@@ -32,7 +42,9 @@ function shirtTex(spec) {
   const t = spec.top || {};
   const base = t.color || '#4a90d9', dark = new THREE.Color(base).multiplyScalar(.72).getStyle();
   const light = new THREE.Color(base).lerp(new THREE.Color('#fff'), .35).getStyle();
-  return canvasTex(32, 32, (g) => {
+  const hi = STYLE.v2 ? 4 : 1;
+  return canvasTex(32 * hi, 32 * hi, (g) => {
+    g.scale(hi, hi);
     const R = (c, x, y, w, h) => { g.fillStyle = c; g.fillRect(x, y, w, h); };
     R(base, 0, 0, 32, 32);
     switch (t.type) {
@@ -57,7 +69,7 @@ function shirtTex(spec) {
       case 'tshirt': default: R(dark, 10, 0, 12, 2); break;
     }
     if (t.badge) { R(t.badge, 21, 9, 5, 5); }
-  });
+  }, { smooth: STYLE.v2 });
 }
 
 function skinOf(spec) { return spec.skin || '#e0ac85'; }
@@ -192,15 +204,18 @@ function addHat(spec, head, d) {
 }
 
 // ---------- face ----------
-function addFace(spec, head, d, look) {
+function addFace(spec, head, d0, look) {
+  const fk = STYLE.v2 ? d0.headW / .56 : 1;
+  const d = fk === 1 ? d0 : { ...d0, headW: .56, headH: d0.headH / fk, headD: d0.headD / fk };
   const hh = d.headH, hd = d.headD / 2;
-  const face = group(head, 0, 0, hd);
+  const face = group(head, 0, 0, d0.headD / 2);
+  face.scale.setScalar(fk);
   const ec = look.eyes;
   const eyeY = hh * .52, eyeX = d.headW * .19;
   const eyes = [], brows = [];
   for (const s of [-1, 1]) {
     const eg = group(face, s * eyeX, eyeY, .006);
-    const e = box(.085, .11, .02, ec, { parent: eg, r: 0.008, cast: false });
+    const e = box(STYLE.v2 ? .09 : .085, STYLE.v2 ? .125 : .11, .02, ec, { parent: eg, r: STYLE.v2 ? .009 : 0.008, cast: false });
     const hl = box(.026, .026, .01, '#ffffff', { parent: eg, x: .018, y: .026, z: .012, r: 0, cast: false, m: { emissive: '#ffffff', ei: .3 } });
     if (look.eyeGlow) { e.material = mat(ec, { emissive: ec, ei: 1.2 }); hl.visible = false; }
     eyes.push(eg);
@@ -245,7 +260,7 @@ export class Person {
     this.id = n === 1 ? base : base + n;
     this.speaker = spec.speaker || null;
     this.talkEnabled = spec.talk ?? true;
-    const d = this.d = { ...DIMS[spec.age || 'kid'], ...(spec.dims || {}) };
+    const d = this.d = { ...(STYLE.v2 ? DIMS2 : DIMS)[spec.age || 'kid'], ...(spec.dims || {}) };
     const s = spec.scale || 1;
     const lookKind = spec.look || 'normal';
     const flat = { shadow: '#101018', gold: '#ffc83a', stone: '#9a9aa2', ice: '#bfe8ff', bronze: '#b07a3a' }[lookKind];
@@ -287,8 +302,8 @@ export class Person {
     const topColor = spec.top?.color || '#4a90d9';
     const tex = flat ? null : shirtTex(spec);
     const side = M(spec.top?.type === 'overalls' ? (spec.top.shirt || '#f5f5f5') : spec.top?.type === 'robe' ? '#1b1b22' : spec.top?.type === 'horse' ? '#ff8a1f' : topColor);
-    const tm = flat ? flatMat : [side, side, side, side, new THREE.MeshStandardMaterial({ map: tex, roughness: .75 }), side];
-    const torsoMesh = new THREE.Mesh(new THREE.BoxGeometry(d.torW, d.torH, d.torD), tm);
+    const tm = flat ? flatMat : [side, side, side, side, new THREE.MeshStandardMaterial({ map: tex, roughness: STYLE.v2 ? .5 : .75 }), side];
+    const torsoMesh = new THREE.Mesh(STYLE.v2 ? boxGeo(d.torW, d.torH, d.torD, .035) : new THREE.BoxGeometry(d.torW, d.torH, d.torD), tm);
     torsoMesh.position.y = d.torH / 2; torsoMesh.castShadow = torsoMesh.receiveShadow = true;
     torso.add(torsoMesh);
     col(torso, 'torso');
@@ -314,7 +329,7 @@ export class Person {
     const headP = this.headPivot = group(torso, 0, d.torH, 0);
     headP.rotation.order = 'YXZ';
     const head = this.head = group(headP, 0, 0, 0);
-    box(d.headW, d.headH, d.headD, M(skin), { parent: head, y: d.headH / 2, r: .04 });
+    box(d.headW, d.headH, d.headD, M(skin), { parent: head, y: d.headH / 2, r: STYLE.v2 ? d.headW * .2 : .04 });
     if (!flat || lookKind === 'shadow' || lookKind === 'gold' || lookKind === 'stone' || lookKind === 'bronze' || lookKind === 'ice') {
       // hair uses the flat material when flat
       const hairSpec = flat ? { ...spec, hair: { ...(spec.hair || {}), color: flat, mustache: spec.hair?.mustache ? flat : false } } : spec;

@@ -1,0 +1,83 @@
+{
+ "duration": 52.051,
+ "sfx": [
+  {
+   "name": "chime",
+   "t": 5.381,
+   "gain": 0.5
+  },
+  {
+   "name": "coin",
+   "t": 7.45,
+   "gain": 0.5
+  },
+  {
+   "name": "pop",
+   "t": 12.366,
+   "gain": 0.5
+  },
+  {
+   "name": "splash",
+   "t": 13.782,
+   "gain": 0.3
+  },
+  {
+   "name": "pop",
+   "t": 19.335,
+   "gain": 0.5
+  },
+  {
+   "name": "rumble",
+   "t": 21.677,
+   "gain": 0.5
+  },
+  {
+   "name": "rumble",
+   "t": 24.214,
+   "gain": 0.7
+  },
+  {
+   "name": "tada",
+   "t": 35.625,
+   "gain": 0.7
+  },
+  {
+   "name": "knock",
+   "t": 42.295,
+   "gain": 0.5
+  },
+  {
+   "name": "slide",
+   "t": 44.535,
+   "gain": 0.5
+  },
+  {
+   "name": "aww",
+   "t": 48.478,
+   "gain": 0.4
+  }
+ ],
+ "music": [
+  {
+   "at": 0,
+   "mood": "bouncy",
+   "t": 0
+  },
+  {
+   "at": "On Monday",
+   "mood": "magic",
+   "t": 18.115
+  },
+  {
+   "at": "So the fair",
+   "mood": "party",
+   "t": 27.858
+  },
+  {
+   "at": "But what",
+   "mood": "warm",
+   "t": 37.747
+  }
+ ],
+ "palette": null
+}

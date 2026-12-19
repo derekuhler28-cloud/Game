@@ -1,0 +1,78 @@
+{
+ "duration": 53.013,
+ "sfx": [
+  {
+   "name": "pop",
+   "t": 1.59,
+   "gain": 0.5
+  },
+  {
+   "name": "chime",
+   "t": 10.275,
+   "gain": 0.5
+  },
+  {
+   "name": "swoosh",
+   "t": 18.289,
+   "gain": 0.6
+  },
+  {
+   "name": "splat",
+   "t": 19.189,
+   "gain": 0.6
+  },
+  {
+   "name": "drumroll",
+   "t": 22.625,
+   "gain": 0.5
+  },
+  {
+   "name": "freeze",
+   "t": 26.661,
+   "gain": 0.5
+  },
+  {
+   "name": "gasp",
+   "t": 30.091,
+   "gain": 0.4
+  },
+  {
+   "name": "swoosh",
+   "t": 38.396,
+   "gain": 0.5
+  },
+  {
+   "name": "tada",
+   "t": 44.2,
+   "gain": 0.7
+  },
+  {
+   "name": "splat",
+   "t": 51.149,
+   "gain": 0.6
+  }
+ ],
+ "music": [
+  {
+   "at": 0,
+   "mood": "bouncy",
+   "t": 0
+  },
+  {
+   "at": "Then came",
+   "mood": "tense",
+   "t": 21.685
+  },
+  {
+   "at": "And I laughed",
+   "mood": "party",
+   "t": 35.364
+  },
+  {
+   "at": "Now Pickles",
+   "mood": "bouncy",
+   "t": 45.508
+  }
+ ],
+ "palette": null
+}
