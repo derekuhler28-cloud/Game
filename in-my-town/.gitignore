@@ -11,3 +11,4 @@ videos/*/out/music.wav
 videos/*/out/sfx.wav
 videos/*/out/part*.mp4
 videos/*/out/*.log
+videos/*/tts.log
