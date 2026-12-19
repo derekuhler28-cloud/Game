@@ -2,12 +2,12 @@
 
 **Video:** `raven_day04.mp4` (1080x1920 vertical, 88 seconds, 30 fps, narrated, with music and sound effects)
 
-Story so far: Day 3's poll was A clean room / B skincare. **B won.** Raven only goes outside at midnight: hood up, she walks six blocks down her street, loses a hissing contest to nobody (the cat leaves), and finds the **Moonlight Spa**, open 24/7. Behind the counter is **Milo** (new character): his mom owns the spa, and he plays keytar. Facial: steam, clay mask, cucumbers, then every pimple popped. Mirror reveal: clear skin. Milo says she looks "really good, actually," and she **blushes**. Cliffhanger: "Aren't you the girl from the Void Screamers?"
+Story so far: Day 3's poll was A clean room / B skincare. **B won.** Raven only goes outside at midnight: hood up, she walks six blocks down her street, loses a hissing contest to nobody (the cat leaves), and finds the **Moonlight Spa**, open 24/7. Behind the counter is **Milo** (new character): his mom owns the spa, and he plays keytar. Facial: steam, clay mask, cucumbers, then every pimple popped. Mirror reveal: clear skin, but the **smudged mascara won't come off** (it's permanent now). Milo says she looks "really good, actually," and she **blushes**. Cliffhanger: "Aren't you the girl from the Void Screamers?"
 
 ## TikTok caption (copy/paste)
 
 ```
-she only goes outside at midnight 🌙 so we found a 24/7 spa… and a boy 👀 the pimples did NOT survive 💀 comment A or B 👇 #glowup #storytime #animation #3danimation #goth #skincare #30daychallenge #fyp
+she only goes outside at midnight 🌙 so we found a 24/7 spa… and a boy 👀 the pimples did NOT survive… the mascara DID 💀 comment A or B 👇 #glowup #storytime #animation #3danimation #goth #skincare #30daychallenge #fyp
 ```
 
 ## Instagram Reels caption
@@ -22,7 +22,8 @@ Problem: Raven doesn't go outside. Solution: midnight. 🌙
 ♨️ Steam → 🟢 clay mask (Lil Steve got stuck AGAIN) → 🥒 cucumbers (she tried to eat one)
 💥 Then the pimples. All of them. They had to call for backup.
 
-Clear skin. Zero pimples. Eye bags: evicted.
+Clear skin. Zero pimples.
+The mascara? Would NOT come off. 11 days of raccoon eyes = basically a tattoo now. 💀
 And the boy behind the counter said she looks "really good, actually."
 She blushed. The flies fainted. 🪰💀
 
