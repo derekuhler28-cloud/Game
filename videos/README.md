@@ -48,3 +48,36 @@ node tools/render.js <n>          # picks up the narration timing and mixes the 
 ```
 
 Every caption is read aloud when it appears. If a line needs more time than its caption gives, it is read up to 15% faster. Any extra time comes from slowing that part of the scene slightly. Most videos changed by less than half a second.
+
+## Season 2 — town stories told through conversation (`out/season2/`)
+
+| # | Story | Premise |
+|---|-------|---------|
+| 1 | The Hatching | Every 16-year-old gets an egg. Maya's hatches a chicken… that every animal bows to. |
+| 2 | The Truth Bell | The square's bell rings by itself whenever someone lies. Bad day to ask someone out. |
+| 3 | Swap Day | At noon the town clock swaps two people. Nia and her bully Tyler trade bodies. |
+| 4 | The Duck Herder | The Job-O-Matic makes Chase a Knight and Kofi a Duck Herder. Then a giant goose shows up. |
+| 5 | Birthday Weather | The weather on your birthday matches your mood. Little Milo's is a thunderstorm. |
+| 6 | My Shadow Has No Filter | At 16 your shadow starts talking, and it only says what you really think. |
+| 7 | The Lost Hour | The Lost & Found sells a lost hour in a jar. Brick picked the wrong day. |
+| 8 | Named by a Parrot | A parrot names every baby, and the name is legally binding. |
+| 9 | After the Nine O'Clock Bell | Kids must be home by nine. What do the adults do after? |
+| 10 | Mayor Whiskers | The mayor is a cat. Councilman Vance wants his job. |
+
+Pipeline:
+
+```bash
+node tools/compile2.mjs lines                 # every spoken line -> build/s2/lines.json
+python3 -W ignore tools/voice2.py all         # Kokoro voices (videos/voices/kokoro/), word timings, lip-sync levels
+node tools/compile2.mjs all                   # beats + measured voice lengths -> timed scenes, cameras, captions
+python3 -W ignore tools/audio2.py all         # dialogue in its room + ambience + sound effects + quiet music
+node tools/render2.js <idx>                   # frames -> out/season2/NN-title.mp4
+node tools/preview2.js <idx> every:2.5        # contact-sheet frames for checking shots
+```
+
+Scripts live in `engine/stories2.js` and `engine/stories2b.js`. A scene is a list of beats
+(`{who, line, to, anim, expr, cam}`, `{nar}`, `{wait}`, `{sound}`); timing comes from the recorded
+lines, listeners turn to whoever is talking, mouths follow the voice, and cameras cut between close,
+medium and two-shots on one side of the conversation. Crowd laughs, gasps and cheers are layered
+from many real TTS voices; Kokoro model files come from the `thewh1teagle/kokoro-onnx` GitHub release
+`model-files-v1.0` and go in `videos/voices/kokoro/`.

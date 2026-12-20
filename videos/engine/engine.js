@@ -7,6 +7,7 @@ import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { STORIES } from './stories.js';
+import { makeCritter, updateCritter, buildEnvV2, makeParticles, updateParticles, drawSpoken } from './v2.js';
 
 export const W = 1080, H = 1920, FPS = 30;
 
@@ -72,8 +73,10 @@ function softDot() {
 
 // ---------- faces ----------
 const faceCache = {};
-function faceTex(expr) {
-  if (faceCache[expr]) return faceCache[expr];
+// mouth: -1 = the expression's own mouth, 0..3 = talking mouth openness (lip sync)
+function faceTex(expr, mouth = -1) {
+  const key = expr + '|' + mouth;
+  if (faceCache[key]) return faceCache[key];
   const t = canvasTex(256, 256, (g) => {
     g.fillStyle = '#121212'; g.strokeStyle = '#121212'; g.lineCap = 'round'; g.lineJoin = 'round';
     const L = 86, R = 170, EY = 108;
@@ -81,26 +84,56 @@ function faceTex(expr) {
     const brow = (x1, y1, x2, y2) => { g.lineWidth = 11; g.beginPath(); g.moveTo(x1, y1); g.lineTo(x2, y2); g.stroke(); };
     const arcM = (cx, cy, r, a0, a1, lw = 10) => { g.lineWidth = lw; g.beginPath(); g.arc(cx, cy, r, a0, a1); g.stroke(); };
     const openMouth = (w, d, tongue) => { g.beginPath(); g.moveTo(128 - w, 152); g.quadraticCurveTo(128, 152 + d * 2, 128 + w, 152); g.closePath(); g.fill(); g.fillStyle = '#fff'; g.fillRect(128 - w * 0.7, 153, w * 1.4, 10); if (tongue) { g.fillStyle = '#e0565b'; g.beginPath(); g.ellipse(128, 152 + d * 0.75, w * 0.45, d * 0.3, 0, 0, Math.PI * 2); g.fill(); } g.fillStyle = '#121212'; };
-    const E = { std: () => { eye(L, EY, 14, 23); eye(R, EY, 14, 23); } };
-    switch (expr) {
-      case 'smile': E.std(); arcM(128, 132, 44, 0.18 * Math.PI, 0.82 * Math.PI); break;
-      case 'grin': E.std(); openMouth(46, 30); break;
-      case 'laugh': g.lineWidth = 11; g.beginPath(); g.arc(L, EY + 8, 16, Math.PI * 1.1, Math.PI * 1.9); g.stroke(); g.beginPath(); g.arc(R, EY + 8, 16, Math.PI * 1.1, Math.PI * 1.9); g.stroke(); openMouth(50, 44, true); break;
-      case 'smirk': E.std(); g.fillStyle = '#121212'; brow(62, 76, 108, 82); brow(150, 70, 196, 64); g.lineWidth = 10; g.beginPath(); g.moveTo(96, 168); g.quadraticCurveTo(150, 176, 178, 140); g.stroke(); break;
-      case 'evil': E.std(); brow(58, 72, 110, 92); brow(198, 72, 146, 92); openMouth(50, 26); g.fillStyle = '#121212'; for (let i = 0; i < 5; i++) { g.beginPath(); g.moveTo(92 + i * 18, 162); g.lineTo(101 + i * 18, 176); g.lineTo(110 + i * 18, 162); g.fill(); } break;
-      case 'angry': eye(L, EY + 4, 14, 19); eye(R, EY + 4, 14, 19); brow(56, 72, 110, 92); brow(200, 72, 146, 92); arcM(128, 200, 38, 1.2 * Math.PI, 1.8 * Math.PI); break;
-      case 'sad': eye(L, EY + 4, 13, 20); eye(R, EY + 4, 13, 20); brow(60, 84, 106, 70); brow(196, 84, 150, 70); arcM(128, 198, 34, 1.22 * Math.PI, 1.78 * Math.PI); break;
-      case 'cry': eye(L, EY + 4, 13, 20); eye(R, EY + 4, 13, 20); brow(60, 84, 106, 70); brow(196, 84, 150, 70); arcM(128, 198, 34, 1.22 * Math.PI, 1.78 * Math.PI); g.fillStyle = '#5ab8ff'; g.fillRect(L - 6, EY + 26, 12, 60); g.fillRect(R - 6, EY + 26, 12, 60); break;
-      case 'shock': eye(L, EY, 18, 28); eye(R, EY, 18, 28); brow(62, 62, 108, 58); brow(148, 58, 194, 62); g.beginPath(); g.ellipse(128, 176, 18, 24, 0, 0, Math.PI * 2); g.fill(); break;
-      case 'scared': eye(L, EY, 18, 28); eye(R, EY, 18, 28); brow(60, 66, 106, 56); brow(150, 56, 196, 66); g.lineWidth = 9; g.beginPath(); g.moveTo(92, 176); for (let i = 0; i <= 8; i++) g.lineTo(92 + i * 9, 176 + (i % 2 ? -8 : 8)); g.stroke(); break;
-      case 'determined': eye(L, EY + 4, 14, 20); eye(R, EY + 4, 14, 20); brow(58, 76, 110, 88); brow(198, 76, 146, 88); g.lineWidth = 10; g.beginPath(); g.moveTo(100, 166); g.lineTo(156, 162); g.stroke(); break;
-      case 'worried': eye(L, EY, 14, 23); eye(R, EY, 14, 23); brow(60, 80, 106, 68); brow(196, 80, 150, 68); g.lineWidth = 9; g.beginPath(); g.moveTo(98, 170); g.quadraticCurveTo(113, 160, 128, 170); g.quadraticCurveTo(143, 180, 158, 168); g.stroke(); break;
-      case 'blink': g.lineWidth = 10; g.beginPath(); g.moveTo(L - 15, EY + 4); g.lineTo(L + 15, EY + 4); g.moveTo(R - 15, EY + 4); g.lineTo(R + 15, EY + 4); g.stroke(); arcM(128, 132, 40, 0.2 * Math.PI, 0.8 * Math.PI); break;
-      case 'glow': g.fillStyle = '#fff'; g.beginPath(); g.ellipse(L, EY, 16, 25, 0, 0, Math.PI * 2); g.ellipse(R, EY, 16, 25, 0, 0, Math.PI * 2); g.fill(); g.fillStyle = '#121212'; brow(58, 74, 110, 86); brow(198, 74, 146, 86); g.lineWidth = 10; g.beginPath(); g.moveTo(102, 168); g.lineTo(154, 166); g.stroke(); break;
-      case 'neutral': default: E.std(); g.lineWidth = 10; g.beginPath(); g.moveTo(106, 166); g.quadraticCurveTo(128, 174, 150, 166); g.stroke(); break;
+    const std = () => { eye(L, EY, 14, 23); eye(R, EY, 14, 23); };
+    const EYES = {
+      smile: std, grin: std, neutral: std, talk: std,
+      laugh: () => { g.lineWidth = 11; g.beginPath(); g.arc(L, EY + 8, 16, Math.PI * 1.1, Math.PI * 1.9); g.stroke(); g.beginPath(); g.arc(R, EY + 8, 16, Math.PI * 1.1, Math.PI * 1.9); g.stroke(); },
+      smirk: () => { std(); brow(62, 76, 108, 82); brow(150, 70, 196, 64); },
+      evil: () => { std(); brow(58, 72, 110, 92); brow(198, 72, 146, 92); },
+      angry: () => { eye(L, EY + 4, 14, 19); eye(R, EY + 4, 14, 19); brow(56, 72, 110, 92); brow(200, 72, 146, 92); },
+      annoyed: () => { eye(L, EY + 6, 14, 13); eye(R, EY + 6, 14, 13); g.lineWidth = 9; g.beginPath(); g.moveTo(L - 18, EY - 6); g.lineTo(L + 18, EY - 6); g.moveTo(R - 18, EY - 6); g.lineTo(R + 18, EY - 6); g.stroke(); },
+      sad: () => { eye(L, EY + 4, 13, 20); eye(R, EY + 4, 13, 20); brow(60, 84, 106, 70); brow(196, 84, 150, 70); },
+      cry: () => { eye(L, EY + 4, 13, 20); eye(R, EY + 4, 13, 20); brow(60, 84, 106, 70); brow(196, 84, 150, 70); g.fillStyle = '#5ab8ff'; g.fillRect(L - 6, EY + 26, 12, 60); g.fillRect(R - 6, EY + 26, 12, 60); g.fillStyle = '#121212'; },
+      shock: () => { eye(L, EY, 18, 28); eye(R, EY, 18, 28); brow(62, 62, 108, 58); brow(148, 58, 194, 62); },
+      scared: () => { eye(L, EY, 18, 28); eye(R, EY, 18, 28); brow(60, 66, 106, 56); brow(150, 56, 196, 66); },
+      determined: () => { eye(L, EY + 4, 14, 20); eye(R, EY + 4, 14, 20); brow(58, 76, 110, 88); brow(198, 76, 146, 88); },
+      worried: () => { eye(L, EY, 14, 23); eye(R, EY, 14, 23); brow(60, 80, 106, 68); brow(196, 80, 150, 68); },
+      blink: () => { g.lineWidth = 10; g.beginPath(); g.moveTo(L - 15, EY + 4); g.lineTo(L + 15, EY + 4); g.moveTo(R - 15, EY + 4); g.lineTo(R + 15, EY + 4); g.stroke(); },
+      glow: () => { g.fillStyle = '#fff'; g.beginPath(); g.ellipse(L, EY, 16, 25, 0, 0, Math.PI * 2); g.ellipse(R, EY, 16, 25, 0, 0, Math.PI * 2); g.fill(); g.fillStyle = '#121212'; brow(58, 74, 110, 86); brow(198, 74, 146, 86); },
+      shadow: () => { g.fillStyle = '#f5f3ff'; g.shadowColor = '#c4b5fd'; g.shadowBlur = 18; g.beginPath(); g.ellipse(L, EY + 4, 15, 21, 0, 0, Math.PI * 2); g.ellipse(R, EY + 4, 15, 21, 0, 0, Math.PI * 2); g.fill(); g.shadowBlur = 0; g.fillStyle = '#121212'; },
+      love: () => { const heart = (x, y) => { g.fillStyle = '#e11d48'; g.beginPath(); g.moveTo(x, y + 14); g.bezierCurveTo(x - 26, y - 4, x - 12, y - 24, x, y - 10); g.bezierCurveTo(x + 12, y - 24, x + 26, y - 4, x, y + 14); g.fill(); g.fillStyle = '#121212'; }; heart(L, EY); heart(R, EY); },
+      sleepy: () => { g.lineWidth = 10; g.beginPath(); g.arc(L, EY - 4, 15, Math.PI * 0.1, Math.PI * 0.9); g.stroke(); g.beginPath(); g.arc(R, EY - 4, 15, Math.PI * 0.1, Math.PI * 0.9); g.stroke(); },
+    };
+    const MOUTH = {
+      smile: () => arcM(128, 132, 44, 0.18 * Math.PI, 0.82 * Math.PI), blink: () => arcM(128, 132, 40, 0.2 * Math.PI, 0.8 * Math.PI),
+      grin: () => openMouth(46, 30), laugh: () => openMouth(50, 44, true), love: () => openMouth(40, 26),
+      smirk: () => { g.lineWidth = 10; g.beginPath(); g.moveTo(96, 168); g.quadraticCurveTo(150, 176, 178, 140); g.stroke(); },
+      evil: () => { openMouth(50, 26); for (let i = 0; i < 5; i++) { g.beginPath(); g.moveTo(92 + i * 18, 162); g.lineTo(101 + i * 18, 176); g.lineTo(110 + i * 18, 162); g.fill(); } },
+      angry: () => arcM(128, 200, 38, 1.2 * Math.PI, 1.8 * Math.PI), sad: () => arcM(128, 198, 34, 1.22 * Math.PI, 1.78 * Math.PI), cry: () => arcM(128, 198, 34, 1.22 * Math.PI, 1.78 * Math.PI),
+      annoyed: () => { g.lineWidth = 10; g.beginPath(); g.moveTo(104, 170); g.lineTo(152, 166); g.stroke(); },
+      shock: () => { g.beginPath(); g.ellipse(128, 176, 18, 24, 0, 0, Math.PI * 2); g.fill(); },
+      scared: () => { g.lineWidth = 9; g.beginPath(); g.moveTo(92, 176); for (let i = 0; i <= 8; i++) g.lineTo(92 + i * 9, 176 + (i % 2 ? -8 : 8)); g.stroke(); },
+      determined: () => { g.lineWidth = 10; g.beginPath(); g.moveTo(100, 166); g.lineTo(156, 162); g.stroke(); },
+      worried: () => { g.lineWidth = 9; g.beginPath(); g.moveTo(98, 170); g.quadraticCurveTo(113, 160, 128, 170); g.quadraticCurveTo(143, 180, 158, 168); g.stroke(); },
+      glow: () => { g.lineWidth = 10; g.beginPath(); g.moveTo(102, 168); g.lineTo(154, 166); g.stroke(); },
+      shadow: () => {}, sleepy: () => { g.lineWidth = 9; g.beginPath(); g.moveTo(112, 170); g.quadraticCurveTo(128, 176, 144, 170); g.stroke(); },
+      neutral: () => { g.lineWidth = 10; g.beginPath(); g.moveTo(106, 166); g.quadraticCurveTo(128, 174, 150, 166); g.stroke(); },
+    };
+    (EYES[expr] || std)();
+    if (mouth < 0 || expr === 'shadow') (MOUTH[expr] || MOUTH.neutral)();
+    else {
+      // talking mouth: shape follows mood, openness follows the voice
+      const happy = ['smile', 'grin', 'laugh', 'love', 'smirk', 'talk', 'neutral', 'blink'].includes(expr);
+      const w = [20, 26, 32, 38][mouth], h = [5, 12, 20, 27][mouth];
+      const cy = happy ? 166 : 172;
+      g.beginPath();
+      if (happy) { g.moveTo(128 - w, cy - h * 0.25); g.quadraticCurveTo(128, cy - h * 0.55, 128 + w, cy - h * 0.25); g.quadraticCurveTo(128 + w * 0.6, cy + h * 1.2, 128, cy + h * 1.2); g.quadraticCurveTo(128 - w * 0.6, cy + h * 1.2, 128 - w, cy - h * 0.25); }
+      else g.ellipse(128, cy, w * 0.85, Math.max(4, h * 0.7), 0, 0, Math.PI * 2);
+      g.fill();
+      if (mouth >= 2) { g.fillStyle = '#fff'; g.fillRect(128 - w * 0.55, cy - h * 0.38, w * 1.1, 6); g.fillStyle = '#d9575c'; g.beginPath(); g.ellipse(128, cy + h * 0.75, w * 0.45, h * 0.28, 0, 0, Math.PI * 2); g.fill(); g.fillStyle = '#121212'; }
     }
   });
-  faceCache[expr] = t; return t;
+  faceCache[key] = t; return t;
 }
 
 // ---------- characters ----------
@@ -206,7 +239,7 @@ const ANIM = {
   grab: () => ({ alx: -1.5, arx: -1.5, alz: -0.15, arz: 0.15, lean: 0.15 }),
   throw: (t, p) => { const k = sat(p / 0.25); return { arx: lerp(-3, -1.0, k), lean: lerp(-0.15, 0.2, k) }; },
   scared: (t) => ({ lean: -0.2, alx: -1.6, arx: -1.6, alz: -0.3, arz: 0.3, hx: 0.15, y: Math.sin(t * 40) * 0.02 }),
-  talk: (t) => ({ hx: Math.sin(t * 5) * 0.05, arx: -0.6 - Math.sin(t * 3) * 0.3, arz: 0.12 }),
+  talk: (t) => ({ hx: Math.sin(t * 5) * 0.04, arx: -0.55 - Math.sin(t * 3) * 0.3 - Math.max(0, Math.sin(t * 1.3)) * 0.35, arz: 0.12, alx: -0.15 - Math.max(0, Math.sin(t * 1.7 + 2)) * 0.35, alz: 0.08 }),
   angry: (t) => ({ lean: 0.15, alz: 0.15, arz: -0.15, hx: 0.1, y: Math.sin(t * 45) * 0.015 }),
   carry: (t) => ({ alx: -1.05, arx: -1.05, alz: -0.42, arz: 0.42, hx: 0.3, y: Math.sin(t * 2.6) * 0.02 }),
   dive: (t, p) => { const k = easeOut(sat(p / 0.5)); return { fall: 1.4 * k, y: Math.sin(k * Math.PI) * 1.5, alx: -3 * k, arx: -3 * k }; },
@@ -216,6 +249,24 @@ const ANIM = {
   sneak: (t) => { const s = Math.sin(t * 5); return { ll: s * 0.4, lr: -s * 0.4, lean: 0.35, hx: -0.3, alx: -0.6, arx: -0.6, y: -0.25 }; },
   kneel: () => ({ y: -0.9, lean: 0.3, ll: -1.4, lr: 0.3, hx: 0.3, arx: -1.0, alx: -1.0, alz: -0.3, arz: 0.3 }),
   tremble: (t) => ({ y: Math.sin(t * 50) * 0.03, hx: 0.1, alz: 0.1, arz: -0.1, lean: 0.05 }),
+  sit: (t) => ({ y: -1.05, ll: -1.5, lr: -1.5, alx: -0.45, arx: -0.45, alz: 0.1, arz: -0.1, hx: Math.sin(t * 1.2) * 0.03 }),
+  sittalk: (t) => ({ y: -1.05, ll: -1.5, lr: -1.5, alx: -0.45, arx: -0.8 - Math.sin(t * 3) * 0.25, arz: 0.1, hx: Math.sin(t * 5) * 0.04 }),
+  sitsad: (t) => ({ y: -1.05, ll: -1.5, lr: -1.5, alx: -0.3, arx: -0.3, hx: 0.4, lean: 0.15 }),
+  shrug: (t, p) => { const k = Math.sin(sat(p / 0.5) * Math.PI); return { alz: 0.5 + k * 0.4, arz: -0.5 - k * 0.4, alx: -0.6, arx: -0.6, y: k * 0.05, hz: 0.1 }; },
+  clap: (t) => { const s = Math.sin(t * 16); return { alx: -1.3, arx: -1.3, alz: -0.35 - s * 0.18, arz: 0.35 + s * 0.18, y: Math.abs(s) * 0.03 }; },
+  facepalm: () => ({ arx: -2.6, arz: 0.55, hx: 0.25, lean: 0.08 }),
+  think: (t) => ({ arx: -2.2, arz: 0.42, alx: -1.0, alz: -0.6, hx: -0.1, hz: 0.12 + Math.sin(t) * 0.03 }),
+  nod: (t) => ({ hx: Math.max(0, Math.sin(t * 7)) * 0.25 }),
+  dance: (t) => { const s = Math.sin(t * 8.4); return { y: Math.abs(s) * 0.35, alx: -2.6 + s * 0.3, arx: -0.4 - s * 0.5, alz: 0.3, arz: -0.6, twist: s * 0.3, hx: -0.1, ll: s * 0.4, lr: -s * 0.2 }; },
+  dance2: (t) => { const s = Math.sin(t * 8.4), c = Math.cos(t * 8.4); return { y: Math.abs(c) * 0.25, alx: -1.4, arx: -1.4, alz: 0.9 * s, arz: 0.9 * s, side: s * 0.12, hz: -s * 0.2, ll: Math.max(0, s) * 0.6, lr: Math.max(0, -s) * 0.6 }; },
+  dance3: (t) => { const s = Math.sin(t * 4.2); return { y: Math.abs(Math.sin(t * 8.4)) * 0.2, arx: -2.9, alx: -2.9, alz: 0.3 + s * 0.3, arz: -0.3 + s * 0.3, twist: s * 0.5, lean: -0.1 }; },
+  crouch: (t) => ({ y: -0.9, ll: -1.1, lr: -0.6, lean: 0.35, hx: -0.35, alx: -0.6, arx: -0.6 }),
+  flail: (t) => { const s = Math.sin(t * 14); return { ll: s * 1.0, lr: -s * 1.0, alx: -2.6 + s * 0.6, arx: -2.6 - s * 0.6, alz: 0.4, arz: -0.4, y: Math.abs(Math.cos(t * 14)) * 0.3, lean: -0.1, hx: -0.3 }; },
+  whisper: () => ({ arx: -2.3, arz: 0.65, lean: 0.12, hx: 0.08, hz: 0.12 }),
+  hug: () => ({ alx: -1.4, arx: -1.4, alz: -0.55, arz: 0.55, lean: 0.12 }),
+  hipsTalk: (t) => ({ alz: 0.42, alx: -0.15, arx: -0.6 - Math.sin(t * 3) * 0.3, arz: 0.12, lean: -0.05, hx: Math.sin(t * 5) * 0.04 }),
+  explain: (t) => ({ alx: -0.9 - Math.sin(t * 3.1) * 0.25, arx: -0.9 - Math.sin(t * 2.7 + 1) * 0.25, alz: -0.15, arz: 0.15, hx: Math.sin(t * 5) * 0.04 }),
+  stretch: (t) => ({ alx: -3.0, arx: -3.0, alz: 0.15, arz: -0.15, hx: -0.3, lean: -0.1 }),
 };
 function evalAnim(spec, t, base) {
   // spec: string | [{t, a, ...overrides}]
@@ -262,6 +313,18 @@ function makeItem(name, rarity) {
     case 'coin': { const c = mesh(new THREE.CylinderGeometry(0.4, 0.4, 0.08, 18), mat('#f5b301', { metalness: 0.8, roughness: 0.3 }), g); c.rotation.x = Math.PI / 2; break; }
     case 'bag': { block(g, 1.4, 1.2, 1.0, mat('#5b4636'), 0, 0, 0, { round: 0.3 }); block(g, 0.5, 0.4, 0.5, mat('#4a382a'), 0, 0.7, 0, { round: 0.1 }); break; }
     case 'shard': { const s = mesh(new THREE.OctahedronGeometry(0.5), glowMat(col, 2), g, 0, 0, 0, false); s.scale.set(0.5, 1.4, 0.5); break; }
+    case 'ticket': { block(g, 1.3, 0.04, 2.0, '#fffbeb', 0, 0, 0); const tt = canvasTex(128, 192, (c) => { c.fillStyle = '#fffbeb'; c.fillRect(0, 0, 128, 192); c.fillStyle = '#1f2937'; c.font = '20px Lilita'; c.textAlign = 'center'; c.fillText('YOUR JOB:', 64, 50); c.fillRect(20, 80, 88, 6); c.fillRect(20, 100, 70, 6); c.fillRect(20, 120, 80, 6); }); const p = mesh(new THREE.PlaneGeometry(1.25, 1.9), new THREE.MeshBasicMaterial({ map: tt }), g, 0, 0.03, 0, false); p.rotation.x = -Math.PI / 2; g.rotation.x = Math.PI / 2; break; }
+    case 'pie': { mesh(new THREE.CylinderGeometry(0.9, 0.75, 0.35, 16), mat('#d39b55'), g, 0, 0, 0); mesh(new THREE.CylinderGeometry(0.82, 0.82, 0.12, 16), mat('#b91c1c'), g, 0, 0.2, 0); for (let i = 0; i < 4; i++) block(g, 1.6, 0.06, 0.14, '#e8b56f', 0, 0.28, -0.5 + i * 0.33); break; }
+    case 'jar': { mesh(new THREE.CylinderGeometry(0.5, 0.5, 1.0, 14), mat('#dbeafe', { transparent: true, opacity: 0.5, roughness: 0.05 }), g, 0, 0, 0, false); mesh(new THREE.SphereGeometry(0.3, 10, 8), glowMat('#a5f3fc', 2.6), g, 0, 0, 0, false); block(g, 0.6, 0.18, 0.6, '#78716c', 0, 0.58, 0); break; }
+    case 'photo': { block(g, 1.4, 1.1, 0.06, '#f5f5f4', 0, 0, 0); mesh(new THREE.PlaneGeometry(1.2, 0.9), mat('#a16207'), g, 0, 0, 0.04, false); break; }
+    case 'leash': { const m2 = mat('#dc2626'); block(g, 0.12, 1.8, 0.12, m2, 0, -0.5, 0); mesh(new THREE.TorusGeometry(0.3, 0.07, 6, 12), m2, g, 0, 0.5, 0); break; }
+    case 'mic': { block(g, 0.18, 1.0, 0.18, '#1f2937', 0, -0.3, 0); mesh(new THREE.SphereGeometry(0.26, 12, 10), mat('#9ca3af', { metalness: 0.6, roughness: 0.4 }), g, 0, 0.3, 0); break; }
+    case 'ballot': { block(g, 1.0, 1.4, 0.05, '#ffffff', 0, 0, 0); block(g, 0.6, 0.08, 0.06, '#111', 0, 0.3, 0.01); block(g, 0.6, 0.08, 0.06, '#111', 0, 0, 0.01); break; }
+    case 'icecream': { mesh(new THREE.ConeGeometry(0.35, 1.0, 10), mat('#d39b55'), g, 0, -0.4, 0).rotation.x = Math.PI; mesh(new THREE.SphereGeometry(0.42, 12, 10), mat('#f9a8d4'), g, 0, 0.25, 0); break; }
+    case 'retainer': { mesh(new THREE.TorusGeometry(0.35, 0.08, 6, 16, Math.PI), mat('#f472b6'), g, 0, 0, 0); break; }
+    case 'umbrella': { block(g, 0.12, 3.2, 0.12, '#1f2937', 0, 0.4, 0); const cn = mesh(new THREE.ConeGeometry(2.4, 1.0, 8, 1, true), mat(col === '#ffffff' ? '#2563eb' : col, { side: THREE.DoubleSide }), g, 0, 2.3, 0); break; }
+    case 'balloon': { mesh(new THREE.SphereGeometry(0.55, 14, 12), mat('#38bdf8', { roughness: 0.25, transparent: true, opacity: 0.9 }), g, 0, 0, 0); block(g, 0.12, 0.16, 0.12, '#0ea5e9', 0, -0.55, 0); break; }
+    case 'book': { block(g, 1.0, 1.4, 0.3, '#1d4ed8', 0, 0, 0, { round: 0.04 }); block(g, 0.9, 1.3, 0.26, '#f5f5f4', 0.06, 0, 0); break; }
     default: block(g, 0.8, 0.8, 0.8, mat(col), 0, 0, 0, { round: 0.1 });
   }
   return g;
@@ -359,9 +422,14 @@ function house(G, WB, R, x, z, ry, T, o = {}) {
   block(g, w + 0.6, 0.6, d + 0.6, new THREE.Color(col).offsetHSL(0, 0, -0.18).getStyle(), 0, h + 0.3, 0);
   if (R() < 0.5 && !o.flat) { const r = block(g, w * 0.72, w * 0.72, d + 0.4, pick(R, ['#8b3a3a', '#3f5a7a', '#5b4b3a', '#2f5d50']), 0, h, 0); r.rotation.z = Math.PI / 4; r.scale.set(w * 0.72, w * 0.72, d + 0.4); }
   block(g, 1.8, 3, 0.3, '#5a3b22', 0, 1.5, d / 2 + 0.1);
+  block(g, 2.4, 3.5, 0.2, '#f5f0e6', 0, 1.75, d / 2 + 0.02); block(g, 1.8, 3, 0.3, '#5a3b22', 0, 1.5, d / 2 + 0.12);
+  block(g, 0.18, 0.18, 0.12, '#d4a017', 0.6, 1.5, d / 2 + 0.3, { shadow: false });
+  block(g, 3, 0.4, 1.2, '#9a948a', 0, 0.2, d / 2 + 0.6); block(g, w, 0.4, 0.3, new THREE.Color(col).offsetHSL(0, 0, -0.1).getStyle(), 0, 0.2, d / 2 + 0.05, { shadow: false });
+  if (o.porch) { block(g, 4.2, 0.25, 2.2, '#7a5230', 0, 3.6, d / 2 + 1.1); for (const s of [-1, 1]) block(g, 0.22, 3.6, 0.22, '#f5f0e6', s * 1.9, 1.8, d / 2 + 2); }
+  if (R() < 0.45) block(g, 1.2, 3, 1.2, '#7c4a3a', w * 0.28, h + 1.6, -d * 0.2);
   const rows = Math.max(1, Math.floor((h - 3) / 3.2)), cols = Math.max(1, Math.floor(w / 3));
   const cosr = Math.cos(ry), sinr = Math.sin(ry);
-  for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) { if (r === 0 && Math.abs((c + 0.5) / cols - 0.5) < 0.18) continue; const lx = -w / 2 + (c + 0.5) * (w / cols), ly = 4.2 + r * 3.2, lz = d / 2 + 0.05; WB.add(x + lx * cosr + lz * sinr, ly, z - lx * sinr + lz * cosr, ry); }
+  for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) { if (r === 0 && Math.abs((c + 0.5) / cols - 0.5) < 0.18) continue; const lx = -w / 2 + (c + 0.5) * (w / cols), ly = 4.2 + r * 3.2, lz = d / 2 + 0.05; WB.add(x + lx * cosr + lz * sinr, ly, z - lx * sinr + lz * cosr, ry); block(g, 2.0, 0.22, 0.4, '#f5f0e6', lx, ly - 1.1, lz + 0.15, { shadow: false }); }
   return g;
 }
 function lamp(G, x, z, T, lights) {
@@ -428,6 +496,8 @@ function buildEnv(scene, S, R, T, ctx) {
   const type = S.env.type || 'street';
   const ring = (rad, n, start = 0, span = Math.PI * 2, o = {}) => { for (let i = 0; i < n; i++) { const a = start + (i + 0.5) / n * span; house(G, WB, R, Math.sin(a) * rad, Math.cos(a) * rad, a + Math.PI, T, o); } };
   ctx.floorY = 0;
+  const H = { block, mesh, mat, rbox, glowMat, canvasTex, makeSign, pick, studTex, groundPlane, house, lamp, tree, fountain, clockTower, stall, softDot };
+  if (buildEnvV2(type, G, S, R, T, ctx, WB, lights, H)) { WB.build(G, T, R); return G; }
   if (type === 'street') {
     groundPlane(G, '#5d9e4a', '#4b8a3b');
     const road = mesh(new THREE.PlaneGeometry(400, 10), mat('#3a3d44', { roughness: 0.95 }), G, 0, 0.02, 0); road.rotation.x = -Math.PI / 2; road.castShadow = false;
@@ -656,6 +726,14 @@ function drawTag(ctx, x, y, text, color, size, alpha, o = {}) {
 }
 
 // ---------- the player ----------
+const HELP = { block, mesh, mat, rbox, glowMat, canvasTex, makeSign, pick, studTex, groundPlane, house, lamp, tree, fountain, clockTower, stall, softDot };
+const CRITTERS = ['chicken', 'duck', 'goose', 'parrot', 'cat', 'wolf'];
+function shadowify(c) { // a talking shadow: dark translucent twin with glowing eyes
+  const m = new THREE.MeshStandardMaterial({ color: '#0b0614', roughness: 1, transparent: true, opacity: 0.82, emissive: '#1e0b3a', emissiveIntensity: 0.6 });
+  c.root.traverse((o) => { if (o.isMesh && o !== c.face) { o.material = m; o.castShadow = false; } });
+  c.shadowLike = true;
+}
+const lvlAt = (tk, t) => { if (!tk) return -1; for (const s of tk) if (t >= s.t0 && t < s.t1) { const i = Math.floor((t - s.t0) * 30); const ch = s.env.charCodeAt(Math.min(i, s.env.length - 1)) - 48; return Math.max(0, Math.min(3, ch || 0)); } return -1; };
 class Player {
   constructor() {
     this.renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
@@ -669,7 +747,7 @@ class Player {
     this.grain = document.createElement('canvas'); this.grain.width = this.grain.height = 256; const gg = this.grain.getContext('2d'); const id = gg.createImageData(256, 256); const R = rng(7); for (let i = 0; i < id.data.length; i += 4) { const v = R() * 255; id.data[i] = id.data[i + 1] = id.data[i + 2] = v; id.data[i + 3] = 22; } gg.putImageData(id, 0, 0);
     this.story = null; this.si = -1;
   }
-  load(idx) { this.story = STORIES[idx]; this.si = -1; let t = 0; this.warp = (window.WARPS && window.WARPS[idx]) || null; this.starts = this.story.scenes.map((s, i) => { const a = t; t += this.warp ? this.warp[i].dur : s.dur; return a; }); this.total = t; return { total: t, frames: Math.round(t * FPS), title: this.story.title }; }
+  load(idx) { this.story = window.STORY_JSON || STORIES[idx]; this.si = -1; let t = 0; this.warp = (window.WARPS && window.WARPS[idx]) || null; this.starts = this.story.scenes.map((s, i) => { const a = t; t += this.warp ? this.warp[i].dur : s.dur; return a; }); this.total = t; return { total: t, frames: Math.round(t * FPS), title: this.story.title }; }
   build(si) {
     const S = this.story.scenes[si]; const seed = (this.story.seed || 1) * 1000 + si * 17 + (S.env.seed || 0);
     const R = rng(seed); const T = { ...TIMES[S.env.time || 'day'], ...(S.env.t || {}) };
@@ -695,8 +773,9 @@ class Player {
       const base = cast[a.id] || {}; let c;
       const kind = a.kind || base.kind || 'char';
       if (kind === 'dragon') c = makeDragon(a.color || base.color, a.eye || base.eye); else if (kind === 'fox') c = makeFox(a.color || base.color);
-      else c = makeChar({ ...(base.look || {}), ...(a.look || {}) });
-      c.spec = a; c.kind = kind; scene.add(c.root);
+      else if (CRITTERS.includes(kind)) c = makeCritter(kind, { ...base, ...a }, HELP);
+      else { c = makeChar({ ...(base.look || {}), ...(a.look || {}) }); if (kind === 'shadow' || base.shadow) { shadowify(c); c.kind = 'char'; } }
+      c.spec = a; c.kind = CRITTERS.includes(kind) ? 'critter' : (kind === 'shadow' ? 'char' : kind); c.ph = (a.id.length * 1.37) % 5; scene.add(c.root);
       if (a.holds) { const it = makeItem(a.holds.item, a.holds.rarity); const s = a.holds.scale || 0.8; it.scale.setScalar(s); if (a.holds.at === 'chest') { it.position.set(0, 3.4, 1.4); c.root.add(it); } else { it.position.set(0, -0.25, 0.1); it.rotation.x = Math.PI / 2 * (a.holds.flip ? -1 : 1) * 0 ; c.handR.add(it); if (a.holds.item === 'sword' || a.holds.item === 'hammer') { it.rotation.x = Math.PI / 2; it.position.set(0, 0, 0.4); } } c.held = it; if (a.holds.glow) { const gs = makeGlowSprite(rc(a.holds.glow), 3.5); it.add(gs); c.heldGlow = gs; } }
       this.actors[a.id] = c;
     }
@@ -706,7 +785,8 @@ class Player {
       const n = cr.n || 10; const [cx, cz] = cr.at || [0, 0];
       for (let i = 0; i < n; i++) {
         let x, z;
-        if (cr.line) { x = cx + (i - (n - 1) / 2) * (cr.spacing || 3.2) + (CR() - 0.5) * 0.8; z = cz + (CR() - 0.5) * (cr.depth || 3); }
+        if (cr.grid) { const [cols, rows, dx, dz] = cr.grid; const r = Math.floor(i / cols), cI = i % cols; x = cx + (cI - (cols - 1) / 2) * dx + (CR() - 0.5) * 0.3; z = cz + r * dz; }
+        else if (cr.line) { x = cx + (i - (n - 1) / 2) * (cr.spacing || 3.2) + (CR() - 0.5) * 0.8; z = cz + (CR() - 0.5) * (cr.depth || 3); }
         else { const a = (cr.a0 ?? -Math.PI) + (n === 1 ? 0.5 : i / (n - 1)) * ((cr.a1 ?? 0) - (cr.a0 ?? -Math.PI)); const r = (cr.r || 9) + (CR() - 0.5) * (cr.depth || 3); x = cx + Math.cos(a) * r; z = cz + Math.sin(a) * r; }
         const look = { skin: pick(CR, ['#f2c79a', '#e0ac69', '#c68642', '#8d5524', '#ffdbac', '#f1c27d']), shirt: pick(CR, ['#ef4444', '#3b82f6', '#22c55e', '#eab308', '#a855f7', '#f97316', '#0ea5e9', '#e11d48', '#14b8a6', '#64748b', '#f472b6']), pants: pick(CR, ['#1e293b', '#334155', '#1e3a8a', '#3f2a14']), hair: pick(CR, ['#1b1b1b', '#3a2414', '#6b4423', '#d6a756', '#7c2d12']), hairStyle: pick(CR, ['short', 'short', 'spiky', 'long', 'cap', 'ponytail', 'swoop', 'bun']), cap: pick(CR, ['#dc2626', '#2563eb', '#111827', '#16a34a']), shoes: pick(CR, ['#111', '#f5f5f5', '#7c2d12']), scale: cr.scale || (0.92 + CR() * 0.12) };
         const c = makeChar(look); c.root.position.set(x, this.ctx3.floorY, z);
@@ -718,6 +798,8 @@ class Player {
     if (S.lowcrowd) { const L = S.lowcrowd; lowCrowdRing(scene, R, ctx, L.at?.[0] || 0, L.at?.[1] || 0, L.r0 || 14, L.r1 || 30, L.a0 ?? Math.PI, L.a1 ?? Math.PI * 2, L.n || 120, 0, 0); }
     // fx
     this.fx = (S.fx || []).map((f, i) => this.makeFx(f, seed + 100 + i));
+    this.particles = (S.env.particles ? [].concat(S.env.particles) : []).map((k) => makeParticles(k, rng(seed + 77), HELP)).filter(Boolean);
+    for (const P of this.particles) scene.add(P.pts);
     this.bloom.strength = S.bloom ?? T.bloom; this.bloom.threshold = 0.86;
     this.renderPass.scene = scene; this.renderPass.camera = this.camera;
   }
@@ -735,6 +817,7 @@ class Player {
       case 'aura': o.obj = makeGlowSprite(rc(f.color), f.size || 9); s.add(o.obj); o.col = mesh(new THREE.CylinderGeometry(2.2, 2.6, 7, 16, 1, true), beamMaterial(rc(f.color)), s, 0, 0, 0, false); o.pts = makePoints(60, rc(f.color), 0.45); s.add(o.pts); o.light = new THREE.PointLight(rc(f.color), 0, 22, 1.5); s.add(o.light); break;
       case 'light': o.light = new THREE.PointLight(rc(f.color), f.i || 60, f.d || 30, 1.5); o.light.position.copy(at); s.add(o.light); break;
       case 'egg': { o.item = makeItem('egg', f.rarity || 'trash'); o.item.scale.setScalar(f.scale || 1.6); o.item.position.copy(at); s.add(o.item); o.pts = makePoints(140, rc(f.color || '#ffb020'), 0.9); s.add(o.pts); o.glow = makeGlowSprite(rc(f.color || '#ffb020'), 6); o.item.add(o.glow); break; }
+      case 'rainbow': { const g = new THREE.Group(); const cols = ['#ef4444', '#f97316', '#facc15', '#22c55e', '#3b82f6', '#8b5cf6']; cols.forEach((cc, i) => { const m = new THREE.MeshBasicMaterial({ color: cc, transparent: true, opacity: 0, side: THREE.DoubleSide, depthWrite: false, fog: false }); const r = mesh(new THREE.TorusGeometry((f.r || 80) - i * 3, 1.6, 6, 64, Math.PI), m, g, 0, 0, 0, false); }); g.position.copy(at); g.rotation.y = f.ry || 0; s.add(g); o.obj = g; break; }
       case 'link': o.obj = mesh(new THREE.CylinderGeometry(0.18, 0.18, 1, 10, 1, true), beamMaterial(rc(f.color)), s, 0, 0, 0, false); break;
       case 'debris': { o.cubes = []; for (let i = 0; i < (f.n || 14); i++) { const c = block(s, 0.6, 0.6, 0.6, f.cubeColor || '#8f959e', at.x, at.y, at.z, { round: 0.05 }); c.userData.v = new THREE.Vector3((o.R() - 0.5) * 12, 4 + o.R() * 8, (o.R() - 0.5) * 12); c.userData.r = new THREE.Vector3(o.R() * 9, o.R() * 9, 0); o.cubes.push(c); } break; }
     }
@@ -786,6 +869,7 @@ class Player {
       case 'aura': { const a = this.actors[f.actor]; if (!a) break; const e = env01(t, t0, t1, f.fin || 0.5, 0.4) * (0.85 + Math.sin(t * 9) * 0.15); const P = a.root.position; const sc = a.scale || 1; o.obj.position.set(P.x, P.y + 3 * sc + (a.lastPose ? a.lastPose.y : 0), P.z); o.obj.material.opacity = e * 0.2; o.obj.scale.setScalar((f.size || 9) * sc); o.col.position.set(P.x, P.y + 3.4 * sc, P.z); o.col.scale.setScalar(sc * (f.width || 1)); o.col.material.uniforms.o.value = e * 0.28; o.col.material.uniforms.t.value = t; o.col.visible = f.column !== false && e > 0; o.light.position.set(P.x, P.y + 4, P.z + 2); o.light.intensity = e * (f.light || 60); o.pts.visible = e > 0; o.pts.material.opacity = e; setPts(o.pts, (i) => { const an = hash(i, 1) * 6.28 + t * 2; const r = (1.4 + hash(i, 2) * 1.6) * sc; const yy = ((t * 0.8 + hash(i, 3)) % 1) * 7 * sc; return [P.x + Math.cos(an) * r, P.y + yy, P.z + Math.sin(an) * r]; }); break; }
       case 'light': { o.light.intensity = (f.i || 60) * env01(t, t0, t1, f.fin || 0.3, 0.3) * (f.flicker ? 0.8 + Math.sin(t * 23) * 0.2 : 1); break; }
       case 'egg': { const crack = f.crack ?? 99; const hatch = f.hatch ?? 99; const vis = t < hatch; o.item.visible = vis; const sh = t > crack ? Math.sin(t * 50) * 0.08 * sat((t - crack) / 1) : 0; o.item.rotation.z = sh; o.item.position.set(o.at.x, o.at.y + Math.max(0, Math.sin(t * 2) * 0.1), o.at.z); o.glow.material.opacity = t > crack ? sat((t - crack) / (hatch - crack)) : 0; o.glow.scale.setScalar(2 + sat((t - crack) / (hatch - crack + 0.001)) * 5); const sk = t - hatch; o.pts.visible = sk > 0 && sk < 2.5; o.pts.material.opacity = 1 - sat(sk / 2.5); if (o.pts.visible) setPts(o.pts, (i) => { const a = hash(i, 1) * 6.28, e = hash(i, 2) * 1.5, d = (5 + hash(i, 3) * 12) * (1 - Math.exp(-sk * 2)); return [o.at.x + Math.cos(a) * Math.cos(e) * d, o.at.y + Math.sin(e) * d - 3 * sk * sk, o.at.z + Math.sin(a) * Math.cos(e) * d]; }); break; }
+      case 'rainbow': { const e = env01(t, t0, t1, f.fin || 2.5, 1); o.obj.children.forEach((m) => { m.material.opacity = e * 0.42; }); break; }
       case 'link': { const A = this.actors[f.a], B = this.actors[f.b]; const e = env01(t, t0, t1, 0.3, 0.3); o.obj.visible = e > 0 && !!A && !!B; if (!o.obj.visible) break; const pa = A.root.position.clone().add(new THREE.Vector3(0, f.h ?? 3.2, 0)), pb = B.root.position.clone().add(new THREE.Vector3(0, f.h ?? 3.2, 0)); const mid = pa.clone().add(pb).multiplyScalar(0.5); o.obj.position.copy(mid); o.obj.scale.set(1 + Math.sin(t * 20) * 0.2, pa.distanceTo(pb), 1 + Math.sin(t * 20) * 0.2); o.obj.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), pb.clone().sub(pa).normalize()); o.obj.material.uniforms.o.value = e * 2; o.obj.material.uniforms.t.value = t; break; }
       case 'debris': { const sk = t - t0; for (const c of o.cubes) { c.visible = sk > 0 && sk < 3; if (!c.visible) continue; const v = c.userData.v; c.position.set(o.at.x + v.x * sk, Math.max(0.3, o.at.y + v.y * sk - 9 * sk * sk), o.at.z + v.z * sk); c.rotation.set(c.userData.r.x * sk, c.userData.r.y * sk, 0); } break; }
     }
@@ -807,52 +891,73 @@ class Player {
   }
   update(t) {
     const S = this.story.scenes[this.si];
-    for (const u of this.ctx3.updaters) u(t);
+    const fr = S.freeze; const frozenNow = fr && t >= fr.t0 && t < fr.t1; const ft = frozenNow ? fr.t0 : t;
+    for (const u of this.ctx3.updaters) u(ft);
     this.sky.userData.u.dark.value = 0;
+    this.speakerPos = null;
     for (const id in this.actors) {
       const c = this.actors[id], a = c.spec;
-      const p = this.actorPos(c, t); c.root.position.set(p.x, p.y, p.z);
-      // rotation
+      const ta = frozenNow && !(fr.except || []).includes(id) ? ft : t;
+      const p = this.actorPos(c, ta); c.root.position.set(p.x, p.y, p.z);
+      // rotation: look timeline > face > rot > movement direction
       let ry = null;
-      if (a.face === 'cam') ry = Math.atan2(this.camera.position.x - p.x, this.camera.position.z - p.z);
-      else if (Array.isArray(a.face)) ry = Math.atan2(a.face[0] - p.x, a.face[1] - p.z);
-      else if (typeof a.face === 'string' && this.actors[a.face]) { const o = this.actors[a.face].root.position; ry = Math.atan2(o.x - p.x, o.z - p.z); }
-      if (a.rot != null) { const r = tl(a.rot, t, 0); ry = (r * Math.PI) / 180; }
-      if (p.dir != null && a.rot == null && !a.face) ry = p.dir;
-      if (ry == null) ry = 0;
-      if (c.ry == null) c.ry = ry; else { let d = ry - c.ry; while (d > Math.PI) d -= Math.PI * 2; while (d < -Math.PI) d += Math.PI * 2; c.ry += d * (a.snap ? 1 : 0.22); }
+      const lk = a.look ? tl(a.look, ta, null) : null;
+      const faceT = lk != null ? lk : a.face;
+      if (faceT === 'cam') ry = Math.atan2(this.camera.position.x - p.x, this.camera.position.z - p.z);
+      else if (Array.isArray(faceT)) ry = Math.atan2(faceT[0] - p.x, faceT[1] - p.z);
+      else if (typeof faceT === 'string' && this.actors[faceT]) { const o = this.actors[faceT].root.position; ry = Math.atan2(o.x - p.x, o.z - p.z); }
+      else if (typeof faceT === 'number') ry = faceT * Math.PI / 180;
+      if (a.rot != null && lk == null) { const r = tl(a.rot, ta, 0); ry = (r * Math.PI) / 180; }
+      if (p.dir != null) ry = p.dir;
+      if (ry == null) ry = c.ry ?? 0;
+      if (c.ry == null) c.ry = ry; else if (!frozenNow || (fr.except || []).includes(id)) { let d = ry - c.ry; while (d > Math.PI) d -= Math.PI * 2; while (d < -Math.PI) d += Math.PI * 2; c.ry += d * (a.snap ? 1 : 0.2); }
       c.root.rotation.y = c.ry;
       // appear / visibility
-      let s = c.kind === 'char' ? c.scale : (a.scale || 1);
-      if (a.appear) { const k = sat((t - a.appear.t0) / (a.appear.dur || 0.6)); s *= Math.max(0.0001, easeBack(k)); }
-      if (a.grow) { const k = (EASE[a.grow.ease || 'io'])(sat((t - a.grow.t0) / (a.grow.t1 - a.grow.t0))); s *= lerp(1, a.grow.to, k); }
+      let s = c.kind === 'char' ? c.scale : (c.kind === 'critter' ? c.scale : (a.scale || 1));
+      if (a.appear) { const k = sat((ta - a.appear.t0) / (a.appear.dur || 0.6)); s *= Math.max(0.0001, easeBack(k)); }
+      if (a.grow) { const k = (EASE[a.grow.ease || 'io'])(sat((ta - a.grow.t0) / (a.grow.t1 - a.grow.t0))); s *= lerp(1, a.grow.to, k); }
       c.root.scale.setScalar(s);
-      c.root.visible = !(a.vis && (t < a.vis[0] || t > a.vis[1]));
+      c.root.visible = !(a.vis && (ta < a.vis[0] || ta > a.vis[1])) && !(a.off && a.off.some((o) => ta >= o[0] && ta < o[1]));
+      const lvl = lvlAt(a.talk, ta);
+      if (lvl >= 0) this.speakerPos = c.root.position;
       if (c.kind === 'char') {
-        const P = evalAnim(a.anim, t); applyPose(c, P); c.lastPose = P;
-        let f = tl(a.faceAnim ?? a.expr, t, 'smile');
-        if (Array.isArray(a.expr) && typeof a.expr[0] === 'object') f = tl(a.expr, t, 'smile');
-        const bl = (t + (id.length * 0.77)) % 3.6; if (bl < 0.12 && ['smile', 'neutral'].includes(f)) f = 'blink';
-        if (c.curFace !== f) { c.faceMat.map = faceTex(f); c.faceMat.needsUpdate = true; c.curFace = f; }
-        if (c.heldGlow) c.heldGlow.material.opacity = 0.45 + Math.sin(t * 5) * 0.15;
-        if (c.held && a.holds && a.holds.vis) c.held.visible = t >= a.holds.vis[0] && t <= a.holds.vis[1];
+        const P = evalAnim(a.anim, ta);
+        if (lvl >= 0) { P.hx += Math.sin(ta * 7.3) * 0.025 * (1 + lvl) - 0.02; P.hy += Math.sin(ta * 2.1) * 0.06; P.hz += Math.sin(ta * 3.3) * 0.02; }
+        applyPose(c, P); c.lastPose = P;
+        let f = tl(a.faceAnim ?? a.expr, ta, 'smile');
+        if (Array.isArray(a.expr) && typeof a.expr[0] === 'object') f = tl(a.expr, ta, 'smile');
+        if (c.shadowLike) f = 'shadow';
+        const bl = (ta + (id.length * 0.77)) % 3.6; const blink = bl < 0.12 && ['smile', 'neutral', 'talk', 'worried', 'determined', 'annoyed'].includes(f);
+        let key = f, mouth = lvl >= 0 && !['laugh'].includes(f) ? lvl : -1;
+        if (blink && mouth < 0) key = 'blink';
+        const fk = key + '|' + mouth;
+        if (c.curFace !== fk) { c.faceMat.map = blink && mouth >= 0 ? faceTex(f, mouth) : faceTex(key, mouth); c.faceMat.needsUpdate = true; c.curFace = fk; }
+        if (c.heldGlow) c.heldGlow.material.opacity = 0.45 + Math.sin(ta * 5) * 0.15;
+        if (c.held && a.holds && a.holds.vis) c.held.visible = ta >= a.holds.vis[0] && ta <= a.holds.vis[1];
+      } else if (c.kind === 'critter') {
+        updateCritter(c, tl(a.anim, ta, 'idle'), ta, lvl >= 0 ? lvl / 3 : 0, c.ph);
       } else if (c.kind === 'dragon') {
-        const an = tl(a.anim, t, 'idle'); const flap = an === 'fly' || an === 'flap' ? Math.sin(t * 7) : Math.sin(t * 1.5) * 0.15;
+        const an = tl(a.anim, ta, 'idle'); const flap = an === 'fly' || an === 'flap' ? Math.sin(ta * 7) : Math.sin(ta * 1.5) * 0.15;
         c.wings.forEach((w) => { w.rotation.z = w.userData.s * (0.25 + flap * 0.6); w.userData.w2.rotation.z = w.userData.s * flap * 0.4; });
-        c.tail.forEach((sg, i) => { sg.rotation.y = Math.sin(t * 2 + i * 0.6) * 0.18; sg.rotation.x = 0.08; });
-        const roar = an === 'roar' ? sat(Math.sin(sat((t - (a.roarT || 0)) / 1.6) * Math.PI) * 1.5) : 0;
-        c.jaw.rotation.x = roar * 0.7; c.neck.rotation.x = -roar * 0.35 + Math.sin(t * 1.4) * 0.04; c.body.position.y = an === 'fly' ? Math.sin(t * 3.5) * 0.4 : Math.sin(t * 1.5) * 0.08;
+        c.tail.forEach((sg, i) => { sg.rotation.y = Math.sin(ta * 2 + i * 0.6) * 0.18; sg.rotation.x = 0.08; });
+        const roar = an === 'roar' ? sat(Math.sin(sat((ta - (a.roarT || 0)) / 1.6) * Math.PI) * 1.5) : 0;
+        c.jaw.rotation.x = roar * 0.7; c.neck.rotation.x = -roar * 0.35 + Math.sin(ta * 1.4) * 0.04; c.body.position.y = an === 'fly' ? Math.sin(ta * 3.5) * 0.4 : Math.sin(ta * 1.5) * 0.08;
       } else if (c.kind === 'fox') {
-        const an = tl(a.anim, t, 'idle'); c.tail.rotation.y = Math.sin(t * 6) * 0.4; c.body.position.y = an === 'run' ? Math.abs(Math.sin(t * 12)) * 0.4 : an === 'leap' ? Math.max(0, Math.sin(sat((t - (a.leapT || 0)) / 0.6) * Math.PI)) * 3 : 0; c.head.rotation.x = an === 'growl' ? 0.2 + Math.sin(t * 30) * 0.03 : 0;
+        const an = tl(a.anim, ta, 'idle'); c.tail.rotation.y = Math.sin(ta * 6) * 0.4; c.body.position.y = an === 'run' ? Math.abs(Math.sin(ta * 12)) * 0.4 : an === 'leap' ? Math.max(0, Math.sin(sat((ta - (a.leapT || 0)) / 0.6) * Math.PI)) * 3 : 0; c.head.rotation.x = an === 'growl' ? 0.2 + Math.sin(ta * 30) * 0.03 : 0;
       }
     }
     for (const c of this.crowd) {
-      const P = evalAnim(c.anim === 'mix' ? (['laugh', 'laughpoint', 'point', 'cheer'][Math.floor(c.ph) % 4]) : c.anim, t + c.ph);
+      const cr = S.crowd; const an = cr && cr.animT ? tl(cr.animT, ft, 'idle') : c.anim;
+      const P = evalAnim(an === 'mix' ? (['laugh', 'laughpoint', 'point', 'cheer'][Math.floor(c.ph) % 4]) : an === 'dancemix' ? (['dance', 'dance2', 'dance3', 'clap'][Math.floor(c.ph * 7) % 4]) : an === 'react' ? (['laugh', 'clap', 'cheer', 'laugh'][Math.floor(c.ph * 7) % 4]) : an, ft + c.ph);
+      if (cr && cr.exprT) { const e = tl(cr.exprT, ft, null); if (e && c.curE !== e) { c.faceMat.map = faceTex(Array.isArray(e) ? e[Math.floor(c.ph * 7) % e.length] : e); c.faceMat.needsUpdate = true; c.curE = e; } }
+      if (cr && cr.look === 'speaker' && this.speakerPos) { const d = Math.atan2(this.speakerPos.x - c.root.position.x, this.speakerPos.z - c.root.position.z); c.root.rotation.y += (d - c.root.rotation.y) * 0.1; }
       applyPose(c, P);
     }
-    const lcS = this.story.scenes[this.si].lowcrowd; const cheerV = lcS && lcS.cheer != null ? tl(lcS.cheer, t, 1) : 1;
-    for (const p of this.ctx3.lowCrowd) { const cheer = cheerV; p.aL.rotation.x = -2.6 * cheer + Math.sin(t * 7 + p.ph) * 0.3; p.aR.rotation.x = -2.6 * cheer - Math.sin(t * 7 + p.ph) * 0.3; p.root.children[0].parent.position.y = p.root.position.y; }
-    for (const o of this.fx) this.updateFx(o, t);
+    const lcS = S.lowcrowd; const cheerV = lcS && lcS.cheer != null ? tl(lcS.cheer, ft, 1) : 1;
+    for (const p of this.ctx3.lowCrowd) { const cheer = cheerV; p.aL.rotation.x = -2.6 * cheer + Math.sin(ft * 7 + p.ph) * 0.3 * (cheer > 0.2 ? 1 : 0.2); p.aR.rotation.x = -2.6 * cheer - Math.sin(ft * 7 + p.ph) * 0.3 * (cheer > 0.2 ? 1 : 0.2); }
+    for (const P of this.particles || []) updateParticles(P, ft, this.camera);
+    if (this.ctx3.bell) { let sw = 0; for (const f of S.fx || []) if (f.type === 'ring') { const k = t - (f.t0 || 0); if (k > 0) sw += Math.sin(k * 9) * Math.exp(-k * 1.6) * (f.amt || 0.45); } this.ctx3.bell.pivot.rotation.z = sw; }
+    for (const o of this.fx) this.updateFx(o, ft);
     // sky darkening / tower door
     let dark = 0; for (const f of S.fx || []) if (f.type === 'darken') dark = Math.max(dark, env01(t, f.t0 || 0, f.t1, f.fin || 1, 0.5) * (f.amt ?? 0.9));
     this.sky.userData.u.dark.value = dark; if (this.stars) this.stars.material.opacity = (this.T.stars || 0) * (1 - dark * 0.5);
@@ -860,7 +965,35 @@ class Player {
     if (this.ctx3.tower) { let g = 0; for (const f of S.fx || []) if (f.type === 'door') g = Math.max(g, env01(t, f.t0 || 0, f.t1, f.fin || 1, 0.5)); this.ctx3.tower.doorGlow.material.opacity = g; }
     if (this.ctx3.machine) { for (const f of S.fx || []) if (f.type === 'recoil') { const k = t - f.t0; this.ctx3.machine.barrel.position.y = 3 - (k > 0 && k < 0.6 ? Math.sin(k / 0.6 * Math.PI) * 1.2 : 0); } }
     // camera
-    this.updateCamera(S.cam || {}, t, S.dur);
+    if (S.cams && S.cams.length) {
+      let i = 0; for (let k = 0; k < S.cams.length; k++) if (S.cams[k].t0 <= t) i = k;
+      const segT1 = (k) => S.cams[k].t1 ?? (S.cams[k + 1] ? S.cams[k + 1].t0 : S.dur);
+      const cur = { ...S.cams[i], t1: segT1(i) };
+      let pose = this.camPose(cur, t);
+      if (i > 0 && cur.blend && t - cur.t0 < cur.blend) { const prev = { ...S.cams[i - 1], t1: segT1(i - 1) }; const pp = this.camPose(prev, t); const k = easeIO(sat((t - cur.t0) / cur.blend)); pose = { p: pp.p.lerp(pose.p, k), l: pp.l.lerp(pose.l, k), fov: lerp(pp.fov, pose.fov, k), roll: lerp(pp.roll, pose.roll, k), still: cur.still }; }
+      this.applyCam(pose, t, cur);
+    } else this.updateCamera(S.cam || {}, t, S.dur);
+  }
+  camPose(c, t) {
+    const k = (EASE[c.ease || 'io'])(sat((t - (c.t0 || 0)) / Math.max(0.01, c.t1 - (c.t0 || 0))));
+    let p, l;
+    if (c.orbit) { const o = c.orbit; const a = lerp(o.a0, o.a1, k) * Math.PI / 180; const r = lerp(o.r, o.r2 ?? o.r, k); p = new THREE.Vector3(o.c[0] + Math.sin(a) * r, lerp(o.h, o.h2 ?? o.h, k), o.c[2] + Math.cos(a) * r); l = new THREE.Vector3(...o.c); }
+    else { const p1 = c.p || [0, 6, 20], p2 = c.p2 || p1; const l1 = c.l || [0, 3, 0], l2 = c.l2 || l1; p = new THREE.Vector3(lerp(p1[0], p2[0], k), lerp(p1[1], p2[1], k), lerp(p1[2], p2[2], k)); l = new THREE.Vector3(lerp(l1[0], l2[0], k), lerp(l1[1], l2[1], k), lerp(l1[2], l2[2], k)); }
+    if (c.follow && this.actors[c.follow]) { const a = this.actors[c.follow]; const P = a.root.position; const off = c.followOff || [0, 4, 0]; const nl = new THREE.Vector3(P.x + off[0], P.y + off[1], P.z + off[2]); if (c.followCam) { const fo = c.followCam; p.set(P.x + fo[0], P.y + fo[1], P.z + fo[2]); } else if (c.followTrack) p.add(nl.clone().sub(l)); l.copy(nl); }
+    const fov = lerp(c.fov || 50, c.fov2 || c.fov || 50, k);
+    const roll = c.roll ? lerp(c.roll[0], c.roll[1] ?? c.roll[0], k) : 0;
+    return { p, l, fov, roll };
+  }
+  applyCam(pose, t, c) {
+    const { p, l } = pose;
+    let sh = (c.shake || 0) * 0.15;
+    for (const f of this.story.scenes[this.si].fx || []) if (f.type === 'shake') sh += (f.amt || 1) * env01(t, f.t0 || 0, f.t1 ?? (f.t0 || 0) + 0.6, 0.03, 0.5);
+    const hh = c.still ? 0 : (c.hand ?? 0.05);
+    p.x += Math.sin(t * 0.9) * hh + Math.sin(t * 2.3 + 1) * hh * 0.3 + Math.sin(t * 47.3) * sh * 0.5; p.y += Math.sin(t * 1.3 + 1) * hh * 0.8 + Math.sin(t * 53.1) * sh * 0.5; p.z += Math.cos(t * 0.7) * hh;
+    l.x += Math.sin(t * 1.1 + 2) * hh * 0.4 + Math.sin(t * 41.1) * sh * 0.25; l.y += Math.sin(t * 0.8) * hh * 0.3 + Math.sin(t * 37.9) * sh * 0.25;
+    this.camera.position.copy(p); this.camera.lookAt(l); if (this.fill) this.fill.position.copy(p).add(new THREE.Vector3(0, 2, 0));
+    if (pose.roll) this.camera.rotateZ(pose.roll * Math.PI / 180);
+    if (this.camera.fov !== pose.fov) { this.camera.fov = pose.fov; this.camera.updateProjectionMatrix(); }
   }
   updateCamera(c, t, dur) {
     const k = (EASE[c.ease || 'io'])(sat((t - (c.t0 || 0)) / ((c.t1 ?? dur) - (c.t0 || 0))));
@@ -884,6 +1017,7 @@ class Player {
   project(v) { const p = v.clone().project(this.camera); return { x: (p.x * 0.5 + 0.5) * W, y: (-p.y * 0.5 + 0.5) * H, ok: p.z < 1 && p.z > -1 }; }
   overlay(t, gt) {
     const ctx = this.ctx, S = this.story.scenes[this.si];
+    if (S.freeze) { const fr = S.freeze; const e = env01(t, fr.t0, fr.t1, 0.25, 0.3); if (e > 0) { ctx.save(); ctx.globalAlpha = e; ctx.filter = 'grayscale(0.85) contrast(1.05) brightness(1.02)'; ctx.drawImage(this.renderer.domElement, 0, 0); ctx.filter = 'none'; ctx.globalCompositeOperation = 'soft-light'; ctx.fillStyle = '#5b8cff'; ctx.globalAlpha = e * 0.45; ctx.fillRect(0, 0, W, H); ctx.restore(); if (fr.except) for (const id of fr.except) { const a = this.actors[id]; if (!a) continue; } } }
     ctx.drawImage(this.vig, 0, 0);
     // projected labels / counters
     for (const f of S.fx || []) {
@@ -906,7 +1040,7 @@ class Player {
     // tier card
     for (const f of S.fx || []) if (f.type === 'tiers') this.drawTiers(f, t);
     // texts
-    for (const tx of S.text || []) drawRich(ctx, tx, t);
+    for (const tx of S.text || []) { if (tx.s === 'sub' || tx.s === 'nar') drawSpoken(ctx, tx, t, W, H, roundRect); else drawRich(ctx, tx, t); }
     // screen effects
     for (const f of S.fx || []) {
       if (f.type === 'speedlines') { const e = env01(t, f.t0 || 0, f.t1, 0.1, 0.2); if (e > 0) this.speedlines(e * (f.amt || 1), t, f.color); }
@@ -968,17 +1102,21 @@ class Player {
   }
   frame(n) {
     const gt = n / FPS; let si = 0; for (let i = 0; i < this.starts.length; i++) if (this.starts[i] <= gt) si = i;
-    if (si !== this.si) { this.si = si; this.build(si); }
+    if (si !== this.si) { if (this.si >= 0) { if (!this.prevCanvas) { this.prevCanvas = document.createElement('canvas'); this.prevCanvas.width = W; this.prevCanvas.height = H; } this.prevCanvas.getContext('2d').drawImage(this.out, 0, 0); } this.si = si; this.build(si); }
     let lt = gt - this.starts[si];
     if (this.warp) { // narration time warp: [newT, oldT] knots, piecewise linear
       const k = this.warp[si].warp; let o = k[k.length - 1][1];
       for (let i = 1; i < k.length; i++) if (lt <= k[i][0]) { const [n0, o0] = k[i - 1], [n1, o1] = k[i]; o = o0 + (o1 - o0) * (lt - n0) / Math.max(1e-6, n1 - n0); break; }
       lt = Math.min(o, this.story.scenes[si].dur - 1e-3);
     }
+    if (this._lastN !== n - 1) for (let k = 15; k >= 1; k--) if (lt - k / FPS >= 0) this.update(lt - k / FPS); // warm up after a jump (previews)
+    this._lastN = n;
     this.update(lt);
     this.composer.render();
     this.ctx.drawImage(this.renderer.domElement, 0, 0);
     this.overlay(lt, gt);
+    const S = this.story.scenes[si];
+    if (S.trans === 'dissolve' && this.prevCanvas && lt < (S.transDur || 0.5) && si > 0) { this.ctx.globalAlpha = 1 - easeIO(lt / (S.transDur || 0.5)); this.ctx.drawImage(this.prevCanvas, 0, 0); this.ctx.globalAlpha = 1; }
     return { scene: si, t: lt };
   }
   initPost() {
