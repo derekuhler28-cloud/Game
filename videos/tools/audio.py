@@ -23,12 +23,14 @@ def env_ad(n, a, d, sustain=0.0):
 
 
 def band(x, lo, hi):
-    X = np.fft.rfft(x)
-    f = np.fft.rfftfreq(len(x), 1 / SR)
+    n0 = len(x)
+    size = 1 << (n0 - 1).bit_length()  # power-of-two FFT (odd lengths can be extremely slow)
+    X = np.fft.rfft(x, size)
+    f = np.fft.rfftfreq(size, 1 / SR)
     m = ((f >= lo) & (f <= hi)).astype(float)
     # soft edges
     m = np.convolve(m, np.ones(30) / 30, 'same')
-    return np.fft.irfft(X * m, len(x))
+    return np.fft.irfft(X * m, size)[:n0]
 
 
 def noise(n, seed=None):
@@ -258,9 +260,10 @@ LEVELS = {  # pad, pluck, bass, kick, snare, hat, pluck_rate(per beat)
 }
 
 
-def build(story, out):
+def build(story, out, plan=None, voice=None):
     scenes = story['scenes']
-    starts = np.cumsum([0] + [s['dur'] for s in scenes])
+    durs = [p['dur'] for p in plan['scenes']] if plan else [s['dur'] for s in scenes]
+    starts = np.cumsum([0] + durs)
     total = starts[-1]
     N = int((total + 1.5) * SR)
     music = np.zeros((N, 2))
@@ -334,78 +337,87 @@ def build(story, out):
                 if mb == 'epic':
                     put(music, tb, hat(0.7), Q[5], -0.3)
 
-    # ---- sfx from timeline ----
+    # ---- sfx from timeline (scene-local times, mapped through the narration time warp) ----
+    def T(i, tl):
+        if tl <= 0 or not plan:
+            return starts[i] + tl
+        k = plan['scenes'][i]['warp']
+        return starts[i] + float(np.interp(tl, [q[1] for q in k], [q[0] for q in k]))
+
     for i, sc in enumerate(scenes):
-        S0 = starts[i]
+        S0 = 0.0
+
+        def putl(buf, tl, x, g=1.0, pan=0.0, i=i):
+            put(buf, T(i, tl), x, g, pan)
         if i > 0:
-            put(sfx, S0 - 0.25, sfx_whoosh(0.5), 0.10)
+            putl(sfx, S0 - 0.25, sfx_whoosh(0.5), 0.10)
         for f in sc.get('fx', []):
             ty = f.get('type'); t0 = S0 + f.get('t0', 0)
             if ty == 'drop':
                 land = t0 + f.get('fall', 1.2)
-                put(sfx, t0 - 0.3, sfx_beam(1.2), 0.25)
-                put(sfx, land - 0.9, sfx_whoosh(0.9), 0.5)
-                put(sfx, land, sfx_impact(1.0), 0.75)
-                put(sfx, land + 0.05, sfx_sparkle(1.4, i), 0.35)
+                putl(sfx, t0 - 0.3, sfx_beam(1.2), 0.25)
+                putl(sfx, land - 0.9, sfx_whoosh(0.9), 0.5)
+                putl(sfx, land, sfx_impact(1.0), 0.75)
+                putl(sfx, land + 0.05, sfx_sparkle(1.4, i), 0.35)
             elif ty == 'beam':
-                put(sfx, t0, sfx_beam(1.8), 0.45); put(sfx, t0, sfx_impact(0.6), 0.4)
+                putl(sfx, t0, sfx_beam(1.8), 0.45); putl(sfx, t0, sfx_impact(0.6), 0.4)
             elif ty == 'shockwave':
-                put(sfx, t0, sfx_boom(), 0.6)
+                putl(sfx, t0, sfx_boom(), 0.6)
             elif ty == 'flash':
-                put(sfx, t0, sfx_hit(), 0.35)
+                putl(sfx, t0, sfx_hit(), 0.35)
             elif ty == 'shake':
                 d = f.get('t1', f.get('t0', 0) + 0.6) - f.get('t0', 0)
-                put(sfx, t0, sfx_rumble(max(0.5, d + 0.4)), 0.35 * f.get('amt', 1))
+                putl(sfx, t0, sfx_rumble(max(0.5, d + 0.4)), 0.35 * f.get('amt', 1))
             elif ty == 'lightning':
                 for lt in f.get('ts', []):
-                    put(sfx, S0 + lt, sfx_thunder(), 0.55)
+                    putl(sfx, S0 + lt, sfx_thunder(), 0.55)
             elif ty == 'glitch':
-                put(sfx, t0, sfx_glitch((f.get('t1', f.get('t0', 0) + 0.4)) - f.get('t0', 0)), 0.22)
+                putl(sfx, t0, sfx_glitch((f.get('t1', f.get('t0', 0) + 0.4)) - f.get('t0', 0)), 0.22)
             elif ty == 'burst':
-                put(sfx, t0, sfx_sparkle(1.2, int(t0 * 10)), 0.35)
+                putl(sfx, t0, sfx_sparkle(1.2, int(t0 * 10)), 0.35)
             elif ty == 'aura':
-                put(sfx, t0, sfx_beam(1.4), 0.25); put(sfx, t0 + 0.2, sfx_sparkle(1.5, 3), 0.25)
+                putl(sfx, t0, sfx_beam(1.4), 0.25); putl(sfx, t0 + 0.2, sfx_sparkle(1.5, 3), 0.25)
             elif ty == 'darken':
-                put(sfx, t0, sfx_rumble(3.0), 0.4)
+                putl(sfx, t0, sfx_rumble(3.0), 0.4)
             elif ty == 'door':
                 if f.get('fin', 1) > 0.1:
-                    put(sfx, t0, sfx_sparkle(2.0, 5), 0.35); put(sfx, t0, sfx_beam(2.0), 0.2)
+                    putl(sfx, t0, sfx_sparkle(2.0, 5), 0.35); putl(sfx, t0, sfx_beam(2.0), 0.2)
             elif ty == 'tiers':
                 for r in range(len(f.get('rows', []))):
-                    put(sfx, t0 + 0.35 + r * f.get('step', 0.42), sfx_tick(), 0.5)
-                    put(sfx, t0 + 0.35 + r * f.get('step', 0.42), sfx_pop(), 0.3)
+                    putl(sfx, t0 + 0.35 + r * f.get('step', 0.42), sfx_tick(), 0.5)
+                    putl(sfx, t0 + 0.35 + r * f.get('step', 0.42), sfx_pop(), 0.3)
             elif ty == 'counter':
                 c0 = S0 + f.get('c0', f.get('t0', 0)); c1 = S0 + f.get('c1', f.get('t1', sc['dur']))
                 if f['to'] != f['from']:
                     tt = c0
                     while tt < c1:
-                        put(sfx, tt, sfx_tick(), 0.35); tt += 0.07
-                    put(sfx, c1, sfx_hit(), 0.3)
+                        putl(sfx, tt, sfx_tick(), 0.35); tt += 0.07
+                    putl(sfx, c1, sfx_hit(), 0.3)
             elif ty == 'label' and f.get('glitchAt') is not None:
-                put(sfx, S0 + f['glitchAt'], sfx_glitch(0.8), 0.25)
+                putl(sfx, S0 + f['glitchAt'], sfx_glitch(0.8), 0.25)
             elif ty == 'egg':
                 if f.get('crack', 99) < sc['dur']:
-                    put(sfx, S0 + f['crack'], sfx_crack(), 0.6)
+                    putl(sfx, S0 + f['crack'], sfx_crack(), 0.6)
                 if f.get('hatch', 99) < sc['dur']:
-                    put(sfx, S0 + f['hatch'], sfx_impact(1.2), 0.7)
+                    putl(sfx, S0 + f['hatch'], sfx_impact(1.2), 0.7)
             elif ty == 'speedlines':
-                put(sfx, t0, sfx_whoosh(1.0), 0.25)
+                putl(sfx, t0, sfx_whoosh(1.0), 0.25)
             elif ty == 'item' and f.get('move'):
                 mv = f['move']
-                put(sfx, S0 + mv['t0'], sfx_whoosh(max(0.4, mv['t1'] - mv['t0'])), 0.3)
+                putl(sfx, S0 + mv['t0'], sfx_whoosh(max(0.4, mv['t1'] - mv['t0'])), 0.3)
             elif ty == 'recoil':
-                put(sfx, t0, sfx_impact(1.0), 0.6); put(sfx, t0, sfx_beam(1.2), 0.3)
+                putl(sfx, t0, sfx_impact(1.0), 0.6); putl(sfx, t0, sfx_beam(1.2), 0.3)
             elif ty == 'endcard':
-                put(sfx, t0 - 1.2, sfx_riser(1.2), 0.35); put(sfx, t0 + 0.15, sfx_hit(), 0.55); put(sfx, t0 + 0.15, sfx_boom(), 0.35)
+                putl(sfx, t0 - 1.2, sfx_riser(1.2), 0.35); putl(sfx, t0 + 0.15, sfx_hit(), 0.55); putl(sfx, t0 + 0.15, sfx_boom(), 0.35)
         for x in sc.get('text', []):
             t0 = S0 + x.get('t0', 0)
             s = x.get('s', 'cap')
             if s == 'big':
-                put(sfx, t0, sfx_hit(), 0.6)
+                putl(sfx, t0, sfx_hit(), 0.6)
             elif s == 'mid':
-                put(sfx, t0, sfx_hit(), 0.35); put(sfx, t0 - 0.2, sfx_whoosh(0.35), 0.15)
+                putl(sfx, t0, sfx_hit(), 0.35); putl(sfx, t0 - 0.2, sfx_whoosh(0.35), 0.15)
             elif s in ('cap', 'hook', 'say'):
-                put(sfx, t0, sfx_pop(), 0.18)
+                putl(sfx, t0, sfx_pop(), 0.18)
         for a in sc.get('actors', []):
             an = a.get('anim')
             if isinstance(an, list):
@@ -413,21 +425,21 @@ def build(story, out):
                     nm = e.get('a') or e.get('v')
                     te = S0 + e.get('t', 0)
                     if nm in ('punch', 'swing', 'throw'):
-                        put(sfx, te, sfx_whoosh(0.25), 0.3); put(sfx, te + 0.15, sfx_punch(), 0.55)
+                        putl(sfx, te, sfx_whoosh(0.25), 0.3); putl(sfx, te + 0.15, sfx_punch(), 0.55)
                     elif nm == 'flyback':
-                        put(sfx, te, sfx_punch(), 0.6); put(sfx, te, sfx_whoosh(0.8), 0.3)
+                        putl(sfx, te, sfx_punch(), 0.6); putl(sfx, te, sfx_whoosh(0.8), 0.3)
                     elif nm == 'fall':
-                        put(sfx, te + 0.4, sfx_punch(), 0.3)
+                        putl(sfx, te + 0.4, sfx_punch(), 0.3)
                     elif nm == 'roar':
-                        put(sfx, S0 + a.get('roarT', e.get('t', 0)), sfx_roar(), 0.7)
+                        putl(sfx, S0 + a.get('roarT', e.get('t', 0)), sfx_roar(), 0.7)
                     elif nm == 'dive':
-                        put(sfx, te + 0.45, band(noise(int(1.2 * SR)), 300, 6000) * np.exp(-np.arange(int(1.2 * SR)) / SR * 4), 0.5)
+                        putl(sfx, te + 0.45, band(noise(int(1.2 * SR)), 300, 6000) * np.exp(-np.arange(int(1.2 * SR)) / SR * 4), 0.5)
         cr = sc.get('crowd')
         if cr and cr.get('anim') in ('mix', 'laugh', 'laughpoint'):
-            put(sfx, S0 + 0.1, sfx_crowd(sc['dur'] - 0.2, 'laugh', i), 0.22)
+            putl(sfx, S0 + 0.1, sfx_crowd(sc['dur'] - 0.2, 'laugh', i), 0.22)
         lc = sc.get('lowcrowd')
         if lc and lc.get('cheer', 1) == 1:
-            put(sfx, S0, sfx_crowd(sc['dur'], 'cheer', i + 50), 0.25)
+            putl(sfx, S0, sfx_crowd(sc['dur'], 'cheer', i + 50), 0.25)
 
     # ---- mix ----
     def reverb(x, secs=1.8, seed=0):
@@ -440,12 +452,37 @@ def build(story, out):
         y = np.fft.irfft(np.fft.rfft(x, size) * np.fft.rfft(ir, size), size)[: len(x)]
         return y / (np.sqrt(np.sum(ir ** 2)) + 1e-9)
 
-    mix = music * 0.42 + sfx * 0.9
-    wet = np.stack([reverb(mix[:, 0], seed=1), reverb(mix[:, 1], seed=2)], 1)
-    mix = mix + wet * 0.22
+    if voice is None:
+        mix = music * 0.42 + sfx * 0.9
+        wet = np.stack([reverb(mix[:, 0], seed=1), reverb(mix[:, 1], seed=2)], 1)
+        mix = mix + wet * 0.22
+    else:
+        v = np.zeros(N)
+        v[: min(N, len(voice))] = voice[:N]
+        v = band(v, 90, 11000)
+        # duck music (and a little sfx) under the voice, with smooth attack / release
+        win = int(0.05 * SR)
+        act = np.convolve(np.abs(v), np.ones(win) / win, 'same') > 0.02
+        d = act.astype(float)
+        k = int(0.25 * SR)
+        d = np.convolve(d, np.ones(k) / k, 'same')
+        d = np.clip(d * 3, 0, 1)
+        mduck = (1 - 0.55 * d)[:, None]
+        sduck = (1 - 0.3 * d)[:, None]
+        bed = music * 0.2 * mduck + sfx * 0.62 * sduck
+        wet = np.stack([reverb(bed[:, 0], seed=1), reverb(bed[:, 1], seed=2)], 1)
+        bed = bed + wet * 0.2
+        vw = reverb(v, 0.9, seed=3)
+        vv = v + vw * 0.05
+        vv = np.tanh(vv * 1.6) / np.tanh(1.6)  # gentle voice compression
+        vlev = np.percentile(np.abs(vv[act]), 99) if act.any() else 1
+        blev = np.percentile(np.abs(bed), 99.5) + 1e-9
+        tt0 = np.arange(N) / SR
+        bed *= np.minimum(1, tt0 / 0.3)[:, None]  # fade the bed in, never the voice
+        mix = bed / blev * 0.38 + (vv / (vlev + 1e-9) * 0.8)[:, None]
     # fade in/out
     tt = np.arange(N) / SR
-    fade = np.minimum(1, tt / 0.3) * np.clip((total - tt) / 0.8, 0, 1)
+    fade = (np.minimum(1, tt / 0.3) if voice is None else 1) * np.clip((total - tt) / 0.8, 0, 1)
     mix *= fade[:, None]
     mix = mix[: int(total * SR)]
     mix = mix / (np.percentile(np.abs(mix), 99.9) + 1e-9) * 0.75
@@ -460,4 +497,10 @@ def build(story, out):
 if __name__ == '__main__':
     idx = int(sys.argv[1])
     stories = json.load(open(os.path.join(ROOT, 'build', 'stories.json')))
-    build(stories[idx], sys.argv[2])
+    base = os.path.join(ROOT, 'build', 'narr', str(idx))
+    plan = voice = None
+    if os.path.exists(base + '.json') and '--no-voice' not in sys.argv:
+        plan = json.load(open(base + '.json'))
+        with wave.open(base + '-voice.wav') as w:
+            voice = np.frombuffer(w.readframes(w.getnframes()), np.int16).astype(np.float64) / 32767
+    build(stories[idx], sys.argv[2], plan, voice)

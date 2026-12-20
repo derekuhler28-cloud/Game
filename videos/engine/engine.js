@@ -669,7 +669,7 @@ class Player {
     this.grain = document.createElement('canvas'); this.grain.width = this.grain.height = 256; const gg = this.grain.getContext('2d'); const id = gg.createImageData(256, 256); const R = rng(7); for (let i = 0; i < id.data.length; i += 4) { const v = R() * 255; id.data[i] = id.data[i + 1] = id.data[i + 2] = v; id.data[i + 3] = 22; } gg.putImageData(id, 0, 0);
     this.story = null; this.si = -1;
   }
-  load(idx) { this.story = STORIES[idx]; this.si = -1; let t = 0; this.starts = this.story.scenes.map((s) => { const a = t; t += s.dur; return a; }); this.total = t; return { total: t, frames: Math.round(t * FPS), title: this.story.title }; }
+  load(idx) { this.story = STORIES[idx]; this.si = -1; let t = 0; this.warp = (window.WARPS && window.WARPS[idx]) || null; this.starts = this.story.scenes.map((s, i) => { const a = t; t += this.warp ? this.warp[i].dur : s.dur; return a; }); this.total = t; return { total: t, frames: Math.round(t * FPS), title: this.story.title }; }
   build(si) {
     const S = this.story.scenes[si]; const seed = (this.story.seed || 1) * 1000 + si * 17 + (S.env.seed || 0);
     const R = rng(seed); const T = { ...TIMES[S.env.time || 'day'], ...(S.env.t || {}) };
@@ -969,7 +969,12 @@ class Player {
   frame(n) {
     const gt = n / FPS; let si = 0; for (let i = 0; i < this.starts.length; i++) if (this.starts[i] <= gt) si = i;
     if (si !== this.si) { this.si = si; this.build(si); }
-    const lt = gt - this.starts[si];
+    let lt = gt - this.starts[si];
+    if (this.warp) { // narration time warp: [newT, oldT] knots, piecewise linear
+      const k = this.warp[si].warp; let o = k[k.length - 1][1];
+      for (let i = 1; i < k.length; i++) if (lt <= k[i][0]) { const [n0, o0] = k[i - 1], [n1, o1] = k[i]; o = o0 + (o1 - o0) * (lt - n0) / Math.max(1e-6, n1 - n0); break; }
+      lt = Math.min(o, this.story.scenes[si].dur - 1e-3);
+    }
     this.update(lt);
     this.composer.render();
     this.ctx.drawImage(this.renderer.domElement, 0, 0);

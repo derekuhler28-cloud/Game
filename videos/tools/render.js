@@ -13,6 +13,8 @@ const start = require('./server');
   const p = await b.newPage({ viewport: { width: 1080, height: 1920 } });
   p.on('pageerror', (e) => console.log('ERR', e.message));
   await p.goto(`http://localhost:${port}/`); await p.waitForFunction('window.READY', { timeout: 60000 });
+  const narr = path.join(build, 'narr', idx + '.json');
+  if (fs.existsSync(narr)) { const plan = JSON.parse(fs.readFileSync(narr, 'utf8')); await p.evaluate(([i, w]) => { window.WARPS = { [i]: w }; }, [idx, plan.scenes]); }
   const meta = await p.evaluate((i) => window.loadStory(i), idx);
   const slug = String(idx + 1).padStart(2, '0') + '-' + meta.title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
   const silent = path.join(build, slug + '-video.mp4');

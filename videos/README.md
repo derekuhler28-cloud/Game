@@ -34,3 +34,17 @@ node tools/dump.mjs                 # export timelines for the audio generator
 node tools/render.js 0              # renders out/01-the-gray-key.mp4 (story index 0–9)
 node tools/preview.js 0 1,5,10      # quick still frames for checking a story
 ```
+
+## Narration
+
+Each video has a narrator, and the bullies and other characters have their own voices. All voices are free offline Piper TTS voices.
+
+```bash
+pip install piper-tts
+# put the voice models listed in tools/narrate.py (MODEL) into videos/voices/  (from huggingface.co/rhasspy/piper-voices)
+node tools/dump.mjs
+python3 tools/narrate.py all      # writes build/narr/<n>.json (timing) + build/narr/<n>-voice.wav
+node tools/render.js <n>          # picks up the narration timing and mixes the voice over quieter, ducked music
+```
+
+Every caption is read aloud when it appears. If a line needs more time than its caption gives, it is read up to 15% faster. Any extra time comes from slowing that part of the scene slightly. Most videos changed by less than half a second.
