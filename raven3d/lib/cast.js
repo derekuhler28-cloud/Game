@@ -47,3 +47,14 @@ export const makeMilo = () => makePerson({
   seed: 21, skin: '#c99272', eye: '#4a2e1a', hairColor: '#3b2416', hair: 'short', top: '#8fbf9f', shortSleeve: true,
   pants: '#2e2e36', shoes: '#e9e4da', build: 'm', height: 1.02, lips: '#a8665a', smile: 1, droop: 0.08, blush: 'rgba(200,90,80,.18)',
 });
+
+// Mom (Denise): tired single mom, pink robe over a tee, messy bun (first on screen Day 5)
+export const makeMom = () => makePerson({
+  seed: 31, skin: '#e9d3bf', eye: '#5b3a2a', hairColor: '#4a382c', hair: 'bun', top: '#d9c7cf', jacket: '#e7a9c2', jacketRough: .95, sleeve: '#e7a9c2',
+  pants: '#7a6a8a', shoes: '#f0d9e2', build: 'f', height: 0.99, lips: '#b0707a', droop: 0.15, bags: 0.6, blush: 'rgba(200,110,110,.15)',
+});
+// Milo's mom: owns the Moonlight Spa; shows up in a yellow hazmat suit (helmet added by the scene)
+export const makeSpaMom = () => makePerson({
+  seed: 41, skin: '#c08868', eye: '#3a2414', hairColor: '#1c120c', hair: 'bun', top: '#f2cf2e', topRough: .6, sleeve: '#f2cf2e',
+  pants: '#f2cf2e', shoes: '#2a2a2a', boots: true, build: 'f', height: 1.0, lips: '#9a4e46', smile: 1, droop: 0.05,
+});

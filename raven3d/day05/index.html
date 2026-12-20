@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Raven's Glow-Up: Day 5</title>
+<style>
+  @font-face { font-family: Anton; src: url(../fonts/Anton.ttf); }
+  @font-face { font-family: Marker; src: url(../fonts/PermanentMarker.ttf); }
+  @font-face { font-family: Goth; src: url(../fonts/Unifraktur.ttf); }
+  html, body { margin: 0; background: #000; overflow: hidden; }
+  #stage { position: relative; width: 1080px; height: 1920px; transform-origin: 0 0; }
+  #stage canvas, #overlay { position: absolute; left: 0; top: 0; }
+</style>
+</head>
+<body>
+<div id="stage"><div id="overlay"></div></div>
+<script type="importmap">{"imports":{"three":"../node_modules/three/build/three.module.js","three/addons/":"../node_modules/three/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { makeFlies } from '../lib/people.js';
+import { makeRaven, makeMilo, makeMom, makeSpaMom } from '../lib/cast.js';
+import { makeSpa, makeBedroom } from '../lib/sets.js';
+import * as O from '../lib/overlay.js';
+import { checkPeople, checkSet } from '../lib/collide.js';
+const { smooth, lin, clamp, win, outBack, W, H } = O;
+
+await Promise.all(['Anton', 'Marker', 'Goth'].map(f => document.fonts.load(`40px ${f}`)));
+const VO = await (await fetch('vo_timed.json')).json();
+const CAPS = O.buildCaptions(VO.map(([, start, dur, text]) => ({ start, dur, text })));
+const DURATION = 97;
+const toData = async (u) => { const b = await (await fetch(u)).blob(); return new Promise(res => { const r = new FileReader(); r.onload = () => res(r.result); r.readAsDataURL(b); }); };
+const IMG_BEFORE = await toData('before.jpg');
+
+// ---------------- renderer ----------------
+const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+renderer.setSize(W, H); renderer.setPixelRatio(1);
+renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+document.getElementById('stage').prepend(renderer.domElement);
+const env = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture;
+const cam = new THREE.PerspectiveCamera(40, W / H, 0.01, 100);
+const V = (x, y, z) => new THREE.Vector3(x, y, z);
+const M = (color, rough = .5, extra = {}) => new THREE.MeshStandardMaterial({ color, roughness: rough, ...extra });
+const ctex = (w, h, draw) => { const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'), w, h); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; };
+const rng = (s => () => (s = (s * 16807) % 2147483647) / 2147483647)(7);
+
+// spa
+const spaS = new THREE.Scene(); spaS.environment = env; spaS.environmentIntensity = 0.35; spaS.background = new THREE.Color('#1a1220');
+const spaSet = makeSpa(); spaS.add(spaSet);
+const C = spaSet.userData.chair;
+const siren = new THREE.PointLight('#ff2030', 0, 8, 1.4); siren.position.set(1.0, 2.5, -0.6); spaS.add(siren);
+// bedroom
+const bedS = new THREE.Scene(); bedS.environment = env; bedS.environmentIntensity = 0.12; bedS.background = new THREE.Color('#0c0810');
+const bedroom = makeBedroom(); bedS.add(bedroom);
+const bedFill = new THREE.PointLight('#ffd9b8', 2.2, 6, 1.5); bedFill.position.set(0.2, 2.1, 1.4); bedS.add(bedFill);
+
+// cast
+const ravenM = makeRaven({ dirt: 0, stains: 0, grease: 0, teeth: 0.5, pimples: 0, bags: 0.3, smear: 1 });   // still has the "permanent" mascara
+const ravenC = makeRaven({ dirt: 0, stains: 0, grease: 0, teeth: 0.5, pimples: 0, bags: 0.3, smear: 0 });   // after X-9000
+const ravenH = makeRaven({ dirt: 0, stains: 0, grease: 0, teeth: 0.5, pimples: 0, bags: 0.3, smear: 0 });   // same look, at home
+const milo = makeMilo(), spaMom = makeSpaMom(), mom = makeMom();
+spaS.add(ravenM.root, ravenC.root, milo.root, spaMom.root); bedS.add(ravenH.root, mom.root);
+const flies = makeFlies(3);
+flies.children.forEach((f, i) => {
+  for (const s of [-1, 1]) { const e = new THREE.Mesh(new THREE.SphereGeometry(0.0024, 10, 8), M('#8b0f16', .2)); e.position.set(s * 0.0035, 0.003, 0.0105); f.add(e); }
+  if (i === 0) { const hm = M('#111'); const hat = new THREE.Mesh(new THREE.CylinderGeometry(0.0045, 0.0045, 0.008, 14), hm); hat.position.set(0, 0.011, 0.002); const brim = new THREE.Mesh(new THREE.CylinderGeometry(0.0075, 0.0075, 0.001, 16), hm); brim.position.set(0, 0.007, 0.002); f.add(hat, brim); }
+  if (i === 2) f.scale.setScalar(0.72);
+});
+// Milo's glasses
+{ const gm = M('#1a1a1a', .3), glasses = new THREE.Group(); milo.head.add(glasses);
+  for (const s of [-1, 1]) { const rim = new THREE.Mesh(new THREE.TorusGeometry(0.024, 0.0032, 8, 28), gm); rim.position.set(s * 0.044, 0.008, 0.128); glasses.add(rim); const arm = new THREE.Mesh(new THREE.BoxGeometry(0.004, 0.004, 0.12), gm); arm.position.set(s * 0.068, 0.012, 0.07); glasses.add(arm); }
+  const br = new THREE.Mesh(new THREE.BoxGeometry(0.02, 0.004, 0.004), gm); br.position.set(0, 0.014, 0.134); glasses.add(br); }
+const miloTag = new THREE.Mesh(new THREE.PlaneGeometry(0.08, 0.03), new THREE.MeshBasicMaterial({ map: ctex(128, 48, (g) => { g.fillStyle = '#fff'; g.fillRect(0, 0, 128, 48); g.fillStyle = '#3b2c4a'; g.font = 'bold 30px Anton'; g.textAlign = 'center'; g.fillText('MILO', 64, 36); }) })); miloTag.position.set(0.08, 0.38, 0.115); milo.chest.add(miloTag);
+const miloPhone = new THREE.Mesh(new THREE.BoxGeometry(0.07, 0.14, 0.008), M('#222', .3)); miloPhone.position.set(0, -0.08, 0.03); miloPhone.rotation.set(-1.25, 0, 0); milo.arms[1].hand.add(miloPhone);
+// hazmat helmet for Milo's mom
+const HR = 0.125;
+{ const yel = M('#f2cf2e', .6, { side: THREE.DoubleSide });
+  const hg = new THREE.SphereGeometry(HR * 1.55, 40, 24, Math.PI / 2 + 0.85, Math.PI * 2 - 1.7, 0, Math.PI * 0.8); hg.scale(1, 1.15, 1.05);
+  const helm = new THREE.Mesh(hg, yel); helm.position.y = 0.01; spaMom.head.add(helm);
+  const visor = new THREE.Mesh(new THREE.SphereGeometry(HR * 1.5, 32, 20, -0.9, 1.8, 0.35, 1.9), new THREE.MeshPhysicalMaterial({ color: '#cfe9ff', transmission: 0.0, transparent: true, opacity: 0.22, roughness: 0.05, metalness: 0, side: THREE.DoubleSide })); visor.scale.set(1, 1.12, 1.05); visor.rotation.y = Math.PI / 2 - Math.PI / 2; visor.position.y = 0.01; spaMom.head.add(visor);
+  const rim = new THREE.Mesh(new THREE.TorusGeometry(HR * 1.5, 0.012, 8, 40), M('#2a2a2a', .5)); rim.rotation.y = Math.PI / 2; rim.scale.set(1, 1.12, 1); rim.position.set(0, 0.01, 0.12); rim.visible = false; spaMom.head.add(rim);
+  for (const s of [-1, 1]) { const can = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, 0.05, 16), M('#222', .5)); can.rotation.x = Math.PI / 2; can.rotation.z = s * 0.6; can.position.set(s * 0.06, -0.13, 0.16); spaMom.head.add(can); }
+  const tagM = new THREE.Mesh(new THREE.PlaneGeometry(0.12, 0.12), new THREE.MeshBasicMaterial({ map: ctex(128, 128, (g) => { g.fillStyle = '#111'; g.beginPath(); g.arc(64, 64, 60, 0, 7); g.fill(); g.fillStyle = '#f2cf2e'; for (let i = 0; i < 3; i++) { g.beginPath(); g.moveTo(64, 64); g.arc(64, 64, 52, i * 2.094 - 0.52, i * 2.094 + 0.52); g.fill(); } g.fillStyle = '#111'; g.beginPath(); g.arc(64, 64, 14, 0, 7); g.fill(); g.fillStyle = '#f2cf2e'; g.beginPath(); g.arc(64, 64, 9, 0, 7); g.fill(); }), transparent: true })); tagM.position.set(0, 0.3, 0.12); spaMom.chest.add(tagM); }
+// the jug: Mascara Remover X-9000
+const jug = new THREE.Group(); spaMom.arms[1].hand.add(jug); jug.position.set(0, -0.12, 0.04);
+const jugLabel = ctex(256, 256, (g) => { g.fillStyle = '#111'; g.fillRect(0, 0, 256, 256); g.fillStyle = '#f2cf2e'; g.fillRect(0, 0, 256, 18); g.fillRect(0, 238, 256, 18); g.fillStyle = '#7dff4a'; g.font = 'bold 34px Anton'; g.textAlign = 'center'; g.fillText('MASCARA', 128, 70); g.fillText('REMOVER', 128, 108); g.fillStyle = '#ff3b3b'; g.font = 'bold 54px Anton'; g.fillText('X-9000', 128, 168); g.fillStyle = '#fff'; g.font = 'bold 21px Anton'; g.fillText('⚠ DO NOT USE ON FACES ⚠', 128, 214); });
+{ const glow = M('#5aff3a', .2, { emissive: '#3aff20', emissiveIntensity: 0.9, transparent: true, opacity: 0.92 });
+  const body = new THREE.Mesh(new THREE.CylinderGeometry(0.075, 0.08, 0.22, 28), glow); jug.add(body);
+  const lab = new THREE.Mesh(new THREE.CylinderGeometry(0.0815, 0.0815, 0.15, 28, 1, true, -0.9, 1.8), M('#fff', .5, { map: jugLabel })); lab.rotation.y = Math.PI / 2 - Math.PI / 2; jug.add(lab);
+  const cap = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.035, 0.05, 16), M('#ff3b3b', .4)); cap.position.y = 0.135; jug.add(cap);
+  const hdl = new THREE.Mesh(new THREE.TorusGeometry(0.045, 0.012, 8, 20, Math.PI), M('#3aff20', .3, { emissive: '#2a9a10' })); hdl.position.set(-0.08, 0.04, 0); hdl.rotation.z = Math.PI / 2; jug.add(hdl);
+  const jl = new THREE.PointLight('#5aff3a', 0.6, 1.2, 2); jug.add(jl); }
+const drops = [0, 1, 2].map(() => { const d = new THREE.Mesh(new THREE.SphereGeometry(0.012, 12, 10), M('#5aff3a', .1, { emissive: '#3aff20', emissiveIntensity: 1 })); d.scale.y = 1.4; spaS.add(d); return d; });
+// smoke
+const puffTex = ctex(128, 128, (g) => { const gr = g.createRadialGradient(64, 64, 4, 64, 64, 62); gr.addColorStop(0, 'rgba(255,255,255,.9)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = gr; g.fillRect(0, 0, 128, 128); });
+const smoke = Array.from({ length: 40 }, (_, i) => { const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: puffTex, color: i % 3 ? '#9cff7a' : '#d8ffc8', transparent: true, opacity: 0, depthWrite: false })); s.userData = { a: rng() * 6.28, r: 0.15 + rng() * 0.9, up: 0.3 + rng() * 1.6, k: rng() }; spaS.add(s); return s; });
+// makeup wipe (and its shreds), scrub brush, Milo's hand for the close-ups
+const skinHand = M('#c99272', .55);
+const wipe = new THREE.Group(); spaS.add(wipe);
+{ const wp = new THREE.Mesh(new THREE.PlaneGeometry(0.1, 0.075, 6, 4), M('#f7f7f2', .9, { side: THREE.DoubleSide })); wipe.add(wp); const hand = new THREE.Mesh(new THREE.SphereGeometry(0.022, 18, 14), skinHand); hand.scale.set(1.1, 0.8, 0.5); hand.position.set(0.07, -0.02, 0.01); wipe.add(hand); wipe.userData.pad = wp; }
+const shreds = Array.from({ length: 22 }, () => { const s = new THREE.Mesh(new THREE.PlaneGeometry(0.018, 0.014), M('#f7f7f2', .9, { side: THREE.DoubleSide })); s.userData = { vx: (rng() - .5) * 0.25, vz: rng() * 0.15, sp: rng() * 10, d: rng() * 0.3 }; spaS.add(s); return s; });
+const brush = new THREE.Group(); spaS.add(brush);
+const bristles = [];
+{ const handle = new THREE.Mesh(new THREE.CylinderGeometry(0.011, 0.013, 0.16, 12), M('#ff8fb8', .4)); handle.rotation.z = Math.PI / 2; handle.position.x = 0.1; brush.add(handle);
+  const head = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.03, 0.012), M('#ff8fb8', .4)); brush.add(head);
+  for (let i = 0; i < 24; i++) { const b = new THREE.Mesh(new THREE.BoxGeometry(0.003, 0.003, 0.022), M('#ffffff', .6)); const bx = -0.025 + (i % 8) * 0.007, by = -0.01 + Math.floor(i / 8) * 0.01; b.position.set(bx, by, -0.016); brush.add(b); bristles.push({ b, home: b.position.clone(), out: 27.8 + i * 0.15, vx: (rng() - .5) * 0.6, vy: rng() * 0.5 }); }
+  const hand = new THREE.Mesh(new THREE.SphereGeometry(0.045, 18, 14), skinHand); hand.scale.set(1.1, 0.8, 0.5); hand.position.set(0.16, 0, 0.0); brush.add(hand); }
+// Nonna's guitar case on the bed (the lid hinges open)
+const caseG = new THREE.Group(); caseG.position.set(0.5, 0.66, -0.95); caseG.rotation.y = 0.08; bedS.add(caseG);
+const lid = new THREE.Group(); lid.position.set(0, 0.06, -0.19); caseG.add(lid);
+{ const blk = M('#1b1416', .55), plush = M('#5a1028', .95);
+  const shape = new THREE.Shape(); shape.moveTo(-0.52, -0.1); shape.quadraticCurveTo(-0.56, 0, -0.52, 0.1); shape.quadraticCurveTo(-0.2, 0.2, 0.0, 0.08); shape.lineTo(0.5, 0.06); shape.quadraticCurveTo(0.54, 0, 0.5, -0.06); shape.lineTo(0, -0.08); shape.quadraticCurveTo(-0.2, -0.2, -0.52, -0.1);
+  const outline = (z0, h, m) => { const geo = new THREE.ExtrudeGeometry(shape, { depth: h, bevelEnabled: true, bevelSize: 0.015, bevelThickness: 0.012, bevelSegments: 3 }); geo.rotateX(-Math.PI / 2); geo.scale(1, 1, 1.9); const me = new THREE.Mesh(geo, m); me.castShadow = true; return me; };
+  const base = outline(0, 0.06, blk); base.position.set(0, 0, 0); caseG.add(base);
+  const inner = outline(0, 0.004, plush); inner.position.set(0, 0.061, 0); inner.scale.set(0.95, 1, 0.9); caseG.add(inner);
+  const top = outline(0, 0.05, blk); top.position.set(0, 0, 0.19); lid.add(top);
+  // sticky note on the lid
+  const note = new THREE.Mesh(new THREE.PlaneGeometry(0.12, 0.12), M('#fff', .8, { map: ctex(256, 256, (g) => { g.fillStyle = '#ffe66b'; g.fillRect(0, 0, 256, 256); g.fillStyle = 'rgba(0,0,0,.08)'; g.fillRect(0, 0, 256, 30); g.fillStyle = '#2a1a4a'; g.font = '44px Marker'; g.textAlign = 'center'; g.fillText('for my', 128, 100); g.fillText('rockstar', 128, 152); g.fillStyle = '#d02040'; g.fillText('♥', 128, 205); g.fillStyle = '#2a1a4a'; g.font = '28px Marker'; g.fillText('— Nonna', 150, 240); }) }));
+  note.rotation.set(-Math.PI / 2, 0, 0.12); note.position.set(-0.22, 0.063, 0.2); lid.add(note);
+  for (const x of [-0.2, 0.25]) { const latch = new THREE.Mesh(new THREE.BoxGeometry(0.04, 0.03, 0.015), M('#c9a54a', .3, { metalness: .8 })); latch.position.set(x, 0.05, 0.2); caseG.add(latch); }
+  // the guitar inside: black body, neck, headstock, broken strings
+  const gtr = new THREE.Group(); gtr.position.set(0, 0.075, 0.0); caseG.add(gtr);
+  const gb = M('#0e0b10', .3, { metalness: .2 });
+  const b1 = new THREE.Mesh(new THREE.CylinderGeometry(0.17, 0.17, 0.04, 32), gb); b1.position.x = -0.32; gtr.add(b1);
+  const b2 = new THREE.Mesh(new THREE.CylinderGeometry(0.13, 0.13, 0.04, 32), gb); b2.position.x = -0.12; gtr.add(b2);
+  const hole = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.045, 0.042, 24), M('#000', 1)); hole.position.x = -0.15; gtr.add(hole);
+  const neck = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.02, 0.05), M('#3a2416', .6)); neck.position.set(0.22, 0.012, 0); gtr.add(neck);
+  const hs = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.02, 0.07), gb); hs.position.set(0.5, 0.012, 0); gtr.add(hs);
+  const sm = M('#d9d4c8', .3, { metalness: .9 });
+  for (let i = 0; i < 6; i++) { const z = -0.02 + i * 0.008, snapX = -0.05 + (i * 0.37) % 0.3; // each string snaps somewhere and curls up
+    const a = [V(-0.4, 0.03, z), V(snapX, 0.03, z), V(snapX + 0.03, 0.06 + i * 0.006, z + 0.02), V(snapX - 0.01, 0.08, z + 0.04)];
+    const b = [V(0.5, 0.03, z), V(snapX + 0.12, 0.03, z), V(snapX + 0.08, 0.07, z - 0.03), V(snapX + 0.13, 0.09, z - 0.05)];
+    for (const pts of [a, b]) gtr.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 24, 0.0016, 5), sm)); } }
+
+// ---------------- helpers ----------------
+const headPos = (p) => p.head.getWorldPosition(new THREE.Vector3());
+const HL = (p, x, y, z) => p.head.localToWorld(V(x, y, z));
+function project(v) { const p = v.clone().project(cam); return [(p.x + 1) / 2 * W, (1 - p.y) / 2 * H]; }
+function walker(path, t, stride = 0.62) {
+  let i = 0; while (i < path.length - 2 && t > path[i + 1][0]) i++;
+  const [ta, xa, za] = path[i], [tb, xb, zb] = path[i + 1];
+  const k = clamp((t - ta) / (tb - ta));
+  const x = xa + (xb - xa) * k, z = za + (zb - za) * k;
+  let dist = 0; for (let j = 0; j < i; j++) dist += Math.hypot(path[j + 1][1] - path[j][1], path[j + 1][2] - path[j][2]);
+  dist += Math.hypot(xb - xa, zb - za) * k;
+  const moving = (xb !== xa || zb !== za) && t > ta && t < tb;
+  return { x, z, walk: moving ? 1 : 0, phase: dist / stride * Math.PI, yaw: (xb !== xa || zb !== za) ? Math.atan2(xb - xa, zb - za) : null };
+}
+const big = (t, a, b, txt, col, y, size = 170, rot = 0) => { const v = win(t, a, b, 0.1); if (v <= 0) return ''; return `<g opacity="${v}" transform="translate(540 ${y}) rotate(${rot}) scale(${0.7 + 0.3 * outBack(t, a, a + 0.25)})"><text x="0" y="0" font-size="${size}" text-anchor="middle" fill="${col}" stroke="#000" stroke-width="${size * 0.12}" stroke-linejoin="round" paint-order="stroke" style="font-family:Anton, 'Noto Color Emoji'">${txt}</text></g>`; };
+const pill = (t, a, b, txt, bg, y, size = 76, fg = '#0f0a14') => { const v = outBack(t, a, a + 0.35) * (1 - smooth(t, b - 0.25, b)); if (v <= 0) return ''; const w = txt.length * size * 0.5 + 90; return `<g transform="translate(540 ${y}) scale(${v})"><rect x="${-w / 2}" y="${-size * 1.05}" width="${w}" height="${size * 1.65}" rx="${size * 0.82}" fill="${bg}" stroke="#000" stroke-width="8"/><text x="0" y="${size * 0.3}" font-size="${size}" text-anchor="middle" fill="${fg}" style="font-family:Anton, 'Noto Color Emoji'">${txt}</text></g>`; };
+const tag = (t, a, b, txt, x, y, col = '#ff3b5c', rot = 0, size = 64) => { const v = outBack(t, a, a + 0.3) * (1 - smooth(t, b - 0.2, b)); if (v <= 0) return ''; return `<g transform="translate(${x} ${y}) rotate(${rot}) scale(${v})"><text x="0" y="0" font-size="${size}" text-anchor="middle" fill="#fff" stroke="${col}" stroke-width="16" stroke-linejoin="round" paint-order="stroke" style="font-family:Marker, 'Noto Color Emoji'">${txt}</text></g>`; };
+// TikTok-style comment card
+function commentCard(t, a, b) {
+  const v = outBack(t, a, a + 0.4) * (1 - smooth(t, b - 0.3, b)); if (v <= 0) return '';
+  const likes = (12.4 * smooth(t, a + 0.3, a + 2.2)).toFixed(1);
+  const heart = 1 + 0.25 * Math.max(0, Math.sin((t - a) * 9)) * (t < a + 2.4 ? 1 : 0);
+  return `<g transform="translate(540 1440) scale(${v}) translate(-460 -150)">
+    <rect width="920" height="300" rx="36" fill="#fff" stroke="#000" stroke-width="6"/>
+    <circle cx="80" cy="90" r="46" fill="#9cdb5a"/><text x="80" y="110" font-size="56" text-anchor="middle" style="font-family:'Noto Color Emoji'">🪰</text>
+    <text x="148" y="78" font-size="34" fill="#8a8a8a" style="font-family:Inter;font-weight:700">@lilsteve_fanclub · 🏆 top comment</text>
+    <text x="148" y="140" font-size="44" fill="#111" style="font-family:Inter, 'Noto Color Emoji';font-weight:800">scrub her face till the</text>
+    <text x="148" y="196" font-size="44" fill="#111" style="font-family:Inter, 'Noto Color Emoji';font-weight:800">mascara comes off 😭😭</text>
+    <text x="148" y="262" font-size="30" fill="#8a8a8a" style="font-family:Inter;font-weight:700">Reply</text>
+    <g transform="translate(840 150) scale(${heart})"><text x="0" y="0" font-size="62" text-anchor="middle" style="font-family:'Noto Color Emoji'">❤️</text></g>
+    <text x="840" y="215" font-size="34" text-anchor="middle" fill="#ff2c55" style="font-family:Anton">${likes}K</text></g>`;
+}
+let lastSmoke = -1;
+
+// ---------------- the timeline ----------------
+function frameInner(t, final) {
+  let scene = spaS, ov = '';
+  const camPos = V(0, 1.4, 1.5), camTgt = V(0, 1.2, 0); let fov = 40, shake = 0;
+  const atHome = t >= 67.5;
+  const R = atHome ? ravenH : (t < 53.2 ? ravenM : ravenC);
+  ravenM.root.visible = !atHome && t < 53.2; ravenC.root.visible = !atHome && t >= 53.2;
+  if (flies.parent !== (atHome ? bedS : spaS)) (atHome ? bedS : spaS).add(flies);
+  const inChair = t >= 19.5 && t < 67.5;
+
+  if (!atHome) {
+    scene = spaS;
+    spaSet.update(t, 0);
+    // --- Raven ---
+    for (const r of [ravenM, ravenC]) {
+      if (!inChair) { r.root.position.set(-2.2, 0, -0.8); r.root.rotation.y = Math.atan2(0.82, 0.42);
+        r.update({ hunch: 0.1, headYaw: 0, lookX: 0, sad: 0.15 * win(t, 12.6, 16, 0.3), headPitch: -0.05 + 0.08 * win(t, 12.6, 16, 0.3) }, t); }
+      else { r.root.position.set(C.x, 0, C.z + 0.02); r.root.rotation.y = 0;
+        const flinch = (t > 27.2 && t < 31.4 ? 0.08 * Math.sin(t * 30) : 0);
+        const blink = t > 61.8 && t < 64 ? (Math.sin(t * 22) > 0.2 ? 1 : 0) : (t > 48.6 && t < 53 ? 1 : 0);
+        r.update({ sit: 1, seatY: 0.49, lean: -0.42, headPitch: -0.2 + (t > 56 ? 0.12 : 0), headRoll: flinch, lookY: 0.2, blinkOff: blink ? 3 : 0, sad: t > 48.6 && t < 53 ? 0.6 : 0, smile: t > 61.8 && t < 64 ? 0.5 : 0 }, t); }
+    }
+    // --- Milo ---
+    if (!inChair) { milo.root.position.set(-1.38, 0, -0.38); milo.root.rotation.y = Math.atan2(-0.82, -0.42);
+      milo.update({ smile: 1, headRoll: 0.06 * win(t, 16.2, 19.4, 0.3), lean: 0.05 * win(t, 9.4, 12.4, 0.3), headPitch: 0.03 }, t); }
+    else { const move = smooth(t, 35.2, 37.0);
+      milo.root.position.set(0.72 - 0.55 * move, 0, -0.62 + 0.7 * move); milo.root.rotation.y = t < 35.2 ? 2.25 - 1.65 * smooth(t, 31.8, 32.4) : 0.6 + 0.75 * move;
+      const call = win(t, 31.8, 35.4, 0.3);
+      milo.update({ phoneUp: call, headPitch: 0.18, smile: 1, armsCross: t > 44.8 && t < 53 ? 0.8 : 0, sad: t > 48.6 && t < 53 ? 0.4 : 0 }, t); }
+    miloPhone.visible = inChair && t > 31.6 && t < 35.6;
+    // --- Milo's mom (hazmat) ---
+    spaMom.root.visible = t > 35.0;
+    { const w = walker([[35.0, -2.4, -2.4], [38.0, 0.85, -0.95], [99, 0.85, -0.95]], t, 0.5);
+      spaMom.root.position.set(w.x, 0, w.z); spaMom.root.rotation.y = t > 38 ? Math.PI / 2 - 0.15 - (Math.PI / 2 - 0.55) * smooth(t, 63.6, 64.4) : (w.yaw ?? 0);
+      const hold = t > 39.4 && t < 53.5 ? 1 : 0.15, pour = smooth(t, 48.4, 49.0) * (1 - smooth(t, 52.4, 53));
+      spaMom.update({ walk: w.walk, phase: w.phase, phoneUp: hold, lean: 0.12 * pour, headPitch: 0.2 * pour, smile: 1, wave: t > 64.6 && t < 67.4 ? 0.0 : 0 }, t);
+      // keep the jug upright in world space (label toward the audience), tipping toward the chair to pour
+      spaMom.root.updateMatrixWorld(true); const pq = jug.parent.getWorldQuaternion(new THREE.Quaternion()).invert();
+      const yaw = spaMom.root.rotation.y - Math.PI / 2; jug.quaternion.copy(pq.multiply(new THREE.Quaternion().setFromEuler(new THREE.Euler(0, yaw, -1.7 * pour, 'YXZ')))); }
+    // drops of X-9000 (three, onto the eyes)
+    drops.forEach((d, i) => { const t0 = 49.2 + i * 0.7; const k = clamp((t - t0) / 0.45); d.visible = t > t0 && k < 1; if (!d.visible) return;
+      const from = jug.getWorldPosition(new THREE.Vector3()).add(V(0.02, -0.06, 0)), to = HL(ravenM, (i % 2 ? 1 : -1) * 0.045, 0.01, 0.13); d.position.lerpVectors(from, to, k * k); });
+    // smoke + siren
+    const smk = clamp(smooth(t, 49.4, 52.5) * (1 - smooth(t, 55.8, 58.2)));
+    if (smk > 0 || lastSmoke !== 0) { const c = headPos(R); smoke.forEach(s => { const u = s.userData, age = ((t - 49.4) * 0.35 + u.k) % 1; s.position.set(c.x + Math.cos(u.a + t * 0.3) * u.r * (0.5 + age), c.y - 0.3 + u.up * age, c.z + Math.sin(u.a + t * 0.3) * u.r * (0.5 + age) + 0.15); s.scale.setScalar(0.4 + age * 1.2); s.material.opacity = smk * 0.85 * Math.sin(age * Math.PI); }); lastSmoke = smk; }
+    siren.intensity = t > 50.2 && t < 56 ? 9 * (0.5 + 0.5 * Math.sin(t * 14)) : 0;
+    // makeup wipe close-up (23.2-26.8): scrub, then shreds
+    const wipeOn = t > 21.0 && t < 25.15;
+    wipe.visible = wipeOn;
+    if (wipeOn) { const k = smooth(t, 21.0, 23.3); const p = HL(ravenM, 0.05 + 0.02 * Math.sin(t * 16) * (t > 23.3 ? 1 : 0), 0.0 + 0.01 * Math.cos(t * 16), 0.15 + 0.25 * (1 - k)); wipe.position.copy(p); wipe.quaternion.copy(ravenM.head.getWorldQuaternion(new THREE.Quaternion())); wipe.rotateZ(0.3 + 0.2 * Math.sin(t * 16)); }
+    shreds.forEach((s, i) => { const age = t - 25.1; s.visible = age > 0 && age < 1.9 && !atHome; if (!s.visible) return; const o = HL(ravenM, 0.05, 0, 0.16); const u = s.userData; s.position.set(o.x + u.vx * age, o.y + 0.05 * age - 0.9 * age * age * 0.5, o.z + u.vz * age); s.rotation.set(age * u.sp, age * u.sp * 0.7, 0); });
+    // scrub brush (27-31.6): scrubs, bristles fly off until it's bald
+    const brushOn = t > 26.9 && t < 31.7;
+    brush.visible = brushOn;
+    if (brushOn) { const k = smooth(t, 26.9, 27.6); brush.position.copy(HL(ravenM, 0.05 + 0.025 * Math.sin(t * 30), 0.005 + 0.008 * Math.cos(t * 30), 0.17 + 0.25 * (1 - k))); brush.quaternion.copy(ravenM.head.getWorldQuaternion(new THREE.Quaternion())); brush.rotateZ(-0.35);
+      bristles.forEach(o => { const age = t - o.out; if (age <= 0) { o.b.position.copy(o.home); o.b.rotation.set(0, 0, 0); return; } o.b.position.set(o.home.x + o.vx * age, o.home.y + o.vy * age - 1.2 * age * age, o.home.z - 0.05 * age); o.b.rotation.set(age * 9, age * 7, 0); o.b.visible = age < 1.2; }); }
+    // flies: orbit, then evacuate (44.8-48.4) out the front
+    const fc = headPos(R); flies.update(fc, t);
+    if (t > 44.8) flies.children.forEach((f, i) => { const k = smooth(t, 45.0 + i * 0.35, 47.0 + i * 0.35); f.position.lerp(V(-0.6 + i * 0.2, 2.2, 3.6), k); });
+    // --- camera ---
+    const rh = headPos(R), mh = headPos(milo), sh = headPos(spaMom);
+    if (t < 9.3) { const k = smooth(t, 0, 9.2); camPos.set(-1.78, 1.45, 2.8 - 0.4 * k); camTgt.set(-1.78, 1.25, -0.55); fov = 50; }
+    else if (t < 12.5 || (t >= 16.1 && t < 19.5)) { camPos.set(mh.x - 0.89 * 0.95 - 0.46 * 0.3, mh.y - 0.02, mh.z - 0.46 * 0.95 + 0.89 * 0.3); camTgt.set(mh.x, mh.y - 0.08, mh.z); fov = 36; }
+    else if (t < 16.1) { camPos.set(rh.x + 0.89 * 0.95 - 0.46 * 0.3, rh.y - 0.02, rh.z + 0.46 * 0.95 + 0.89 * 0.3); camTgt.set(rh.x, rh.y - 0.08, rh.z); fov = 36; }
+    else if (t < 23.1) { camPos.set(C.x + 0.35, 1.55, C.z + 2.5); camTgt.set(C.x - 0.35, 1.0, C.z - 0.1); fov = 48; }
+    else if (t < 31.7) { camPos.copy(HL(ravenM, 0.22, 0.02, 0.75)); camTgt.copy(HL(ravenM, 0.03, -0.02, 0)); fov = 38; if (t > 27.6 && t < 31.5) shake = 0.004; }
+    else if (t < 35.1) { camPos.set(mh.x + 0.56 * 1.0, mh.y - 0.05, mh.z + 0.83 * 1.0); camTgt.set(mh.x, mh.y - 0.12, mh.z); fov = 38; }
+    else if (t < 39.5) { const k = smooth(t, 35.2, 39.4); camPos.set(C.x - 0.2, 1.55, C.z + 2.6 - 0.4 * k); camTgt.set(sh.x - 0.2, 1.15, sh.z); fov = 50; }
+    else if (t < 44.7) { const jp = jug.getWorldPosition(new THREE.Vector3()); const n = jug.localToWorld(V(0, 0, 1)).sub(jp); n.y = 0; n.normalize(); const k = smooth(t, 39.6, 44.6); camPos.copy(jp).addScaledVector(n, 0.6 - 0.12 * k); camPos.y += 0.03; camTgt.copy(jp); fov = 36; }
+    else if (t < 48.5) { camPos.set(C.x - 0.6, 1.4, C.z + 2.3); camTgt.set(-0.4, 1.4, 1.5); fov = 54; }
+    else if (t < 56.1) { camPos.set(C.x + 0.2, 1.5, C.z + 1.7); camTgt.set(C.x - 0.15, 1.0, C.z); fov = 46; shake = t > 50.2 ? 0.006 : 0; }
+    else if (t < 64.1) { const k = smooth(t, 56.2, 64); camPos.copy(HL(ravenC, 0.14, 0.02, 0.95 - 0.25 * k)); camTgt.copy(HL(ravenC, 0, -0.03, 0)); fov = 36; }
+    else { const a = spaMom.root.rotation.y; camPos.set(sh.x + Math.sin(a) * 1.05, sh.y - 0.02, sh.z + Math.cos(a) * 1.05); camTgt.set(sh.x, sh.y - 0.12, sh.z); fov = 40; }
+
+    // --- overlays ---
+    ov += commentCard(t, 1.4, 9.2);
+    if (t > 5.8 && t < 9.2) { const v = outBack(t, 5.9, 6.2) * (1 - smooth(t, 8.9, 9.2)); ov += `<g transform="translate(540 760) rotate(-7) scale(${v})"><rect x="-370" y="-85" width="740" height="150" rx="18" fill="#000" fill-opacity=".35" stroke="#ff3b5c" stroke-width="12"/><text x="0" y="30" font-size="84" text-anchor="middle" fill="#ff3b5c" style="font-family:Anton, 'Noto Color Emoji'">THE COMMENTS WON 🏆</text></g>`; }
+    if (t > 12.6 && t < 16.1) ov += tag(t, 13.6, 16.1, 'wrote EVERY song 🎸', 540, 1500, '#c77dff', -4);
+    if (t > 16.2 && t < 19.5) { const [x, y] = project(mh.clone().add(V(0, 0.4, 0))); ov += O.nameTag(t, 16.4, 19.5, 'MILO', 'was at the basement show 🤘', x, y, '#4f9a6e'); }
+    ov += pill(t, 19.7, 23.0, 'ATTEMPT 1: WIPES 🧻', '#fff', 1560, 72) + pill(t, 27.0, 31.6, 'ATTEMPT 2: SCRUB 🪥', '#ff8fb8', 1560, 72) + pill(t, 31.9, 35.0, 'ATTEMPT 3: CALL MOM 📞', '#9cdb5a', 1560, 72);
+    if (t > 23.2 && t < 26.9) { ov += O.callout(t, 23.4, 26.9, 'mascara: unbothered 😐', 330, 690, ...project(HL(ravenM, -0.045, 0, 0.12)), -4); ov += tag(t, 25.2, 26.9, 'RIP wipe 🪦', 720, 1330, '#555', 5); }
+    if (t > 29.0 && t < 31.6) ov += tag(t, 29.2, 31.6, 'brush: BALD 👨‍🦲', 540, 1330, '#ff3b5c', -5);
+    if (t > 35.2 && t < 39.5) { const [x, y] = project(sh.clone().add(V(0, 0.45, 0))); ov += O.nameTag(t, 36.6, 39.5, "MILO'S MOM", 'owns the spa ☢️', x, y, '#b8920f'); }
+    if (t > 42.2 && t < 44.7) ov += tag(t, 42.3, 44.7, 'DO NOT USE ON FACES', 540, 1330, '#ff3b3b', -4, 70);
+    if (t > 45.6 && t < 48.5) { const v = outBack(t, 45.7, 46.1) * (1 - smooth(t, 48.2, 48.5)); ov += `<g transform="translate(760 1250) rotate(8) scale(${v})"><rect x="-170" y="-110" width="340" height="220" fill="#fffbe8" stroke="#000" stroke-width="5"/><text x="0" y="-30" font-size="44" text-anchor="middle" fill="#222" style="font-family:Marker">brb. this is</text><text x="0" y="25" font-size="44" text-anchor="middle" fill="#222" style="font-family:Marker">too much 🪰</text><text x="60" y="85" font-size="32" text-anchor="middle" fill="#555" style="font-family:Marker">— lil steve</text></g>`; }
+    if (t > 49.2 && t < 53) { [49.2, 49.9, 50.6].forEach((k, i) => { ov += tag(t, k + 0.4, k + 1.0, '*TSSS*', 360 + i * 180, 700 + (i % 2) * 80, '#3aff20', i % 2 ? 6 : -6, 58); }); ov += tag(t, 51.4, 53.0, 'SMOKE ALARM: 🏳️', 540, 1330, '#ff3b5c', -4); }
+    if (t > 50.2 && t < 56) ov += `<rect width="${W}" height="${H}" fill="#ff1a2a" opacity="${0.16 * (0.5 + 0.5 * Math.sin(t * 14))}"/>`;
+    ov += `<rect width="${W}" height="${H}" fill="#c8ffb0" opacity="${0.75 * smooth(t, 52.4, 53.6) * (1 - smooth(t, 55.4, 57.0))}"/>`;
+    if (t > 39.6 && t < 56) { const v = smooth(t, 39.7, 40.1) * (1 - smooth(t, 55.6, 56)); ov += `<g opacity="${v}"><rect x="90" y="1700" width="900" height="74" rx="37" fill="#000" opacity=".7"/><text x="540" y="1749" font-size="34" text-anchor="middle" fill="#ffd23b" style="font-family:Inter, 'Noto Color Emoji';font-weight:800">⚠️ CARTOON. do NOT try this. use real makeup remover 🙏</text></g>`; }
+    if (t > 56.2 && t < 61.7) {
+      const [hx, hy] = project(rh); ov += O.sparkles(t, hx, hy, 1) + O.sparkles(t, hx, hy + 200, 4);
+      ov += O.callout(t, 57.0, 61.7, 'mascara: GONE ✨', 300, 640, ...project(HL(ravenC, -0.045, 0.0, 0.12)), -5);
+      ov += O.callout(t, 58.2, 61.7, 'real eyes: FOUND 👀', 720, 1300, ...project(HL(ravenC, 0.045, 0.0, 0.12)), 4);
+      const v = outBack(t, 59.0, 59.4) * (1 - smooth(t, 61.4, 61.7));
+      if (v > 0) ov += `<g transform="translate(820 540) rotate(7) scale(${v})"><rect x="-140" y="-170" width="280" height="370" rx="14" fill="#fff"/><image href="${IMG_BEFORE}" x="-125" y="-155" width="250" height="296" preserveAspectRatio="xMidYMid slice"/><text x="0" y="185" font-size="38" text-anchor="middle" fill="#111" style="font-family:Marker">yesterday 💀</text></g>`;
+    }
+    if (t > 62.0 && t < 64.1) ov += tag(t, 62.0, 64.1, '*blink blink*', 540, 1330, '#c77dff', 4);
+    if (t > 64.3 && t < 67.5) ov += big(t, 64.5, 67.5, '🤫', '#fff', 1500, 200);
+  } else {
+    // ===== HOME, 4 AM =====
+    scene = bedS;
+    const w = walker([[67.5, 0.3, 2.6], [70.4, 0.25, 0.75], [99, 0.25, 0.75]], t, 0.55);
+    ravenH.root.position.set(w.x, 0, w.z);
+    const face = Math.atan2(-0.75 - 0.25, -0.35 - 0.75);
+    ravenH.root.rotation.y = t < 70.4 ? Math.PI : (t < 81.6 ? face : Math.PI - 0.15);
+    const sadK = smooth(t, 82.6, 83.6);
+    ravenH.update({ walk: w.walk, phase: w.phase, hunch: 0.25 + 0.2 * sadK, sad: 0.15 + 0.75 * sadK, cry: smooth(t, 83.6, 84.6) * 0.6, headPitch: t > 78.5 ? 0.25 : 0, lookY: t > 78.5 ? -0.3 : 0 }, t);
+    mom.root.position.set(-0.75, 0, -0.35); mom.root.rotation.y = Math.atan2(0.25 + 0.75, 0.75 + 0.35);
+    const shock = win(t, 71.2, 74.0, 0.2);
+    mom.update({ armsCross: (1 - shock) * (t < 74.2 ? 1 : 0), lean: -0.06 * shock, headPitch: -0.05 * shock, sad: t > 74.2 ? 0.35 : 0.1, smile: shock * 0.3, wave: t > 74.6 && t < 76.2 ? 0.6 : 0 }, t);
+    lid.rotation.x = -1.7 * smooth(t, 81.8, 82.8);
+    flies.update(headPos(ravenH), t);
+    // camera
+    const rh = headPos(ravenH), mh = headPos(mom);
+    if (t < 71.1) { const k = smooth(t, 67.6, 71); camPos.set(1.7, 1.6, 2.9 - 0.4 * k); camTgt.set(-0.45, 1.1, -0.3); fov = 52; }
+    else if (t < 74.1) { camPos.set(mh.x + 0.55, mh.y - 0.02, mh.z + 0.9); camTgt.set(mh.x, mh.y - 0.1, mh.z); fov = 38; }
+    else if (t < 78.5) { camPos.set(-0.2, 1.7, 2.3); camTgt.set(0.0, 0.95, -0.6); fov = 52; }
+    else if (t < 81.5) { const k = smooth(t, 78.6, 81.4); const cp = caseG.position; camPos.set(cp.x - 0.15, cp.y + 0.62 - 0.12 * k, cp.z + 0.32); camTgt.set(cp.x - 0.2, cp.y, cp.z - 0.02); fov = 40; }
+    else if (t < 83.4) { const cp = caseG.position; camPos.set(cp.x + 0.05, cp.y + 0.75, cp.z + 0.55); camTgt.set(cp.x, cp.y + 0.05, cp.z - 0.05); fov = 44; }
+    else { camPos.set(rh.x + 0.15, rh.y - 0.3, rh.z - 0.75); camTgt.set(rh.x, rh.y - 0.06, rh.z); fov = 38; }
+    // overlays
+    ov += pill(t, 67.9, 71.1, '🕓 4:00 AM', '#ffd23b', 1560, 80);
+    if (t > 69.5 && t < 71.1) ov += tag(t, 69.6, 71.1, 'the flies got home first 🪰', 540, 1360, '#9cdb5a', -3, 54);
+    if (t > 71.2 && t < 74.1) { const [x, y] = project(mh.clone().add(V(0, 0.4, 0))); ov += O.nameTag(t, 71.3, 74.1, 'MOM', 'denise · has not slept', 300, 1180, '#b0607a'); ov += big(t, 72.4, 74.1, 'IS THAT YOUR FACE?!', '#ffb347', 1500, 92, -3); }
+    if (t > 75.2 && t < 78.5) ov += tag(t, 75.3, 78.5, "Nonna's 🎸", 540, 1330, '#c77dff', -4);
+    if (t > 82.9 && t < 84.7) ov += tag(t, 83.0, 84.7, 'snapped. all six. 💔', 540, 1330, '#ff3b5c', -4);
+    ov += `<rect width="${W}" height="${H}" fill="#000" opacity="${0.5 * smooth(t, 84.8, 85.4)}"/>`;
+    ov += O.statsCard(t, 85.0, 87.6, [['HYGIENE', 80], ['CONFIDENCE', 18], ['RIZZ', 6], ['SELF-ESTEEM', 13]], "RAVEN'S STATS", 'DAY 5 · GLOW-UP 4/30');
+    ov += O.pollCard(t, 87.6, [['A', 'Clean her ROOM', '🧹'], ['B', 'Do the LAUNDRY', '🧺']], 'WHAT SHOULD RAVEN', 'FIX NEXT?', 'DAY 6 IS UP TO YOU', 'most votes = what she does on Day 6 🖤', [89.1, 91.3, 93.5], 'COMMENT A OR B 👇');
+  }
+
+  if (shake) { camPos.x += Math.sin(t * 91) * shake; camPos.y += Math.cos(t * 77) * shake; }
+  cam.position.copy(camPos); cam.fov = fov; cam.updateProjectionMatrix(); cam.lookAt(camTgt); cam.updateMatrixWorld();
+  scene.updateMatrixWorld(true);
+  if (!final) return;
+  renderer.toneMappingExposure = scene === bedS ? 1.35 : 1.05;
+  renderer.render(scene, cam);
+
+  // ======== global overlays ========
+  const cut = win(t, 67.1, 68.0, 0.45);
+  if (cut > 0) ov += `<rect width="${W}" height="${H}" fill="#000" opacity="${cut}"/>`;
+  const tv = 1 - smooth(t, 4.4, 4.9);
+  if (tv > 0) {
+    const g = (t > 0.3 && t < 0.42) || (t > 2.1 && t < 2.2) ? 12 : 0;
+    ov += `<g opacity="${tv * smooth(t, 0.05, 0.35)}">
+      <rect x="0" y="560" width="${W}" height="420" fill="#000" opacity=".45"/>
+      <text x="${540 + g}" y="760" font-size="210" text-anchor="middle" fill="#ff3b5c" opacity=".7" style="font-family:Anton">DAY 5</text>
+      <text x="${540 - g}" y="760" font-size="210" text-anchor="middle" fill="#3bc9ff" opacity=".7" style="font-family:Anton">DAY 5</text>
+      <text x="540" y="760" font-size="210" text-anchor="middle" fill="#fff" style="font-family:Anton">DAY 5</text>
+      <text x="540" y="900" font-size="92" text-anchor="middle" fill="#c77dff" stroke="#000" stroke-width="10" paint-order="stroke" style="font-family:Goth">Raven's Glow-Up</text></g>`;
+  }
+  ov += O.captions(t, CAPS, t > 87.6 ? 400 : 380);
+  if (t > 4.9) ov += `<g opacity="${smooth(t, 4.9, 5.3)}"><rect x="40" y="150" width="270" height="66" rx="33" fill="#000" opacity=".55"/><text x="175" y="197" font-size="40" text-anchor="middle" fill="#fff" style="font-family:Anton, 'Noto Color Emoji'">DAY 5 / 30 🖤</text></g>`;
+  ov += `<rect width="${W}" height="${H}" fill="url(#vig)"/>`;
+  ov += `<rect width="${W}" height="${H}" fill="#000" opacity="${smooth(t, 96.2, 97)}"/>`;
+  document.getElementById('overlay').innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}"><defs><radialGradient id="vig" cx="50%" cy="45%" r="78%"><stop offset=".6" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".6"/></radialGradient></defs>${ov}</svg>`;
+}
+
+function frame(t) { frameInner(t, false); frameInner(t, true); }
+Object.assign(ravenM, { name: 'Raven(mascara)' }); Object.assign(ravenC, { name: 'Raven(clean)' }); Object.assign(ravenH, { name: 'Raven(home)' });
+Object.assign(milo, { name: 'Milo' }); Object.assign(spaMom, { name: "Milo's mom" }); Object.assign(mom, { name: 'Mom' });
+const spaTest = (pt, r) => {
+  const seat = Math.min(0.39 + r - Math.abs(pt.x - C.x), 0.35 + r - Math.abs(pt.z - (C.z + 0.08)), 0.48 + r - pt.y);
+  const counter = Math.min(1.18 + r - Math.abs(pt.x), 0.31 + r - Math.abs(pt.z - 0.9), 1.06 + r - pt.y);
+  return Math.max(0, seat, counter, -pt.y + r - 0.03, Math.abs(pt.x) + r - 3, Math.abs(pt.z) + r - 3);
+};
+const bedTest = (pt, r) => { const bed = Math.min(0.8 + r - Math.abs(pt.x - 0.55), 1.05 + r - Math.abs(pt.z + 1.25), 0.62 + r - pt.y); return Math.max(0, bed, -pt.y + r - 0.03); };
+window.checkCollisions = (t) => { frameInner(t, false); frameInner(t, false);
+  if (t >= 67.5) return [...checkPeople([ravenH, mom], t), ...checkSet([ravenH, mom], bedTest)];
+  const who = [t < 53.2 ? ravenM : ravenC, milo, ...(t > 35 ? [spaMom] : [])];
+  return [...checkPeople(who, t), ...checkSet(who.filter(p => p !== (t >= 19.5 ? (t < 53.2 ? ravenM : ravenC) : null)), spaTest)]; };
+window.DURATION = DURATION;
+window.renderAt = frame;
+frame(1); frame(30); frame(50); frame(60); frame(75);
+window.READY = true;
+
+if (!location.search.includes('render')) {
+  const st = document.getElementById('stage');
+  const fit = () => st.style.transform = `scale(${Math.min(innerWidth / W, innerHeight / H)})`; addEventListener('resize', fit); fit();
+  const t0 = performance.now(); (function loop() { frame(((performance.now() - t0) / 1000) % DURATION); requestAnimationFrame(loop); })();
+}
+</script>
+</body>
+</html>
