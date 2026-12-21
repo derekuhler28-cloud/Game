@@ -389,7 +389,7 @@ export function makePerson(o) {
       if (s < 0 && st.wave) { const k = st.wave; rx = rx * (1 - k) - 1.4 * k; rz = rz * (1 - k) - 0.25 * k; ex = ex * (1 - k) - (1.4 + Math.sin(t * 14) * 0.35) * k; }
       if (st.armsCross) { const k = st.armsCross; rx = rx * (1 - k) - 0.55 * k; rz = rz * (1 - k) + s * 0.05 * k; ex = ex * (1 - k) - 1.9 * k; }
       if (st.sit) { rx = rx - 0.5 * st.sit; ex = ex - 1.05 * st.sit; rz = rz - s * 0.12 * st.sit; } // hands resting on the lap
-      if (st.phoneUp && s > 0) { const k = st.phoneUp; rx = rx * (1 - k) - 1.0 * k; rz = rz * (1 - k) - 0.35 * k; ex = ex * (1 - k) - 1.5 * k; }
+      if (st.phoneUp && s > 0) { const k = st.phoneUp; rx = rx * (1 - k) - 1.0 * k; rz = rz * (1 - k) + (o.hoodie ? 0.02 : -0.35) * k; ex = ex * (1 - k) - 1.5 * k; }
       
       sh.rotation.set(rx, 0, rz); el.rotation.set(ex, 0, 0);
     });

@@ -123,15 +123,16 @@ export function makeBedroom() {
   const blanketGeo = new THREE.PlaneGeometry(1.7, 1.6, 40, 40); { const p = blanketGeo.attributes.position; for (let i = 0; i < p.count; i++) { const x = p.getX(i), y = p.getY(i); const edge = Math.max(Math.abs(x) - 0.7, 0) * 1.5; p.setZ(i, 0.06 * Math.sin(x * 9 + y * 4) + 0.05 * Math.cos(y * 11) - edge * 0.4 + 0.04 * Math.sin(x * 23)); } blanketGeo.computeVertexNormals(); }
   const blanket = mesh(blanketGeo, mat('#2a1a33', .95, { side: THREE.DoubleSide })); blanket.rotation.x = -Math.PI / 2; blanket.position.set(0, 0.6, -0.12); bed.add(blanket);
   const pillow = mesh(new THREE.SphereGeometry(0.3, 24, 16), mat('#8a8590', .95)); pillow.scale.set(1.3, 0.35, 0.7); pillow.position.set(-0.2, 0.62, -0.75); pillow.rotation.z = 0.2; bed.add(pillow);
-  // clutter
+  // clutter (grouped so a scene can clean it up)
+  const clutter = new THREE.Group(); g.add(clutter);
   const R = rng(11);
   const canTex = canvasTex(128, 128, (c) => { c.fillStyle = '#111'; c.fillRect(0, 0, 128, 128); c.fillStyle = '#7dff3b'; c.font = 'bold 40px Anton'; c.fillText('VOLT', 20, 80); c.fillRect(0, 100, 128, 6); });
   const canM = mat('#fff', .3, { map: canTex, metalness: .6 });
   for (let i = 0; i < 11; i++) {
     const c = mesh(new THREE.CylinderGeometry(0.033, 0.033, 0.12, 16), canM); const lying = R() > .5;
-    c.position.set(-1.9 + R() * 2.6, lying ? 0.033 : 0.06, 0.2 + R() * 1.9); if (lying) { c.rotation.z = Math.PI / 2; c.rotation.y = R() * 6; } g.add(c);
+    c.position.set(-1.9 + R() * 2.6, lying ? 0.033 : 0.06, 0.2 + R() * 1.9); if (lying) { c.rotation.z = Math.PI / 2; c.rotation.y = R() * 6; } clutter.add(c);
   }
-  const pz = new THREE.Group(); pz.position.set(-1.3, 0.025, 1.1); pz.rotation.y = 0.4; g.add(pz);
+  const pz = new THREE.Group(); pz.position.set(-1.3, 0.025, 1.1); pz.rotation.y = 0.4; clutter.add(pz);
   pz.add(mesh(new THREE.BoxGeometry(0.45, 0.04, 0.45), mat('#c9a46a', .9)));
   const lid = mesh(new THREE.BoxGeometry(0.45, 0.01, 0.45), mat('#c9a46a', .9)); lid.position.set(0, 0.2, -0.24); lid.rotation.x = -1.3; pz.add(lid);
   const crust = mesh(new THREE.TorusGeometry(0.08, 0.02, 8, 16, 2.4), mat('#b5772f', .8)); crust.rotation.x = -Math.PI / 2; crust.position.y = 0.03; pz.add(crust);
@@ -140,7 +141,7 @@ export function makeBedroom() {
     const cg = new THREE.SphereGeometry(0.25, 20, 12); const p = cg.attributes.position;
     for (let k = 0; k < p.count; k++) { const y = p.getY(k); p.setY(k, Math.max(y * 0.35, -0.02) + Math.sin(p.getX(k) * 25) * 0.015); p.setX(k, p.getX(k) * (1 + Math.sin(p.getZ(k) * 15) * 0.1)); }
     cg.computeVertexNormals();
-    const pile = mesh(cg, mat(clothesCols[i % 5], .95)); pile.position.set(-1.8 + R() * 3.2, 0.02, -0.2 + R() * 2.2); pile.scale.set(1 + R(), 1, 1 + R()); if (Math.abs(pile.position.x - 0.55) < 0.9 && pile.position.z < 0) pile.position.x -= 1.5; g.add(pile);
+    const pile = mesh(cg, mat(clothesCols[i % 5], .95)); pile.position.set(-1.8 + R() * 3.2, 0.02, -0.2 + R() * 2.2); pile.scale.set(1 + R(), 1, 1 + R()); if (Math.abs(pile.position.x - 0.55) < 0.9 && pile.position.z < 0) pile.position.x -= 1.5; clutter.add(pile);
   }
   // desk + lamp
   const desk = new THREE.Group(); desk.position.set(-1.75, 0, -0.6); g.add(desk);
@@ -168,14 +169,14 @@ export function makeBedroom() {
   const fill = new THREE.PointLight('#a08cff', 1.2, 6, 2); fill.position.set(1.2, 1.8, 1.8); lights.add(fill);
   g.add(lights);
   const m4 = new THREE.Matrix4();
-  g.update = (t, flashAmt = 0, lightsOn = 0) => {
+  g.update = (t, flashAmt = 0, lightsOn = 0, fixed = 0) => {
     for (let i = 0; i < 120; i++) { const R2 = rng(i * 7 + 1); const x = R2() - 0.5, sp = 1.5 + R2(); const y = 0.75 - ((t * sp + R2() * 2) % 1.6); m4.makeTranslation(x * 1.1, y, 0); rain.setMatrixAt(i, m4); }
     rain.instanceMatrix.needsUpdate = true;
     flashM.opacity = flashAmt; moon.intensity = 1.6 + flashAmt * 8;
-    bulbs.forEach((b, i) => { const dead = i % 4 === 1, flick = i === 9 ? (Math.sin(t * 23) > 0.2 ? 1 : 0.2) : 1; b.material.color.set(dead ? '#333' : flick > .5 ? '#e9b8ff' : '#6a5070'); });
-    fairy.intensity = 3 + lightsOn * 4;
+    bulbs.forEach((b, i) => { const dead = i % 4 === 1, flick = i === 9 ? (Math.sin(t * 23) > 0.2 ? 1 : 0.2) : 1; b.material.color.set(fixed ? ['#ffb8e8', '#e9b8ff', '#b8d8ff', '#ffe0a8'][i % 4] : dead ? '#333' : flick > .5 ? '#e9b8ff' : '#6a5070'); });
+    fairy.intensity = 3 + lightsOn * 4 + fixed * 2;
   };
-  g.userData.bed = bed;
+  g.userData.bed = bed; g.userData.clutter = clutter; g.userData.desk = desk; g.userData.window = winG.position.clone();
   return g;
 }
 
