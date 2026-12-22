@@ -14,14 +14,15 @@ const skullLogo = () => logoTex(g => {
 const letter = (ch, col) => logoTex(g => { g.fillStyle = col; g.font = 'bold 200px serif'; g.textAlign = 'center'; g.fillText(ch, 128, 200); });
 
 // "glow-up" knobs: 1 = Day 1 state, 0 = fixed. Later days pass lower values.
-export function makeRaven(k = {}) {
+// fit = makePerson overrides for a different outfit (Day 7 try-on), e.g. { hoodie: false, jacket: '#0d0c10', skirt: '#16141a' }
+export function makeRaven(k = {}, fit = {}) {
   k = Object.assign({ grease: 1, smear: 1, pimples: 1, teeth: 1, dirt: 1, stains: 1, bags: 1 }, k);
   return makePerson({
     seed: 13, skin: k.pimples < .5 ? '#e4ded2' : k.dirt < .5 ? '#d6d6c8' : '#cfd1bf', eye: '#5b2a35', hairColor: k.grease > .5 ? '#14120f' : '#1a1622', hair: 'greasy', hairLen: 0.36, hairClean: k.grease < .5,
     top: '#1e1d22', topRough: .95, hoodie: true, pants: '#17161a', shoes: '#111', boots: true, build: 'f', height: 0.97,
     smear: k.smear, bags: k.bags, pimples: k.pimples, dirt: k.dirt, nosePimple: k.pimples > .5, mouthOpen: 1, teeth: k.teeth,
     stains: k.stains > .5, logo: skullLogo(), choker: true, earring: true, liner: true, droop: 0.1, noseSize: 1.1, greasySkin: k.grease > .5,
-    dandruff: k.grease > .5, jaw: 0.9, nails: '#111', browColor: '#14120f',
+    dandruff: k.grease > .5, jaw: 0.9, nails: '#111', browColor: '#14120f', ...fit,
   });
 }
 export const makeAshley = () => makePerson({
