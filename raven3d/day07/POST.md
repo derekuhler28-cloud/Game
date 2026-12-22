@@ -8,12 +8,12 @@ Then **Gerald left**. He smelled the clean clothes, tipped his top hat and flew 
 
 After nine loads, folded, she had new fits: the hoodie (but clean), then plaid skirt + band tee, then **Nonna's old leather jacket**, which fit perfectly. She slept 11 hours in clean sheets, and Mom brought pancakes (and cried). Then came the Day 1 vs Day 7 checkpoint.
 
-At the **pep rally**, the Void Screamers played Raven's song. Ashley sang it terribly, and the crowd loved it anyway. Raven: "That's my song." She walked out. **Act 1 complete.**
+At the **pep rally**, the Void Screamers played Raven's song. Ashley sang it terribly, and the crowd loved it anyway. Raven: "That's my song." She walked out, and she's starting her own band. But first: "If I'm getting back on a stage... I'm fixing one more thing." **Act 1 complete.**
 
 ## TikTok caption (copy/paste)
 
 ```
-@uniquekid67 said "do the laundry so she can have new fits to wear" (2,068 likes) so we did… RIP Gerald 🎩🪰 and then Ashley sang HER song 😶 comment A or B for day 8 👇 #glowup #storytime #animation #3danimation #goth #transformation #30daychallenge #fyp
+@uniquekid67 said "do the laundry so she can have new fits to wear" (2,068 likes) so we did… RIP Gerald 🎩🪰 and then Ashley sang HER song 😶 she's starting her own band… but first ONE more fix 🦷✂️ comment A or B 👇 #glowup #storytime #animation #3danimation #goth #transformation #30daychallenge #fyp
 ```
 
 ## Instagram Reels caption
@@ -45,11 +45,14 @@ Then the pep rally. The Void Screamers played HER song.
 Ashley sang it. Terribly. The crowd loved it anyway.
 "That's my song." 🥀
 
+So she's starting her OWN band. 🎸
+But first: "If I'm getting back on a stage… I'm fixing one more thing."
+
 ACT 1: COMPLETE ✅
 
-What should Raven do NEXT?
-🅰 Start her own BAND 🎸
-🅱 Go SOLO 🎤
+ONE more fix before the band?
+🅰 Fix her TEETH 🦷
+🅱 Get a HAIRCUT ✂️
 
 Comment A or B 👇 The Masquerade is in 23 days.
 
@@ -60,9 +63,9 @@ Comment A or B 👇 The Masquerade is in 23 days.
 
 ```
 VOTE 👇 reply with ONE letter
-A = start her own band 🎸
-B = go solo 🎤
-the Masquerade is in 23 days 😤 voting closes in 24h ⏰ (rip gerald 🎩🪰)
+A = fix her teeth 🦷
+B = get a haircut ✂️
+then: THE BAND 🎸 the Masquerade is in 23 days 😤 voting closes in 24h ⏰ (rip gerald 🎩🪰)
 ```
 
 ## Cover / thumbnail

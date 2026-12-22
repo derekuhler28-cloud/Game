@@ -134,37 +134,37 @@
  [
   "leave",
   91.2,
-  2.17,
-  "So Raven walked out. But she's not done."
+  3.23,
+  "Raven walked out. She's starting her own band. But first..."
  ],
  [
   "stats",
   95.0,
-  2.35,
-  "Hygiene: maxed out. Act one: complete."
+  3.23,
+  "RAVEN: If I'm getting back on a stage... I'm fixing one more thing."
  ],
  [
   "poll1",
   98.8,
-  0.74,
-  "So what now?"
+  0.81,
+  "So which one?"
  ],
  [
   "pollA",
   100.5,
-  1.27,
-  "A. Start her own band."
+  1.11,
+  "A. Fix her teeth."
  ],
  [
   "pollB",
   102.7,
-  1.23,
-  "Or B. Go solo."
+  1.35,
+  "Or B. Get a haircut."
  ],
  [
   "cta",
   105.1,
-  3.18,
-  "Comment A or B. The Masquerade is in twenty-three days."
+  2.25,
+  "Comment A or B. And then... the band."
  ]
 ]
