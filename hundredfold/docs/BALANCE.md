@@ -53,7 +53,9 @@ All values are for Normal difficulty and are starting points to be tuned by play
 | Tough (crawler, knight) | 9 | 145 | 2,173 | 4,243 |
 | Elite | 45 | 724 | 10,867 | 21,217 |
 
-Wardens are tuned by time instead: 5 to 9 minutes for the party size.
+Wardens are tuned by time instead: 4 to 7 minutes for the party size, with rests built in, because real arms get tired.
+
+"One hit" means a full swing in the weapon's own rhythm. Swings faster than that do less, so arm speed never breaks these numbers. See `VR.md` section 5.
 
 ## 4. XP
 

@@ -1,59 +1,30 @@
 # HUNDREDFOLD: Controls, Abilities and Awakenings
 
-**What you hold and wear decides what you can do.** Swap your weapon and Z, X and C become different moves.
+**What you hold and wear decides what you can do.** Swap your weapon and your ability buttons become different moves.
 
 Ideas here are original or loosely inspired by old mythology (spears that never miss, cloaks that hide you), which anyone may use. No names or moves come from other games or shows.
 
 ## 1. Controls
+Movement, buttons, swinging, comfort and the watch menu are in **`VR.md`**. In short: swing to hit, hold trigger and swing for a heavy hit, and abilities **1 to 5** are A, B and the weapon-hand stick (up, down, click).
 
-Everything can be rebound. Gamepad gets its own layout.
-
-| Key | Does |
-| --- | --- |
-| **Left click** | Light attack. Three-hit combo: quick, quick, then a **heavier third hit** |
-| **Right click** | Heavy attack. Slow and big: boom, then boom. Hold to charge. With a bow, aims |
-| **Q** | Dash |
-| **T** | Skill book |
-| **Z  X  C  V  B** | Weapon abilities 1 to 5, depending on what you hold |
-| **F** | Hold to block. **Tap just before a hit to parry** |
-| **R** | Race ability. **Hold R** for your awakened form or wings, once earned |
-| **G** | Class signature |
-| **Left Alt / Caps Lock** | Ring 1 / Ring 2, if the ring has an active power |
-| **H** | Armor ability, if your chestplate has one |
-| **1 to 6** | Hotbar: weapons, food, potions, tools |
-| **Shift** | Hold to sprint |
-| **Left Ctrl** | Crouch and sneak, or go down when flying or swimming |
-| **Y** | Switch between third person and first person |
-| **Mouse wheel** | Zoom. All the way in becomes first person |
-| **Middle click** | Lock on to a target |
-| **Space** | Jump, or go up when flying or swimming |
-| **E** | Talk, pick up, use |
-| **Tab / M / J** | Inventory / map / the Index |
-
-**Combos:** light, light, heavy launches a small enemy. Dash then light is a lunge. Abilities can interrupt the end of any attack, so moves flow together. "Dodge" and "dash" mean the same move everywhere in these files.
-
-### Camera: third person and first person
-Works like Skyrim's: play in either view, swap at any moment, even mid-fight.
-- **Third person:** over the shoulder, adjustable distance and side.
-- **First person:** you see your own arms, weapon, sleeves and gloves. Every weapon has proper first-person animations for swinging, drawing, blocking and casting.
-- **Both are fair.** Damage, reach and timing are identical. In first person a soft marker at the screen edge warns of attacks from behind, since you cannot see them.
-- Spins, flips and transformations keep a steady camera in first person so nobody gets motion sick. A setting can switch those moves to third person for a moment.
-- Field of view, head bob and camera shake can be changed or turned off.
+**Combos:** three swings in rhythm end in a strong finisher. Light, light, heavy launches a small enemy. Dash then swing is a lunge. Abilities can interrupt the end of any attack. "Dodge" and "dash" mean the same move everywhere in these files.
 
 ## 2. How abilities work
 
 ### Three ways to use one
-- **Tap:** happens at once.
-- **Hold:** press to charge, aim with the mouse, let go to fire. Longer hold, stronger result.
-- **Place:** hold to show a target circle on the ground, let go to drop it there.
+- **Tap:** press the button. It goes where the weapon points.
+- **Hold:** hold the button to charge, point your hand, let go to fire. Longer hold, stronger result.
+- **Place:** hold the button, point at the ground to move a target circle, let go to drop it there.
+
+Abilities that throw you around follow the comfort rules in `VR.md` section 6: short straight moves, and the view never spins.
 
 ### Rules
-- Abilities cost **mana** and have a **cooldown**, shown on screen beside the key.
+- Abilities cost **mana** and have a **cooldown**, shown as small lights on the weapon's grip.
 - **Mana refills by itself over time.** Hitting things does not give mana, unless you wear a rare leech item. See "Mana" below.
 - Damage is a percent of weapon power. One light hit is 100%.
 - Your party's abilities never hurt you, and their effects fade when they would block your view.
 - Swapping weapons does not reset cooldowns.
-- A **shield's** ability goes on **B**. If the weapon already uses B, the weapon wins.
+- A **shield's** ability is used with the trigger of the hand holding it, so it never clashes with the weapon.
 
 ### How many abilities a weapon has
 
@@ -97,20 +68,20 @@ Mana leeching stops at 6 per second, so fast weapons cannot make it endless.
 **The Leech Ring drains health instead.** Each light hit sticks a wriggling red leech on the exact spot you struck. It pulses, and a thin red thread runs from it to your health bar. Each leech gives **0.4% of your maximum health per second for 5 seconds**, with up to 3 on at once. All health drain together stops at 3% of your maximum per second.
 
 ### Parrying
-Tap **F** just before a hit lands. Get it right and you take **no damage**, the attacker reels, and you have about a second and a half for a counter that hits for **double**.
+Knock the attack aside with your weapon or shield just before it lands. Get it right and you take **no damage**, the attacker reels, and you have about a second and a half for a counter that hits for **double**.
 
-- **Timing:** a 0.2 second window on Normal (0.28 on Easy, 0.16 on Hard). If you are early but still holding F, it becomes a normal block, so trying is never a disaster. Mashing F shrinks the window.
+- **Timing:** a 0.28 second window on Normal (0.40 on Easy, 0.20 on Hard), wider than in flat games because real arms are slower than a key. If you are early but your weapon is still in the way, it becomes a normal block, so trying is never a disaster. Waving your weapon about does not count: it has to be one clear push toward the blow.
 - **Reading it:** a **white glint** on the enemy's weapon means it can be parried. A **red glint** means it cannot: dodge.
-- **The feel:** a hard ring of metal, a spark, and a very short freeze.
+- **The feel:** a hard ring of metal, a spark, a buzz in your hand, and the attacker freezing for an instant. Your own view never freezes.
 - **Arrows and spells** can be parried too. Arrows drop. A shield sends them back.
 - **Bosses** do not reel from one parry. Each one fills a large part of the stagger bar, and three or four good ones open them up.
 - **Friends:** a parry starts a combination strike, so a teammate can follow up.
 
 | Weapon | Its parry |
 | --- | --- |
-| Shield | Widest window, 0.27 seconds |
+| Shield | Widest window, 0.36 seconds |
 | Sword, magic sword | Standard |
-| Rapier, daggers | Tighter window, 0.15 seconds, but the counter hits for triple |
+| Rapier, daggers | Tighter window, 0.21 seconds, but the counter hits for triple |
 | Greatsword, axe, hammer | Knocks smaller enemies flat |
 | Spear, staff, scythe | Pushes the attacker away |
 | Bow, longbow, crossbow | A shove. No counter, but room to breathe |
@@ -151,7 +122,7 @@ Damage is percent of weapon power, at full charge. CD is cooldown in seconds.
 | Ability | Use | What happens | Dmg | Mana | CD |
 | --- | --- | --- | --- | --- | --- |
 | Earthsplitter | Tap | Slam the ground and send a shockwave rolling forward | 280 | 25 | 11 |
-| Whirl | Hold | Spin for as long as your stamina lasts | 400 | 30 | 18 |
+| Whirl | Hold | The blade circles you by itself for as long as your stamina lasts | 400 | 30 | 18 |
 | Falling Tower | Place | Leap and crash down on the circle | 340 | 30 | 16 |
 | Unstoppable | Tap | Shoulder charge that cannot be interrupted | 200 | 15 | 12 |
 | Fault Line | Tap | Crack the ground. It erupts again after two seconds | 360 | 35 | 20 |
@@ -232,7 +203,7 @@ Damage is percent of weapon power, at full charge. CD is cooldown in seconds.
 | Arrow Rain | Place | A volley falls on the circle. Uses ten | 360 | 35 | 21 |
 | Ricochet | Tap | One arrow jumps between four enemies | 230 | 20 | 11 |
 | Grapple Arrow | Tap | Pulls you to where it lands | 0 | 15 | 12 |
-| Tumble Shot | Tap | Roll and fire. The next draw is instant | 150 | 10 | 7 |
+| Tumble Shot | Tap | Side dash and fire. The next draw is instant | 150 | 10 | 7 |
 | Splitting Arrow | Hold | Bursts into a cone of splinters halfway | 280 | 25 | 14 |
 | Whistler | Tap | A screaming arrow that draws enemies to where it lands | 60 | 15 | 18 |
 
@@ -269,7 +240,7 @@ Damage is percent of weapon power, at full charge. CD is cooldown in seconds.
 | Deep Winter | Tap | Freezes everything near you | 280 | 45 | 28 |
 | Gale | Tap | A gust that shoves enemies and speeds allies | 120 | 18 | 10 |
 | Cyclone | Place | Drags enemies into its middle | 300 | 38 | 22 |
-| Featherstep | Tap | The party runs faster and falls slowly for ten seconds | 0 | 25 | 30 |
+| Featherstep | Tap | The party moves faster and falls slowly for ten seconds | 0 | 25 | 30 |
 | Sunbeam | Hold | A steady beam while you hold it | 400 | 40 | 20 |
 | Mending Light | Place | A circle that heals allies | 0 | 35 | 18 |
 | Dawnbreak | Tap | A flash that blinds and marks | 180 | 25 | 16 |
@@ -303,7 +274,7 @@ These cost **Breath**, the Hushbreaker's own resource, shown here in the Mana co
 | Snapped String | Tap | One string whips out and wraps a target | 190 | 15 | 9 |
 | Runaway Reel | Hold | Notes bounce between enemies while held | 340 | 32 | 18 |
 | Pied Step | Hold | Small enemies follow you while you play | 0 | 25 | 24 |
-| Long Breath | Hold | A ribbon of sound you steer with the mouse | 310 | 28 | 15 |
+| Long Breath | Hold | A ribbon of sound you steer with your hand | 310 | 28 | 15 |
 | Whirlwind Trill | Place | Notes spin on the circle and lift enemies | 260 | 25 | 14 |
 | Big Blast | Hold | One enormous note that flattens everything ahead | 420 | 40 | 23 |
 | Boom Boom Boom | Tap | Three sound shells, each bigger than the last | 330 | 30 | 16 |
@@ -325,17 +296,17 @@ These cost **Breath**, the Hushbreaker's own resource, shown here in the Mana co
 
 **Breath.** Instruments use Breath instead of mana: 100 at the start, refills by itself at 5 per second. Anyone can pick up an instrument, but Hushbreakers have double Breath and far stronger songs.
 
-**The Sound Ring.** While an instrument is out, a thin circle sits around your crosshair. Its outer edge shows your Breath. A marker moves around it, and gold sections show when to play. Hit gold and the note is **perfect**: 50% more damage and your **Streak** grows. Miss and you still play, just weaker. It is never a wall, always a bonus.
+**The Sound Ring.** While an instrument is out, a thin circle floats around the instrument. Its outer edge shows your Breath. A marker moves around it, and gold sections show when to play. Hit gold and the note is **perfect**: 50% more damage and your **Streak** grows. Miss and you still play, just weaker. It is never a wall, always a bonus.
 
 Each family plays differently:
 
 | Family | Instruments | What it feels like | The ring |
 | --- | --- | --- | --- |
-| **Strings** | Banjo, lute, fiddle, harp | **Very fast, low damage.** A spray of notes | Many small gold ticks. Click along with them |
-| **Brass** | Trumpet, horn, tuba | **Boom. Boom. Boom.** Slow heavy sound shells | One gold band. Hold to fill, let go inside it |
-| **Winds** | Flute, pipes, whistle | A stream you steer | A gold arc drifts. Keep the marker inside it |
-| **Drums** | Drum, kettledrum, washboard | Shock waves around you | The ring closes in. Hit as it touches the edge, left for low, right for high |
-| **Bells** | Handbells, carillon, gong | One huge hit, long echoes | One small gold point. Wait for it |
+| **Strings** | Banjo, lute, fiddle, harp | **Very fast, low damage.** A spray of notes | Many small gold ticks. Strum along with them |
+| **Brass** | Trumpet, horn, tuba | **Boom. Boom. Boom.** Slow heavy sound shells | One gold band. Hold it to your mouth and squeeze to fill, let go inside it |
+| **Winds** | Flute, pipes, whistle | A stream you steer by moving the flute | A gold arc drifts. Keep the marker inside it |
+| **Drums** | Drum, kettledrum, washboard | Shock waves around you | The ring closes in. Hit as it touches the edge, one hand low, one hand high |
+| **Bells** | Handbells, carillon, gong | One huge hit, long echoes | One small gold point. Wait for it, then really ring it |
 
 **Streak and songs.** Playing also helps everyone within 20 m. The first perfect notes start your current **song**, and Streak raises it to level 2 and 3:
 
@@ -347,7 +318,7 @@ Each family plays differently:
 | **Stone Song** | +4% defense | +7% | +10% |
 | **Bright Song** | +0.4 mana per second | +0.8 | +1.2 |
 
-Two songs can be active at once. The class signature on **G** is ***Break the Silence***: a chord that stuns the Hushed, ends enemy buffs and lifts both songs to level 3 for 10 seconds.
+Two songs can be active at once. The class signature is ***Break the Silence***: a chord that stuns the Hushed, ends enemy buffs and lifts both songs to level 3 for 10 seconds.
 
 **Solo it still works:** songs help you too, and full-Streak damage equals the other classes. A setting replaces the ring's timing with sound or controller rumble, or makes every note count as good for players who cannot use rhythm timing.
 
@@ -358,26 +329,26 @@ Every named weapon gets its own look, story and set. These show the range.
 | Weapon | Type | Rarity | Abilities |
 | --- | --- | --- | --- |
 | **Plain Tom** | Sword | Common | None. Silent, reliable, slightly rusty |
-| **Miller's Regret** | Greatsword | Rare | **Z** Earthsplitter |
+| **Miller's Regret** | Greatsword | Rare | **1** Earthsplitter |
 | **The Quiet Mountain** | Hammer | Mythic | **None at all.** The hardest-hitting weapon of its level |
-| **Bandit's Apology** | Daggers | Uncommon | **Z** Open Vein |
-| **Three Sisters** | Bow | Rare | **Z** Three of a Kind, **X** Tumble Shot |
-| **Voltgrass** | Magic sword, lightning | Epic | **Z** Storm Lance, **X** Flashstep |
-| **Kilnheart** | Staff, fire | Epic | **Z** Fireball, **X** Meteor, **C** Wall of Flame |
-| **Whalebone Oath** | Spear | Epic | **Z** Never-Miss, **X** Thornburst |
-| **Mooncalf** | Scythe | Mythic | **Z** Reap, **X** Boomerang Moon, **C** Harvest Moon, **V** *Low Tide*: enemies you have hit are all pulled to you |
-| **Azhrakar's Last Tooth** | Greatsword | Mythic | **Z** Earthsplitter in fire, **X** Falling Tower, **C** *Crownfire*: breathe a cone of dragon flame |
-| **The Hundredth Nail** | Hammer | Golden | **Z** Sunder, **X** Anvil Drop, **C** Aftershock, **V** *Hammer Down*: nail a boss in place for three seconds, **B** *Unfinished Work*: every ability you used in the last minute goes off again |
-| **Oriel's Promise** | Magic sword, light | Golden | **Z** Air Slash, **X** Daybrand, **C** Verdict, **V** *Hold the Sky*: a dome nothing can enter for five seconds, **B** *The Count Comes Right*: revive the whole party, once per fight |
+| **Bandit's Apology** | Daggers | Uncommon | **1** Open Vein |
+| **Three Sisters** | Bow | Rare | **1** Three of a Kind, **2** Tumble Shot |
+| **Voltgrass** | Magic sword, lightning | Epic | **1** Storm Lance, **2** Flashstep |
+| **Kilnheart** | Staff, fire | Epic | **1** Fireball, **2** Meteor, **3** Wall of Flame |
+| **Whalebone Oath** | Spear | Epic | **1** Never-Miss, **2** Thornburst |
+| **Mooncalf** | Scythe | Mythic | **1** Reap, **2** Boomerang Moon, **3** Harvest Moon, **4** *Low Tide*: enemies you have hit are all pulled to you |
+| **Azhrakar's Last Tooth** | Greatsword | Mythic | **1** Earthsplitter in fire, **2** Falling Tower, **3** *Crownfire*: breathe a cone of dragon flame |
+| **The Hundredth Nail** | Hammer | Golden | **1** Sunder, **2** Anvil Drop, **3** Aftershock, **4** *Hammer Down*: nail a boss in place for three seconds, **5** *Unfinished Work*: every ability you used in the last minute goes off again |
+| **Oriel's Promise** | Magic sword, light | Golden | **1** Air Slash, **2** Daybrand, **3** Verdict, **4** *Hold the Sky*: a dome nothing can enter for five seconds, **5** *The Count Comes Right*: revive the whole party, once per fight |
 
 ## 5. Rings
 
-Two at once. Some are quiet stat rings, some have a power on **Left Alt** (ring 1) or **Caps Lock** (ring 2). These are favorites; all 60 are in `ITEM_LIST.md`.
+Two at once. Some are quiet stat rings, some have a power on the off-hand stick: left for ring 1, right for ring 2. These are favorites; all 60 are in `ITEM_LIST.md`.
 
 | Ring | Rarity | Kind | What it does |
 | --- | --- | --- | --- |
 | Copper Band | Common | Passive | +3% health |
-| Runner's Loop | Uncommon | Passive | +6% stamina, sprinting costs less |
+| Runner's Loop | Uncommon | Passive | +6% stamina, dashing costs less |
 | Angler's Knot | Uncommon | Passive | Fish bite sooner |
 | Ember Signet | Rare | **Active** | Shoots a jet of fire where you aim (CD 12) |
 | Frostbite Ring | Rare | **Active** | The next hit freezes (CD 18) |
@@ -395,10 +366,10 @@ Two at once. Some are quiet stat rings, some have a power on **Left Alt** (ring 
 
 ## 6. Armor
 
-Five pieces: helmet, chestplate, gloves, legs, boots. Accessories are separate, see `ITEMS.md`. **Only chestplates can have an H ability**, so there is never too much to press. Epic and better pieces can have passives.
+Three pieces: helmet, chestplate, gloves. There is no leg armor and there are no boots, because nobody has legs. Accessories are separate, see `ITEMS.md`. **Only chestplates can have an armor power** (off-hand stick click), so there is never too much to press. Epic and better pieces can have passives.
 
 ### Chestplates
-| Chestplate | Rarity | Always on | Press H |
+| Chestplate | Rarity | Always on | Armor power |
 | --- | --- | --- | --- |
 | Padded Coat | Common | Nothing special | None |
 | Ironmoor Plate | Rare | +6% defense | None |
@@ -419,14 +390,14 @@ Five pieces: helmet, chestplate, gloves, legs, boots. Accessories are separate, 
 | Crown of Bad Ideas | Mythic | Abilities cost health instead of mana |
 | Gloves of the Quick Draw | Epic | First hit after swapping weapons does 40% more |
 | Mason's Grips | Rare | Parries give back stamina |
-| Heron Boots | Epic | Walk on water while moving |
-| Boots of the Late Arrival | Rare | +25% speed out of combat |
-| Trousers of Great Dignity | Epic | Cannot be knocked over |
-| Cloak of Leaves | Rare | Hidden while crouching in plants |
+| Heron Wraps | Epic | Slap water to push off it like solid ground |
+| Gloves of the Late Arrival | Rare | +25% speed out of combat |
+| Gloves of Great Dignity | Epic | Cannot be knocked over |
+| Cloak of Leaves | Rare | Hidden while still in plants |
 | Raven Cloak | Mythic | Dodging leaves crows that peck enemies |
 | Brannoch's Eye (necklace) | Mythic | See enemies through walls while standing still |
 
-**Set bonuses [Added]:** some armor belongs to a set. Three pieces give a small bonus, all five give a large one. There are 41 sets.
+**Set bonuses [Added]:** some armor belongs to a set. Two pieces give a small bonus, all three give a large one. There are 41 sets.
 
 ### Fairness limits
 - All "survive death" effects share **one 10-minute cooldown**, and each works once per boss fight.
@@ -438,23 +409,23 @@ Five pieces: helmet, chestplate, gloves, legs, boots. Accessories are separate, 
 
 Each race has **three awakenings**. Each is earned in a **trial on a particular floor**, and different races go to different floors. Friends can come along and help, but only the owner of the trial can finish it.
 
-- **From the start:** tap **R** for your small racial move.
-- **Awakening I:** hold **R** to enter your **awakened form**. Your look changes.
+- **From the start:** flick the off-hand stick up for your small racial move.
+- **Awakening I:** hold it up to enter your **awakened form**. Your look changes.
 - **Awakening II:** the form gets stronger, and you choose **one of two** permanent perks.
 - **Awakening III:** the final form, with one ultimate move.
 
 Most forms last 20 seconds with a 90-second cooldown. **Angelfolk and Demonfolk wings work differently, see below.**
 
 <!-- AWAKENINGS:START -->
-| Race | Tap R at the start | I: floor | I: awakened form | II: floor | II: stronger | III: floor | III: final form and ultimate |
+| Race | At the start | I: floor | I: awakened form | II: floor | II: stronger | III: floor | III: final form and ultimate |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | **Angelfolk** | *Benediction*, small party shield | 10 | **Wings.** Fly and rain light from above | 40 | Longer, higher. Healing feathers fall under you | 81 | *Seraph*: six wings. Call down a pillar of dawn |
 | **Demonfolk** | *Bargain*, health for damage | 11 | **Wings.** Fly and throw hellfire | 31 | Dive-bomb. Kills refill stamina | 83 | *Archfiend*: horned giant form. The ground opens |
-| **Sparkpelt** | *Static Rush*, shocking dash | 16 | *Stormcoat*: every hit chains lightning | 34 | Run up walls and across water | 87 | *Living Bolt*: become lightning and strike everywhere |
+| **Sparkpelt** | *Static Rush*, shocking dash | 16 | *Stormcoat*: every hit chains lightning | 34 | Hands stick to any wall and push off water | 87 | *Living Bolt*: become lightning and strike everywhere |
 | **Dwarf** | *Stonestance*, cannot be moved | 14 | *Ironblood*: metal skin, blows shake the ground | 35 | Pull ore from the earth as armor | 80 | *Mountain King*: huge, with a hammer of living rock |
 | **Elf** | *Clear Sight*, shows weak points | 12 | *Starsight*: arrows and spells curve to weak points | 42 | A second spirit archer beside you | 76 | *Eldest*: time slows for all but your party |
 | **Fishfolk** | *Blood in the Water* | 8 | *Tidecaller*: swim through a wave you carry with you | 30 | Shark, ray or eel beast shape | 73 | *Leviathan*: flood the arena and rule it |
-| **Human** | *Second Wind*, recover | 15 | *Resolve*: stronger the lower your health | 33 | Keep one extra weapon ability on **R** | 78 | *Uncounted*: use any party member's awakened form |
+| **Human** | *Second Wind*, recover | 15 | *Resolve*: stronger the lower your health | 33 | Keep one extra weapon ability on the race button | 78 | *Uncounted*: use any party member's awakened form |
 | **Mossborn** | *Rootgrip*, snare | 13 | *Bloom*: healing flowers where you walk | 36 | Grow a treant companion | 75 | *Oldgrowth*: become a great tree. Allies near you cannot die |
 | **Gravenfolk** | *Keystone*, become a statue | 45 | *Living Marble*: flying stone shards guard you | 62 | Wake statues to fight for you | 85 | *Colossus*: grow to the size of a Warden |
 <!-- AWAKENINGS:END -->
@@ -477,7 +448,7 @@ Second and third trials are designed with their floors.
 
 ### Flying
 
-Only **awakened Angelfolk and Demonfolk** can fly. Hold **R** to open or fold your wings.
+Only **awakened Angelfolk and Demonfolk** can fly. Hold the race button to open or fold your wings. **You fly by flapping your arms**, and glide by holding them out.
 
 | | Awakening I | Awakening II | Awakening III |
 | --- | --- | --- | --- |
@@ -485,7 +456,7 @@ Only **awakened Angelfolk and Demonfolk** can fly. Hold **R** to open or fold yo
 | Stamina lasts about | 12 s | 18 s | 25 s |
 
 - **Flying drains stamina the whole time.** At zero you glide down and cannot fly again for 15 seconds.
-- **Attacking from the air costs mana.** Left click throws bolts of light or hellfire, right click is a dive attack. Bolts do 70% of normal damage, because you are safer up there.
+- **Attacking from the air costs mana.** Punch the air to throw bolts of light or hellfire. Point down and squeeze both triggers for a dive attack. Bolts do 70% of normal damage, because you are safer up there.
 - A heavy hit knocks you out of the sky.
 - **Every Warden from floor 10 up has an answer to fliers:** a leap, a throw, a roar, a grab. Flying is a strong moment, never a way to skip the fight.
 - You cannot fly over the Rim, and dungeon ceilings are low.

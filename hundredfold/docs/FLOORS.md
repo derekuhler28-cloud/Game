@@ -133,7 +133,7 @@ From floor 10 up, every Warden needs a way to deal with flying players.
 | 77 | **Fortune's Table** | A giant board game | 2 | **Lady Luck** | Dice decide the rules each round |
 | 78 | **Mirrorwise** | Floor 1, but wrong | 1 | **Brannoch, Remembering** | The first boss as he was in his prime |
 | 79 | **The Blank** | Unfinished ground, no town | 0 | **The Draft** | Changes shape whenever you get used to it |
-| 80 ◆ | **The Engine Room** | The machinery of the tower | 1 | **The Tally** | Attacks your numbers: level, health, items |
+| 80 ◆ | **The Engine Room** | The machinery of the tower | 1 | **The Tally** | Attacks your numbers: level, health, items. Beaten, it corrects itself and writes your name on your watch |
 
 ## 81 to 90: The War Above
 
@@ -162,7 +162,7 @@ From floor 10 up, every Warden needs a way to deal with flying players.
 | 96 | **The Unlit Stair** | A single staircase, no town | 0 | **Your Own Echo** | You at full power, playing how you play |
 | 97 | **The Keepers' Table** | Ninety-eight empty chairs, two cups | 1 | **The Oath** | Break ninety-eight promises |
 | 98 | **The Door That Weeps** | The Doorkeepers' last stand | 1 | **The Last Lock** | Every faction you helped arrives |
-| 99 | **Pym's World** | One street of a silent city | 1 | **Halloran Pym's Regret** | The Merchant finally tells you the truth |
-| 100 ◆ | **The Hundredth Floor** | A white plain, no Rim | 0 | **Oriel, the First Keeper** | Holds up the sky while she fights you |
+| 99 | **Pym's Street** | The memory of one silent street. One door is yours | 1 | **Halloran Pym's Regret** | It keeps making you choose what to save. Refusing to choose is how you win |
+| 100 ◆ | **The Hundredth Floor** | A white plain, no Rim | 0 | **Oriel, the First Keeper** | Holds up the sky while she fights you. You do not kill her, you catch what she drops |
 
 **Then:** the Unwritten.

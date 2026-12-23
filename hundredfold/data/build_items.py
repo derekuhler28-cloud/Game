@@ -17,8 +17,8 @@ FIXED={"Plain Tom":[],"The Quiet Mountain":[],"Honest Steel":[],"The Weight of I
 "Whalebone Oath":["Never-Miss","Thornburst"],"Mooncalf":["Reap","Boomerang Moon","Harvest Moon"],"Azhrakar's Last Tooth":["Earthsplitter","Falling Tower"],
 "The Hundredth Nail":["Sunder","Anvil Drop","Aftershock"],"Oriel's Promise":["Air Slash","Daybrand","Verdict"],"Shepherd's Crook":["Gale","Cyclone"],"Fold-Stone Shield":["Debt Repaid"]}
 # armor: weight -> total set value; share per slot
-AW=dict(Light=1.1,Medium=1.8,Heavy=2.8); SHARE=dict(Helmet=.2,Chestplate=.35,Gloves=.12,Legs=.2,Boots=.13)
-PIECE=dict(Light=("Hood","Tunic","Wraps","Leggings","Shoes"),Medium=("Cap","Jerkin","Gloves","Trousers","Boots"),Heavy=("Helm","Breastplate","Gauntlets","Greaves","Sabatons"))
+AW=dict(Light=1.1,Medium=1.8,Heavy=2.8); SHARE=dict(Helmet=.3,Chestplate=.5,Gloves=.2)
+PIECE=dict(Light=("Hood","Tunic","Wraps"),Medium=("Cap","Jerkin","Gloves"),Heavy=("Helm","Breastplate","Gauntlets"))
 def pools():
     t=open(HERE+"/../docs/ABILITIES.md").read().split("<!-- ABILITIES:START -->")[1].split("<!-- ABILITIES:END -->")[0]
     d={}
@@ -45,7 +45,7 @@ def add(name,cat,typ,r,floor,stat="",vals=None,speed="",ab=(),eff=""):
         floor=next((f for k,f in HOME.items() if k in name),floor)
     L=level(floor); v=vals or [""]*5
     rows.append(dict(id="",name=name,category=cat,type=typ,rarity=RN[r],first_floor=floor,first_level=L,stat=stat,**{f"level_{s}":x for s,x in zip(STEPS,v)},
-      attacks_per_second=speed,abilities="; ".join(f"{k}: {a}" for k,a in zip("B" if typ=="Shield" else "ZXCVB",ab)),effect=eff.strip(),base_price=round((8+3*L)*{"C":1,"U":2.5,"R":7,"E":20,"M":80,"G":400}[r]*{"Weapon":1,"Armor":.7,"Accessory":1.2,"Skill book":4}.get(cat,.35))))
+      attacks_per_second=speed,abilities="; ".join(f"{k}: {a}" for k,a in zip(["Shield"] if typ=="Shield" else "12345",ab)),effect=eff.strip(),base_price=round((8+3*L)*{"C":1,"U":2.5,"R":7,"E":20,"M":80,"G":400}[r]*{"Weapon":1,"Armor":.7,"Accessory":1.2,"Skill book":4}.get(cat,.35))))
 for t,s in S.WEAPONS.items():
     L=lines(s)
     for i,l in enumerate(L):
@@ -75,10 +75,10 @@ SL=lines(S.SETS)
 for i,l in enumerate(SL):
     n,w,r,b3,b5=l.split("|"); f=100 if r=="G" else spread(i,len(SL)); f=1 if i<7 else f
     for (slot,sh),pn in zip(SHARE.items(),PIECE[w]):
-        add(f"{n} {pn}","Armor",f"{slot} ({w})",r,f,"armor",[round(power(x)*MULT[r]*AW[w]*sh,1) for x in STEPS],eff=f"Set, 3 pieces: {b3}. All 5: {b5}")
+        add(f"{n} {pn}","Armor",f"{slot} ({w})",r,f,"armor",[round(power(x)*MULT[r]*AW[w]*sh,1) for x in STEPS],eff=f"Set, 2 pieces: {b3}. All 3: {b5}")
 UL=lines(S.UNIQUE_ARMOR)
 for i,l in enumerate(UL):
-    n,slot,r,e=l.split(";"); w="Heavy" if n in("The Empty Suit","Ironmoor Plate","Thornmail of the Hedge Knight","Phoenix Cuirass","Glacier Heart","Watchman's Helm","Greaves of the Undefeated") else "Medium"
+    n,slot,r,e=l.split(";"); w="Heavy" if n in("The Empty Suit","Ironmoor Plate","Thornmail of the Hedge Knight","Phoenix Cuirass","Glacier Heart","Watchman's Helm","Palms of the Undefeated") else "Medium"
     f={"C":1,"U":2,"R":4+i,"E":14+i*2,"M":30+i*2,"G":100}[r]
     add(n,"Armor",f"{slot} ({w})",r,f,"armor",[round(power(x)*MULT[r]*AW[w]*SHARE[slot]*(1.3 if n=="The Empty Suit" else 1),1) for x in STEPS],eff=e)
 for t,s in (("Ring",S.RINGS),("Necklace",S.NECKLACES),("Cloak",S.CLOAKS),("Charm",S.CHARMS)):

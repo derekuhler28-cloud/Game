@@ -4,7 +4,7 @@
 
 Every floor is filled with buildings, ruins and holes in the ground to explore. Their **positions, layouts and contents change with every new world**. Big ones come from hand-made rooms joined in new ways, so they look designed.
 
-**Per floor:** 3 to 6 main dungeons, 1 or 2 large structures, 12 to 20 medium, 60 or more small.
+**Per floor:** 3 to 5 main dungeons, 1 large structure, 5 to 8 medium, 20 to 30 small. **Every one is made to be climbed**: hand holds, beams, ropes, windows and roofs. There is always a second way in for someone who climbs.
 
 | Structure | Size | Who lives there | What makes it interesting |
 | --- | --- | --- | --- |
@@ -61,11 +61,11 @@ These common encounters can happen on any floor and are **on top of** the ten sp
 
 ## 3. The Index
 
-Press **J**. A book that fills itself in as you explore. Everything starts as a dark shape with a question mark.
+A page on the Tallywatch that fills itself in as you explore. Everything starts as a dark shape with a question mark.
 
 | Section | An entry shows |
 | --- | --- |
-| **Enemies** | Picture you can turn around, where and when it appears, its attacks, which ones can be parried, weaknesses, drops, how many you have beaten |
+| **Enemies** | Small model you can pick up and turn around, where and when it appears, its attacks, which ones can be parried, weaknesses, drops, how many you have beaten |
 | **Wardens** | Their story, best time, party, items seen |
 | **People** | Who they are, where they live and work, what they like, what they sell, how they feel about you |
 | **Fish** | Picture, waters, time, weather, bait, your biggest catch, fight style |
@@ -108,3 +108,5 @@ There are 96 kinds of fish to start with, and what bites depends on the water, d
 - Each ocean floor has a **deep one**, a boss that can only be reached by fishing with the right bait.
 
 **Boats and fishing together:** fish move in schools you can follow. Birds mark them. One steers, one fishes, one nets, one keeps the sharks off.
+
+**With your hands:** a real cast with a flick, a real reel to crank, the rod pulling in your grip, and a net you scoop with. The controller's rumble is how you feel a nibble.

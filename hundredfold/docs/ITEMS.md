@@ -4,17 +4,19 @@ Every item is listed in `ITEM_LIST.md`, with full numbers in `data/items.csv`.
 
 ## 1. What you can wear
 
-| Armor (5) | Accessories (5) | Other |
+| Armor (3) | Accessories (5) | Other |
 | --- | --- | --- |
-| Helmet | Ring 1 | Main weapon and shield |
+| Helmet | Ring 1 | Weapons on shoulders and hips, and a shield |
 | Chestplate | Ring 2 | Skill book |
-| Gloves | Necklace | Hotbar 1 to 6 |
-| Legs | Cloak | |
-| Boots | Charm | |
+| Gloves | Necklace | Four belt pouches |
+| | Cloak | |
+| | Charm | |
+
+**No leggings and no boots**, because nobody in the tower has legs (see `VR.md`). The three armor pieces share the protection five used to give: chestplate 50%, helmet 30%, gloves 20%. Gloves matter more in this game than in most, since your hands do everything, so many gloves change how you move.
 
 **[Reading]** Five accessory slots in total, two of them rings and one a necklace. The last two are a cloak and a charm (a small lucky object on your belt, seen on the model).
 
-**Armor weights:** Light (fast, quiet, good for magic), Medium, Heavy (toughest, slower dash). A full set at your own level blocks:
+**Armor weights:** Light (fast, quiet, good for magic), Medium, Heavy (toughest, shorter dash). A full set at your own level blocks:
 
 | | Common | Rare | Epic | Mythic | Golden |
 | --- | --- | --- | --- | --- | --- |
@@ -24,7 +26,7 @@ Every item is listed in `ITEM_LIST.md`, with full numbers in `data/items.csv`.
 
 The formula: blocked share = armor ÷ (armor + 10 × (10 + 4 × enemy level)). Total damage reduction from everything stops at 60%.
 
-**How it looks:** every armor set gets its own Blender model with real materials: scratched metal, stitched leather, worn cloth. It shows on your body in third person and on your arms in first person.
+**How it looks:** every armor set gets its own Blender model in the chunky painted style of `ART_SHORTLIST.md`. You see your own gloves, sleeves and chest. Friends see all of it.
 
 ## 2. How stats scale
 - An item has a **first floor** where it can start dropping, and it can drop on any later floor at a higher level. A Miller's Regret found on floor 40 is a floor 40 weapon.
@@ -70,7 +72,7 @@ About **1 in 25** gear drops of uncommon or better is cursed. **A cursed item is
 | **Loneliness** | 15% weaker near friends, and 10% stronger alone |
 | **Thirst** | Mana refills 30% slower |
 | **Thin Blood** | Healing works 25% less |
-| **The Clown** | Your footsteps squeak |
+| **The Clown** | Your hands squeak on everything you touch |
 | **Mirrors** | 5% of the damage you deal comes back |
 | **The Hunted** | Once a day, something comes looking for you |
 | **Silence** | You make no sound at all, and the Hushed always notice |
@@ -106,11 +108,11 @@ Much rarer: about **1 in 400** gear drops. They can also be added to **any** gea
 An item can have a curse **and** a blessing.
 
 ## 6. Skill books
-**Thirty exist, and all are very rare.** Equip one in its own slot and press **T**. No class or level needed.
+**Thirty exist, and all are very rare.** Equip one in its own slot and press **Y**. No class or level needed.
 
 - **Where:** secret rooms, Nightmare contracts, a few special events and Wardens. Expect to find your first around floor 5 and a handful in a whole playthrough.
 - Reading one adds it to your collection. You can change which one is equipped at any bell.
 - Only one copy drops, so parties will argue.
-- *The Long Second*: for 6 seconds, everything runs at half speed, **including your friends**, while you move normally. If another player uses theirs too, you both move freely. When yours runs out you slow down like everyone else, until theirs ends.
+- *The Long Second*: for 6 seconds, everything within 40 m runs at half speed, **including your friends**, while you move normally. If another player uses theirs too, you both move freely. When yours runs out you slow down like everyone else, until theirs ends.
 
 The full list is in `ITEM_LIST.md` under Skill book.

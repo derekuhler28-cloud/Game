@@ -2,7 +2,7 @@
 
 **Not game art. Do not import these into Unity.** The owner judged them far too low quality.
 
-They were bodies built from simple shapes with code (`blender/`). That method is not good enough for people, animals or monsters. The proposed replacement is professionally made models, customised for this world. The owner chose a realistic look; see `docs/ART_SHORTLIST.md`.
+They were bodies built from simple shapes with code (`blender/`). That method is not good enough for people, animals or monsters. The game has since become a VR game with a chunky painted look and no legs; see `docs/ART_SHORTLIST.md`.
 
 - `blender/`: the scripts. `kit.py` may still be useful for weapons, buildings and props. The last round of edits (fused bodies, camera fix) was stopped before it was checked.
 - Renders and exported models are not stored; the scripts can make them again.

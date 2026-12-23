@@ -42,7 +42,7 @@ The Sky's Other Half;G;Unique abilities, Split Heaven: one cut from the clouds t
 "Rapier": """Practice Foil;C;
 Tailor's Needle;C;
 Orchard Pricker;U;+8% attack speed at full health
-Courier's Rapier;U;+5% run speed while held
+Courier's Rapier;U;+5% move speed while held
 Wasp;R;Hits in a row build a poison sting
 Glass Stem;R;+25% damage, but shatters for 10 seconds if you are hit hard
 Sparkwire;R;Thrusts arc to a second enemy
@@ -129,7 +129,7 @@ Wooden Round;C;
 Latchford Buckler;U;+0.02 s parry window
 Tower Door;U;+8% defense, slower walking
 Fold-Stone Shield;R;+10% defense against thrown things
-Turtle's Back;R;Crouch behind it to take no damage from the front
+Turtle's Back;R;Duck behind it to take no damage from the front
 Mirror Tray;R;Reflects weak spells
 Bramble Shield;E;Attackers bleed
 Pavise of the Refuge;E;Plant it to cover two people
@@ -233,7 +233,7 @@ Washboard;C;Drums;
 Back-Porch Banjo;C;Strings;
 Goat Horn;C;Brass;
 Cowbell;C;Bells;Boars love it
-Fipple's Fiddle;U;Strings;+5% party run speed
+Fipple's Fiddle;U;Strings;+5% party move speed
 Market Drum;U;Drums;Prices are 3% better while you play in town
 Reed Pipes;U;Winds;Fish bite sooner near you
 Dented Bugle;U;Brass;Wakes stunned friends
@@ -263,7 +263,7 @@ Latchford's First Bell;M;Bells;Unique ability, It Rings By Itself: echoes repeat
 The Song Pym Forgot;G;Strings;Unique abilities, Remember: the party's last 5 seconds happen twice. Not Quiet Yet: every friend's mana and breath refill""",
 }
 # name | weight | rarity | three-piece bonus | five-piece bonus
-SETS = """Traveler's|Light|C|+3% run speed|+5% stamina
+SETS = """Traveler's|Light|C|+3% move speed|+5% stamina
 Farmhand's|Medium|C|+5% herbs gathered|+5% health
 Militia|Heavy|C|+3% defense|Blocking costs 10% less stamina
 Shepherd's|Light|U|Animals notice you later|+10% damage to Hushed rams and beasts
@@ -272,7 +272,7 @@ Reedwalker|Light|U|No slowdown in shallow water|Fish bite 15% sooner
 Slateback|Heavy|U|+4% defense|Standing still adds 8% defense
 Rook's Gang|Light|U|+10% coins from people|Dodging throws dirt that blinds
 Barrowguard|Heavy|R|+8% damage to undead|Undead near you slow by 15%
-Stormhide|Light|R|+10% lightning damage|Sprinting charges a spark for your next hit
+Stormhide|Light|R|+10% lightning damage|Moving fast charges a spark for your next hit
 Canyon Rider's|Medium|R|+10% mount speed|Jumping off a mount becomes a slam
 Fenwitch|Light|R|+0.4 mana per second|Poisons you apply last 50% longer
 Hammerdeep|Heavy|R|+15% ore|Parries break armor
@@ -293,10 +293,10 @@ Contractkeeper's|Medium|E|Shops 5% cheaper|Your first death in a fight is billed
 Potter's|Heavy|E|Broken shields reform faster|At half health a clay shell takes the next three hits
 Orra's Apprentice|Heavy|E|Fire heals you a little|Your weapon heats up in long fights: up to 15% damage
 Snowblind|Light|E|Invisible while still in snow or fog|Leaving hiding slows time briefly
-Stonekin|Heavy|E|+8% defense, slower roll|Immune to being thrown or grabbed
+Stonekin|Heavy|E|+8% defense, shorter dash|Immune to being thrown or grabbed
 Clockwork|Medium|E|Cooldowns 6% shorter|Every twelfth second your next ability is free
 Masked Guest's|Light|E|Enemies choose other targets first|Copy the last ability a boss used on you, weakly
-Rat Prince's|Light|E|Pockets: one extra hotbar slot|Steal a buff on each hit from behind
+Rat Prince's|Light|E|Pockets: one extra belt pouch|Steal a buff on each hit from behind
 Ghostly|Light|M|Pass through small enemies|For 2 seconds after a dodge, nothing can hit you
 Marrow|Heavy|M|Undead treat you as one of theirs|Fallen enemies' bones build a wall around you
 Prismatic|Medium|M|Every element does 8% more|Each different element you land adds 5%, up to 30%
@@ -306,15 +306,15 @@ Wardenslayer's|Medium|M|+8% damage to Wardens|You remember one Warden's move and
 Last Lamplighter's|Medium|G|You carry light no darkness can put out|When a friend falls, everyone else becomes far stronger until they are up"""
 UNIQUE_ARMOR = """Padded Coat;Chestplate;C;Nothing special
 Ironmoor Plate;Chestplate;R;+6% defense
-Thornmail of the Hedge Knight;Chestplate;E;Returns 10% of damage, +8% defense. Press H: returns 50% for 10 seconds
-Diver's Harness;Chestplate;E;Double breath. Press H: an air bubble the party can share
-Stormcoat;Chestplate;E;Hits charge you up. Press H: release it as a shock wave
-Robe of Many Pockets;Chestplate;E;Potions 20% better. Press H: throw every potion effect at once
+Thornmail of the Hedge Knight;Chestplate;E;Returns 10% of damage, +8% defense. Armor power: returns 50% for 10 seconds
+Diver's Harness;Chestplate;E;Double breath. Armor power: an air bubble the party can share
+Stormcoat;Chestplate;E;Hits charge you up. Armor power: release it as a shock wave
+Robe of Many Pockets;Chestplate;E;Potions 20% better. Armor power: throw every potion effect at once
 Phoenix Cuirass;Chestplate;M;Below 10% health a ring of fire bursts out and you return to full
-Glacier Heart;Chestplate;M;Attackers slowed. Press H: become ice, no damage, no moving, 4 seconds
-Mantle of the Moor;Chestplate;M;Faster at night. Press H: become a wolf for 15 seconds
+Glacier Heart;Chestplate;M;Attackers slowed. Armor power: become ice, no damage, no moving, 4 seconds
+Mantle of the Moor;Chestplate;M;Faster at night. Armor power: become a wolf for 15 seconds
 The Empty Suit;Chestplate;M;No powers. Highest defense of its level
-Keeper's Vestment;Chestplate;G;A shield grows while you avoid damage. Press H: share it with the party
+Keeper's Vestment;Chestplate;G;A shield grows while you avoid damage. Armor power: share it with the party
 Watchman's Helm;Helmet;R;Shows enemies about to attack from behind
 Pot of Little Osk;Helmet;U;+5% defense and +100% bravery
 Crown of Bad Ideas;Helmet;M;Abilities cost health instead of mana
@@ -326,19 +326,19 @@ Mason's Grips;Gloves;R;Parries give back stamina
 Pickpocket's Mitts;Gloves;R;Hits from behind can steal an item
 Lamplighter's Gloves;Gloves;R;Touch enemies to set them alight
 Hands of the Potter;Gloves;M;Hold block to rebuild broken cover
-Heron Boots;Boots;E;Walk on water while moving
-Boots of the Late Arrival;Boots;R;+25% speed out of combat
-Boots of the Other Foot;Boots;E;Kicking off walls gives a second jump
-Snowshoes;Boots;U;No slowdown in snow
-Hobnailed Dancers;Boots;E;Dodging in rhythm costs no stamina
-Trousers of Great Dignity;Legs;E;Cannot be knocked over
-Wading Trousers;Legs;U;No slowdown in water
-Harlequin Hose;Legs;R;+10% dodge distance, worse stealth
-Greaves of the Undefeated;Legs;M;While at full health, your kicks and sweeps stun"""
+Heron Wraps;Gloves;E;Slap water to push off it like solid ground
+Gloves of the Late Arrival;Gloves;R;+25% speed out of combat
+Gloves of the Other Hand;Gloves;E;Push off empty air once before you land
+Snow Mitts;Gloves;U;Ice and snow are never slippery
+Hobnailed Drummers;Gloves;E;Dodging in rhythm costs no stamina
+Gloves of Great Dignity;Gloves;E;Cannot be knocked over
+Webbed Mitts;Gloves;U;Swim strokes push 20% further
+Harlequin Cuffs;Gloves;R;+10% dodge distance, worse stealth
+Palms of the Undefeated;Gloves;M;While at full health, your open-hand slaps stun"""
 RINGS = """Copper Band;C;+3% health
 Tin Loop;C;+3% stamina
 Braided Grass Ring;C;+3% healing received
-Runner's Loop;U;+6% stamina, sprinting costs less
+Runner's Loop;U;+6% stamina, dashing costs less
 Angler's Knot;U;Fish bite sooner
 Militia Signet;U;+3% defense
 Woodcutter's Band;U;+8% wood
@@ -438,8 +438,8 @@ First Keeper's Locket;G;Everyone in the party gains your best passive"""
 CLOAKS = """Patched Cloak;C;Nothing special. Warm
 Sackcloth Cape;C;Nothing special. Itchy
 Wool of the Last Lamb;U;+5% defense, and sheep trust you
-Road Cloak;U;+4% run speed on roads
-Cloak of Leaves;R;Hidden while crouching in plants
+Road Cloak;U;+4% move speed on roads
+Cloak of Leaves;R;Hidden while still in plants
 Bandit's Half-Cape;U;+5% dodge distance
 Oilskin;U;Rain never slows you
 Fisherman's Slicker;U;Fishing in the rain is luckier
@@ -471,7 +471,7 @@ Herald's Cape;M;Your first ability in a fight hits everyone
 Stormfront;M;Weather follows you, and picks your side
 Pym's Spare Cloak;G;Nothing can find you unless you want it to""" 
 CHARMS = """Lucky Acorn;C;+2% critical chance
-Rabbit's Button;C;+2% run speed
+Rabbit's Button;C;+2% move speed
 Lump of Coal;C;+3% fire damage
 Bent Nail;C;+3% building and repair speed
 Clover in Glass;U;+3% better drops of crafting materials
@@ -516,7 +516,7 @@ The Quiet, Bottled;M;Once a fight, silence every enemy for 4 seconds
 Oriel's Spare Button;G;All cooldowns, costs and penalties 20% lower
 A Name;G;Someone at the end of the climb will recognise it"""
 # name; cooldown; effect
-BOOKS = """The Long Second;120;For 6 seconds everything slows to half speed, including other players. You move normally. Two readers can both walk free, until one runs out
+BOOKS = """The Long Second;120;For 6 seconds everything within 40 m slows to half speed, including other players. You move normally. Two readers can both walk free, until one runs out
 Tomorrow's Newspaper;90;See every enemy attack one second early for 10 seconds
 On Being Elsewhere;60;Teleport to any place you can see
 A Beginner's Guide to Giants;150;Grow to three times your size for 12 seconds
@@ -564,7 +564,7 @@ Mint Cooler;U;Resist heat, +5% stamina
 Lamplighter's Loaf;U;+5% XP
 Fried Mudcrab;U;+6% defense
 Goat Cheese Plate;U;+6% health and stamina
-Sparkpelt Jerky;R;+8% run speed
+Sparkpelt Jerky;R;+8% move speed
 Canyon Chili;R;+8% damage, slightly on fire
 Fen Gumbo;R;Immune to poison
 Dwarven Stone Soup;R;+10% defense
@@ -629,7 +629,7 @@ Frostbomb;R;Throw: freezes small enemies
 Acid Flask;R;Throw: melts armor
 Glue;R;Throw: nothing moves quickly here
 Truth Serum;R;NPCs say one thing they would rather not
-Essence of Cat;R;Always land on your feet. Dogs dislike you
+Essence of Cat;R;Falls never hurt. Dogs dislike you
 Beast Tongue;R;Talk to animals for 10 minutes
 Unseen;E;Invisible for 10 seconds
 Giant's Blood;E;Carry anything. +20% heavy damage for 1 minute
@@ -769,7 +769,7 @@ CURIOS = """Bent Spoon;C;Worth very little
 Chipped Teacup;C;Somebody loved this
 Unsigned Letter;U;Someone in a town is waiting for it
 Glass Marble;C;A child will trade for it
-Left Boot;C;Fished up more often than is reasonable
+Left Boot;C;Nobody knows what it is for. Fished up more often than is reasonable
 Message in a Bottle;U;A clue, or a complaint
 Old Coin of a Lost World;U;Collectors pay well
 Brass Spyglass Lens;U;Part of something

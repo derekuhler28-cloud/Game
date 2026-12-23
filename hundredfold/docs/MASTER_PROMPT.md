@@ -2,7 +2,7 @@
 
 *Working title. This is the full brief for the game. Build from this file.*
 
-Companions: `LORE.md` (story), `FLOORS.md` (all 100 floors), `FLOOR_01.md` (first floor in full), `ABILITIES.md` (controls, camera, weapon abilities, awakenings), `ITEMS.md` and `ITEM_LIST.md` (all items), `BALANCE.md` (health, damage, XP), `WORLD.md` (structures, encounters, Index, fishing waters), `TECH_PLAN.md` (how it gets built).
+Companions: **`VR.md`** (body, movement, watch menu, controls, comfort) and **`MULTIPLAYER.md`** (lobbies, parties, loot, PvP), which win over anything here that disagrees. Also `LORE.md` (story), `FLOORS.md` (all 100 floors), `FLOOR_01.md` (first floor in full), `ABILITIES.md` (weapon abilities, awakenings), `ITEMS.md` and `ITEM_LIST.md` (all items), `BALANCE.md` (health, damage, XP), `WORLD.md` (structures, encounters, Index, fishing waters), `TECH_PLAN.md` (how it gets built).
 
 **[Added]** marks an idea that was not in the original request. **[Reading]** marks a place where the request could be taken two ways, and says which was picked.
 
@@ -10,43 +10,45 @@ Companions: `LORE.md` (story), `FLOORS.md` (all 100 floors), `FLOOR_01.md` (firs
 
 ## 1. The game in one paragraph
 
-A 3D open-world co-op action RPG for 1 to 4 players. A tower holds one hundred worlds, each about 6 km across and ringed by a wall that fades into the sky. Make a character, pick a race and a class, and climb: explore towns and wilds, clear dungeons, learn trades, hunt down each floor's hidden boss, and take the stairs. Beat floor 100 and you finish the game, then an endless mode opens. The feeling to aim for is *living inside a climb*: gearing up in town, setting out with friends, and arguing over who gets the ring.
+A **VR** open-world action RPG where you move with your arms, for up to 16 players in a lobby and 1 to 4 in a party. A tower holds one hundred worlds, each about 1.5 km across, built upward for climbing and ringed by a wall that fades into the sky. Make a character, pick a race and a class, and climb: explore towns and wilds, clear dungeons, learn trades, hunt down each floor's hidden boss, and take the stairs. Towns are safe. Outside them, anyone can be a friend or a threat. Beat floor 100 and you finish the story, then an endless mode opens. The feeling to aim for is *living inside a climb*: swinging out of town with friends, and arguing over who gets the ring.
 
 ### Pillars (use these to settle any argument)
 1. **The climb matters.** Every floor feels like a new place, and reaching the next one is an event.
 2. **Fights are readable and fair.** If you got hit, you know why.
 3. **Trades are real play.** A master fisherman or chef matters to a party as much as a knight.
 4. **Loot is rare and causes arguments.** Fewer, better drops.
-5. **It runs well.** Smooth and solid beats big and broken.
+5. **It runs well.** 72 frames a second in the headset, always. In VR, slow means sick.
+6. **Your hands do it.** If it can be grabbed, swung, pulled or climbed instead of pressed, it is.
 
 ### The quality bar
-*Echoes of Aincrad* is the comparison. Players praised its looks, its weapon feel, and how special attacks look special. In Steam feedback they complained about the following, so these are our rules:
+*Gorilla Tag*, *Animal Company* and *Hero X Hero* are the comparison for how moving and playing together should feel. None of them is copied: no names, looks, maps or music. What this game has that they are not known for is a long climb with a story, classes, gear and a hundred bosses.
 
-| Complaint there | Rule here |
+| Common VR complaint | Rule here |
 | --- | --- |
-| Single-player | 1 to 4 player co-op from the first build |
-| Not really open world, invisible walls | One open area per floor. The Rim is the only wall. If it looks climbable, it is |
-| Collision does not match what you see | Collision is checked on every asset before it ships |
-| Most town NPCs cannot be talked to, empty world | Every named NPC talks, and has a routine and a want |
-| Picking up loot item by item | One button takes everything |
-| Weak mouse and keyboard controls, few rebinds | Built for mouse and keyboard and gamepad equally, everything rebindable, camera distance slider |
-| Attacks hard to read | Every enemy attack has a clear wind-up and sound |
+| Motion sickness | The comfort rules in `VR.md` are never broken |
+| Wiggling your wrist wins every fight | Real swings, with a rhythm per weapon |
+| Weapons feel weightless | Rumble, sound and drag on every hit |
+| Menus are fiddly | One watch, big buttons, poke with a finger |
+| Nothing to do after an hour | 100 floors, trades, fishing, races, endless mode |
+| Strangers steal or ruin things | Items cannot be stolen, loot is per party, towns are safe |
 
 ---
 
 ## 2. World rules
 
 - **100 floors**, then the endless Unwritten.
-- **Size:** 20 minutes to run straight across. Base run speed is **5 m/s**, so each floor is **6 km across** (about 28 square km). Sprinting is 7.5 m/s and uses stamina.
+- **Size:** about **1.5 km across** and tall, with cliffs, trees and towers up to 150 m. Crossing by hand takes about 5 to 8 minutes. (It was 6 km when this was a PC game. Twenty minutes of arm-running would hurt.)
+- **Made for climbing:** if it looks climbable, it is. Most places have a high road and a low road.
+
 - **The Rim:** a stone ring wall that rises and fades into the sky. Visible from everywhere, so you always know where you are.
-- **Going up:** find and beat the floor's Warden. The Stair opens for everyone in the session.
+- **Going up:** find and beat the floor's Warden. The Stair opens for everyone in the party that beat it.
 - **Finding the Warden:** the location is hidden. Each floor has **three separate leads** (a person, a place, a thing). Any one is enough, and explorers can stumble on it with none.
 - **Towns:** 0 to 4 per floor. Some floors are barren on purpose, and that must feel tense rather than empty.
-- **Density rule:** walking any direction, something worth stopping for shows up every 60 to 90 seconds.
-- **Bells:** each town has a bell. Touch it to respawn there and fast-travel between bells. The first crossing of a floor is always on foot.
+- **Density rule:** walking any direction, something worth stopping for shows up every 30 to 45 seconds.
+- **Bells:** each town has a bell. Touch it to respawn there and fast-travel between bells. The first crossing of a floor is always by hand.
 - **Day and night:** a full day lasts 60 real minutes. Night changes enemies, fish and some NPCs. Weather affects fishing, fire and lightning.
-- **Mounts [Added]:** unlocked on floor 5, so the first four floors are felt at walking pace.
-- **Trees can be chopped** and leave a stump. They regrow after 3 in-game days.
+- **Mounts [Added]:** unlocked on floor 5, so the first four floors are felt with your own hands.
+- **Trees can be chopped** and leave a stump. They regrow after about 10 minutes.
 - **Swimming** uses stamina. **Boats** can be steered, damaged, repaired and sunk.
 - **Flying** belongs only to awakened Angelfolk and Demonfolk. It is low, short, and drains stamina. See `ABILITIES.md`.
 
@@ -54,10 +56,14 @@ A 3D open-world co-op action RPG for 1 to 4 players. A tower holds one hundred w
 
 ## 3. Multiplayer
 
-- Up to **4 players**. One hosts and friends join with a code. Fully playable solo.
-- **Your character is yours.** Level, gear and trades travel with you to any session.
-- **The world belongs to the host:** opened floors, chopped trees, quest state.
-- A guest can visit floors they have not unlocked. Their own unlocks count only if they were there for the Warden kill.
+Full rules in **`MULTIPLAYER.md`**. The short version:
+- **Lobbies hold up to 16 players. One lobby is one floor.** Public, or private with a code. Solo is fully supported.
+- **Parties hold up to 4.** Made on the watch.
+- **Boss drops belong to your party.** Other parties cannot see them. Each party that did real work gets its own.
+- **Items cannot be stolen**, even left on the ground.
+- **Towns are safe. Everywhere else is PvP.** You can fight anyone outside your party, and never have to.
+- **Your progress is yours** and follows you to any lobby.
+
 - **XP share:** party members on the same floor share XP no matter who leads. Solo gives the most.
 
 | Party size | Each player gets | Whole party total |
@@ -67,20 +73,20 @@ A 3D open-world co-op action RPG for 1 to 4 players. A tower holds one hundred w
 | 3 | 57% | 171% |
 | 4 | 50% | 200% |
 
-- **Enemy health** goes up 60% per extra player on Wardens and dungeon bosses, 35% on normal enemies.
-- **No friendly fire** except in agreed duels.
+- **Enemy health** goes up, for each extra player really fighting it, by 60% on Wardens and dungeon bosses, and 35% on normal enemies.
+- **No friendly fire inside a party**, except in agreed duels.
 - **Downed state [Added]:** at 0 HP you are down for 30 seconds and a friend can revive you.
-- **Dying** sends you to your last bell. You drop 10% of carried coins at the spot and can go back for them. You keep your levels and gear, **except items with the Curse of Vanishing**, which are gone for good.
+- **Dying** sends you to your last bell. You drop 10% of carried coins. If a monster did it, you can go back for them. If a player did it, they get them. You keep your levels and gear, **except items with the Curse of Vanishing**, which are gone for good.
 
 ### Difficulty
-Three settings: **Easy, Normal, Hard**. The host picks when making a world, and it applies to everyone in the session. It can be changed at any town bell, but not during a boss fight.
+Three settings: **Easy, Normal, Hard**. Public lobbies are always Normal. In a private lobby the host picks, and can change it at any town bell, but not during a boss fight.
 
 | | Easy | Normal | Hard |
 | --- | --- | --- | --- |
 | Enemy damage | 60% | 100% | 140% |
 | Enemy health | 80% | 100% | 120% |
-| Parry window (sword) | 0.28 s | 0.20 s | 0.16 s |
-| Enemies attacking you at once | 2 | 3 | 4 |
+| Parry window (sword) | 0.40 s | 0.28 s | 0.20 s |
+| Enemies attacking you at once | 1 | 2 | 3 |
 | Enemy behavior | Slower, longer wind-ups | Standard | Smarter: they flank, dodge and chain attacks |
 | Wardens | Fewer attacks | Full fight | One extra move each |
 | Time to revive a friend | 45 s | 30 s | 20 s |
@@ -112,7 +118,7 @@ Three settings: **Easy, Normal, Hard**. The host picks when making a world, and 
 - **Gear cannot be leveled up.** Its item level is fixed forever. Golden gear always matches your level.
 - **Item power** = (10 + 4 × level) × rarity multiplier.
 - **Gear above your level works, but weaker.** It counts as *your level + 35% of the gap*, up to 10 levels of bonus. A level 10 player with a level 30 sword uses it as level 17. It reaches full power as you grow into it.
-- **Variants:** each weapon type has several styles (a falchion, an estoc and a broadsword are all swords with different swings), and traits and abilities roll randomly.
+- **Variants:** each weapon type has several styles (a falchion, an estoc and a broadsword are all swords with different weight and rhythm), and traits and abilities roll randomly.
 
 ### Where it comes from
 - **Normal enemies:** gear 2% of the time, elites 10%. Crafting materials are much more common, so gathering stays worthwhile.
@@ -121,12 +127,11 @@ Three settings: **Easy, Normal, Hard**. The host picks when making a world, and 
 - **Warden Echoes [Added]:** a beaten Warden can be fought again once per in-game day for another chance at its loot.
 
 ### One item, one owner
-**[Reading]** Everyone sees the same drop, and only one copy exists.
-- Coins and XP go to everyone in full view of the fight.
-- Items appear on **the Lot Stone**, a stone that rises where the boss fell. All players can inspect them.
-- Each player marks *Want* or *Pass*. If one person wants it, it is theirs.
-- If two or more want it, those players choose: **talk it out** (one backs down), **roll**, or **duel** (60 seconds, non-lethal, winner takes it). If they do not all agree within two minutes, it rolls.
-- After that it is a normal tradeable item.
+- Each party that earned it gets its own drops, seen only by that party. **Within the party only one copy of each item exists.**
+- Every drop sends up a **beam of light in its rarity color**.
+- Party members choose *Want* or *Pass* on their watches. If two or more want it: **talk it out, roll or duel**.
+- After that it belongs to that player. They can trade it, but nobody can take it.
+- Details in `MULTIPLAYER.md` sections 3 and 4.
 
 ### Tithe Stones (every 5th floor)
 Five slots. Put in any five items, get back **one item of any type in the game**.
@@ -142,7 +147,7 @@ So mixing one mythic with four grays is a real gamble with a 1 in 5 chance.
 ## 5. Characters
 
 ### Customization
-Body type and height, face shape, eyes, brows, nose, mouth, ears, hair and facial hair, skin or fur or scale color and pattern, horns, tails, fins and wings by race, scars, face paint, voice, starting outfit colors. Appearance can be changed later at a mirror in any inn. Armor shows on the character, with an optional appearance slot **[Added]**.
+Head shape, eyes, brows, mouth, ears, hair and facial hair, skin or fur or scale color and pattern, horns, tails, fins and wings by race, scars, face paint, hand size and shape, voice, outfit colors. Bodies are head, chest and two big hands, with no legs (see `VR.md`). Appearance can be changed later at a mirror in any inn, where you see yourself move. Armor shows on the character, with an optional appearance slot **[Added]**.
 
 ### Level and points
 - Level cap **100**. One **skill point per level**, counting level 1, for **100**.
@@ -157,11 +162,11 @@ Body type and height, face shape, eyes, brows, nose, mouth, ears, hair and facia
 
 ### Races
 
-| Race | Perks | Cost | Racial ability (tap R) |
+| Race | Perks | Cost | Racial ability (off-hand stick up) |
 | --- | --- | --- | --- |
 | **Human** | +5 skill points | None | *Second Wind*: recover some health and stamina |
-| **Sparkpelt** (mink folk) | +12% run speed, +20% lightning damage | -8% health | *Static Rush*: a dash that shocks whatever it passes |
-| **Dwarf** | +25% mining speed and yield, +10% defense | -6% run speed | *Stonestance*: cannot be knocked back for a few seconds |
+| **Sparkpelt** (mink folk) | +12% move speed, +20% lightning damage | -8% health | *Static Rush*: a dash that shocks whatever it passes |
+| **Dwarf** | +25% mining speed and yield, +10% defense | -6% move speed | *Stonestance*: cannot be knocked back for a few seconds |
 | **Elf** | +10% bow damage, +15% mana, +4% speed | -8% defense | *Clear Sight*: marks weak points |
 | **Fishfolk** (shark, ray or eel) | Swim 60% faster, long breath, +20% fishing luck, +8% melee | -10% fire resistance | *Blood in the Water*: stronger against wounded foes |
 | **Demonfolk** | +15% fire damage, heal a little on kills | -10% healing received | *Bargain*: spend health for a burst of damage |
@@ -169,7 +174,7 @@ Body type and height, face shape, eyes, brows, nose, mouth, ears, hair and facia
 | **Mossborn** (from floor 6) | Heals in sunlight, +25% woodcutting | Weak to fire | *Rootgrip*: snares enemies |
 | **Gravenfolk** (from floor 44) | +15% defense, immune to poison | -10% speed, sinks in water | *Keystone*: becomes a statue and soaks damage |
 
-**Three Awakenings per race**, each won in a trial, with different races going to different floors (first ones from floor 8 to 16). Each changes how you look and what holding **R** does. Awakened Angelfolk and Demonfolk can fly for a short time. Full table in `ABILITIES.md`, section 7.
+**Three Awakenings per race**, each won in a trial, with different races going to different floors (first ones from floor 8 to 16). Each changes how you look and what holding the race button does. Awakened Angelfolk and Demonfolk can fly for a short time. Full table in `ABILITIES.md`, section 7.
 
 ### Classes
 You pick one at the start. Anyone can use any weapon and learn any trade; a class gives bonuses, a signature ability and its own skill tree. **Trade classes fight too**, so nobody is dead weight.
@@ -194,14 +199,15 @@ You pick one at the start. Anyone can use any weapon and learn any trade; a clas
 
 ## 6. Combat
 
-- Real-time, optional lock-on. **Third person and first person**, switched with Y or the mouse wheel, like Skyrim. Light attacks (left click) are a three-hit combo with a heavier third. Heavy attacks (right click) are slow and big. Block on F.
-- **Your gear decides your abilities.** Weapons carry 0 to 5 on Z, X, C, V and B. Rings, chestplates, race and class add more. The full list, controls and rules are in **`ABILITIES.md`**. Health, damage and XP numbers are in **`BALANCE.md`**. Items, curses, blessings and skill books are in **`ITEMS.md`**.
-- **Stamina** for dodging, blocking and sprinting. **Mana** for abilities. It regenerates passively, improved by stats, gear, food and skills. Only rare leech items give mana on hit.
-- **Perfect dodge** slows the enemy briefly. **Parry** (tap F just before a hit) takes no damage and opens the enemy to a double-damage counter. White glint can be parried, red glint must be dodged.
+- Real-time, with **real swings**. Three good swings in rhythm end in a strong finisher. Hold the trigger and swing for a heavy hit. Block by putting your weapon in the way. How it all works is in **`VR.md`** section 5.
+- **Your gear decides your abilities.** Weapons carry 0 to 5, on A, B and the weapon-hand stick. Rings, chestplates, race and class add more. The full list is in **`ABILITIES.md`**. Health, damage and XP numbers are in **`BALANCE.md`**. Items, curses, blessings and skill books are in **`ITEMS.md`**.
+
+- **Stamina** for dashing, blocking, heavy hits, swimming and flying. Moving by hand is free. **Mana** for abilities. It regenerates passively, improved by stats, gear, food and skills. Only rare leech items give mana on hit.
+- **Perfect dodge** slows the enemy briefly. **Parry** (knock the blow aside just before it lands) takes no damage and opens the enemy to a double-damage counter. White glint can be parried, red glint must be dodged.
 - **Stagger bar** on elites and bosses. Fill it for an opening.
 - **Weak points**, best reached with bows.
 - **Combination strikes [Added]:** when one player staggers a target, a *different* player gets a short prompt for a big follow-up. It makes parties play as parties.
-- **Time to kill:** an equal-level normal enemy takes 5 to 8 hits, an elite 25 to 40 seconds, a Warden 5 to 9 minutes.
+- **Time to kill:** an equal-level normal enemy takes 5 to 8 hits, an elite 25 to 40 seconds, a Warden 4 to 7 minutes, with rests.
 
 | Weapon | Feel |
 | --- | --- |
@@ -214,19 +220,19 @@ You pick one at the start. Anyone can use any weapon and learn any trade; a clas
 | Axe / hammer | Breaks armor and shields |
 | Shield | Pairs with any one-handed weapon |
 | Bow | Draw longer to hit harder, usable while moving |
-| Longbow | Must stand still, longest range |
+| Longbow | Needs a steady stance, longest range |
 | Crossbow | Loaded shot, instant, slow reload |
 | Staff | Full spellcasting |
-| Instrument | Rhythm and party support, five families from banjo to bells |
+| Instrument | Really strummed, blown, drummed or rung. Party support, five families |
 | Magic sword | Melee that carries spells through the blade |
 
-**Animation:** the body leads the weapon, blows land with a tiny pause and a sound, the bowstring is really drawn and the arrow really nocked. Mounts, swimming and rowing get proper animations.
+**Animation:** your own body follows your head and hands. Enemies and townsfolk are animated. The bowstring is really drawn and the arrow really nocked, by you.
 
 ---
 
 ## 7. Trades
 
-Seven trades, each **level 1 to 100**. Each has its **own skill tree** and earns **1 trade point every 2 levels (50 total)** for a tree with about 80 points in it, so two master fishermen can be built differently. Trade points are separate from combat points.
+Seven trades, each **level 1 to 100**, and each done with your hands: swing the pick, chop the tree, crank the reel, stir the pot. Each has its **own skill tree** and earns **1 trade point every 2 levels (50 total)** for a tree with about 80 points in it, so two master fishermen can be built differently. Trade points are separate from combat points.
 
 | Trade | How it plays | Example tree branches |
 | --- | --- | --- |
@@ -267,7 +273,7 @@ Seven trades, each **level 1 to 100**. Each has its **own skill tree** and earns
 
 ## 9. Dungeons, enemies and events
 
-- **3 to 6 dungeons per floor.** Built from hand-made rooms joined in a new order per world. Mix of fight rooms, trap rooms, loot rooms, secret rooms, puzzle rooms and a boss room. Some have no traps at all, and players will not know which.
+- **3 to 5 dungeons per floor.** Built from hand-made rooms joined in a new order per lobby. Mix of fight rooms, trap rooms, loot rooms, secret rooms, puzzle rooms and a boss room. Some have no traps at all, and players will not know which.
 - **Structures, timed encounters and the Index** are described in **`WORLD.md`**.
 - **Enemies** come in families (beasts, undead, constructs, plants, sea, spirits, folk) with new looks and new moves by floor. Boars, skeletons, zombies and necromancers start on floor 1.
 - **Wardens:** all 100 have different ideas behind the fight, not just different looks. See `FLOORS.md`.
@@ -284,10 +290,10 @@ Seven trades, each **level 1 to 100**. Each has its **own skill tree** and earns
 
 ## 11. Look and sound
 
-- **Stylized and clean.** Simple, readable bodies with real detail where the eye goes: faces, hands, weapons, armor trim. This is how "simple characters" and "detailed models" are both met.
+- **Chunky, colorful and hand-painted.** Big hands, big heads, simple bodies, with real detail where the eye goes: faces, gloves, weapons, armor trim. See `ART_SHORTLIST.md`.
 - Strong silhouettes: tell any race or enemy apart in shadow.
 - Each floor has a **three-color palette**, one landmark visible from far away, and its own music.
-- Birdsong stops when danger is near.
+- Birdsong stops when danger is near. Sound comes from the right direction, because in VR you hear a threat before you see it.
 
 ---
 
@@ -296,7 +302,7 @@ Seven trades, each **level 1 to 100**. Each has its **own skill tree** and earns
 1. Build one floor at a time, playable at the end of every step. Do floor 1, stop, get it judged, then continue in batches (2 to 10, 11 to 20, and so on).
 2. All numbers live in data files, never buried in code.
 3. Test in multiplayer every time, not at the end.
-4. Never ship below 60 frames per second on the target PC to fit in something pretty.
+4. Never drop below 72 frames per second on the target headset to fit in something pretty.
 5. No names, characters, music or designs from other games or shows.
 6. Every outside asset is logged with its source and license.
 7. When something is broken or unfinished, say so plainly.

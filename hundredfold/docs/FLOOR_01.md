@@ -2,39 +2,41 @@
 
 The first floor to be built, and the one the whole game gets judged on.
 
-**Mood:** a warm morning that goes on a little too long. **Palette:** meadow green, honey gold, slate blue. **Landmark:** the Old Count, a giant oak at the exact centre, visible from everywhere. **Player levels:** 1 to 6. **Teaches:** moving, fighting, gathering, reading attacks, sharing loot.
+**Mood:** a warm morning that goes on a little too long. **Palette:** meadow green, honey gold, slate blue. **Landmark:** the Old Count, a giant oak at the exact centre, visible from everywhere. **Player levels:** 1 to 6. **Teaches:** moving with your hands, climbing, fighting, gathering, reading attacks, sharing loot.
 
 ![Map of floor 1](floor_01_map.png)
 
 ## 1. Map
 
-Circle of radius 3,000 m. Positions are metres from the centre: **x** east, **z** north.
+Circle of radius 750 m, so 1.5 km across. Positions are metres from the centre: **x** east, **z** north.
 
 <!-- MAP:START -->
 | Id | Place | Kind | x | z |
 | --- | --- | --- | --- | --- |
-| spawn | The Waking Stone | start | 0 | -2550 |
-| latchford | Latchford | town | -150 | -1850 |
-| timberwake | Timberwake | town | -1750 | 250 |
-| reedmere | Reedmere | town | 1230 | -30 |
+| spawn | The Waking Stone | start | 0 | -638 |
+| latchford | Latchford | town | -38 | -462 |
+| timberwake | Timberwake | town | -438 | 62 |
+| reedmere | Reedmere | town | 308 | -8 |
 | oldcount | The Old Count | landmark | 0 | 0 |
-| cellar | The Root Cellar | dungeon | 420 | -1500 |
-| barrow | Hollow Barrow | dungeon | -2150 | -900 |
-| weir | Weir Caves | dungeon | 2250 | -1050 |
-| quarry | Quarry Nine | dungeon | -1100 | 1500 |
-| chapel | The Sunken Chapel | dungeon | 1750 | 600 |
-| bell1 | Shepherd's Bell: West Fold | secret | -2300 | 1150 |
-| bell2 | Shepherd's Bell: Mill Ruin | secret | 850 | 1250 |
-| bell3 | Shepherd's Bell: East Ridge | secret | 2300 | 1400 |
-| camp | Rook's Camp (bandits) | camp | 850 | -750 |
-| boarfield | Tusker Downs | camp | -900 | -950 |
-| shrine | Lamplighter Waystation | camp | -500 | 750 |
-| boss | The Fold (Warden) | boss | 300 | 2300 |
+| cellar | The Root Cellar | dungeon | 105 | -375 |
+| barrow | Hollow Barrow | dungeon | -538 | -225 |
+| weir | Weir Caves | dungeon | 562 | -262 |
+| quarry | Quarry Nine | dungeon | -275 | 375 |
+| chapel | The Sunken Chapel | dungeon | 438 | 150 |
+| bell1 | Shepherd's Bell: West Fold | secret | -575 | 288 |
+| bell2 | Shepherd's Bell: Mill Ruin | secret | 212 | 312 |
+| bell3 | Shepherd's Bell: East Ridge | secret | 575 | 350 |
+| camp | Rook's Camp (bandits) | camp | 212 | -188 |
+| boarfield | Tusker Downs | camp | -225 | -238 |
+| shrine | Lamplighter Waystation | camp | -125 | 188 |
+| boss | The Fold (Warden) | boss | 75 | 575 |
 <!-- MAP:END -->
 
-**Regions:** Lambsfoot Meadows (south), Kingsoak Wood (west), Mirrormere, a lake 1 km wide centred on 1700, 200 (east), the Slate Hills (north-west), Bellwether Heights (north).
+**Regions:** Lambsfoot Meadows (south), Kingsoak Wood (west), Mirrormere, a lake 250 m wide centred on 425, 50 (east), the Slate Hills (north-west), Bellwether Heights (north).
 
-**Smaller things:** about 150 minor places (wells, shrines, wagons, stone circles, fishing spots, hollow logs with chests) scattered by rule so something appears every 60 to 90 seconds of running.
+**Smaller things:** about 45 minor places (wells, shrines, wagons, stone circles, fishing spots, hollow logs with chests) scattered by rule so something appears every 30 to 45 seconds of moving.
+
+**Built for climbing:** Kingsoak Wood is a road of branches above the ground. Latchford's roofs and bell tower are all climbable. The Old Count is 60 m tall with rope swings, a zip line to each town, and a chest at the top. The Slate Hills are cliffs with hand holds.
 
 ## 2. Towns
 
@@ -88,7 +90,7 @@ Each is a different model, voice style and routine.
 
 ## 4. Enemies
 
-Clear wind-ups on everything. White glint means you can parry it, red glint means dodge. **Aldous Crake teaches parrying** in the Latchford training yard. Boar charges, wolf lunges, skeleton and bandit swings can be parried; grabs and slams cannot.
+Clear wind-ups on everything. White glint means you can knock it aside, red glint means get out of the way. **Aldous Crake teaches parrying** in the Latchford training yard. Boar charges, wolf lunges, skeleton and bandit swings can be parried; grabs and slams cannot.
 
 | Enemy | Level | Where | How it fights |
 | --- | --- | --- | --- |
@@ -126,18 +128,18 @@ Each has at least one secret room and one loot room. Room order changes for ever
 
 Ring the bells (West Fold, Mill Ruin, East Ridge) and the boulder rolls aside. A player who simply finds the hill can also climb it and drop in through the smoke hole.
 
-**Arena.** A round stone sheepfold 60 m across, open to the sky, with eight standing stones, hay bales and iron sheep bells hanging on posts.
+**Arena.** A round stone sheepfold 45 m across, with climbable walls, open to the sky, with eight standing stones, hay bales and iron sheep bells hanging on posts.
 
 **Size.** About 9 m tall.
 
 | Phase | Health | What happens |
 | --- | --- | --- |
-| **1. Counting** | 100 to 65% | Slow, huge attacks: crook sweep (parry it or dodge through), stomp (jump), boulder throw (hide behind a stone, which breaks). He mutters numbers. On ten he slams |
+| **1. Counting** | 100 to 65% | Slow, huge attacks: crook sweep (parry it or dodge through), stomp (push off and jump, or hang from a stone), boulder throw (hide behind a stone, which breaks). He mutters numbers. On ten he slams |
 | **2. The Flock** | 65 to 30% | Hushed rams join. He protects them and gets angrier for each one killed. Leading rams into standing stones stuns them safely |
-| **3. Lights Out** | 30 to 0% | His eye is wounded. He fights **by sound**: running, attacks and rung bells draw him. Walking is silent. Ring a bell to bait him into a wall for a huge opening |
+| **3. Lights Out** | 30 to 0% | His eye is wounded. He fights **by sound**: hard slaps on the ground, attacks and rung bells draw him. Soft, slow hands are silent. Ring a bell to bait him into a wall for a huge opening |
 
 - **Hard difficulty extra move:** in phase 3 he hurls a sheep bell that rings where it lands, then charges the sound.
-- **Weak point:** the eye. Three good arrows in a phase make him drop to one knee.
+- **Weak point:** the eye. Three good arrows in a phase make him slump forward, or **climb his back and hit it yourself**.
 - **Party moment:** one player rings bells while the others strike.
 - **Ending.** He sits, looks at whoever is closest and asks, "Is that all of them?" Choose *Yes* or *I don't know*. People remember which you said, all the way to floor 78.
 
@@ -145,13 +147,13 @@ Ring the bells (West Fold, Mill Ruin, East Ridge) and the boulder rolls aside. A
 
 | Item | Type | Rarity |
 | --- | --- | --- |
-| Shepherd's Crook | Staff, wind. **Z** Gale, **X** Cyclone | Rare |
+| Shepherd's Crook | Staff, wind. **1** Gale, **2** Cyclone | Rare |
 | Bellwether Ring | Ring: a perfect dodge rings a stunning bell | Epic |
-| Fold-Stone Shield | Shield. **B** Debt Repaid | Rare |
+| Fold-Stone Shield | Shield. **5** Debt Repaid | Rare |
 | Wool of the Last Lamb | Cloak | Uncommon |
 | Brannoch's Eye | Necklace: see enemies through walls while standing still | Mythic, 2% |
 
-**Abilities on this floor.** Every starting weapon has one simple ability on **Z**, so a new player has something fun to press within five minutes. Dungeon bosses drop the first weapons with two. Nobody is awakened here yet, though Corporal Vane's folded wings are the first hint.
+**Abilities on this floor.** Every starting weapon has one simple ability on **1** (the A button), so a new player has something fun to press within five minutes. Dungeon bosses drop the first weapons with two. Nobody is awakened here yet, though Corporal Vane's folded wings are the first hint.
 
 ## 7. Random events
 
@@ -164,13 +166,13 @@ These ten are special to this floor. The common timed encounters in `WORLD.md`, 
 5. **Dead Man's Knock.** At night in Timberwake something knocks on a door. Answer, follow, or bar it.
 6. **Fallen Lamplighter.** A wounded climber asks you to light the next three road lamps before dark. Hushed attack at each.
 7. **The Cartographer's Dog.** A dog with a map in its mouth barks, runs, and waits for you.
-8. **Moonfish Night.** The lake glows for five minutes and rare fish rise. Everyone in the session is told.
+8. **Moonfish Night.** The lake glows for five minutes and rare fish rise. Everyone in the lobby is told.
 9. **Falling Sky.** A stone breaks off the Rim and lands somewhere visible. First there finds ore, or what was living in it.
-10. **You, Yesterday.** On the road you pass a camp with your own name carved in the log and warm tea. Nobody ever explains it.
+10. **You, Yesterday.** On the road you pass a camp with your own name carved in the log and warm tea. Nobody explains it until floor 99, where you learn that Latecomers were neighbours once.
 
 ## 8. Quests
 
-**Main:** *The Uncounted*. Wake, reach Latchford, learn to fight from Aldous, find out who rang the bell, follow a lead, open the Fold, climb.
+**Main:** *The Uncounted*. Wake, reach Latchford, learn to fight from Aldous, find out who rang the bell (nobody: it rings when a Latecomer lands, and today that was you), learn from Marta that the birds are going quiet from the top down, follow a lead, open the Fold, climb.
 
 **Side:**
 - *Better Than Tilda* (Tobin): brew three potions, taste one, choose which.
@@ -209,8 +211,10 @@ These ten are special to this floor. The common timed encounters in `WORLD.md`, 
 - [ ] A new player can go from the character creator to floor 2's stairs without help from us
 - [ ] Works with 1, 2, 3 and 4 players, including joining halfway
 - [ ] Can be finished on Easy, Normal and Hard, and each feels clearly different
-- [ ] 60 frames per second on the target PC, in every town and in the boss fight
-- [ ] Running straight across takes 19 to 21 minutes
+- [ ] 72 frames per second on the target headset, in every town and in the boss fight, with 4 players
+- [ ] Three people who are new to VR can play 20 minutes without feeling sick
+- [ ] Every page of the Tallywatch works
+- [ ] Crossing the floor by hand takes 5 to 8 minutes and is fun, not a chore
 - [ ] All 29 named NPCs talk, move and want something
 - [ ] All 5 dungeons, 10 events, 9 quests and 14 fish work
 - [ ] No known bug that blocks progress or loses items
