@@ -3,6 +3,7 @@
 **VR** open-world action RPG in Unity for Meta Quest, moved with your arms like Gorilla Tag. Lobbies of up to 16, parties of up to 4. A tower of 100 worlds, each with a hidden boss (Warden). Built one floor at a time. **This project is unrelated to Pocket Pirate, the browser game that shares the repository.**
 
 ## Read when needed
+- `START_HERE.md`: handoff from the planning chat, with the first setup steps and what the owner has and has not decided. **Read first in a new session until step 1 is done.**
 - `docs/VR.md`: body, hand movement, the Tallywatch menu, controls, swinging, comfort. **Read before any work.**
 - `docs/MULTIPLAYER.md`: lobbies, parties, party-only loot, item ownership, safe towns, PvP. Read before any networking or loot work.
 - `docs/watch_mockup.html`: clickable sketch of the watch menu.
