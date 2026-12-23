@@ -84,7 +84,7 @@ The Warden's arena is **not** a safe zone, so another party can turn up. Two thi
 - **For public 16-player lobbies:** a **dedicated server** has to run the game, because a player who hosts could cheat, and 16 players is too much for one headset to host and draw. **Servers cost money every month once the public plays.** The price depends on player numbers and is not worked out yet.
 - The server decides all damage, drops, coins and ownership. Characters are saved online, not on the headset, so items cannot be copied.
 - Code is written for a separate server from the first networked step, even while a friend is hosting, because changing later means rewriting it.
-- Only the closest 6 † players are drawn in full detail. The rest use simpler bodies.
+- Only the closest players are drawn in full detail (4 † on Quest 2, 6 † on Quest 3). The rest use simpler bodies.
 
 ## 7. Strangers
 Public lobbies mean meeting strangers, so:

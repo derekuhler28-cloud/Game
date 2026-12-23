@@ -21,6 +21,7 @@
 **Planning is complete for floor 1 and all core systems.** Rewritten as a VR game on 23 December 2026. Waiting for the owner to set up Unity and the headset (`TECH_PLAN.md` section 8). No Unity project yet. Next: step 0, then step 1, **a flat floor and the watch menu**. **Update this section whenever a step is finished.**
 
 ## Facts to never get wrong
+- Must run on **Quest 2, 3 and 3S**, built to Quest 2 limits. Not Quest 1. New Quest 2 games must be submitted by December 2027.
 - VR only, first person. 72 frames per second always. The game never turns the player's head.
 - Nobody has legs. Armor is helmet, chestplate, gloves. **No leggings or boots.**
 - One lobby is one floor, up to 16 players. Parties up to 4. The server decides; multiplayer from step 3 onward.

@@ -17,7 +17,11 @@ Versions checked 23 December 2026.
 | Models | **Blender 5.3**, driven by Python scripts | Tested: runs in the cloud session and exports FBX |
 | Versions of files | Git with LFS, in its own **private** repository | Game files are large |
 
-**Target headset: Meta Quest 3 and 3S.** Quest 2 is a stretch goal only: Meta stops accepting new Quest 2 games after December 2027. The owner has an "Oculus", model not known yet. If it is a Quest 2, it still works for testing, and we build to its limits.
+**Target headsets: Meta Quest 2, 3 and 3S** (Quest Pro should work too). The owner wants as many headsets as possible.
+- **Everything is built to run on Quest 2 first.** Quest 3 and 3S get sharper pictures, more detailed far-off scenery and more full-detail players. The game itself is identical, and they all play together.
+- **Quest 1 is not possible.** Meta says builds using its Platform SDK v51 or newer will not launch on it, and we need current tools for party and safety features. It also draws only about half of what a Quest 2 can.
+- **Deadline:** Meta stops taking *new* Quest 2 games after **December 2027**. To be on Quest 2 in the store, a first version must be submitted before then.
+- The owner's own model is still unknown. If it is a Quest 1, they need a newer headset to test.
 
 ## 2. How a floor stays fast in a headset
 
@@ -25,16 +29,16 @@ Meta's own guide numbers for busy multiplayer games, per frame:
 
 | | Quest 2 | Quest 3 / 3S | Our limit |
 | --- | --- | --- | --- |
-| Separate things drawn (draw calls) | 80 to 200 | 200 to 300 | **200** |
-| Triangles | 750,000 to 1 million | 1.3 to 1.8 million | **900,000** |
+| Separate things drawn (draw calls) | 80 to 200 | 200 to 300 | **150 on Quest 2**, 250 on Quest 3 |
+| Triangles | 750,000 to 1 million | 1.3 to 1.8 million | **750,000 on Quest 2**, 1.3 million on Quest 3 |
 | Frames per second | 72 | 72 | **72, never less** |
 
 - The floor is a grid of **128 m tiles**, 12 by 12. Only nearby tiles are fully detailed. Far ones become simple shapes, and the Rim is a painted backdrop.
 - Ground comes from a **seed plus hand-placed areas**. Every player builds the same ground, so it is never sent over the network.
 - Lighting is mostly painted in, with one sun and simple round shadows under characters. No screen-wide effects.
-- Enemies only think within about 60 m of a player. At most 12 are drawn near you at once.
+- Enemies only think within about 60 m of a player. At most 8 can be near one player at once, on every headset, so fights are the same for everyone.
 - Budgets: 5,000 triangles for a player, 3,000 for an enemy, 15,000 for a Warden, one material each. Trees and rocks are drawn in bulk.
-- The nearest 6 players are full detail, the other 9 are simple.
+- The nearest 4 players are full detail on Quest 2 and 6 on Quest 3. The rest are simple.
 - Item beams are one cheap see-through shape each.
 - Dungeons load separately, underneath the world.
 - **Speed is measured in the headset at every step**, not guessed on the PC.
@@ -153,6 +157,6 @@ Meta's rules: the account must belong to someone **18 or older**. If you are you
 2. Put the headset on and choose **Always allow from this computer** when it asks about USB debugging.
 3. In Unity, **Build And Run** puts the game on the headset. After that it runs without the cable.
 
-An older **Rift** or **Rift S** is different: it only works plugged into a gaming PC and cannot run Quest builds by itself. The **first Quest** is too weak and no longer supported for new games.
+An older **Rift** or **Rift S** is different: it only works plugged into a gaming PC and cannot run Quest builds by itself. The **first Quest** cannot run this game; see section 1.
 
 **Checked:** Meta's setup pages, 23 December 2026. **Not yet checked:** that every VR package works on Unity 6.7 exactly. If one does not, use the newest Unity 6 version it supports.
