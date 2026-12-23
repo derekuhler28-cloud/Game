@@ -304,7 +304,7 @@ export function makePerson(o) {
     eg.userData.side = s;
   }
   // mouth: open grimace with teeth (Raven) or closed smile (painted on texture)
-  let mouth = null;
+  let mouth = null; const bracesParts = [];
   if (o.mouthOpen) {
     mouth = new THREE.Group(); mouth.position.set(0, -0.074, r * 0.875); mouth.scale.setScalar(1.12); head.add(mouth);
     const cav = mesh(new THREE.SphereGeometry(0.03, 24, 12), mat('#2a0c10', .8), false); cav.scale.set(1, 0.42, 0.45); mouth.add(cav);
@@ -318,7 +318,14 @@ export function makePerson(o) {
       if (i === 2 && crooked) return; // the gap
       const tth = mesh(new THREE.BoxGeometry(0.0088, 0.012, 0.005), i === 3 && yellow ? mat('#a8924a', .4) : teethM, false);
       tth.position.set(x, 0.0035 + (crooked && !yellow ? [0.001, -0.0012, 0, 0.0015, -0.001][i] : 0), 0.009 + (crooked && !yellow ? [0.0008, -0.0006, 0, 0.001, -0.0008][i] : 0)); tth.rotation.z = crooked ? [-0.25, 0.15, 0, -0.3, 0.2][i] * bend : 0; mouth.add(tth);
+      // braces (hidden until setBraces(true)): a metal bracket + black band on each tooth
+      const br = new THREE.Group(); br.position.set(0, 0, 0.0029); br.visible = !!o.braces; tth.add(br); bracesParts.push(br);
+      br.add(mesh(new THREE.BoxGeometry(0.0046, 0.0042, 0.0016), mat('#c9ccd2', 0.2, { metalness: 0.9 }), false));
+      const band = mesh(new THREE.TorusGeometry(0.0026, 0.0007, 6, 14), mat('#0b0b0d', 0.4), false); band.position.z = 0.0006; br.add(band);
     });
+    // the archwire
+    const wire = mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([[-0.024, 0.0035, 0.0085], [-0.012, 0.0036, 0.0125], [0.002, 0.0036, 0.0135], [0.016, 0.0036, 0.0125], [0.028, 0.0035, 0.0085]].map(v => new THREE.Vector3(...v))), 24, 0.00045, 5), mat('#d6d8de', 0.15, { metalness: 1 }), false);
+    wire.visible = !!o.braces; mouth.add(wire); bracesParts.push(wire);
     mouth.userData.lower = ll;
   }
   // hair
@@ -413,7 +420,7 @@ export function makePerson(o) {
     eyes.forEach(e => { e.rotation.y = st.lookX * 0.4; e.rotation.x = -st.lookY * 0.3; });
     head.children.forEach(c => { if (c.userData && c.userData.brow) { } });
     head.traverse(c => { if (c.userData.brow) { const b = c.userData.brow, s = c.userData.side; b.position.y = 0.048 + st.sad * 0.006; b.rotation.z = Math.PI / 2 + s * (0.12 - st.sad * 0.5); } });
-    if (mouth) { mouth.scale.y = 1.12 * (1 - st.sad * 0.5); mouth.rotation.z = Math.sin(t * 30) * 0.03 * st.sad; }
+    if (mouth) { mouth.scale.x = 1.12 * (1 + 0.22 * st.smile); mouth.scale.y = 1.12 * (1 - st.sad * 0.5) * (1 + 0.3 * st.smile); mouth.position.y = -0.074 + 0.003 * st.smile; mouth.rotation.z = Math.sin(t * 30) * 0.03 * st.sad; }
     // crying -> mascara streaks (repaint in steps)
     const cq = Math.round(st.cry * 8) / 8;
     if (cq !== lastCry && o.smear) { lastCry = cq; paintFace(o, cq); }
@@ -421,7 +428,9 @@ export function makePerson(o) {
   const meta = { prof, depth: o.hoodie ? 0.78 : 0.7, armR: o.hoodie ? 0.064 : 0.048, foreR: o.hoodie ? 0.058 : 0.04, thighR: fem ? 0.072 : 0.078 };
   // change painted-face knobs at runtime (pimples, mask, blush, bags, smear)
   const repaint = (changes) => { Object.assign(o, changes); paintFace(o, Math.max(0, lastCry)); if (nosePimpleMesh) nosePimpleMesh.visible = o.pimples > 0.85; };
-  return { root, head, chest, hips, arms, legs, update, repaint, opts: o, meta };
+  // setBraces(true/false), or a number: how many parts are on (brackets first, the wire last)
+  const setBraces = (on) => bracesParts.forEach((b, i) => b.visible = typeof on === 'number' ? i < on : !!on);
+  return { root, head, chest, hips, arms, legs, update, repaint, setBraces, opts: o, meta };
 }
 
 // Flies orbiting a world-space point
