@@ -139,15 +139,17 @@ Ring the bells (West Fold, Mill Ruin, East Ridge) and the boulder rolls aside. A
 - **Party moment:** one player rings bells while the others strike.
 - **Ending.** He sits, looks at whoever is closest and asks, "Is that all of them?" Choose *Yes* or *I don't know*. People remember which you said, all the way to floor 78.
 
-**Drops:** coins and XP to all, plus 1 to 3 items on the Block:
+**Drops:** coins and XP to all, plus 1 to 3 items on the Lot Stone:
 
 | Item | Type | Rarity |
 | --- | --- | --- |
-| Shepherd's Crook | Staff, or spear variant | Rare |
+| Shepherd's Crook | Staff, wind. **Z** Gale, **X** Cyclone | Rare |
 | Bellwether Ring | Ring: a perfect dodge rings a stunning bell | Epic |
-| Fold-Stone Shield | Shield | Rare |
+| Fold-Stone Shield | Shield. **B** Debt Repaid | Rare |
 | Wool of the Last Lamb | Cloak | Uncommon |
 | Brannoch's Eye | Amulet: see enemies through walls while standing still | Mythic, 2% |
+
+**Abilities on this floor.** Every starting weapon has one simple ability on **Z**, so a new player has something fun to press within five minutes. Dungeon bosses drop the first weapons with two. Nobody is awakened here yet, though Corporal Vane's folded wings are the first hint.
 
 ## 7. Random events
 

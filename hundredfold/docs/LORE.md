@@ -28,6 +28,7 @@ The Keepers built a counting-spell to run the tower, **the Tally**. It has one r
 | --- | --- |
 | You come back when you die | You are on the count, so the Tally puts you back at the last bell you touched |
 | Levels, health and mana | The Tally measures everyone. Climbers can see their own entry |
+| Awakenings | A trial proves the Tally wrote you down as less than you are, and it has to correct the entry |
 | A boss drops one copy of an item | The Tally will not count the same thing twice |
 | Five items in, one item out | **Tithe Stones** settle old debts. Give five, be owed one |
 | A beaten Warden returns as an Echo | The Tally still has the Warden written down |
@@ -82,7 +83,7 @@ Each race came from a saved world. Their home floor is where that world is.
 | **Elves** | 12 | Remember the world before. It makes them wise at parties and sad at home |
 | **Fishfolk** (shark, ray, eel) | 8 | Fled a drowning world, which is a hard thing for fish to explain |
 | **Demonfolk** | 31 | Horned, warm-handed, famous for keeping promises to the letter |
-| **Angelfolk** | 81 | Their wings stopped working when the sky got a lid. They do not joke about it |
+| **Angelfolk** | 81 | Their wings stopped working when the sky got a lid. A few win them back, briefly. They do not joke about it |
 | **Mossborn** (later) | 6 | People grown rather than born. Every one remembers being a seed |
 | **Gravenfolk** (later) | 44 | Living statues carved by a people who are gone |
 

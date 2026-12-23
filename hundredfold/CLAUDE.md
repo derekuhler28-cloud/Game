@@ -7,6 +7,7 @@
 - `docs/LORE.md`: story, factions, recurring characters. Read before writing any dialogue or quest.
 - `docs/FLOORS.md`: all 100 floors, one line each.
 - `docs/FLOOR_01.md`: complete spec for floor 1, the current target.
+- `docs/ABILITIES.md`: controls, every weapon ability, rings, armor, awakenings, flying. Read before any combat or item work.
 - `docs/TECH_PLAN.md`: tools, architecture, budgets, build order, Unity setup.
 
 ## Status
@@ -21,7 +22,8 @@ Design written, waiting for the owner's review. No Unity project yet. Next: step
 - Level cap 100, 100 skill points. Humans get 105.
 - Seven trades, each to level 100, each with its own tree. Fishing is deep on purpose.
 - Tithe Stone every 5th floor: five items in, one random item out.
-- Nobody flies, including Angelfolk.
+- Only **awakened** Angelfolk and Demonfolk fly: low, short, drains stamina. Three awakenings per race, on different floors.
+- Gear decides abilities: weapons have 0 to 5 on Z X C V B. Left click light, right click heavy, F block, R race, G class, Q and T rings, H chestplate.
 - Pym the Merchant (black cloak) is on every floor.
 - Unity 6.7 LTS, URP, Netcode for GameObjects 3.3, Blender 5.3 models.
 

@@ -2,7 +2,7 @@
 
 *Working title. This is the full brief for the game. Build from this file.*
 
-Companions: `LORE.md` (story), `FLOORS.md` (all 100 floors), `FLOOR_01.md` (first floor in full), `TECH_PLAN.md` (how it gets built).
+Companions: `LORE.md` (story), `FLOORS.md` (all 100 floors), `FLOOR_01.md` (first floor in full), `ABILITIES.md` (controls, weapon abilities, rings, armor, awakenings), `TECH_PLAN.md` (how it gets built).
 
 **[Added]** marks an idea that was not in the original request. **[Reading]** marks a place where the request could be taken two ways, and says which was picked.
 
@@ -48,7 +48,7 @@ A 3D open-world co-op action RPG for 1 to 4 players. A tower holds one hundred w
 - **Mounts [Added]:** unlocked on floor 5, so the first four floors are felt at walking pace.
 - **Trees can be chopped** and leave a stump. They regrow after 3 in-game days.
 - **Swimming** uses stamina. **Boats** can be steered, damaged, repaired and sunk.
-- **No flying, for anyone.**
+- **Flying** belongs only to awakened Angelfolk and Demonfolk. It is low, short, and drains stamina. See `ABILITIES.md`.
 
 ---
 
@@ -91,7 +91,7 @@ A 3D open-world co-op action RPG for 1 to 4 players. A tower holds one hundred w
 - **Gear cannot be leveled up.** Its item level is fixed forever. Golden gear always matches your level.
 - **Item power** = (10 + 4 × level) × rarity multiplier.
 - **Gear above your level works, but weaker.** It counts as *your level + 35% of the gap*, up to 10 levels of bonus. A level 10 player with a level 30 sword uses it as level 17. It reaches full power as you grow into it.
-- **Variants:** each weapon type has several styles (a falchion, an estoc and a broadsword are all swords with different swings), and traits roll randomly.
+- **Variants:** each weapon type has several styles (a falchion, an estoc and a broadsword are all swords with different swings), and traits and abilities roll randomly.
 
 ### Where it comes from
 - **Normal enemies:** gear 2% of the time, elites 10%. Crafting materials are much more common, so gathering stays worthwhile.
@@ -102,7 +102,7 @@ A 3D open-world co-op action RPG for 1 to 4 players. A tower holds one hundred w
 ### One item, one owner
 **[Reading]** Everyone sees the same drop, and only one copy exists.
 - Coins and XP go to everyone in full view of the fight.
-- Items appear on **the Block**, a stone that rises where the boss fell. All players can inspect them.
+- Items appear on **the Lot Stone**, a stone that rises where the boss fell. All players can inspect them.
 - Each player marks *Want* or *Pass*. If one person wants it, it is theirs.
 - If two or more want it, those players choose: **talk it out** (one backs down), **roll**, or **duel** (60 seconds, non-lethal, winner takes it). If they do not all agree within two minutes, it rolls.
 - After that it is a normal tradeable item.
@@ -135,7 +135,7 @@ Body type and height, face shape, eyes, brows, nose, mouth, ears, hair and facia
 
 ### Races
 
-| Race | Perks | Cost | Racial ability |
+| Race | Perks | Cost | Racial ability (tap R) |
 | --- | --- | --- | --- |
 | **Human** | +5 skill points | None | *Second Wind*: recover some health and stamina |
 | **Sparkpelt** (mink folk) | +12% run speed, +20% lightning damage | -8% health | *Static Rush*: a dash that shocks whatever it passes |
@@ -143,11 +143,11 @@ Body type and height, face shape, eyes, brows, nose, mouth, ears, hair and facia
 | **Elf** | +10% bow damage, +15% mana, +4% speed | -8% defense | *Clear Sight*: marks weak points |
 | **Fishfolk** (shark, ray or eel) | Swim 60% faster, long breath, +20% fishing luck, +8% melee | -10% fire resistance | *Blood in the Water*: stronger against wounded foes |
 | **Demonfolk** | +15% fire damage, heal a little on kills | -10% healing received | *Bargain*: spend health for a burst of damage |
-| **Angelfolk** | +20% healing given, half fall damage | -8% melee damage | *Benediction*: short shield for nearby allies. **Wings do not fly** |
+| **Angelfolk** | +20% healing given, half fall damage | -8% melee damage | *Benediction*: short shield for nearby allies. **Wings do not work until awakened** |
 | **Mossborn** (from floor 6) | Heals in sunlight, +25% woodcutting | Weak to fire | *Rootgrip*: snares enemies |
 | **Gravenfolk** (from floor 44) | +15% defense, immune to poison | -10% speed, sinks in water | *Keystone*: becomes a statue and soaks damage |
 
-**Race upgrades:** five Awakenings, on floors 10, 25, 45, 70 and 95. Each is a short personal quest that offers **one of two** upgrades and changes how you look. A Sparkpelt might choose chaining lightning or a second dash, and their fur starts to glow.
+**Three Awakenings per race**, each won in a trial, with different races going to different floors (first ones from floor 8 to 16). Each changes how you look and what holding **R** does. Awakened Angelfolk and Demonfolk can fly for a short time. Full table in `ABILITIES.md`, section 7.
 
 ### Classes
 You pick one at the start. Anyone can use any weapon and learn any trade; a class gives bonuses, a signature ability and its own skill tree. **Trade classes fight too**, so nobody is dead weight.
@@ -157,7 +157,7 @@ You pick one at the start. Anyone can use any weapon and learn any trade; a clas
 | **Knight** | All melee weapons, shields | *Hold the Line*: taunt and block for allies |
 | **Assassin** | Daggers, sickles, scythes | *Vanish*: next hit from behind is devastating |
 | **Ranger** | Bows, longbows, crossbows | *Pinning Shot*: roots a target |
-| **Mage** | Staves and four elements | *Overchannel*: hold a spell to make it bigger |
+| **Mage** | Staves and the six elements | *Overchannel*: hold a spell to make it bigger |
 | **Spellblade** | Magic swords | *Imbue*: channel an element through the blade |
 | **Mender** [Added] | Healing and protection | *Bellsong*: a healing circle |
 | **Chef** | Cooking, the best food buffs | *Hot Plate*: throw a dish that buffs allies or burns foes |
@@ -171,8 +171,9 @@ You pick one at the start. Anyone can use any weapon and learn any trade; a clas
 
 ## 6. Combat
 
-- Real-time, third-person, optional lock-on. Light, heavy, block, dodge, two weapon skills, class signature, racial ability.
-- **Stamina** for dodging, blocking and sprinting. **Mana** for spells and weapon skills.
+- Real-time, third-person, optional lock-on. Light attacks (left click) are a three-hit combo with a heavier third. Heavy attacks (right click) are slow and big. Block on F.
+- **Your gear decides your abilities.** Weapons carry 0 to 5 on Z, X, C, V and B. Rings, chestplates, race and class add more. The full list, controls and rules are in **`ABILITIES.md`**.
+- **Stamina** for dodging, blocking and sprinting. **Mana** for abilities. Light hits give mana back.
 - **Perfect dodge** slows the enemy briefly. **Perfect block** staggers.
 - **Stagger bar** on elites and bosses. Fill it for an opening.
 - **Weak points**, best reached with bows.

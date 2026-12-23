@@ -4,6 +4,16 @@ One line per floor: enough to keep each one distinct. Each gets a full document 
 
 "Fight idea" is what makes that Warden unlike the other 99.
 
+**Awakening trials** happen on these floors (details in `ABILITIES.md`):
+
+| Awakening | Floors |
+| --- | --- |
+| **I** | 8 Fishfolk, 10 Angelfolk, 11 Demonfolk, 12 Elf, 13 Mossborn, 14 Dwarf, 15 Human, 16 Sparkpelt, 45 Gravenfolk |
+| **II** | 30 Fishfolk, 31 Demonfolk, 33 Human, 34 Sparkpelt, 35 Dwarf, 36 Mossborn, 40 Angelfolk, 42 Elf, 62 Gravenfolk |
+| **III** | 73 Fishfolk, 75 Mossborn, 76 Elf, 78 Human, 80 Dwarf, 81 Angelfolk, 83 Demonfolk, 85 Gravenfolk, 87 Sparkpelt |
+
+From floor 10 up, every Warden needs a way to deal with flying players.
+
 ## 1 to 10: The Kept Lands
 *A showcase. Ten very different worlds, teaching one big thing each.*
 

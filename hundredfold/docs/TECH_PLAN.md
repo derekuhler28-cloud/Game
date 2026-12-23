@@ -38,6 +38,10 @@ Versions checked 23 December 2026.
 
 Items, enemies, skills, races, classes, NPCs, quests, events and floors are data files. Adding a sword or an event never needs new code. Balance formulas live in one place and have automatic tests.
 
+**Abilities are built from parts.** Each is a data file made of blocks: how it is used (tap, hold, place), its shape (slash, bolt, beam, circle, dash), what it does, and how it looks and sounds. About 25 blocks cover the whole list in `ABILITIES.md`, so new abilities are mostly mixing blocks. Your own screen shows the ability at once and the host confirms the damage.
+
+**Flying is a movement mode** built into the player controller from the start, even though nobody unlocks it until floor 10. Every floor is tested with a flier so nobody can escape the map.
+
 ## 5. Models and animation
 
 **Made by us in Blender:** the player body with sliders, all races, weapons, armor, enemies, Wardens, buildings, key props. One shared humanoid skeleton, so every humanoid animation works on every race.
@@ -62,10 +66,10 @@ Each step ends with something to play. We do not start the next until the curren
 | Step | You will be able to |
 | --- | --- |
 | **0. Setup** | Open the project, with Unity connected to Claude |
-| **1. Feel** | Run, dodge and fight a boar and a skeleton with sword and bow in a small test field |
+| **1. Feel** | Run, dodge and fight a boar and a skeleton with sword, bow and magic sword in a small test field, with real abilities on Z, X and C |
 | **2. Together** | Do the same with friends using a join code |
-| **3. A character** | Make a character: 7 races, first look at customization, levels, skill points, inventory |
-| **4. Loot** | Fight a small boss, see drops on the Block, argue, trade |
+| **3. A character** | Make a character: 7 races, first look at customization, levels, skill points, inventory, rings and armor with powers |
+| **4. Loot** | Fight a small boss, see drops on the Lot Stone, argue, trade |
 | **5. The land** | Run across the full 6 km floor with day, night, trees, lake and swimming |
 | **6. Latchford** | Visit the first town with talking NPCs, shops and Pym |
 | **7. Trades** | Chop, mine, fish properly, cook and brew |
