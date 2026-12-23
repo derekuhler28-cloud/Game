@@ -72,6 +72,27 @@ A 3D open-world co-op action RPG for 1 to 4 players. A tower holds one hundred w
 - **Downed state [Added]:** at 0 HP you are down for 30 seconds and a friend can revive you.
 - **Dying** sends you to your last bell. You drop 10% of carried coins at the spot and can go back for them. No level or gear loss.
 
+### Difficulty
+Three settings: **Easy, Normal, Hard**. The host picks when making a world, and it applies to everyone in the session. It can be changed at any town bell, but not during a boss fight.
+
+| | Easy | Normal | Hard |
+| --- | --- | --- | --- |
+| Enemy damage | 60% | 100% | 140% |
+| Enemy health | 80% | 100% | 120% |
+| Parry window (sword) | 0.28 s | 0.20 s | 0.16 s |
+| Enemies attacking you at once | 2 | 3 | 4 |
+| Enemy behavior | Slower, longer wind-ups | Standard | Smarter: they flank, dodge and chain attacks |
+| Wardens | Fewer attacks | Full fight | One extra move each |
+| Time to revive a friend | 45 s | 30 s | 20 s |
+| Coins dropped when you die | None | 10% | 20% |
+| XP and coins earned | 100% | 100% | 120% |
+
+- **Hard is harder because enemies fight better**, not because they have endless health.
+- **Item odds are the same on every difficulty**, including golden. Every floor, story and ending is available on all three.
+- Other weapons' parry windows scale by the same amount.
+- Beating a Warden on Hard adds a mark to your character's record and a trophy for your room. Looks only.
+- Party size scaling is applied on top.
+
 ---
 
 ## 4. Loot

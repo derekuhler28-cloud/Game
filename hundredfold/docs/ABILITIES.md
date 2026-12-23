@@ -84,7 +84,7 @@ Leeching stops at 6 mana per second, so fast weapons cannot make it endless.
 ### Parrying
 Tap **F** just before a hit lands. Get it right and you take **no damage**, the attacker reels, and you have about a second and a half for a counter that hits for **double**.
 
-- **Timing:** a 0.2 second window. If you are early but still holding F, it becomes a normal block, so trying is never a disaster. Mashing F shrinks the window.
+- **Timing:** a 0.2 second window on Normal (0.28 on Easy, 0.16 on Hard). If you are early but still holding F, it becomes a normal block, so trying is never a disaster. Mashing F shrinks the window.
 - **Reading it:** a **white glint** on the enemy's weapon means it can be parried. A **red glint** means it cannot: dodge.
 - **The feel:** a hard ring of metal, a spark, and a very short freeze.
 - **Arrows and spells** can be parried too. Arrows drop. A shield sends them back.

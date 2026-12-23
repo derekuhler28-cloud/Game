@@ -44,6 +44,8 @@ Items, enemies, skills, races, classes, NPCs, quests, events and floors are data
 
 **Flying is a movement mode** built into the player controller from the start, even though nobody unlocks it until floor 10. Every floor is tested with a flier so nobody can escape the map.
 
+**Difficulty is one data file** of multipliers and switches that the host sends to everyone. Enemy moves carry a tag for the lowest difficulty that uses them.
+
 ## 5. Models and animation
 
 **Made by us in Blender:** the player body with sliders, all races, weapons, armor, enemies, Wardens, buildings, key props. One shared humanoid skeleton, so every humanoid animation works on every race.

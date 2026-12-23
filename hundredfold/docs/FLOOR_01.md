@@ -135,6 +135,7 @@ Ring the bells (West Fold, Mill Ruin, East Ridge) and the boulder rolls aside. A
 | **2. The Flock** | 65 to 30% | Hushed rams join. He protects them and gets angrier for each one killed. Leading rams into standing stones stuns them safely |
 | **3. Lights Out** | 30 to 0% | His eye is wounded. He fights **by sound**: running, attacks and rung bells draw him. Walking is silent. Ring a bell to bait him into a wall for a huge opening |
 
+- **Hard difficulty extra move:** in phase 3 he hurls a sheep bell that rings where it lands, then charges the sound.
 - **Weak point:** the eye. Three good arrows in a phase make him drop to one knee.
 - **Party moment:** one player rings bells while the others strike.
 - **Ending.** He sits, looks at whoever is closest and asks, "Is that all of them?" Choose *Yes* or *I don't know*. People remember which you said, all the way to floor 78.
@@ -193,6 +194,7 @@ Each has a trigger, a choice and a result.
 
 - [ ] A new player can go from the character creator to floor 2's stairs without help from us
 - [ ] Works with 1, 2, 3 and 4 players, including joining halfway
+- [ ] Can be finished on Easy, Normal and Hard, and each feels clearly different
 - [ ] 60 frames per second on the target PC, in every town and in the boss fight
 - [ ] Running straight across takes 19 to 21 minutes
 - [ ] All 28 named NPCs talk, move and want something
