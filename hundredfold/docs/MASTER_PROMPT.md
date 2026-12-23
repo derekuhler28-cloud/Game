@@ -173,8 +173,8 @@ You pick one at the start. Anyone can use any weapon and learn any trade; a clas
 
 - Real-time, third-person, optional lock-on. Light attacks (left click) are a three-hit combo with a heavier third. Heavy attacks (right click) are slow and big. Block on F.
 - **Your gear decides your abilities.** Weapons carry 0 to 5 on Z, X, C, V and B. Rings, chestplates, race and class add more. The full list, controls and rules are in **`ABILITIES.md`**.
-- **Stamina** for dodging, blocking and sprinting. **Mana** for abilities. Light hits give mana back.
-- **Perfect dodge** slows the enemy briefly. **Perfect block** staggers.
+- **Stamina** for dodging, blocking and sprinting. **Mana** for abilities. It regenerates passively, improved by stats, gear, food and skills. Only rare leech items give mana on hit.
+- **Perfect dodge** slows the enemy briefly. **Parry** (tap F just before a hit) takes no damage and opens the enemy to a double-damage counter. White glint can be parried, red glint must be dodged.
 - **Stagger bar** on elites and bosses. Fill it for an opening.
 - **Weak points**, best reached with bows.
 - **Combination strikes [Added]:** when one player staggers a target, a *different* player gets a short prompt for a big follow-up. It makes parties play as parties.

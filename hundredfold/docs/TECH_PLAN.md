@@ -40,6 +40,8 @@ Items, enemies, skills, races, classes, NPCs, quests, events and floors are data
 
 **Abilities are built from parts.** Each is a data file made of blocks: how it is used (tap, hold, place), its shape (slash, bolt, beam, circle, dash), what it does, and how it looks and sounds. About 25 blocks cover the whole list in `ABILITIES.md`, so new abilities are mostly mixing blocks. Your own screen shows the ability at once and the host confirms the damage.
 
+**Parries are judged on the defender's own screen**, then sent to the host. Otherwise internet delay would make good parries fail.
+
 **Flying is a movement mode** built into the player controller from the start, even though nobody unlocks it until floor 10. Every floor is tested with a flier so nobody can escape the map.
 
 ## 5. Models and animation
@@ -66,7 +68,7 @@ Each step ends with something to play. We do not start the next until the curren
 | Step | You will be able to |
 | --- | --- |
 | **0. Setup** | Open the project, with Unity connected to Claude |
-| **1. Feel** | Run, dodge and fight a boar and a skeleton with sword, bow and magic sword in a small test field, with real abilities on Z, X and C |
+| **1. Feel** | Run, dodge, **parry** and fight a boar and a skeleton with sword, bow and magic sword in a small test field, with real abilities on Z, X and C |
 | **2. Together** | Do the same with friends using a join code |
 | **3. A character** | Make a character: 7 races, first look at customization, levels, skill points, inventory, rings and armor with powers |
 | **4. Loot** | Fight a small boss, see drops on the Lot Stone, argue, trade |

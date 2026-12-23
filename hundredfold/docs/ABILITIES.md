@@ -13,7 +13,7 @@ Everything can be rebound. Gamepad gets its own layout.
 | **Left click** | Light attack. Three-hit combo: quick, quick, then a **heavier third hit** |
 | **Right click** | Heavy attack. Slow and big: boom, then boom. Hold to charge. With a bow, aims |
 | **Z  X  C  V  B** | Weapon abilities 1 to 5, depending on what you hold |
-| **F** | Block. Tap just before a hit for a perfect block |
+| **F** | Hold to block. **Tap just before a hit to parry** |
 | **R** | Race ability. **Hold R** for your awakened form or wings, once earned |
 | **G** | Class signature |
 | **Q / T** | Ring 1 / Ring 2, if the ring has an active power |
@@ -35,7 +35,7 @@ Everything can be rebound. Gamepad gets its own layout.
 
 ### Rules
 - Abilities cost **mana** and have a **cooldown**, shown on screen beside the key.
-- **Light hits give mana back** (4 each, from a pool of 100 to start). Attack normally to earn your big moves.
+- **Mana refills by itself over time.** Hitting things does not give mana, unless you wear a rare leech item. See "Mana" below.
 - Damage is a percent of weapon power. One light hit is 100%.
 - Your party's abilities never hurt you, and their effects fade when they would block your view.
 - Swapping weapons does not reset cooldowns.
@@ -52,9 +52,55 @@ Everything can be rebound. Gamepad gets its own layout.
 | Mythic | 3 or 4, one of them unique |
 | Golden | 5, two of them unique |
 
-- **Silent weapons:** any rarity can roll with **no abilities**. They hit **25% harder** and give double mana per hit, for rings and armor. Simply strong.
+- **Silent weapons:** any rarity can roll with **no abilities**. They hit **25% harder**. Simply strong, and all your mana is free for rings and armor.
 - Ordinary weapons draw abilities from the lists below. Named weapons have fixed sets.
 - The same sword can drop with different abilities, so two copies are worth comparing.
+
+### Mana
+Everyone starts with **100 mana** and regenerates **2 per second** in a fight, three times that out of combat. An average ability costs about 25, so regeneration is worth building for.
+
+| Passive source | Adds |
+| --- | --- |
+| **Mind** stat | Bigger pool and faster regeneration |
+| Gear traits (rings, robes, amulets, staves) | +0.2 to +1.5 per second each |
+| Mage, Spellblade and Mender skill trees | Up to +1.5 per second |
+| Elf | +15% regeneration on top of their larger pool |
+| Food and tea | +0.5 to +2 per second for 30 minutes. A good reason to bring a chef |
+| Potions | A burst at once, or steady for a minute |
+| Mender's *Bellsong* circle | +1 per second for allies standing in it |
+
+Regeneration in a fight stops at **8 per second** from all sources.
+
+**Leech items** are the only way to get mana by hitting. They are rare on purpose:
+
+| Item | Rarity | Effect |
+| --- | --- | --- |
+| Leech Ring | Epic | Each light hit drains 2 mana from the enemy to you |
+| Thirsting Blade (sword) | Mythic | Hits give 3 mana, but you regenerate half as fast |
+| Mosquito Charm (amulet) | Rare | Critical hits give 4 mana |
+
+Leeching stops at 6 mana per second, so fast weapons cannot make it endless.
+
+### Parrying
+Tap **F** just before a hit lands. Get it right and you take **no damage**, the attacker reels, and you have about a second and a half for a counter that hits for **double**.
+
+- **Timing:** a 0.2 second window. If you are early but still holding F, it becomes a normal block, so trying is never a disaster. Mashing F shrinks the window.
+- **Reading it:** a **white glint** on the enemy's weapon means it can be parried. A **red glint** means it cannot: dodge.
+- **The feel:** a hard ring of metal, a spark, and a very short freeze.
+- **Arrows and spells** can be parried too. Arrows drop. A shield sends them back.
+- **Bosses** do not reel from one parry. Each one fills a large part of the stagger bar, and three or four good ones open them up.
+- **Friends:** a parry starts a combination strike, so a teammate can follow up.
+
+| Weapon | Its parry |
+| --- | --- |
+| Shield | Widest window, 0.27 seconds |
+| Sword, magic sword | Standard |
+| Rapier, daggers | Tighter window, 0.15 seconds, but the counter hits for triple |
+| Greatsword, axe, hammer | Knocks smaller enemies flat |
+| Spear, staff, scythe | Pushes the attacker away |
+| Bow, longbow, crossbow | A shove. No counter, but room to breathe |
+
+Items can build on it: *Duelist's Band* (epic ring) makes each parry strengthen your next ability by 30%, and *Mason's Grips* give back stamina.
 
 ### Elements
 
@@ -302,7 +348,7 @@ Six pieces: head, chest, hands, legs, feet, cloak. Plus an amulet. **Only chestp
 | Watchman's Helm | Rare | Shows enemies about to attack from behind |
 | Crown of Bad Ideas | Mythic | Abilities cost health instead of mana |
 | Gloves of the Quick Draw | Epic | First hit after swapping weapons does 40% more |
-| Mason's Grips | Rare | Perfect blocks give back stamina |
+| Mason's Grips | Rare | Parries give back stamina |
 | Heron Boots | Epic | Walk on water while moving |
 | Boots of the Late Arrival | Rare | +25% speed out of combat |
 | Trousers of Great Dignity | Epic | Cannot be knocked over |

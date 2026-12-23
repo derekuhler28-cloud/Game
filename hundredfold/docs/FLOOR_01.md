@@ -87,7 +87,7 @@ Each is a different model, voice style and routine.
 
 ## 4. Enemies
 
-Clear wind-ups on everything.
+Clear wind-ups on everything. White glint means you can parry it, red glint means dodge. **Aldous Crake teaches parrying** in the Latchford training yard. Boar charges, wolf lunges, skeleton and bandit swings can be parried; grabs and slams cannot.
 
 | Enemy | Level | Where | How it fights |
 | --- | --- | --- | --- |
@@ -131,7 +131,7 @@ Ring the bells (West Fold, Mill Ruin, East Ridge) and the boulder rolls aside. A
 
 | Phase | Health | What happens |
 | --- | --- | --- |
-| **1. Counting** | 100 to 65% | Slow, huge attacks: crook sweep (dodge through), stomp (jump), boulder throw (hide behind a stone, which breaks). He mutters numbers. On ten he slams |
+| **1. Counting** | 100 to 65% | Slow, huge attacks: crook sweep (parry it or dodge through), stomp (jump), boulder throw (hide behind a stone, which breaks). He mutters numbers. On ten he slams |
 | **2. The Flock** | 65 to 30% | Hushed rams join. He protects them and gets angrier for each one killed. Leading rams into standing stones stuns them safely |
 | **3. Lights Out** | 30 to 0% | His eye is wounded. He fights **by sound**: running, attacks and rung bells draw him. Walking is silent. Ring a bell to bait him into a wall for a huge opening |
 

@@ -24,6 +24,7 @@ Design written, waiting for the owner's review. No Unity project yet. Next: step
 - Tithe Stone every 5th floor: five items in, one random item out.
 - Only **awakened** Angelfolk and Demonfolk fly: low, short, drains stamina. Three awakenings per race, on different floors.
 - Gear decides abilities: weapons have 0 to 5 on Z X C V B. Left click light, right click heavy, F block, R race, G class, Q and T rings, H chestplate.
+- Mana regenerates passively. **Hitting never gives mana**, except through rare leech items. Parry: tap F just before a hit.
 - Pym the Merchant (black cloak) is on every floor.
 - Unity 6.7 LTS, URP, Netcode for GameObjects 3.3, Blender 5.3 models.
 
