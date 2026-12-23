@@ -12,19 +12,33 @@ Everything can be rebound. Gamepad gets its own layout.
 | --- | --- |
 | **Left click** | Light attack. Three-hit combo: quick, quick, then a **heavier third hit** |
 | **Right click** | Heavy attack. Slow and big: boom, then boom. Hold to charge. With a bow, aims |
+| **Q** | Dash |
+| **T** | Skill book |
 | **Z  X  C  V  B** | Weapon abilities 1 to 5, depending on what you hold |
 | **F** | Hold to block. **Tap just before a hit to parry** |
 | **R** | Race ability. **Hold R** for your awakened form or wings, once earned |
 | **G** | Class signature |
-| **Q / T** | Ring 1 / Ring 2, if the ring has an active power |
+| **Left Alt / Caps Lock** | Ring 1 / Ring 2, if the ring has an active power |
 | **H** | Armor ability, if your chestplate has one |
 | **1 to 6** | Hotbar: weapons, food, potions, tools |
-| **Shift** | Tap to dodge, hold to sprint |
+| **Shift** | Hold to sprint |
+| **Left Ctrl** | Crouch and sneak, or go down when flying or swimming |
+| **Y** | Switch between third person and first person |
+| **Mouse wheel** | Zoom. All the way in becomes first person |
+| **Middle click** | Lock on to a target |
 | **Space** | Jump, or go up when flying or swimming |
 | **E** | Talk, pick up, use |
-| **Tab / M** | Inventory / map |
+| **Tab / M / J** | Inventory / map / the Index |
 
-**Combos:** light, light, heavy launches a small enemy. Dodge then light is a lunge. Abilities can interrupt the end of any attack, so moves flow together.
+**Combos:** light, light, heavy launches a small enemy. Dash then light is a lunge. Abilities can interrupt the end of any attack, so moves flow together. "Dodge" and "dash" mean the same move everywhere in these files.
+
+### Camera: third person and first person
+Works like Skyrim's: play in either view, swap at any moment, even mid-fight.
+- **Third person:** over the shoulder, adjustable distance and side.
+- **First person:** you see your own arms, weapon, sleeves and gloves. Every weapon has proper first-person animations for swinging, drawing, blocking and casting.
+- **Both are fair.** Damage, reach and timing are identical. In first person a soft marker at the screen edge warns of attacks from behind, since you cannot see them.
+- Spins, flips and transformations keep a steady camera in first person so nobody gets motion sick. A setting can switch those moves to third person for a moment.
+- Field of view, head bob and camera shake can be changed or turned off.
 
 ## 2. How abilities work
 
@@ -75,11 +89,12 @@ Regeneration in a fight stops at **8 per second** from all sources.
 
 | Item | Rarity | Effect |
 | --- | --- | --- |
-| Leech Ring | Epic | Each light hit drains 2 mana from the enemy to you |
 | Thirsting Blade (sword) | Mythic | Hits give 3 mana, but you regenerate half as fast |
-| Mosquito Charm (amulet) | Rare | Critical hits give 4 mana |
+| Mosquito Charm (necklace) | Rare | Critical hits give 4 mana |
 
-Leeching stops at 6 mana per second, so fast weapons cannot make it endless.
+Mana leeching stops at 6 per second, so fast weapons cannot make it endless.
+
+**The Leech Ring drains health instead.** Each light hit sticks a wriggling red leech on the exact spot you struck. It pulses, and a thin red thread runs from it to your health bar. Each leech gives **0.4% of your maximum health per second for 5 seconds**, with up to 3 on at once. All health drain together stops at 3% of your maximum per second.
 
 ### Parrying
 Tap **F** just before a hit lands. Get it right and you take **no damage**, the attacker reels, and you have about a second and a half for a counter that hits for **double**.
@@ -279,7 +294,62 @@ Each has one element built in.
 | Verdict | Place | A sword of light falls and leaves a safe circle | 390 | 42 | 25 |
 | Nightcut | Tap | A slash through the shadow that ignores blocking | 250 | 22 | 11 |
 | Second Shadow | Tap | Your shadow copies your attacks for eight seconds | 320 | 40 | 28 |
+### Instrument
+These cost **Breath**, the Hushbreaker's own resource, shown here in the Mana column.
+
+| Ability | Use | What happens | Dmg | Mana | CD |
+| --- | --- | --- | --- | --- | --- |
+| Quickpick | Tap | Six seconds of notes at double speed | 320 | 25 | 15 |
+| Snapped String | Tap | One string whips out and wraps a target | 190 | 15 | 9 |
+| Runaway Reel | Hold | Notes bounce between enemies while held | 340 | 32 | 18 |
+| Pied Step | Hold | Small enemies follow you while you play | 0 | 25 | 24 |
+| Long Breath | Hold | A ribbon of sound you steer with the mouse | 310 | 28 | 15 |
+| Whirlwind Trill | Place | Notes spin on the circle and lift enemies | 260 | 25 | 14 |
+| Big Blast | Hold | One enormous note that flattens everything ahead | 420 | 40 | 23 |
+| Boom Boom Boom | Tap | Three sound shells, each bigger than the last | 330 | 30 | 16 |
+| Call to Arms | Tap | The party's next heavy hit does 40% more | 0 | 30 | 28 |
+| Ground Roll | Hold | Rolling beats shake the floor around you | 370 | 35 | 20 |
+| Skin Drum | Tap | A ring of force throws enemies back | 180 | 15 | 10 |
+| Marching Orders | Tap | Party speed up, enemy speed down | 0 | 28 | 26 |
+| Toll | Tap | One strike that echoes four times | 390 | 36 | 21 |
+| Bell Jar | Place | A glass dome traps small enemies in ringing sound | 220 | 30 | 20 |
+| Resonance | Tap | Everything your echoes touched rings again | 350 | 34 | 22 |
+| Sour Note | Tap | Interrupts an enemy ability | 120 | 12 | 12 |
+| Encore | Tap | Repeats your last song at full strength, free | 0 | 40 | 40 |
+| Hush Now | Place | Silence falls on the circle. No enemy abilities inside | 0 | 35 | 32 |
 <!-- ABILITIES:END -->
+
+## 3b. The Hushbreaker
+
+*The music class.* The enemy of this world is silence, so a loud enough song is a weapon. It is a support fighter that rewards rhythm. (The inspiration is the Bard from Terraria's Thorium mod. The class, songs, ring and rules here are our own.)
+
+**Breath.** Instruments use Breath instead of mana: 100 at the start, refills by itself at 5 per second. Anyone can pick up an instrument, but Hushbreakers have double Breath and far stronger songs.
+
+**The Sound Ring.** While an instrument is out, a thin circle sits around your crosshair. Its outer edge shows your Breath. A marker moves around it, and gold sections show when to play. Hit gold and the note is **perfect**: 50% more damage and your **Streak** grows. Miss and you still play, just weaker. It is never a wall, always a bonus.
+
+Each family plays differently:
+
+| Family | Instruments | What it feels like | The ring |
+| --- | --- | --- | --- |
+| **Strings** | Banjo, lute, fiddle, harp | **Very fast, low damage.** A spray of notes | Many small gold ticks. Click along with them |
+| **Brass** | Trumpet, horn, tuba | **Boom. Boom. Boom.** Slow heavy sound shells | One gold band. Hold to fill, let go inside it |
+| **Winds** | Flute, pipes, whistle | A stream you steer | A gold arc drifts. Keep the marker inside it |
+| **Drums** | Drum, kettledrum, washboard | Shock waves around you | The ring closes in. Hit as it touches the edge, left for low, right for high |
+| **Bells** | Handbells, carillon, gong | One huge hit, long echoes | One small gold point. Wait for it |
+
+**Streak and songs.** Playing also helps everyone within 20 m. The first perfect notes start your current **song**, and Streak raises it to level 2 and 3:
+
+| Song | Level 1 | Level 2 | Level 3 |
+| --- | --- | --- | --- |
+| **Marching Song** | +4% damage | +7% | +10% |
+| **Hearth Song** | Heal 0.3% health per second | 0.5% | 0.8% |
+| **Road Song** | +5% speed | +8% | +12% |
+| **Stone Song** | +4% defense | +7% | +10% |
+| **Bright Song** | +0.4 mana per second | +0.8 | +1.2 |
+
+Two songs can be active at once. The class signature on **G** is ***Break the Silence***: a chord that stuns the Hushed, ends enemy buffs and lifts both songs to level 3 for 10 seconds.
+
+**Solo it still works:** songs help you too, and full-Streak damage equals the other classes. A setting replaces the ring's timing with sound or controller rumble, or makes every note count as good for players who cannot use rhythm timing.
 
 ## 4. Named weapons (examples)
 
@@ -302,7 +372,7 @@ Every named weapon gets its own look, story and set. These show the range.
 
 ## 5. Rings
 
-Two at once. Some are quiet stat rings, some have a power on **Q** or **T**.
+Two at once. Some are quiet stat rings, some have a power on **Left Alt** (ring 1) or **Caps Lock** (ring 2). These are favorites; all 60 are in `ITEM_LIST.md`.
 
 | Ring | Rarity | Kind | What it does |
 | --- | --- | --- | --- |
@@ -325,7 +395,7 @@ Two at once. Some are quiet stat rings, some have a power on **Q** or **T**.
 
 ## 6. Armor
 
-Six pieces: head, chest, hands, legs, feet, cloak. Plus an amulet. **Only chestplates can have an H ability**, so there is never too much to press. Epic and better pieces can have passives.
+Five pieces: helmet, chestplate, gloves, legs, boots. Accessories are separate, see `ITEMS.md`. **Only chestplates can have an H ability**, so there is never too much to press. Epic and better pieces can have passives.
 
 ### Chestplates
 | Chestplate | Rarity | Always on | Press H |
@@ -354,9 +424,9 @@ Six pieces: head, chest, hands, legs, feet, cloak. Plus an amulet. **Only chestp
 | Trousers of Great Dignity | Epic | Cannot be knocked over |
 | Cloak of Leaves | Rare | Hidden while crouching in plants |
 | Raven Cloak | Mythic | Dodging leaves crows that peck enemies |
-| Brannoch's Eye (amulet) | Mythic | See enemies through walls while standing still |
+| Brannoch's Eye (necklace) | Mythic | See enemies through walls while standing still |
 
-**Set bonuses [Added]:** some armor belongs to a set. Three pieces give a small bonus, all six give a large one.
+**Set bonuses [Added]:** some armor belongs to a set. Three pieces give a small bonus, all five give a large one. There are 41 sets.
 
 ### Fairness limits
 - All "survive death" effects share **one 10-minute cooldown**, and each works once per boss fight.

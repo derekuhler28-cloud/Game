@@ -2,7 +2,7 @@
 
 *Working title. This is the full brief for the game. Build from this file.*
 
-Companions: `LORE.md` (story), `FLOORS.md` (all 100 floors), `FLOOR_01.md` (first floor in full), `ABILITIES.md` (controls, weapon abilities, rings, armor, awakenings), `TECH_PLAN.md` (how it gets built).
+Companions: `LORE.md` (story), `FLOORS.md` (all 100 floors), `FLOOR_01.md` (first floor in full), `ABILITIES.md` (controls, camera, weapon abilities, awakenings), `ITEMS.md` and `ITEM_LIST.md` (all items), `BALANCE.md` (health, damage, XP), `WORLD.md` (structures, encounters, Index, fishing waters), `TECH_PLAN.md` (how it gets built).
 
 **[Added]** marks an idea that was not in the original request. **[Reading]** marks a place where the request could be taken two ways, and says which was picked.
 
@@ -70,7 +70,7 @@ A 3D open-world co-op action RPG for 1 to 4 players. A tower holds one hundred w
 - **Enemy health** goes up 60% per extra player on Wardens and dungeon bosses, 35% on normal enemies.
 - **No friendly fire** except in agreed duels.
 - **Downed state [Added]:** at 0 HP you are down for 30 seconds and a friend can revive you.
-- **Dying** sends you to your last bell. You drop 10% of carried coins at the spot and can go back for them. No level or gear loss.
+- **Dying** sends you to your last bell. You drop 10% of carried coins at the spot and can go back for them. You keep your levels and gear, **except items with the Curse of Vanishing**, which are gone for good.
 
 ### Difficulty
 Three settings: **Easy, Normal, Hard**. The host picks when making a world, and it applies to everyone in the session. It can be changed at any town bell, but not during a boss fight.
@@ -147,6 +147,7 @@ Body type and height, face shape, eyes, brows, nose, mouth, ears, hair and facia
 ### Level and points
 - Level cap **100**. One **skill point per level**, counting level 1, for **100**.
 - **Humans start with 5 extra and end with 105.**
+- A point goes into **a stat** or **a node in your class tree**.
 - Stats: **Might** (melee), **Finesse** (bows, daggers, crit), **Mind** (magic, mana), **Vigor** (health), **Grit** (defense, stamina).
 - Leveling is quick early and slower later. Expected level when finishing a floor is 100 × (floor ÷ 100)^0.6:
 
@@ -186,14 +187,15 @@ You pick one at the start. Anyone can use any weapon and learn any trade; a clas
 | **Miner** | Ore, gems, breaking armor | *Blasting Charge*: a timed bomb, also opens secret walls |
 | **Woodcutter** | Lumber, axes | *Timber!*: fell a tree onto enemies |
 | **Shipwright** | Boats, repairs, building | *Barricade*: build cover, repair twice as fast |
+| **Hushbreaker** (the bard) | Instruments, party songs | *Break the Silence*: stun the Hushed, boost all songs |
 | **Alchemist** | Potions, poisons | *Volatile Mix*: combine two flasks into a new effect |
 
 ---
 
 ## 6. Combat
 
-- Real-time, third-person, optional lock-on. Light attacks (left click) are a three-hit combo with a heavier third. Heavy attacks (right click) are slow and big. Block on F.
-- **Your gear decides your abilities.** Weapons carry 0 to 5 on Z, X, C, V and B. Rings, chestplates, race and class add more. The full list, controls and rules are in **`ABILITIES.md`**.
+- Real-time, optional lock-on. **Third person and first person**, switched with Y or the mouse wheel, like Skyrim. Light attacks (left click) are a three-hit combo with a heavier third. Heavy attacks (right click) are slow and big. Block on F.
+- **Your gear decides your abilities.** Weapons carry 0 to 5 on Z, X, C, V and B. Rings, chestplates, race and class add more. The full list, controls and rules are in **`ABILITIES.md`**. Health, damage and XP numbers are in **`BALANCE.md`**. Items, curses, blessings and skill books are in **`ITEMS.md`**.
 - **Stamina** for dodging, blocking and sprinting. **Mana** for abilities. It regenerates passively, improved by stats, gear, food and skills. Only rare leech items give mana on hit.
 - **Perfect dodge** slows the enemy briefly. **Parry** (tap F just before a hit) takes no damage and opens the enemy to a double-damage counter. White glint can be parried, red glint must be dodged.
 - **Stagger bar** on elites and bosses. Fill it for an opening.
@@ -215,6 +217,7 @@ You pick one at the start. Anyone can use any weapon and learn any trade; a clas
 | Longbow | Must stand still, longest range |
 | Crossbow | Loaded shot, instant, slow reload |
 | Staff | Full spellcasting |
+| Instrument | Rhythm and party support, five families from banjo to bells |
 | Magic sword | Melee that carries spells through the blade |
 
 **Animation:** the body leads the weapon, blows land with a tiny pause and a sound, the bowstring is really drawn and the arrow really nocked. Mounts, swimming and rowing get proper animations.
@@ -247,7 +250,8 @@ Seven trades, each **level 1 to 100**. Each has its **own skill tree** and earns
 7. **The landing:** net it, gaff it, or ask a friend to help. Big fish are two-person fights.
 8. **After:** measure, record in the fish book, then cook, sell, mount or use as bait. Every fish has size records.
 9. **Legendary fish:** one per floor with water, with a riddle for how to catch it.
-10. **Fishing finds more than fish:** bottles, keys, treasure, and things that did not want to be caught.
+10. **Fishing finds more than fish:** bottles, keys, treasure, and things that did not want to be caught. **Enemies can come up on your line.**
+11. **Places matter:** every water type has its own fish. Open ocean fish need a boat. See `WORLD.md`.
 
 ---
 
@@ -264,6 +268,7 @@ Seven trades, each **level 1 to 100**. Each has its **own skill tree** and earns
 ## 9. Dungeons, enemies and events
 
 - **3 to 6 dungeons per floor.** Built from hand-made rooms joined in a new order per world. Mix of fight rooms, trap rooms, loot rooms, secret rooms, puzzle rooms and a boss room. Some have no traps at all, and players will not know which.
+- **Structures, timed encounters and the Index** are described in **`WORLD.md`**.
 - **Enemies** come in families (beasts, undead, constructs, plants, sea, spirits, folk) with new looks and new moves by floor. Boars, skeletons, zombies and necromancers start on floor 1.
 - **Wardens:** all 100 have different ideas behind the fight, not just different looks. See `FLOORS.md`.
 - **Random events: 10 per floor, 1,000 in total.** Written in batches of ten floors so each fits its place. Mix per floor: about 3 fights, 3 meetings, 2 discoveries, 1 weather or world change, 1 very strange thing. At least one per floor should be worth telling a friend about.

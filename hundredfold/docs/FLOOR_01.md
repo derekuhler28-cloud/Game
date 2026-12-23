@@ -38,7 +38,7 @@ Circle of radius 3,000 m. Positions are metres from the centre: **x** east, **z*
 
 ## 2. Towns
 
-- **Latchford** (large, about 25 people, 15 named). Honey-stone houses, a market square and a bell tower. First town. Inn, smith, alchemist, market, bank, training yard, Pym's table under the bridge.
+- **Latchford** (large, about 25 people, 16 named). Honey-stone houses, a market square and a bell tower. First town. Inn, smith, alchemist, market, bank, training yard, Pym's table under the bridge.
 - **Timberwake** (small, 6 named). Log houses around a sawmill. Woodcutting home. Nobody goes into the wood after dark, and nobody says why.
 - **Reedmere** (small, 7 named). Stilts, nets and drying fish. Fishing home. The lake went quiet three weeks ago.
 
@@ -53,7 +53,7 @@ Each is a different model, voice style and routine.
 | **Marta Bellweather** | Human, bell-ringer and mayor | Broad, silver braid, always tired | To know why the bell rang by itself |
 | **Tobin Bramwick** | Human, alchemist | Singed eyebrows, stained apron, 22 | Proof he is better than his sister on floor 2 |
 | **Hesta Ironmoor** | Dwarf, smith | One brass arm, soot-black hair | Good slate-iron. Hers is all brittle |
-| **Orsolo Finch** | Human, innkeeper of the Second Pillow | Very tall, tiny voice | One night with no singing |
+| **Orsolo Finch** | Human, innkeeper of the Second Pillow | Very tall, tiny voice | One night without Jessamy singing outside |
 | **Pim and Pell** | Sparkpelt twins, couriers | Orange and grey fur, matching scarves | To settle who is faster |
 | **Aldous Crake** | Human, retired knight, trains fighters | Missing ear, perfect posture | A student who listens |
 | **Sable** | Demonfolk, banker for the Tallymen | Small gold-tipped horns, spotless gloves | Your signature |
@@ -61,6 +61,7 @@ Each is a different model, voice style and routine.
 | **Ifan Reed** | Elf, map seller | Ink-stained, sleepy | Someone to check his map of the north |
 | **Sister Wren** | Human, Doorkeeper | Grey habit, key at her belt | You to stay |
 | **Dunstan Ashby** | Human, climber | New armor worn wrong, huge grin | A climbing partner |
+| **Jessamy Fipple** | Human, street musician, teaches Hushbreakers | Patched coat, three missing strings, never stops humming | One quiet person to actually listen |
 | **Little Osk** | Human child, 8 | Wooden sword, pot for a helmet | To be told he is brave |
 | **Corporal Vane** | Angelfolk, gate guard | Folded grey wings, bad knee | Nobody to ask about the wings |
 
@@ -148,13 +149,13 @@ Ring the bells (West Fold, Mill Ruin, East Ridge) and the boulder rolls aside. A
 | Bellwether Ring | Ring: a perfect dodge rings a stunning bell | Epic |
 | Fold-Stone Shield | Shield. **B** Debt Repaid | Rare |
 | Wool of the Last Lamb | Cloak | Uncommon |
-| Brannoch's Eye | Amulet: see enemies through walls while standing still | Mythic, 2% |
+| Brannoch's Eye | Necklace: see enemies through walls while standing still | Mythic, 2% |
 
 **Abilities on this floor.** Every starting weapon has one simple ability on **Z**, so a new player has something fun to press within five minutes. Dungeon bosses drop the first weapons with two. Nobody is awakened here yet, though Corporal Vane's folded wings are the first hint.
 
 ## 7. Random events
 
-Each has a trigger, a choice and a result.
+These ten are special to this floor. The common timed encounters in `WORLD.md`, like the robbed trader's wagon, happen here too. Each has a trigger, a choice and a result.
 
 1. **The Bell Rings Twice.** Latchford's bell sounds with nobody at it. Everyone freezes for three seconds, then denies it. One person has moved.
 2. **Runaway Pie Cart.** Nan Tuppence's cart is rolling downhill. Stop it, ride it, or eat the evidence.
@@ -181,6 +182,19 @@ Each has a trigger, a choice and a result.
 - *Faster* (Pim and Pell): race them. They cheat.
 - *Whispering* (Ulf): help a giant say one sentence.
 
+**Contracts (repeatable, on the notice board).** These are the hard ones and pay the most XP:
+- *Thirty Tusks* (Hard): survive the whole Tusker Downs herd at once.
+- *No Light Below* (Hard): clear Hollow Barrow without a lantern.
+- *The Long Watch* (Brutal): defend Timberwake from dusk until dawn.
+- *Rook's Whole Family* (Brutal): fight all five bandit captains together.
+- *Uncounted Sheep* (Nightmare): beat Brannoch's Echo with a flock that never stops coming.
+
+## 8b. Structures and night
+
+**Can appear anywhere suitable, different every world:** spider burrow, bandit tollhouse, ruined watchtower, collapsed farm, hunter's lodge, stone circle, abandoned mill, crypt, smuggler's cave, shepherd's hut, broken bridge camp, and one small **bandit-held castle**, Harrow Keep, which is always somewhere in the north-west hills.
+
+**At night** skeletons and shamblers rise across the southern meadows and the old battlefield near Hollow Barrow. They give 50% more XP, which makes night hunting a real way to level.
+
 ## 9. Gathering
 
 - **Trees:** oak, birch, ash, willow, and rare **kingsoak**.
@@ -197,7 +211,7 @@ Each has a trigger, a choice and a result.
 - [ ] Can be finished on Easy, Normal and Hard, and each feels clearly different
 - [ ] 60 frames per second on the target PC, in every town and in the boss fight
 - [ ] Running straight across takes 19 to 21 minutes
-- [ ] All 28 named NPCs talk, move and want something
+- [ ] All 29 named NPCs talk, move and want something
 - [ ] All 5 dungeons, 10 events, 9 quests and 14 fish work
 - [ ] No known bug that blocks progress or loses items
 - [ ] Playtesters argue over who gets the ring

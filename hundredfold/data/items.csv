@@ -1,0 +1,1121 @@
+id,name,category,type,rarity,first_floor,first_level,stat,level_1,level_25,level_50,level_75,level_100,attacks_per_second,abilities,effect,base_price
+HF0001,Plain Tom,Weapon,Sword,Common,1,6,damage per light hit,18,138,262,388,512,1.6,,Silent: 25% harder hits (included),26
+HF0002,Waker's Blade,Weapon,Sword,Common,1,6,damage per light hit,14,110,210,310,410,1.6,Z: Rising Moon,,26
+HF0003,Hayward Falchion,Weapon,Sword,Uncommon,7,20,damage per light hit,16,126,241,356,471,1.6,Z: Horizon,+10% damage to beasts,170
+HF0004,Latchford Militia Sword,Weapon,Sword,Uncommon,11,27,damage per light hit,16,126,241,356,471,1.6,Z: Crossing Cut,+4% defense while blocking,222
+HF0005,Rook's Borrowed Sword,Weapon,Sword,Rare,1,6,damage per light hit,19,148,284,418,554,1.6,Z: Blade Ward,Steals 1 to 3 coins per hit,182
+HF0006,Canyon Saber,Weapon,Sword,Uncommon,3,12,damage per light hit,16,126,241,356,471,1.6,Z: Thrown Oath,Bleeds on the third combo hit,110
+HF0007,Broadleaf,Weapon,Sword,Rare,25,44,damage per light hit,19,148,284,418,554,1.6,Z: Riposte,Heals 1% health when you fell a tree or an enemy,980
+HF0008,Lamplighter's Edge,Weapon,Sword,Rare,30,49,damage per light hit,19,148,284,418,554,1.6,Z: Seven Petals; X: Thrown Oath,Glows brighter near secrets,1085
+HF0009,Ferryman's Fare,Weapon,Sword,Rare,15,32,damage per light hit,19,148,284,418,554,1.6,Z: Air Slash,+20% damage while standing in water,728
+HF0010,Duelist's Estoc,Weapon,Sword,Epic,41,59,damage per light hit,22,176,336,496,656,1.6,Z: Rising Moon; X: Seven Petals; C: Thrown Oath,"Each parry adds 4% damage, up to 20%",3700
+HF0011,The Second Opinion,Weapon,Sword,Epic,46,63,damage per light hit,22,176,336,496,656,1.6,Z: Horizon; X: Air Slash,Every sixth hit strikes again from the other side,3940
+HF0012,Hearthguard,Weapon,Sword,Epic,52,68,damage per light hit,22,176,336,496,656,1.6,Z: Crossing Cut; X: Rising Moon; C: Seven Petals,+12% damage near a campfire or inside a town,4240
+HF0013,Clockhand,Weapon,Sword,Epic,58,72,damage per light hit,22,176,336,496,656,1.6,Z: Blade Ward; X: Horizon,Hits on the beat of the clock tower deal 25% more,4480
+HF0014,Gravesong Blade,Weapon,Sword,Epic,61,74,damage per light hit,22,176,336,496,656,1.6,Z: Thrown Oath; X: Crossing Cut; C: Rising Moon,Slain undead stay down for good,4600
+HF0015,Widowmaker's Apology,Weapon,Sword,Mythic,70,81,damage per light hit,28,220,420,620,820,1.6,Z: Riposte; X: Blade Ward; C: Horizon,"Unique ability, Sorry: undo the last damage you took by dealing it to the target",20080
+HF0016,The Last Word in Swords,Weapon,Sword,Mythic,76,85,damage per light hit,28,220,420,620,820,1.6,Z: Seven Petals; X: Thrown Oath; C: Crossing Cut,"Unique ability, Full Stop: the target cannot use abilities for 5 seconds",21040
+HF0017,Thirsting Blade,Weapon,Sword,Mythic,82,89,damage per light hit,28,220,420,620,820,1.6,Z: Air Slash; X: Riposte; C: Blade Ward,"Hits give 3 mana, but you regenerate half as fast. Unique ability, Drink Deep: drain mana from everything around you",22000
+HF0018,Honest Steel,Weapon,Sword,Mythic,89,93,damage per light hit,35,275,525,775,1025,1.6,,Never has abilities. Ignores half of armor. Silent: 25% harder hits (included),22960
+HF0019,"Morning, Finally",Weapon,Sword,Golden,100,100,damage per light hit,32,253,483,713,943,1.6,Z: Horizon; X: Air Slash; C: Riposte,"Unique abilities, First Light: a wave of dawn crosses the arena. New Day: reset every cooldown once per fight",123200
+HF0020,Fence Post,Weapon,Greatsword,Common,1,6,damage per light hit,37,289,551,814,1076,0.75,,Silent: 25% harder hits (included),26
+HF0021,Old Two-Hander,Weapon,Greatsword,Common,1,6,damage per light hit,29,231,441,651,861,0.75,Z: Unstoppable,,26
+HF0022,Miller's Regret,Weapon,Greatsword,Rare,8,22,damage per light hit,40,312,595,879,1162,0.75,Z: Earthsplitter,Sweeps push enemies back,518
+HF0023,Oxbow Cleaver,Weapon,Greatsword,Uncommon,13,29,damage per light hit,34,266,507,749,990,0.75,Z: Whirl,+10% damage to anything larger than you,238
+HF0024,Canyon Splitter,Weapon,Greatsword,Uncommon,3,12,damage per light hit,34,266,507,749,990,0.75,Z: Fault Line,Heavy hits crack shields,110
+HF0025,Bogwood Slab,Weapon,Greatsword,Rare,23,41,damage per light hit,40,312,595,879,1162,0.75,Z: Giant's Reach; X: Whirl,Slows whatever it hits,917
+HF0026,Dwarven Doorstop,Weapon,Greatsword,Rare,5,17,damage per light hit,40,312,595,879,1162,0.75,Z: Falling Tower,You cannot be knocked back while charging,413
+HF0027,The Long Argument,Weapon,Greatsword,Epic,34,52,damage per light hit,47,370,706,1042,1378,0.75,Z: Headsman; X: Giant's Reach; C: Whirl,Each heavy hit in a row does 8% more,3280
+HF0028,Gatebreaker,Weapon,Greatsword,Epic,41,59,damage per light hit,47,370,706,1042,1378,0.75,Z: Earthsplitter; X: Falling Tower,Double damage to structures and constructs,3700
+HF0029,Tidewall,Weapon,Greatsword,Epic,47,64,damage per light hit,47,370,706,1042,1378,0.75,Z: Unstoppable; X: Headsman; C: Giant's Reach,Heavy attacks send a small wave forward,4000
+HF0030,Ashen Verdict,Weapon,Greatsword,Epic,53,68,damage per light hit,47,370,706,1042,1378,0.75,Z: Flat of the Blade; X: Earthsplitter,Burning enemies take 15% more,4240
+HF0031,Frostgiant's Toothpick,Weapon,Greatsword,Epic,60,74,damage per light hit,47,370,706,1042,1378,0.75,Z: Whirl; X: Unstoppable; C: Headsman,Third heavy hit freezes,4600
+HF0032,The Weight of It,Weapon,Greatsword,Mythic,67,79,damage per light hit,74,578,1102,1628,2152,0.75,,Never has abilities. Each swing briefly shakes everyone near off balance. Silent: 25% harder hits (included),19600
+HF0033,Azhrakar's Last Tooth,Weapon,Greatsword,Mythic,10,25,damage per light hit,59,462,882,1302,1722,0.75,Z: Earthsplitter; X: Falling Tower,"Unique ability, Crownfire: breathe a cone of dragon flame",6640
+HF0034,Hekaton's Letter Opener,Weapon,Greatsword,Mythic,85,91,damage per light hit,59,462,882,1302,1722,0.75,Z: Falling Tower; X: Fault Line; C: Flat of the Blade,"Unique ability, Hundred Hands: ghostly arms repeat your swing six times",22480
+HF0035,"Mountain, Sharpened",Weapon,Greatsword,Mythic,88,93,damage per light hit,59,462,882,1302,1722,0.75,Z: Headsman; X: Giant's Reach; C: Whirl,"Unique ability, Landslide: ride a wave of stone across the arena",22960
+HF0036,The Sky's Other Half,Weapon,Greatsword,Golden,100,100,damage per light hit,68,531,1014,1497,1980,0.75,Z: Earthsplitter; X: Falling Tower; C: Fault Line,"Unique abilities, Split Heaven: one cut from the clouds to the ground. Hold Up: the next lethal hit on any friend is stopped",123200
+HF0037,Practice Foil,Weapon,Rapier,Common,1,6,damage per light hit,14,110,210,310,410,2.0,,Silent: 25% harder hits (included),26
+HF0038,Tailor's Needle,Weapon,Rapier,Common,1,6,damage per light hit,11,88,168,248,328,2.0,Z: Silver Feint,,26
+HF0039,Orchard Pricker,Weapon,Rapier,Uncommon,8,22,damage per light hit,13,101,193,285,377,2.0,Z: Needle,+8% attack speed at full health,185
+HF0040,Courier's Rapier,Weapon,Rapier,Uncommon,13,29,damage per light hit,13,101,193,285,377,2.0,Z: Silver Feint,+5% run speed while held,238
+HF0041,Wasp,Weapon,Rapier,Rare,18,36,damage per light hit,15,119,227,335,443,2.0,Z: Needle,Hits in a row build a poison sting,812
+HF0042,Glass Stem,Weapon,Rapier,Rare,23,41,damage per light hit,15,119,227,335,443,2.0,Z: Silver Feint; X: Comet Thrust,"+25% damage, but shatters for 10 seconds if you are hit hard",917
+HF0043,Sparkwire,Weapon,Rapier,Rare,29,48,damage per light hit,15,119,227,335,443,2.0,Z: Needle,Thrusts arc to a second enemy,1064
+HF0044,Masquerade Pin,Weapon,Rapier,Epic,56,71,damage per light hit,18,141,269,397,525,2.0,Z: Silver Feint; X: Comet Thrust; C: Hundred Stings,First hit from behind is always critical,4420
+HF0045,Quill of the Head Librarian,Weapon,Rapier,Epic,54,69,damage per light hit,18,141,269,397,525,2.0,Z: Needle; X: Pinpoint,Writes on the enemy: each hit adds 1% damage taken,4300
+HF0046,Icicle,Weapon,Rapier,Epic,47,64,damage per light hit,18,141,269,397,525,2.0,Z: Silver Feint; X: Comet Thrust; C: Hundred Stings,"Thrusts chill, and the fifth one freezes",4000
+HF0047,Hummingbird,Weapon,Rapier,Epic,53,68,damage per light hit,18,141,269,397,525,2.0,Z: Needle; X: Pinpoint,Dodging within half a second of a hit costs no stamina,4240
+HF0048,Lady Rue's Thorn,Weapon,Rapier,Epic,18,36,damage per light hit,18,141,269,397,525,2.0,Z: Silver Feint; X: Comet Thrust; C: Hundred Stings,Parries leave a thorn that bursts after 3 seconds,2320
+HF0049,Sir Bramble's Thorn,Weapon,Rapier,Epic,18,36,damage per light hit,18,141,269,397,525,2.0,Z: Needle; X: Pinpoint,Hits heal 1% health on thorned enemies,2320
+HF0050,Point Taken,Weapon,Rapier,Mythic,74,83,damage per light hit,22,176,336,496,656,2.0,Z: Silver Feint; X: Comet Thrust; C: Hundred Stings,"Unique ability, Conclusion: every weak point you made goes off at once",20560
+HF0051,The Undefeated's Farewell,Weapon,Rapier,Mythic,57,71,damage per light hit,22,176,336,496,656,2.0,Z: Needle; X: Pinpoint; C: Last Word,"Unique ability, En Garde: you and one enemy fight alone for 8 seconds",17680
+HF0052,Threadneedle,Weapon,Rapier,Mythic,88,93,damage per light hit,22,176,336,496,656,2.0,Z: Silver Feint; X: Comet Thrust; C: Hundred Stings,"Unique ability, Stitch: sew an enemy to the spot with light",22960
+HF0053,One Clean Line,Weapon,Rapier,Golden,100,100,damage per light hit,26,202,386,570,754,2.0,Z: Needle; X: Pinpoint; C: Last Word,"Unique abilities, Straight Through: pierce the whole arena. Perfect Form: every parry window doubles for 10 seconds",123200
+HF0054,Sharpened Pole,Weapon,Spear,Common,1,6,damage per light hit,17,131,249,368,487,1.65,,Silent: 25% harder hits (included),26
+HF0055,Boar Spear,Weapon,Spear,Common,1,6,damage per light hit,13,104,200,294,390,1.65,Z: Fence of Spears,,26
+HF0056,Millpond Trident,Weapon,Spear,Uncommon,8,22,damage per light hit,15,120,229,339,448,1.65,Z: Skyfall Lance,+10% damage to water creatures,185
+HF0057,Gate Guard's Partisan,Weapon,Spear,Uncommon,13,29,damage per light hit,15,120,229,339,448,1.65,Z: Vault,+6% defense against charges,238
+HF0058,Shepherd's Long Crook,Weapon,Spear,Rare,18,36,damage per light hit,18,141,269,398,526,1.65,Z: Wheel Guard,Heavy attack hooks and pulls small enemies,812
+HF0059,Stilt-Walker,Weapon,Spear,Rare,23,41,damage per light hit,18,141,269,398,526,1.65,Z: Skewer; X: Fence of Spears,+15% jump height,917
+HF0060,Scorpion Tail,Weapon,Spear,Rare,3,12,damage per light hit,18,141,269,398,526,1.65,Z: Thornburst,"Poisons, stacking three times",308
+HF0061,Whalebone Oath,Weapon,Spear,Epic,34,52,damage per light hit,21,167,319,471,623,1.65,Z: Never-Miss; X: Thornburst,Thrown attacks return faster,3280
+HF0062,Reefheart Trident,Weapon,Spear,Epic,26,45,damage per light hit,21,167,319,471,623,1.65,Z: Fence of Spears; X: Wheel Guard,Hits in rain or water strike twice,2860
+HF0063,Dragoon's Mistake,Weapon,Spear,Epic,47,64,damage per light hit,21,167,319,471,623,1.65,Z: Skyfall Lance; X: Skewer; C: Fence of Spears,Falling attacks deal 30% more,4000
+HF0064,Stag Antler,Weapon,Spear,Epic,53,68,damage per light hit,21,167,319,471,623,1.65,Z: Vault; X: Thornburst,+12% damage while mounted,4240
+HF0065,Icebreaker Pike,Weapon,Spear,Epic,60,74,damage per light hit,21,167,319,471,623,1.65,Z: Wheel Guard; X: Never-Miss; C: Vault,Shatters frozen enemies for double,4600
+HF0066,Banner of the Frozen War,Weapon,Spear,Epic,47,64,damage per light hit,21,167,319,471,623,1.65,Z: Skewer; X: Fence of Spears,Allies near you deal 6% more,4000
+HF0067,Emperor Maroval's Trident,Weapon,Spear,Mythic,30,49,damage per light hit,27,209,399,589,779,1.65,Z: Thornburst; X: Skyfall Lance; C: Skewer,"Unique ability, High Tide: a tall wave carries everyone away from you",12400
+HF0068,The Needle of North,Weapon,Spear,Mythic,81,88,damage per light hit,27,209,399,589,779,1.65,Z: Never-Miss; X: Vault; C: Thornburst,"Unique ability, Lodestar: thrown spear drags every enemy toward it",21760
+HF0069,Thunderhead's Rod,Weapon,Spear,Mythic,87,92,damage per light hit,27,209,399,589,779,1.65,Z: Fence of Spears; X: Wheel Guard; C: Never-Miss,"Unique ability, Grounded: plant the spear and lightning strikes it over and over",22720
+HF0070,Pillar of the First Floor,Weapon,Spear,Golden,100,100,damage per light hit,31,240,459,677,896,1.65,Z: Skyfall Lance; X: Skewer; C: Fence of Spears,"Unique abilities, Held Up: the ground rises under you. Never Alone: a spear falls for every living friend",123200
+HF0071,Kitchen Knives,Weapon,Daggers,Common,1,6,damage per light hit,10,76,144,213,282,2.9,,Silent: 25% harder hits (included),26
+HF0072,Rusty Pair,Weapon,Daggers,Common,1,6,damage per light hit,8,61,116,170,226,2.9,Z: Smoke,,26
+HF0073,Bandit's Apology,Weapon,Daggers,Uncommon,8,22,damage per light hit,9,70,133,196,259,2.9,Z: Open Vein,+10% coins from people,185
+HF0074,Fishwife's Blades,Weapon,Daggers,Uncommon,13,29,damage per light hit,9,70,133,196,259,2.9,Z: Open Vein,+10% damage to fish and water creatures,238
+HF0075,Rat Teeth,Weapon,Daggers,Rare,18,36,damage per light hit,10,82,156,230,304,2.9,Z: Twin Fang,Attacks speed up as enemies near you increase,812
+HF0076,Moth Wings,Weapon,Daggers,Rare,23,41,damage per light hit,10,82,156,230,304,2.9,Z: Fan of Knives; X: Smoke,Silent. Enemies notice you later at night,917
+HF0077,Card Sharps,Weapon,Daggers,Rare,29,48,damage per light hit,10,82,156,230,304,2.9,Z: Pinball,Every tenth hit has a random element,1064
+HF0078,Spider's Handshake,Weapon,Daggers,Epic,34,52,damage per light hit,12,97,185,273,361,2.9,Z: Shadowstep; X: Open Vein; C: Pinball,Hits build webbing that slows,3280
+HF0079,Left and Leaving,Weapon,Daggers,Epic,41,59,damage per light hit,12,97,185,273,361,2.9,Z: Smoke; X: Twin Fang,"After Shadowstep, your next hit does 30% more",3700
+HF0080,The Prince's Teeth,Weapon,Daggers,Epic,53,68,damage per light hit,12,97,185,273,361,2.9,Z: Loan Shark; X: Fan of Knives; C: Smoke,Hits from behind steal a small stat,4240
+HF0081,Icepicks,Weapon,Daggers,Epic,53,68,damage per light hit,12,97,185,273,361,2.9,Z: Open Vein; X: Pinball,Climb ice walls. Chills on hit,4240
+HF0082,Scissors of the Hand Above,Weapon,Daggers,Epic,58,72,damage per light hit,12,97,185,273,361,2.9,Z: Twin Fang; X: Shadowstep; C: Open Vein,Cuts enemy summons free of their master,4480
+HF0083,Smoke and Mirror,Weapon,Daggers,Epic,67,79,damage per light hit,12,97,185,273,361,2.9,Z: Fan of Knives; X: Smoke,Dodging leaves a copy for one second,4900
+HF0084,Nobody's Knives,Weapon,Daggers,Mythic,74,83,damage per light hit,15,121,231,341,451,2.9,Z: Pinball; X: Loan Shark; C: Fan of Knives,"Unique ability, Who?: every enemy forgets you exist for 4 seconds",20560
+HF0085,Heartstrings,Weapon,Daggers,Mythic,81,88,damage per light hit,15,121,231,341,451,2.9,Z: Shadowstep; X: Open Vein; C: Pinball,"Unique ability, Pull: threads tied by your hits all tighten at once",21760
+HF0086,Thirteen O'Clock,Weapon,Daggers,Mythic,88,93,damage per light hit,15,121,231,341,451,2.9,Z: Smoke; X: Twin Fang; C: Shadowstep,"Unique ability, Stolen Minute: strike eight times between two seconds",22960
+HF0087,The Count's Errors,Weapon,Daggers,Golden,100,100,damage per light hit,18,139,266,392,519,2.9,Z: Loan Shark; X: Fan of Knives; C: Smoke,"Unique abilities, Miscount: your next ten hits land twice. Rounding Down: finish any normal enemy under 20%",123200
+HF0088,Hay Hook,Weapon,Sickles and scythe,Common,1,6,damage per light hit,22,172,328,484,641,1.3,,Silent: 25% harder hits (included),26
+HF0089,Harvest Sickles,Weapon,Sickles and scythe,Common,1,6,damage per light hit,18,138,262,388,512,1.3,Z: Boomerang Moon,,26
+HF0090,Reedcutter,Weapon,Sickles and scythe,Uncommon,8,22,damage per light hit,20,158,302,446,589,1.3,Z: Final Row,+15% herbs gathered,185
+HF0091,Marshlight Sickles,Weapon,Sickles and scythe,Uncommon,13,29,damage per light hit,20,158,302,446,589,1.3,Z: Harvest Moon,Glow in the dark. Bleeds last longer,238
+HF0092,Barrow Scythe,Weapon,Sickles and scythe,Rare,1,6,damage per light hit,24,186,354,523,692,1.3,Z: Soul Tax,+15% damage to undead,182
+HF0093,Crow's Beak,Weapon,Sickles and scythe,Rare,23,41,damage per light hit,24,186,354,523,692,1.3,Z: Chain Hook; X: Boomerang Moon,Crows mark enemies you bleed,917
+HF0094,Vinecutter,Weapon,Sickles and scythe,Rare,29,48,damage per light hit,24,186,354,523,692,1.3,Z: Crop Circle,+20% damage to plants,1064
+HF0095,Pale Harvest,Weapon,Sickles and scythe,Epic,34,52,damage per light hit,28,220,420,620,820,1.3,Z: Reap; X: Harvest Moon; C: Crop Circle,Bleeding enemies heal you a little when they die,3280
+HF0096,Tidehook Sickles,Weapon,Sickles and scythe,Epic,41,59,damage per light hit,28,220,420,620,820,1.3,Z: Boomerang Moon; X: Soul Tax,Pull range +30%,3700
+HF0097,Mooncalf,Weapon,Sickles and scythe,Mythic,47,64,damage per light hit,35,275,525,775,1025,1.3,Z: Reap; X: Boomerang Moon; C: Harvest Moon,"Unique ability, Low Tide: enemies you have hit are all pulled to you",16000
+HF0098,Winter Wheat,Weapon,Sickles and scythe,Epic,53,68,damage per light hit,28,220,420,620,820,1.3,Z: Harvest Moon; X: Crop Circle,Sweeps leave frost on the ground,4240
+HF0099,The Scarecrow's Other Arm,Weapon,Sickles and scythe,Epic,19,37,damage per light hit,28,220,420,620,820,1.3,Z: Soul Tax; X: Reap; C: Harvest Moon,+25% damage to enemies looking away,2380
+HF0100,Ossuary Hook,Weapon,Sickles and scythe,Epic,67,79,damage per light hit,28,220,420,620,820,1.3,Z: Chain Hook; X: Boomerang Moon,Each kill adds a bone that orbits and strikes,4900
+HF0101,Queen Ossandra's Season,Weapon,Sickles and scythe,Mythic,70,81,damage per light hit,35,275,525,775,1025,1.3,Z: Crop Circle; X: Final Row; C: Chain Hook,"Unique ability, Autumn: every bleed on the field finishes at once",20080
+HF0102,The Moor-Mother's Claw,Weapon,Sickles and scythe,Mythic,16,33,damage per light hit,35,275,525,775,1025,1.3,Z: Reap; X: Harvest Moon; C: Crop Circle,"Unique ability, Howl: weaker enemies flee, stronger ones slow",8560
+HF0103,Tithe Collector,Weapon,Sickles and scythe,Mythic,88,93,damage per light hit,35,275,525,775,1025,1.3,Z: Boomerang Moon; X: Soul Tax; C: Reap,"Unique ability, Final Notice: marks a target. Its death heals the party by a quarter",22960
+HF0104,The End of the Row,Weapon,Sickles and scythe,Golden,100,100,damage per light hit,40,316,604,891,1179,1.3,Z: Final Row; X: Chain Hook; C: Boomerang Moon,"Unique abilities, All of It: a sweep that circles the arena. Replant: fallen friends rise as flowers, then themselves",123200
+HF0105,Splitting Axe,Weapon,Axe and hammer,Common,1,6,damage per light hit,30,234,446,659,871,0.95,,Silent: 25% harder hits (included),26
+HF0106,Tent Mallet,Weapon,Axe and hammer,Common,1,6,damage per light hit,24,187,357,527,697,0.95,Z: Thunderclap,,26
+HF0107,Timberwake Felling Axe,Weapon,Axe and hammer,Uncommon,8,22,damage per light hit,27,215,411,606,802,0.95,Z: War Drum,+15% wood. Works as an axe tool,185
+HF0108,Hesta's Spare Hammer,Weapon,Axe and hammer,Uncommon,13,29,damage per light hit,27,215,411,606,802,0.95,Z: Anvil Drop,+8% armor broken,238
+HF0109,Slate Maul,Weapon,Axe and hammer,Rare,18,36,damage per light hit,32,252,482,711,941,0.95,Z: Aftershock,+20% damage to stone enemies,812
+HF0110,Greta's Night Shift,Weapon,Axe and hammer,Rare,23,41,damage per light hit,32,252,482,711,941,0.95,Z: Homeward Axe; X: Thunderclap,+15% damage after dark,917
+HF0111,Butcher of Boars,Weapon,Axe and hammer,Rare,29,48,damage per light hit,32,252,482,711,941,0.95,Z: Lumber,+20% meat from animals,1064
+HF0112,Hammerdeep Pick-Axe,Weapon,Axe and hammer,Epic,5,17,damage per light hit,38,299,571,843,1115,0.95,Z: Sunder; X: Anvil Drop; C: Lumber,Mines while it fights. Hits may drop ore,1180
+HF0113,Anvil on a Stick,Weapon,Axe and hammer,Epic,41,59,damage per light hit,38,299,571,843,1115,0.95,Z: Thunderclap; X: Aftershock,Charged hits ring and stun twice as long,3700
+HF0114,Kingsoak Hewer,Weapon,Axe and hammer,Epic,47,64,damage per light hit,38,299,571,843,1115,0.95,Z: War Drum; X: Homeward Axe; C: Thunderclap,Falling trees do double damage to enemies,4000
+HF0115,Volcanic Maul,Weapon,Axe and hammer,Epic,53,68,damage per light hit,38,299,571,843,1115,0.95,Z: Anvil Drop; X: Lumber,Slams leave a burning crack,4240
+HF0116,Yeti's Knuckle,Weapon,Axe and hammer,Epic,43,60,damage per light hit,38,299,571,843,1115,0.95,Z: Aftershock; X: Sunder; C: Anvil Drop,Thrown weapons return faster and freeze,3760
+HF0117,The Quiet Mountain,Weapon,Axe and hammer,Mythic,67,79,damage per light hit,91,715,1365,2015,2665,0.6,,Never has abilities. The hardest-hitting weapon of its level. Silent: 25% harder hits (included),19600
+HF0118,Smith-Mother's Second Best,Weapon,Axe and hammer,Mythic,35,53,damage per light hit,48,374,714,1054,1394,0.95,Z: Lumber; X: War Drum; C: Homeward Axe,"Unique ability, Reforge: turn a blocked attack into a hammer blow of the same size",13360
+HF0119,Thunderfoot's Tusk,Weapon,Axe and hammer,Mythic,46,63,damage per light hit,48,374,714,1054,1394,0.95,Z: Sunder; X: Anvil Drop; C: Lumber,"Unique ability, Stampede: ghost mammoths run through the arena",15760
+HF0120,Titan's Tack Hammer,Weapon,Axe and hammer,Mythic,85,91,damage per light hit,48,374,714,1054,1394,0.95,Z: Thunderclap; X: Aftershock; C: Sunder,"Unique ability, Tap: a very small tap that does a very large thing",22480
+HF0121,The Hundredth Nail,Weapon,Axe and hammer,Golden,100,100,damage per light hit,55,430,821,1212,1603,0.95,Z: Sunder; X: Anvil Drop; C: Aftershock,"Unique abilities, Hammer Down: nail a boss in place for 3 seconds. Unfinished Work: repeat every ability from the last minute",123200
+HF0122,Barrel Lid,Weapon,Shield,Common,1,6,damage per light hit,10,82,158,232,308,1.5,,Silent: 25% harder hits (included),26
+HF0123,Wooden Round,Weapon,Shield,Common,1,6,damage per light hit,8,66,126,186,246,1.5,B: Rampart,,26
+HF0124,Latchford Buckler,Weapon,Shield,Uncommon,8,22,damage per light hit,10,76,145,214,283,1.5,B: Bash,+0.02 s parry window,185
+HF0125,Tower Door,Weapon,Shield,Uncommon,13,29,damage per light hit,10,76,145,214,283,1.5,B: Debt Repaid,"+8% defense, slower walking",238
+HF0126,Fold-Stone Shield,Weapon,Shield,Rare,1,6,damage per light hit,11,89,170,251,332,1.5,B: Debt Repaid,+10% defense against thrown things,182
+HF0127,Turtle's Back,Weapon,Shield,Rare,23,41,damage per light hit,11,89,170,251,332,1.5,B: Mirror Face,Crouch behind it to take no damage from the front,917
+HF0128,Mirror Tray,Weapon,Shield,Rare,29,48,damage per light hit,11,89,170,251,332,1.5,B: Shield Toss,Reflects weak spells,1064
+HF0129,Bramble Shield,Weapon,Shield,Epic,34,52,damage per light hit,13,106,202,298,394,1.5,B: Rampart,Attackers bleed,3280
+HF0130,Pavise of the Refuge,Weapon,Shield,Epic,92,95,damage per light hit,13,106,202,298,394,1.5,B: Bash,Plant it to cover two people,5860
+HF0131,Drowned Bell,Weapon,Shield,Epic,47,64,damage per light hit,13,106,202,298,394,1.5,B: Debt Repaid,Blocks ring and slow enemies,4000
+HF0132,Sun-Dial,Weapon,Shield,Epic,53,68,damage per light hit,13,106,202,298,394,1.5,B: Guardian Leap,Every twelfth block is a free parry,4240
+HF0133,Kiln Lid,Weapon,Shield,Epic,33,51,damage per light hit,13,106,202,298,394,1.5,B: Mirror Face,Blocked fire heals you,3220
+HF0134,Snowplow,Weapon,Shield,Epic,67,79,damage per light hit,13,106,202,298,394,1.5,B: Shield Toss,Charge pushes everything ahead of you,4900
+HF0135,The Shield of the Refuge,Weapon,Shield,Mythic,92,95,damage per light hit,17,132,252,372,492,1.5,B: Rampart,"Unique ability, Behind Me: all damage to friends goes to your shield for 5 seconds",23440
+HF0136,The Gaoler's Door,Weapon,Shield,Mythic,83,89,damage per light hit,17,132,252,372,492,1.5,B: Bash,"Unique ability, Lock Up: trap an enemy inside for 6 seconds",22000
+HF0137,Doorkeeper's Vow,Weapon,Shield,Mythic,88,93,damage per light hit,17,132,252,372,492,1.5,B: Debt Repaid,"Unique ability, Not Today: nothing may pass the line you draw",22960
+HF0138,The Lid,Weapon,Shield,Golden,100,100,damage per light hit,19,152,290,428,566,1.5,B: Guardian Leap,"Unique abilities, Closed: the party cannot be hurt for 4 seconds. Opened: release all of it",123200
+HF0139,Willow Bow,Weapon,Bow,Common,1,6,damage per light hit,23,179,341,504,666,1.2,,Silent: 25% harder hits (included),26
+HF0140,Hunter's Bow,Weapon,Bow,Common,1,6,damage per light hit,18,143,273,403,533,1.2,Z: Arrow Rain,,26
+HF0141,Fallowell Bow,Weapon,Bow,Uncommon,8,22,damage per light hit,21,164,314,463,613,1.2,Z: Tumble Shot,+10% damage from inside a forest,185
+HF0142,Reedmere Fishing Bow,Weapon,Bow,Uncommon,13,29,damage per light hit,21,164,314,463,613,1.2,Z: Three of a Kind,Arrows shot into water can catch fish,238
+HF0143,Three Sisters,Weapon,Bow,Rare,18,36,damage per light hit,25,193,369,544,720,1.2,Z: Three of a Kind; X: Tumble Shot,Third arrow in a row is always critical,812
+HF0144,Stormbirch Recurve,Weapon,Bow,Rare,2,10,damage per light hit,25,193,369,544,720,1.2,Z: Tumble Shot; X: Whistler,Arrows arc lightning in rain,266
+HF0145,Thrush,Weapon,Bow,Rare,29,48,damage per light hit,25,193,369,544,720,1.2,Z: Three of a Kind,Silent. Birds do not flee,1064
+HF0146,Rootstring,Weapon,Bow,Epic,34,52,damage per light hit,29,229,437,645,853,1.2,Z: Arrow Rain; X: Grapple Arrow; C: Splitting Arrow,Arrows sprout and hold small enemies,3280
+HF0147,Second Sight,Weapon,Bow,Epic,41,59,damage per light hit,29,229,437,645,853,1.2,Z: Tumble Shot; X: Whistler,Weak points glow for you,3700
+HF0148,Magpie's Bow,Weapon,Bow,Epic,47,64,damage per light hit,29,229,437,645,853,1.2,Z: Three of a Kind; X: Homing Flight; C: Ricochet,Arrows return to your quiver half the time,4000
+HF0149,Emberstring,Weapon,Bow,Epic,53,68,damage per light hit,29,229,437,645,853,1.2,Z: Arrow Rain; X: Grapple Arrow,Full draws set arrows alight,4240
+HF0150,Aurora Bow,Weapon,Bow,Epic,42,59,damage per light hit,29,229,437,645,853,1.2,Z: Tumble Shot; X: Whistler; C: Supercharged Arrow,Arrow element changes with the color of the sky,3700
+HF0151,Swanneck,Weapon,Bow,Epic,67,79,damage per light hit,29,229,437,645,853,1.2,Z: Three of a Kind; X: Homing Flight,+25% damage to targets below you,4900
+HF0152,Ithrael's Regret,Weapon,Bow,Mythic,12,28,damage per light hit,36,286,546,806,1066,1.2,Z: Arrow Rain; X: Grapple Arrow; C: Splitting Arrow,"Unique ability, The One: a single arrow that cannot be dodged",7360
+HF0153,The Flock,Weapon,Bow,Mythic,81,88,damage per light hit,36,286,546,806,1066,1.2,Z: Tumble Shot; X: Whistler; C: Supercharged Arrow,"Unique ability, Migration: a hundred paper birds follow your aim",21760
+HF0154,Heartwood Bow,Weapon,Bow,Mythic,20,38,damage per light hit,36,286,546,806,1066,1.2,Z: Three of a Kind; X: Homing Flight; C: Ricochet,"Unique ability, Grow: an arrow becomes a tree where it lands",9760
+HF0155,What the Wind Said,Weapon,Bow,Golden,100,100,damage per light hit,42,329,628,927,1226,1.2,Z: Arrow Rain; X: Grapple Arrow; C: Splitting Arrow,"Unique abilities, Whisper: every arrow you ever missed this fight hits now. Everywhere: shoot from ten places at once",123200
+HF0156,Yew Longbow,Weapon,Longbow,Common,1,6,damage per light hit,42,330,630,930,1230,0.65,,Silent: 25% harder hits (included),26
+HF0157,Watchtower Bow,Weapon,Longbow,Common,1,6,damage per light hit,34,264,504,744,984,0.65,Z: Steady Breath,,26
+HF0158,Gamekeeper's Bow,Weapon,Longbow,Uncommon,8,22,damage per light hit,39,304,580,856,1132,0.65,Z: Pin to Earth,+12% damage to beasts,185
+HF0159,Cliffside Bow,Weapon,Longbow,Uncommon,13,29,damage per light hit,39,304,580,856,1132,0.65,Z: Twice-Told Arrow,+10% damage from high ground,238
+HF0160,Patience,Weapon,Longbow,Rare,18,36,damage per light hit,45,356,680,1004,1328,0.65,Z: Falling Star,"Each second of stillness adds 5% damage, up to 25%",812
+HF0161,Heron,Weapon,Longbow,Rare,23,41,damage per light hit,45,356,680,1004,1328,0.65,Z: Mile Shot; X: Falling Star,No slowdown while standing in water,917
+HF0162,Longmarch,Weapon,Longbow,Rare,29,48,damage per light hit,45,356,680,1004,1328,0.65,Z: Steady Breath,+20% arrow speed,1064
+HF0163,Lighthouse Bow,Weapon,Longbow,Epic,27,46,damage per light hit,54,422,806,1190,1574,0.65,Z: Pin to Earth; X: Steady Breath; C: Mile Shot,Hits light the target up for everyone,2920
+HF0164,Bannerbow,Weapon,Longbow,Epic,41,59,damage per light hit,54,422,806,1190,1574,0.65,Z: Twice-Told Arrow; X: Pin to Earth,Hits rally allies near the target,3700
+HF0165,Glacier's Rib,Weapon,Longbow,Epic,47,64,damage per light hit,54,422,806,1190,1574,0.65,Z: Falling Star; X: Twice-Told Arrow; C: Pin to Earth,Arrows leave a wall of ice,4000
+HF0166,The Mile,Weapon,Longbow,Epic,53,68,damage per light hit,54,422,806,1190,1574,0.65,Z: Mile Shot; X: Falling Star,No limit to range,4240
+HF0167,Pharaoh's Shadow,Weapon,Longbow,Epic,34,52,damage per light hit,54,422,806,1190,1574,0.65,Z: Steady Breath; X: Mile Shot; C: Falling Star,Arrows cast shadows that pin,3280
+HF0168,Crowfield Longbow,Weapon,Longbow,Epic,64,77,damage per light hit,54,422,806,1190,1574,0.65,Z: Pin to Earth; X: Steady Breath,Kills send a crow to the next target,4780
+HF0169,Meteor Draw,Weapon,Longbow,Mythic,74,83,damage per light hit,67,528,1008,1488,1968,0.65,Z: Twice-Told Arrow; X: Pin to Earth; C: Steady Breath,"Unique ability, Aim Higher: call a falling star down onto your arrow",20560
+HF0170,The Far Side of Sorry,Weapon,Longbow,Mythic,81,88,damage per light hit,67,528,1008,1488,1968,0.65,Z: Falling Star; X: Twice-Told Arrow; C: Pin to Earth,"Unique ability, Through: the arrow passes walls",21760
+HF0171,Last Archer's Longbow,Weapon,Longbow,Mythic,12,28,damage per light hit,67,528,1008,1488,1968,0.65,Z: Mile Shot; X: Falling Star; C: Twice-Told Arrow,"Unique ability, Horizonfall: the arrow lands one minute later, enormous",7360
+HF0172,Star That Stayed,Weapon,Longbow,Golden,100,100,damage per light hit,77,607,1159,1711,2263,0.65,Z: Steady Breath; X: Mile Shot; C: Falling Star,"Unique abilities, Constellation: link up to seven targets. Fixed Point: the world turns around your arrow",123200
+HF0173,Rabbit Popper,Weapon,Crossbow,Common,1,6,damage per light hit,29,227,433,639,846,0.95,,Silent: 25% harder hits (included),26
+HF0174,Militia Crossbow,Weapon,Crossbow,Common,1,6,damage per light hit,23,182,346,512,676,0.95,Z: Kickback,,26
+HF0175,Gatekeeper's Arbalest,Weapon,Crossbow,Uncommon,8,22,damage per light hit,27,209,398,588,778,0.95,Z: Rapid Crank,+15% damage to the first target hit,185
+HF0176,Tinker's Repeater,Weapon,Crossbow,Uncommon,13,29,damage per light hit,27,209,398,588,778,0.95,Z: Kickback,Loads two bolts,238
+HF0177,Scattershot,Weapon,Crossbow,Rare,18,36,damage per light hit,31,245,468,691,913,0.95,Z: Rapid Crank,Fires a cone at close range,812
+HF0178,Harpooner,Weapon,Crossbow,Rare,23,41,damage per light hit,31,245,468,691,913,0.95,Z: Kickback; X: Tether Bolt,Bolts reel small targets in,917
+HF0179,Quarry Bolt-Gun,Weapon,Crossbow,Rare,29,48,damage per light hit,31,245,468,691,913,0.95,Z: Rapid Crank,+20% damage to armor,1064
+HF0180,Hornet,Weapon,Crossbow,Epic,34,52,damage per light hit,37,290,554,818,1082,0.95,Z: Kickback; X: Tether Bolt; C: Blast Bolt,Bolts turn slightly toward targets,3280
+HF0181,Clockwork Twin,Weapon,Crossbow,Epic,51,67,damage per light hit,37,290,554,818,1082,0.95,Z: Rapid Crank; X: Snare Bolt,Every fourth shot is free,4180
+HF0182,Tarbolt,Weapon,Crossbow,Epic,47,64,damage per light hit,37,290,554,818,1082,0.95,Z: Kickback; X: Tether Bolt; C: Blast Bolt,Hits slow and can be set on fire,4000
+HF0183,The Conductor's Ticket,Weapon,Crossbow,Epic,38,56,damage per light hit,37,290,554,818,1082,0.95,Z: Rapid Crank; X: Snare Bolt,Punches holes: each hit on one spot adds 5%,3520
+HF0184,Paperlantern Popper,Weapon,Crossbow,Epic,52,68,damage per light hit,37,290,554,818,1082,0.95,Z: Kickback; X: Tether Bolt; C: Blast Bolt,Bolts burst into sparks that blind,4240
+HF0185,Snowed In,Weapon,Crossbow,Epic,67,79,damage per light hit,37,290,554,818,1082,0.95,Z: Rapid Crank; X: Snare Bolt,Snare traps freeze,4900
+HF0186,The Turncoat,Weapon,Crossbow,Mythic,74,83,damage per light hit,46,363,693,1023,1353,0.95,Z: Kickback; X: Tether Bolt; C: Blast Bolt,"Unique ability, Change Sides: an enemy fights for you for 8 seconds",20560
+HF0187,Siegebreaker,Weapon,Crossbow,Mythic,81,88,damage per light hit,46,363,693,1023,1353,0.95,Z: Rapid Crank; X: Snare Bolt; C: Turret,"Unique ability, Ram: a bolt the size of a tree",21760
+HF0188,Lady Luck's Crossbow,Weapon,Crossbow,Mythic,77,85,damage per light hit,46,363,693,1023,1353,0.95,Z: Kickback; X: Tether Bolt; C: Blast Bolt,"Unique ability, Loaded: roll a die, fire that many rockets",21040
+HF0189,Argument Ender,Weapon,Crossbow,Golden,100,100,damage per light hit,53,417,797,1176,1556,0.95,Z: Rapid Crank; X: Snare Bolt; C: Turret,"Unique abilities, Period: one bolt, one enormous hole. Rewind: every bolt flies back through the enemy",123200
+HF0190,Walking Stick,Weapon,Staff (light),Common,1,6,damage per light hit,18,138,262,388,512,1.55,,Silent: 25% harder hits (included),26
+HF0191,Hedge Wand,Weapon,Staff (wind),Common,1,6,damage per light hit,14,110,210,310,410,1.55,Z: Gale,,26
+HF0192,Shepherd's Crook,Weapon,Staff (wind),Rare,1,6,damage per light hit,19,148,284,418,554,1.55,Z: Gale; X: Cyclone,Hushed enemies hesitate before attacking you,182
+HF0193,Candle Staff,Weapon,Staff (fire),Uncommon,11,27,damage per light hit,16,126,241,356,471,1.55,Z: Fireball,Lights dark places,222
+HF0194,Puddle Staff,Weapon,Staff (frost),Uncommon,15,32,damage per light hit,16,126,241,356,471,1.55,Z: Ice Lance,Works better in rain,260
+HF0195,Kindling,Weapon,Staff (fire),Rare,20,38,damage per light hit,19,148,284,418,554,1.55,Z: Fireball; X: Meteor,Burns spread to one more enemy,854
+HF0196,Jar of Weather,Weapon,Staff (lightning),Rare,25,44,damage per light hit,19,148,284,418,554,1.55,Z: Spark Chain,Rainy days add 15% damage,980
+HF0197,Lantern on a Pole,Weapon,Staff (light),Rare,30,49,damage per light hit,19,148,284,418,554,1.55,Z: Sunbeam; X: Mending Light,Heals work 10% better,1085
+HF0198,Kilnheart,Weapon,Staff (fire),Epic,33,51,damage per light hit,22,176,336,496,656,1.55,Z: Fireball; X: Meteor; C: Wall of Flame,Each fire spell makes the next 8% stronger,3220
+HF0199,Drowned Choirstaff,Weapon,Staff (frost),Epic,22,40,damage per light hit,22,176,336,496,656,1.55,Z: Ice Lance; X: Glacier; C: Deep Winter,Party mana regeneration +0.3 per second,2560
+HF0200,Mushroom King's Scepter,Weapon,Staff (shadow),Epic,14,31,damage per light hit,22,176,336,496,656,1.55,Z: Grasping Dark; X: Hollow Orb,Weakened enemies may attack each other,2020
+HF0201,Weathervane,Weapon,Staff (wind),Epic,52,68,damage per light hit,22,176,336,496,656,1.55,Z: Gale; X: Cyclone; C: Featherstep,Movement abilities cost half,4240
+HF0202,Icemirror Rod,Weapon,Staff (frost),Epic,48,64,damage per light hit,22,176,336,496,656,1.55,Z: Ice Lance; X: Glacier,Frozen enemies reflect your next spell to another,4000
+HF0203,Ossandra's Finger,Weapon,Staff (shadow),Epic,70,81,damage per light hit,22,176,336,496,656,1.55,Z: Grasping Dark; X: Hollow Orb; C: Borrowed Dead,Raised dead last twice as long,5020
+HF0204,Pyraxis's Matchstick,Weapon,Staff (fire),Mythic,40,58,damage per light hit,28,220,420,620,820,1.55,Z: Fireball; X: Meteor; C: Wall of Flame,"Unique ability, Eruption: the ground becomes a volcano",14560
+HF0205,Karrun's Lightning Rod,Weapon,Staff (lightning),Mythic,87,92,damage per light hit,28,220,420,620,820,1.55,Z: Spark Chain; X: Storm Pillar; C: Ball Lightning,"Unique ability, Storm's Mouth: you become the cloud",22720
+HF0206,Saint Auriel's Crozier,Weapon,Staff (light),Mythic,81,88,damage per light hit,28,220,420,620,820,1.55,Z: Sunbeam; X: Mending Light; C: Dawnbreak,"Unique ability, Grounded Wings: feathers shield everyone",21760
+HF0207,The Eclipse,Weapon,Staff (shadow),Mythic,89,93,damage per light hit,28,220,420,620,820,1.55,Z: Grasping Dark; X: Hollow Orb; C: Borrowed Dead,"Unique ability, Lights Out: enemies cannot see for 6 seconds",22960
+HF0208,Oriel's Lantern,Weapon,Staff (light),Golden,100,100,damage per light hit,32,253,483,713,943,1.55,Z: Sunbeam; X: Mending Light; C: Dawnbreak,"Unique abilities, Do Not Go Quiet: nobody can die for 5 seconds. Every Color: cast all six elements at once",123200
+HF0209,Glowworm,Weapon,Magic sword (light),Common,1,6,damage per light hit,17,131,249,368,487,1.6,,Silent: 25% harder hits (included),26
+HF0210,Hedge Blade,Weapon,Magic sword (wind),Uncommon,1,6,damage per light hit,15,120,229,339,448,1.6,Z: Galeblade,,65
+HF0211,Tinderblade,Weapon,Magic sword (fire),Uncommon,8,22,damage per light hit,15,120,229,339,448,1.6,Z: Ember Edge,Lights campfires,185
+HF0212,Voltgrass,Weapon,Magic sword (lightning),Epic,2,10,damage per light hit,21,167,319,471,623,1.6,Z: Storm Lance; X: Flashstep,Abilities cost 10% less in storms,760
+HF0213,Rimeknife,Weapon,Magic sword (frost),Rare,18,36,damage per light hit,18,141,269,398,526,1.6,Z: Rimecut,+15% damage to slowed enemies,812
+HF0214,Marsh Lantern,Weapon,Magic sword (shadow),Rare,23,41,damage per light hit,18,141,269,398,526,1.6,Z: Nightcut; X: Second Shadow,Weakened enemies glow,917
+HF0215,Kite,Weapon,Magic sword (wind),Rare,29,48,damage per light hit,18,141,269,398,526,1.6,Z: Galeblade,"+10% jump height, softer landings",1064
+HF0216,Forgefire,Weapon,Magic sword (fire),Epic,34,52,damage per light hit,21,167,319,471,623,1.6,Z: Ember Edge; X: Phoenix Arc; C: Air Slash,Ember Edge lasts 50% longer,3280
+HF0217,Cloudcutter,Weapon,Magic sword (wind),Epic,41,59,damage per light hit,21,167,319,471,623,1.6,Z: Galeblade; X: Eye of the Wind,Air slashes travel twice as far,3700
+HF0218,Aurora's Edge,Weapon,Magic sword (frost),Epic,42,59,damage per light hit,21,167,319,471,623,1.6,Z: Rimecut; X: Winter's Edge; C: Air Slash,Changes the color of its trail with its power,3700
+HF0219,Vesper Blade,Weapon,Magic sword (shadow),Epic,53,68,damage per light hit,21,167,319,471,623,1.6,Z: Nightcut; X: Second Shadow,+15% damage at night,4240
+HF0220,Bellsteel,Weapon,Magic sword (light),Epic,60,74,damage per light hit,21,167,319,471,623,1.6,Z: Daybrand; X: Verdict; C: Air Slash,Hits ring. Hushed enemies take 20% more,4600
+HF0221,Storm in a Scabbard,Weapon,Magic sword (lightning),Mythic,67,79,damage per light hit,27,209,399,589,779,1.6,Z: Storm Lance; X: Flashstep; C: Air Slash,"Unique ability, Unsheathe: the longer it was put away, the bigger the bolt",19600
+HF0222,Phoenix Feather Blade,Weapon,Magic sword (fire),Mythic,74,83,damage per light hit,27,209,399,589,779,1.6,Z: Ember Edge; X: Phoenix Arc; C: Air Slash,"Unique ability, From Ashes: explode, then reappear at half health if you fall in the next 5 seconds",20560
+HF0223,The Mirror's Edge,Weapon,Magic sword (frost),Mythic,81,88,damage per light hit,27,209,399,589,779,1.6,Z: Rimecut; X: Winter's Edge; C: Air Slash,"Unique ability, Glass Twin: a frozen copy of you fights for 12 seconds",21760
+HF0224,"Nightfall, Eventually",Weapon,Magic sword (shadow),Mythic,88,93,damage per light hit,27,209,399,589,779,1.6,Z: Nightcut; X: Second Shadow; C: Air Slash,"Unique ability, Long Dark: night falls on the arena",22960
+HF0225,Oriel's Promise,Weapon,Magic sword (light),Golden,100,100,damage per light hit,31,240,459,677,896,1.6,Z: Air Slash; X: Daybrand; C: Verdict,"Unique abilities, Hold the Sky: a dome nothing can enter for 5 seconds. The Count Comes Right: revive the party once per fight",123200
+HF0226,Tin Whistle,Weapon,Instrument (Winds),Common,1,6,damage per light hit,14,110,210,310,410,1.9,,Silent: 25% harder hits (included),26
+HF0227,Washboard,Weapon,Instrument (Drums),Common,1,6,damage per light hit,20,160,304,450,594,1.05,Z: Skin Drum,,26
+HF0228,Back-Porch Banjo,Weapon,Instrument (Strings),Common,1,6,damage per light hit,6,46,88,130,172,3.6,Z: Runaway Reel,,26
+HF0229,Goat Horn,Weapon,Instrument (Brass),Common,1,6,damage per light hit,27,209,399,589,779,0.8,Z: Big Blast,,26
+HF0230,Cowbell,Weapon,Instrument (Bells),Common,1,6,damage per light hit,41,319,609,899,1189,0.52,Z: Bell Jar,Boars love it,26
+HF0231,Fipple's Fiddle,Weapon,Instrument (Strings),Uncommon,10,25,damage per light hit,7,53,101,150,198,3.6,Z: Runaway Reel,+5% party run speed,208
+HF0232,Market Drum,Weapon,Instrument (Drums),Uncommon,13,29,damage per light hit,23,183,350,517,684,1.05,Z: Ground Roll,Prices are 3% better while you play in town,238
+HF0233,Reed Pipes,Weapon,Instrument (Winds),Uncommon,15,32,damage per light hit,13,101,193,285,377,1.9,Z: Long Breath,Fish bite sooner near you,260
+HF0234,Dented Bugle,Weapon,Instrument (Brass),Uncommon,18,36,damage per light hit,31,240,459,677,896,0.8,Z: Call to Arms,Wakes stunned friends,290
+HF0235,Goodnight Handbells,Weapon,Instrument (Bells),Uncommon,20,38,damage per light hit,47,367,700,1034,1367,0.52,Z: Toll,Sleeping enemies stay asleep,305
+HF0236,Swamp Banjo,Weapon,Instrument (Strings),Rare,23,41,damage per light hit,8,62,119,176,232,3.6,Z: Snapped String,Fast notes poison,917
+HF0237,Stormbirch Lute,Weapon,Instrument (Strings),Rare,2,10,damage per light hit,8,62,119,176,232,3.6,Z: Runaway Reel; X: Quickpick,Perfect notes arc lightning,266
+HF0238,Conch of the Hundred Isles,Weapon,Instrument (Brass),Rare,8,22,damage per light hit,36,282,539,795,1052,0.8,Z: Big Blast,Blasts push water,518
+HF0239,Bone Flute,Weapon,Instrument (Winds),Rare,31,50,damage per light hit,15,119,227,335,443,1.9,Z: Long Breath; X: Whirlwind Trill,Undead slow down to listen,1106
+HF0240,Hammerdeep Kettledrum,Weapon,Instrument (Drums),Rare,5,17,damage per light hit,27,215,411,607,803,1.05,Z: Marching Orders,Shock waves break armor,413
+HF0241,Copper Trumpet,Weapon,Instrument (Brass),Rare,37,55,damage per light hit,36,282,539,795,1052,0.8,Z: Big Blast; X: Boom Boom Boom,Third blast in a row is bigger,1211
+HF0242,Honeyfield Kazoo,Weapon,Instrument (Winds),Rare,11,27,damage per light hit,15,119,227,335,443,1.9,Z: Long Breath,Calls three angry bees per perfect note,623
+HF0243,Glass Harp,Weapon,Instrument (Strings),Epic,44,61,damage per light hit,9,74,141,208,276,3.6,Z: Runaway Reel; X: Quickpick; C: Hush Now,Perfect notes give a small shield,3820
+HF0244,Tide Drum,Weapon,Instrument (Drums),Epic,47,64,damage per light hit,32,255,487,719,951,1.05,Z: Ground Roll; X: Skin Drum,Every fourth beat pulls enemies in,4000
+HF0245,Foghorn,Weapon,Instrument (Brass),Epic,27,46,damage per light hit,43,334,638,942,1246,0.8,Z: Boom Boom Boom; X: Call to Arms; C: Encore,"Hits everything in front of you, however far",2920
+HF0246,Moorland Pipes,Weapon,Instrument (Winds),Epic,16,33,damage per light hit,18,141,269,397,525,1.9,Z: Whirlwind Trill; X: Pied Step,Stirring: party damage +6%,2140
+HF0247,Frostchime,Weapon,Instrument (Bells),Epic,57,71,damage per light hit,65,510,974,1438,1902,0.52,Z: Toll; X: Bell Jar; C: Sour Note,Echoes freeze,4420
+HF0248,Forgeheart Tuba,Weapon,Instrument (Brass),Epic,35,53,damage per light hit,43,334,638,942,1246,0.8,Z: Boom Boom Boom; X: Call to Arms,Fires molten notes,3340
+HF0249,The Host's Violin,Weapon,Instrument (Strings),Epic,56,71,damage per light hit,9,74,141,208,276,3.6,Z: Runaway Reel; X: Quickpick; C: Hush Now,Enemies must dance: 10% slower,4420
+HF0250,Clocktower Carillon,Weapon,Instrument (Bells),Epic,51,67,damage per light hit,65,510,974,1438,1902,0.52,Z: Toll; X: Bell Jar,Perfect strikes cut party cooldowns by one second,4180
+HF0251,Thunder Drum,Weapon,Instrument (Drums),Epic,70,81,damage per light hit,32,255,487,719,951,1.05,Z: Skin Drum; X: Marching Orders; C: Encore,Beats call lightning,5020
+HF0252,Gravesong Organ,Weapon,Instrument (Bells),Epic,61,74,damage per light hit,65,510,974,1438,1902,0.52,Z: Resonance; X: Toll,Slain enemies join the choir,4600
+HF0253,Ten-Thousand String Koto,Weapon,Instrument (Strings),Mythic,25,44,damage per light hit,12,92,176,260,344,3.6,Z: Quickpick; X: Snapped String; C: Sour Note,"Unique ability, River: a stream of notes shaped like fish chases your aim",11200
+HF0254,The Drowned Choirbook,Weapon,Instrument (Winds),Mythic,22,40,damage per light hit,22,176,336,496,656,1.9,Z: Long Breath; X: Whirlwind Trill; C: Encore,"Unique ability, Four Voices: four spirits play your last song with you",10240
+HF0255,War Horn of Both Sides,Weapon,Instrument (Brass),Mythic,47,64,damage per light hit,53,418,798,1178,1558,0.8,Z: Call to Arms; X: Big Blast; C: Hush Now,"Unique ability, Everyone Up: revive all downed friends at a quarter health",16000
+HF0256,Heartbeat of the Worldserpent,Weapon,Instrument (Drums),Mythic,88,93,damage per light hit,41,319,609,899,1189,1.05,Z: Ground Roll; X: Skin Drum; C: Sour Note,"Unique ability, Pulse: the whole floor beats. Enemies stumble on every beat",22960
+HF0257,Latchford's First Bell,Weapon,Instrument (Bells),Mythic,91,94,damage per light hit,81,638,1218,1798,2378,0.52,Z: Bell Jar; X: Resonance; C: Encore,"Unique ability, It Rings By Itself: echoes repeat every ability used near you",23200
+HF0258,The Song Pym Forgot,Weapon,Instrument (Strings),Golden,100,100,damage per light hit,14,106,203,299,396,3.6,Z: Runaway Reel; X: Quickpick; C: Hush Now,"Unique abilities, Remember: the party's last 5 seconds happen twice. Not Quiet Yet: every friend's mana and breath refill",123200
+HF0259,Traveler's Hood,Armor,Helmet (Light),Common,1,6,armor,3.1,24.2,46.2,68.2,90.2,,,"Set, 3 pieces: +3% run speed. All 5: +5% stamina",18
+HF0260,Traveler's Tunic,Armor,Chestplate (Light),Common,1,6,armor,5.4,42.4,80.9,119.3,157.9,,,"Set, 3 pieces: +3% run speed. All 5: +5% stamina",18
+HF0261,Traveler's Wraps,Armor,Gloves (Light),Common,1,6,armor,1.8,14.5,27.7,40.9,54.1,,,"Set, 3 pieces: +3% run speed. All 5: +5% stamina",18
+HF0262,Traveler's Leggings,Armor,Legs (Light),Common,1,6,armor,3.1,24.2,46.2,68.2,90.2,,,"Set, 3 pieces: +3% run speed. All 5: +5% stamina",18
+HF0263,Traveler's Shoes,Armor,Boots (Light),Common,1,6,armor,2.0,15.7,30.0,44.3,58.6,,,"Set, 3 pieces: +3% run speed. All 5: +5% stamina",18
+HF0264,Farmhand's Cap,Armor,Helmet (Medium),Common,1,6,armor,5.0,39.6,75.6,111.6,147.6,,,"Set, 3 pieces: +5% herbs gathered. All 5: +5% health",18
+HF0265,Farmhand's Jerkin,Armor,Chestplate (Medium),Common,1,6,armor,8.8,69.3,132.3,195.3,258.3,,,"Set, 3 pieces: +5% herbs gathered. All 5: +5% health",18
+HF0266,Farmhand's Gloves,Armor,Gloves (Medium),Common,1,6,armor,3.0,23.8,45.4,67.0,88.6,,,"Set, 3 pieces: +5% herbs gathered. All 5: +5% health",18
+HF0267,Farmhand's Trousers,Armor,Legs (Medium),Common,1,6,armor,5.0,39.6,75.6,111.6,147.6,,,"Set, 3 pieces: +5% herbs gathered. All 5: +5% health",18
+HF0268,Farmhand's Boots,Armor,Boots (Medium),Common,1,6,armor,3.3,25.7,49.1,72.5,95.9,,,"Set, 3 pieces: +5% herbs gathered. All 5: +5% health",18
+HF0269,Militia Helm,Armor,Helmet (Heavy),Common,1,6,armor,7.8,61.6,117.6,173.6,229.6,,,"Set, 3 pieces: +3% defense. All 5: Blocking costs 10% less stamina",18
+HF0270,Militia Breastplate,Armor,Chestplate (Heavy),Common,1,6,armor,13.7,107.8,205.8,303.8,401.8,,,"Set, 3 pieces: +3% defense. All 5: Blocking costs 10% less stamina",18
+HF0271,Militia Gauntlets,Armor,Gloves (Heavy),Common,1,6,armor,4.7,37.0,70.6,104.2,137.8,,,"Set, 3 pieces: +3% defense. All 5: Blocking costs 10% less stamina",18
+HF0272,Militia Greaves,Armor,Legs (Heavy),Common,1,6,armor,7.8,61.6,117.6,173.6,229.6,,,"Set, 3 pieces: +3% defense. All 5: Blocking costs 10% less stamina",18
+HF0273,Militia Sabatons,Armor,Boots (Heavy),Common,1,6,armor,5.1,40.0,76.4,112.8,149.2,,,"Set, 3 pieces: +3% defense. All 5: Blocking costs 10% less stamina",18
+HF0274,Shepherd's Hood,Armor,Helmet (Light),Uncommon,1,6,armor,3.5,27.8,53.1,78.4,103.7,,,"Set, 3 pieces: Animals notice you later. All 5: +10% damage to Hushed rams and beasts",46
+HF0275,Shepherd's Tunic,Armor,Chestplate (Light),Uncommon,1,6,armor,6.2,48.7,93.0,137.3,181.5,,,"Set, 3 pieces: Animals notice you later. All 5: +10% damage to Hushed rams and beasts",46
+HF0276,Shepherd's Wraps,Armor,Gloves (Light),Uncommon,1,6,armor,2.1,16.7,31.9,47.1,62.2,,,"Set, 3 pieces: Animals notice you later. All 5: +10% damage to Hushed rams and beasts",46
+HF0277,Shepherd's Leggings,Armor,Legs (Light),Uncommon,1,6,armor,3.5,27.8,53.1,78.4,103.7,,,"Set, 3 pieces: Animals notice you later. All 5: +10% damage to Hushed rams and beasts",46
+HF0278,Shepherd's Shoes,Armor,Boots (Light),Uncommon,1,6,armor,2.3,18.1,34.5,51.0,67.4,,,"Set, 3 pieces: Animals notice you later. All 5: +10% damage to Hushed rams and beasts",46
+HF0279,Timberwake Cap,Armor,Helmet (Medium),Uncommon,1,6,armor,5.8,45.5,86.9,128.3,169.7,,,"Set, 3 pieces: +10% wood. All 5: Felled trees do 30% more damage",46
+HF0280,Timberwake Jerkin,Armor,Chestplate (Medium),Uncommon,1,6,armor,10.1,79.7,152.1,224.6,297.0,,,"Set, 3 pieces: +10% wood. All 5: Felled trees do 30% more damage",46
+HF0281,Timberwake Gloves,Armor,Gloves (Medium),Uncommon,1,6,armor,3.5,27.3,52.2,77.0,101.8,,,"Set, 3 pieces: +10% wood. All 5: Felled trees do 30% more damage",46
+HF0282,Timberwake Trousers,Armor,Legs (Medium),Uncommon,1,6,armor,5.8,45.5,86.9,128.3,169.7,,,"Set, 3 pieces: +10% wood. All 5: Felled trees do 30% more damage",46
+HF0283,Timberwake Boots,Armor,Boots (Medium),Uncommon,1,6,armor,3.8,29.6,56.5,83.4,110.3,,,"Set, 3 pieces: +10% wood. All 5: Felled trees do 30% more damage",46
+HF0284,Reedwalker Hood,Armor,Helmet (Light),Uncommon,1,6,armor,3.5,27.8,53.1,78.4,103.7,,,"Set, 3 pieces: No slowdown in shallow water. All 5: Fish bite 15% sooner",46
+HF0285,Reedwalker Tunic,Armor,Chestplate (Light),Uncommon,1,6,armor,6.2,48.7,93.0,137.3,181.5,,,"Set, 3 pieces: No slowdown in shallow water. All 5: Fish bite 15% sooner",46
+HF0286,Reedwalker Wraps,Armor,Gloves (Light),Uncommon,1,6,armor,2.1,16.7,31.9,47.1,62.2,,,"Set, 3 pieces: No slowdown in shallow water. All 5: Fish bite 15% sooner",46
+HF0287,Reedwalker Leggings,Armor,Legs (Light),Uncommon,1,6,armor,3.5,27.8,53.1,78.4,103.7,,,"Set, 3 pieces: No slowdown in shallow water. All 5: Fish bite 15% sooner",46
+HF0288,Reedwalker Shoes,Armor,Boots (Light),Uncommon,1,6,armor,2.3,18.1,34.5,51.0,67.4,,,"Set, 3 pieces: No slowdown in shallow water. All 5: Fish bite 15% sooner",46
+HF0289,Slateback Helm,Armor,Helmet (Heavy),Uncommon,1,6,armor,9.0,70.8,135.2,199.6,264.0,,,"Set, 3 pieces: +4% defense. All 5: Standing still adds 8% defense",46
+HF0290,Slateback Breastplate,Armor,Chestplate (Heavy),Uncommon,1,6,armor,15.8,124.0,236.7,349.4,462.1,,,"Set, 3 pieces: +4% defense. All 5: Standing still adds 8% defense",46
+HF0291,Slateback Gauntlets,Armor,Gloves (Heavy),Uncommon,1,6,armor,5.4,42.5,81.1,119.8,158.4,,,"Set, 3 pieces: +4% defense. All 5: Standing still adds 8% defense",46
+HF0292,Slateback Greaves,Armor,Legs (Heavy),Uncommon,1,6,armor,9.0,70.8,135.2,199.6,264.0,,,"Set, 3 pieces: +4% defense. All 5: Standing still adds 8% defense",46
+HF0293,Slateback Sabatons,Armor,Boots (Heavy),Uncommon,1,6,armor,5.9,46.0,87.9,129.8,171.6,,,"Set, 3 pieces: +4% defense. All 5: Standing still adds 8% defense",46
+HF0294,Rook's Gang Hood,Armor,Helmet (Light),Uncommon,12,28,armor,3.5,27.8,53.1,78.4,103.7,,,"Set, 3 pieces: +10% coins from people. All 5: Dodging throws dirt that blinds",161
+HF0295,Rook's Gang Tunic,Armor,Chestplate (Light),Uncommon,12,28,armor,6.2,48.7,93.0,137.3,181.5,,,"Set, 3 pieces: +10% coins from people. All 5: Dodging throws dirt that blinds",161
+HF0296,Rook's Gang Wraps,Armor,Gloves (Light),Uncommon,12,28,armor,2.1,16.7,31.9,47.1,62.2,,,"Set, 3 pieces: +10% coins from people. All 5: Dodging throws dirt that blinds",161
+HF0297,Rook's Gang Leggings,Armor,Legs (Light),Uncommon,12,28,armor,3.5,27.8,53.1,78.4,103.7,,,"Set, 3 pieces: +10% coins from people. All 5: Dodging throws dirt that blinds",161
+HF0298,Rook's Gang Shoes,Armor,Boots (Light),Uncommon,12,28,armor,2.3,18.1,34.5,51.0,67.4,,,"Set, 3 pieces: +10% coins from people. All 5: Dodging throws dirt that blinds",161
+HF0299,Barrowguard Helm,Armor,Helmet (Heavy),Rare,1,6,armor,10.6,83.2,158.8,234.4,310.0,,,"Set, 3 pieces: +8% damage to undead. All 5: Undead near you slow by 15%",127
+HF0300,Barrowguard Breastplate,Armor,Chestplate (Heavy),Rare,1,6,armor,18.5,145.5,277.8,410.1,542.4,,,"Set, 3 pieces: +8% damage to undead. All 5: Undead near you slow by 15%",127
+HF0301,Barrowguard Gauntlets,Armor,Gloves (Heavy),Rare,1,6,armor,6.4,49.9,95.3,140.6,186.0,,,"Set, 3 pieces: +8% damage to undead. All 5: Undead near you slow by 15%",127
+HF0302,Barrowguard Greaves,Armor,Legs (Heavy),Rare,1,6,armor,10.6,83.2,158.8,234.4,310.0,,,"Set, 3 pieces: +8% damage to undead. All 5: Undead near you slow by 15%",127
+HF0303,Barrowguard Sabatons,Armor,Boots (Heavy),Rare,1,6,armor,6.9,54.1,103.2,152.3,201.5,,,"Set, 3 pieces: +8% damage to undead. All 5: Undead near you slow by 15%",127
+HF0304,Stormhide Hood,Armor,Helmet (Light),Rare,2,10,armor,4.2,32.7,62.4,92.1,121.8,,,"Set, 3 pieces: +10% lightning damage. All 5: Sprinting charges a spark for your next hit",186
+HF0305,Stormhide Tunic,Armor,Chestplate (Light),Rare,2,10,armor,7.3,57.2,109.1,161.1,213.1,,,"Set, 3 pieces: +10% lightning damage. All 5: Sprinting charges a spark for your next hit",186
+HF0306,Stormhide Wraps,Armor,Gloves (Light),Rare,2,10,armor,2.5,19.6,37.4,55.2,73.1,,,"Set, 3 pieces: +10% lightning damage. All 5: Sprinting charges a spark for your next hit",186
+HF0307,Stormhide Leggings,Armor,Legs (Light),Rare,2,10,armor,4.2,32.7,62.4,92.1,121.8,,,"Set, 3 pieces: +10% lightning damage. All 5: Sprinting charges a spark for your next hit",186
+HF0308,Stormhide Shoes,Armor,Boots (Light),Rare,2,10,armor,2.7,21.2,40.5,59.8,79.2,,,"Set, 3 pieces: +10% lightning damage. All 5: Sprinting charges a spark for your next hit",186
+HF0309,Canyon Rider's Cap,Armor,Helmet (Medium),Rare,3,12,armor,6.8,53.5,102.1,150.7,199.3,,,"Set, 3 pieces: +10% mount speed. All 5: Jumping off a mount becomes a slam",216
+HF0310,Canyon Rider's Jerkin,Armor,Chestplate (Medium),Rare,3,12,armor,11.9,93.6,178.6,263.7,348.7,,,"Set, 3 pieces: +10% mount speed. All 5: Jumping off a mount becomes a slam",216
+HF0311,Canyon Rider's Gloves,Armor,Gloves (Medium),Rare,3,12,armor,4.1,32.1,61.2,90.4,119.6,,,"Set, 3 pieces: +10% mount speed. All 5: Jumping off a mount becomes a slam",216
+HF0312,Canyon Rider's Trousers,Armor,Legs (Medium),Rare,3,12,armor,6.8,53.5,102.1,150.7,199.3,,,"Set, 3 pieces: +10% mount speed. All 5: Jumping off a mount becomes a slam",216
+HF0313,Canyon Rider's Boots,Armor,Boots (Medium),Rare,3,12,armor,4.4,34.7,66.3,97.9,129.5,,,"Set, 3 pieces: +10% mount speed. All 5: Jumping off a mount becomes a slam",216
+HF0314,Fenwitch Hood,Armor,Helmet (Light),Rare,4,14,armor,4.2,32.7,62.4,92.1,121.8,,,"Set, 3 pieces: +0.4 mana per second. All 5: Poisons you apply last 50% longer",245
+HF0315,Fenwitch Tunic,Armor,Chestplate (Light),Rare,4,14,armor,7.3,57.2,109.1,161.1,213.1,,,"Set, 3 pieces: +0.4 mana per second. All 5: Poisons you apply last 50% longer",245
+HF0316,Fenwitch Wraps,Armor,Gloves (Light),Rare,4,14,armor,2.5,19.6,37.4,55.2,73.1,,,"Set, 3 pieces: +0.4 mana per second. All 5: Poisons you apply last 50% longer",245
+HF0317,Fenwitch Leggings,Armor,Legs (Light),Rare,4,14,armor,4.2,32.7,62.4,92.1,121.8,,,"Set, 3 pieces: +0.4 mana per second. All 5: Poisons you apply last 50% longer",245
+HF0318,Fenwitch Shoes,Armor,Boots (Light),Rare,4,14,armor,2.7,21.2,40.5,59.8,79.2,,,"Set, 3 pieces: +0.4 mana per second. All 5: Poisons you apply last 50% longer",245
+HF0319,Hammerdeep Helm,Armor,Helmet (Heavy),Rare,5,17,armor,10.6,83.2,158.8,234.4,310.0,,,"Set, 3 pieces: +15% ore. All 5: Parries break armor",289
+HF0320,Hammerdeep Breastplate,Armor,Chestplate (Heavy),Rare,5,17,armor,18.5,145.5,277.8,410.1,542.4,,,"Set, 3 pieces: +15% ore. All 5: Parries break armor",289
+HF0321,Hammerdeep Gauntlets,Armor,Gloves (Heavy),Rare,5,17,armor,6.4,49.9,95.3,140.6,186.0,,,"Set, 3 pieces: +15% ore. All 5: Parries break armor",289
+HF0322,Hammerdeep Greaves,Armor,Legs (Heavy),Rare,5,17,armor,10.6,83.2,158.8,234.4,310.0,,,"Set, 3 pieces: +15% ore. All 5: Parries break armor",289
+HF0323,Hammerdeep Sabatons,Armor,Boots (Heavy),Rare,5,17,armor,6.9,54.1,103.2,152.3,201.5,,,"Set, 3 pieces: +15% ore. All 5: Parries break armor",289
+HF0324,Verdant Cap,Armor,Helmet (Medium),Rare,6,18,armor,6.8,53.5,102.1,150.7,199.3,,,"Set, 3 pieces: Heal slowly in sunlight. All 5: Attackers get snared once every 10 seconds",304
+HF0325,Verdant Jerkin,Armor,Chestplate (Medium),Rare,6,18,armor,11.9,93.6,178.6,263.7,348.7,,,"Set, 3 pieces: Heal slowly in sunlight. All 5: Attackers get snared once every 10 seconds",304
+HF0326,Verdant Gloves,Armor,Gloves (Medium),Rare,6,18,armor,4.1,32.1,61.2,90.4,119.6,,,"Set, 3 pieces: Heal slowly in sunlight. All 5: Attackers get snared once every 10 seconds",304
+HF0327,Verdant Trousers,Armor,Legs (Medium),Rare,6,18,armor,6.8,53.5,102.1,150.7,199.3,,,"Set, 3 pieces: Heal slowly in sunlight. All 5: Attackers get snared once every 10 seconds",304
+HF0328,Verdant Boots,Armor,Boots (Medium),Rare,6,18,armor,4.4,34.7,66.3,97.9,129.5,,,"Set, 3 pieces: Heal slowly in sunlight. All 5: Attackers get snared once every 10 seconds",304
+HF0329,Cinderwalker Cap,Armor,Helmet (Medium),Rare,7,20,armor,6.8,53.5,102.1,150.7,199.3,,,"Set, 3 pieces: Half damage from burning ground. All 5: Fire you take charges your next ability",333
+HF0330,Cinderwalker Jerkin,Armor,Chestplate (Medium),Rare,7,20,armor,11.9,93.6,178.6,263.7,348.7,,,"Set, 3 pieces: Half damage from burning ground. All 5: Fire you take charges your next ability",333
+HF0331,Cinderwalker Gloves,Armor,Gloves (Medium),Rare,7,20,armor,4.1,32.1,61.2,90.4,119.6,,,"Set, 3 pieces: Half damage from burning ground. All 5: Fire you take charges your next ability",333
+HF0332,Cinderwalker Trousers,Armor,Legs (Medium),Rare,7,20,armor,6.8,53.5,102.1,150.7,199.3,,,"Set, 3 pieces: Half damage from burning ground. All 5: Fire you take charges your next ability",333
+HF0333,Cinderwalker Boots,Armor,Boots (Medium),Rare,7,20,armor,4.4,34.7,66.3,97.9,129.5,,,"Set, 3 pieces: Half damage from burning ground. All 5: Fire you take charges your next ability",333
+HF0334,Islander's Hood,Armor,Helmet (Light),Rare,8,22,armor,4.2,32.7,62.4,92.1,121.8,,,"Set, 3 pieces: Swim 20% faster. All 5: A small wave follows your dodge",363
+HF0335,Islander's Tunic,Armor,Chestplate (Light),Rare,8,22,armor,7.3,57.2,109.1,161.1,213.1,,,"Set, 3 pieces: Swim 20% faster. All 5: A small wave follows your dodge",363
+HF0336,Islander's Wraps,Armor,Gloves (Light),Rare,8,22,armor,2.5,19.6,37.4,55.2,73.1,,,"Set, 3 pieces: Swim 20% faster. All 5: A small wave follows your dodge",363
+HF0337,Islander's Leggings,Armor,Legs (Light),Rare,8,22,armor,4.2,32.7,62.4,92.1,121.8,,,"Set, 3 pieces: Swim 20% faster. All 5: A small wave follows your dodge",363
+HF0338,Islander's Shoes,Armor,Boots (Light),Rare,8,22,armor,2.7,21.2,40.5,59.8,79.2,,,"Set, 3 pieces: Swim 20% faster. All 5: A small wave follows your dodge",363
+HF0339,Whitewake Helm,Armor,Helmet (Heavy),Rare,9,24,armor,10.6,83.2,158.8,234.4,310.0,,,"Set, 3 pieces: Immune to slowing cold. All 5: Hits chill. Every eighth hit freezes",392
+HF0340,Whitewake Breastplate,Armor,Chestplate (Heavy),Rare,9,24,armor,18.5,145.5,277.8,410.1,542.4,,,"Set, 3 pieces: Immune to slowing cold. All 5: Hits chill. Every eighth hit freezes",392
+HF0341,Whitewake Gauntlets,Armor,Gloves (Heavy),Rare,9,24,armor,6.4,49.9,95.3,140.6,186.0,,,"Set, 3 pieces: Immune to slowing cold. All 5: Hits chill. Every eighth hit freezes",392
+HF0342,Whitewake Greaves,Armor,Legs (Heavy),Rare,9,24,armor,10.6,83.2,158.8,234.4,310.0,,,"Set, 3 pieces: Immune to slowing cold. All 5: Hits chill. Every eighth hit freezes",392
+HF0343,Whitewake Sabatons,Armor,Boots (Heavy),Rare,9,24,armor,6.9,54.1,103.2,152.3,201.5,,,"Set, 3 pieces: Immune to slowing cold. All 5: Hits chill. Every eighth hit freezes",392
+HF0344,Emberhold Knight's Helm,Armor,Helmet (Heavy),Epic,10,25,armor,12.5,98.6,188.2,277.8,367.4,,,"Set, 3 pieces: +6% defense, +5% health. All 5: Blocking for an ally gives you their buff too",1162
+HF0345,Emberhold Knight's Breastplate,Armor,Chestplate (Heavy),Epic,10,25,armor,22.0,172.5,329.3,486.1,642.9,,,"Set, 3 pieces: +6% defense, +5% health. All 5: Blocking for an ally gives you their buff too",1162
+HF0346,Emberhold Knight's Gauntlets,Armor,Gloves (Heavy),Epic,10,25,armor,7.5,59.1,112.9,166.7,220.4,,,"Set, 3 pieces: +6% defense, +5% health. All 5: Blocking for an ally gives you their buff too",1162
+HF0347,Emberhold Knight's Greaves,Armor,Legs (Heavy),Epic,10,25,armor,12.5,98.6,188.2,277.8,367.4,,,"Set, 3 pieces: +6% defense, +5% health. All 5: Blocking for an ally gives you their buff too",1162
+HF0348,Emberhold Knight's Sabatons,Armor,Boots (Heavy),Epic,10,25,armor,8.2,64.1,122.3,180.5,238.8,,,"Set, 3 pieces: +6% defense, +5% health. All 5: Blocking for an ally gives you their buff too",1162
+HF0349,Beekeeper's Cap,Armor,Helmet (Medium),Epic,11,27,armor,8.1,63.4,121.0,178.6,236.2,,,"Set, 3 pieces: Bees never attack you. All 5: Getting hit releases three bees",1246
+HF0350,Beekeeper's Jerkin,Armor,Chestplate (Medium),Epic,11,27,armor,14.1,110.9,211.7,312.5,413.3,,,"Set, 3 pieces: Bees never attack you. All 5: Getting hit releases three bees",1246
+HF0351,Beekeeper's Gloves,Armor,Gloves (Medium),Epic,11,27,armor,4.8,38.0,72.6,107.1,141.7,,,"Set, 3 pieces: Bees never attack you. All 5: Getting hit releases three bees",1246
+HF0352,Beekeeper's Trousers,Armor,Legs (Medium),Epic,11,27,armor,8.1,63.4,121.0,178.6,236.2,,,"Set, 3 pieces: Bees never attack you. All 5: Getting hit releases three bees",1246
+HF0353,Beekeeper's Boots,Armor,Boots (Medium),Epic,11,27,armor,5.2,41.2,78.6,116.1,153.5,,,"Set, 3 pieces: Bees never attack you. All 5: Getting hit releases three bees",1246
+HF0354,Glassleaf Hood,Armor,Helmet (Light),Epic,12,28,armor,4.9,38.7,73.9,109.1,144.3,,,"Set, 3 pieces: +10% bow and spell damage at full health. All 5: First arrow after 3 seconds hidden is critical",1288
+HF0355,Glassleaf Tunic,Armor,Chestplate (Light),Epic,12,28,armor,8.6,67.8,129.4,191.0,252.6,,,"Set, 3 pieces: +10% bow and spell damage at full health. All 5: First arrow after 3 seconds hidden is critical",1288
+HF0356,Glassleaf Wraps,Armor,Gloves (Light),Epic,12,28,armor,3.0,23.2,44.4,65.5,86.6,,,"Set, 3 pieces: +10% bow and spell damage at full health. All 5: First arrow after 3 seconds hidden is critical",1288
+HF0357,Glassleaf Leggings,Armor,Legs (Light),Epic,12,28,armor,4.9,38.7,73.9,109.1,144.3,,,"Set, 3 pieces: +10% bow and spell damage at full health. All 5: First arrow after 3 seconds hidden is critical",1288
+HF0358,Glassleaf Shoes,Armor,Boots (Light),Epic,12,28,armor,3.2,25.2,48.0,70.9,93.8,,,"Set, 3 pieces: +10% bow and spell damage at full health. All 5: First arrow after 3 seconds hidden is critical",1288
+HF0359,Hedge Knight's Helm,Armor,Helmet (Heavy),Epic,13,29,armor,12.5,98.6,188.2,277.8,367.4,,,"Set, 3 pieces: Return 5% of damage. All 5: Parries grow thorns that hold the attacker",1330
+HF0360,Hedge Knight's Breastplate,Armor,Chestplate (Heavy),Epic,13,29,armor,22.0,172.5,329.3,486.1,642.9,,,"Set, 3 pieces: Return 5% of damage. All 5: Parries grow thorns that hold the attacker",1330
+HF0361,Hedge Knight's Gauntlets,Armor,Gloves (Heavy),Epic,13,29,armor,7.5,59.1,112.9,166.7,220.4,,,"Set, 3 pieces: Return 5% of damage. All 5: Parries grow thorns that hold the attacker",1330
+HF0362,Hedge Knight's Greaves,Armor,Legs (Heavy),Epic,13,29,armor,12.5,98.6,188.2,277.8,367.4,,,"Set, 3 pieces: Return 5% of damage. All 5: Parries grow thorns that hold the attacker",1330
+HF0363,Hedge Knight's Sabatons,Armor,Boots (Heavy),Epic,13,29,armor,8.2,64.1,122.3,180.5,238.8,,,"Set, 3 pieces: Return 5% of damage. All 5: Parries grow thorns that hold the attacker",1330
+HF0364,Sporeling Hood,Armor,Helmet (Light),Epic,14,31,armor,4.9,38.7,73.9,109.1,144.3,,,"Set, 3 pieces: Leave a decoy when you dodge. All 5: Spores confuse enemies who hit you",1414
+HF0365,Sporeling Tunic,Armor,Chestplate (Light),Epic,14,31,armor,8.6,67.8,129.4,191.0,252.6,,,"Set, 3 pieces: Leave a decoy when you dodge. All 5: Spores confuse enemies who hit you",1414
+HF0366,Sporeling Wraps,Armor,Gloves (Light),Epic,14,31,armor,3.0,23.2,44.4,65.5,86.6,,,"Set, 3 pieces: Leave a decoy when you dodge. All 5: Spores confuse enemies who hit you",1414
+HF0367,Sporeling Leggings,Armor,Legs (Light),Epic,14,31,armor,4.9,38.7,73.9,109.1,144.3,,,"Set, 3 pieces: Leave a decoy when you dodge. All 5: Spores confuse enemies who hit you",1414
+HF0368,Sporeling Shoes,Armor,Boots (Light),Epic,14,31,armor,3.2,25.2,48.0,70.9,93.8,,,"Set, 3 pieces: Leave a decoy when you dodge. All 5: Spores confuse enemies who hit you",1414
+HF0369,Ferryman's Cap,Armor,Helmet (Medium),Epic,15,32,armor,8.1,63.4,121.0,178.6,236.2,,,"Set, 3 pieces: No fall into deep water ever hurts. All 5: Pay 50 coins to cheat a killing blow, once per fight",1456
+HF0370,Ferryman's Jerkin,Armor,Chestplate (Medium),Epic,15,32,armor,14.1,110.9,211.7,312.5,413.3,,,"Set, 3 pieces: No fall into deep water ever hurts. All 5: Pay 50 coins to cheat a killing blow, once per fight",1456
+HF0371,Ferryman's Gloves,Armor,Gloves (Medium),Epic,15,32,armor,4.8,38.0,72.6,107.1,141.7,,,"Set, 3 pieces: No fall into deep water ever hurts. All 5: Pay 50 coins to cheat a killing blow, once per fight",1456
+HF0372,Ferryman's Trousers,Armor,Legs (Medium),Epic,15,32,armor,8.1,63.4,121.0,178.6,236.2,,,"Set, 3 pieces: No fall into deep water ever hurts. All 5: Pay 50 coins to cheat a killing blow, once per fight",1456
+HF0373,Ferryman's Boots,Armor,Boots (Medium),Epic,15,32,armor,5.2,41.2,78.6,116.1,153.5,,,"Set, 3 pieces: No fall into deep water ever hurts. All 5: Pay 50 coins to cheat a killing blow, once per fight",1456
+HF0374,Moorwolf Cap,Armor,Helmet (Medium),Epic,16,33,armor,8.1,63.4,121.0,178.6,236.2,,,"Set, 3 pieces: +10% damage at night. All 5: Kills give a howl: party speed +8%",1498
+HF0375,Moorwolf Jerkin,Armor,Chestplate (Medium),Epic,16,33,armor,14.1,110.9,211.7,312.5,413.3,,,"Set, 3 pieces: +10% damage at night. All 5: Kills give a howl: party speed +8%",1498
+HF0376,Moorwolf Gloves,Armor,Gloves (Medium),Epic,16,33,armor,4.8,38.0,72.6,107.1,141.7,,,"Set, 3 pieces: +10% damage at night. All 5: Kills give a howl: party speed +8%",1498
+HF0377,Moorwolf Trousers,Armor,Legs (Medium),Epic,16,33,armor,8.1,63.4,121.0,178.6,236.2,,,"Set, 3 pieces: +10% damage at night. All 5: Kills give a howl: party speed +8%",1498
+HF0378,Moorwolf Boots,Armor,Boots (Medium),Epic,16,33,armor,5.2,41.2,78.6,116.1,153.5,,,"Set, 3 pieces: +10% damage at night. All 5: Kills give a howl: party speed +8%",1498
+HF0379,Drowned Admiral's Helm,Armor,Helmet (Heavy),Epic,22,40,armor,12.5,98.6,188.2,277.8,367.4,,,"Set, 3 pieces: Boats you steer take 20% less damage. All 5: A ghost crew fires a cannon with your third heavy hit",1792
+HF0380,Drowned Admiral's Breastplate,Armor,Chestplate (Heavy),Epic,22,40,armor,22.0,172.5,329.3,486.1,642.9,,,"Set, 3 pieces: Boats you steer take 20% less damage. All 5: A ghost crew fires a cannon with your third heavy hit",1792
+HF0381,Drowned Admiral's Gauntlets,Armor,Gloves (Heavy),Epic,22,40,armor,7.5,59.1,112.9,166.7,220.4,,,"Set, 3 pieces: Boats you steer take 20% less damage. All 5: A ghost crew fires a cannon with your third heavy hit",1792
+HF0382,Drowned Admiral's Greaves,Armor,Legs (Heavy),Epic,22,40,armor,12.5,98.6,188.2,277.8,367.4,,,"Set, 3 pieces: Boats you steer take 20% less damage. All 5: A ghost crew fires a cannon with your third heavy hit",1792
+HF0383,Drowned Admiral's Sabatons,Armor,Boots (Heavy),Epic,22,40,armor,8.2,64.1,122.3,180.5,238.8,,,"Set, 3 pieces: Boats you steer take 20% less damage. All 5: A ghost crew fires a cannon with your third heavy hit",1792
+HF0384,Lantern Dancer's Hood,Armor,Helmet (Light),Epic,25,44,armor,4.9,38.7,73.9,109.1,144.3,,,"Set, 3 pieces: +15% dodge distance. All 5: Perfect dodges leave a burning lantern",1960
+HF0385,Lantern Dancer's Tunic,Armor,Chestplate (Light),Epic,25,44,armor,8.6,67.8,129.4,191.0,252.6,,,"Set, 3 pieces: +15% dodge distance. All 5: Perfect dodges leave a burning lantern",1960
+HF0386,Lantern Dancer's Wraps,Armor,Gloves (Light),Epic,25,44,armor,3.0,23.2,44.4,65.5,86.6,,,"Set, 3 pieces: +15% dodge distance. All 5: Perfect dodges leave a burning lantern",1960
+HF0387,Lantern Dancer's Leggings,Armor,Legs (Light),Epic,25,44,armor,4.9,38.7,73.9,109.1,144.3,,,"Set, 3 pieces: +15% dodge distance. All 5: Perfect dodges leave a burning lantern",1960
+HF0388,Lantern Dancer's Shoes,Armor,Boots (Light),Epic,25,44,armor,3.2,25.2,48.0,70.9,93.8,,,"Set, 3 pieces: +15% dodge distance. All 5: Perfect dodges leave a burning lantern",1960
+HF0389,Contractkeeper's Cap,Armor,Helmet (Medium),Epic,31,50,armor,8.1,63.4,121.0,178.6,236.2,,,"Set, 3 pieces: Shops 5% cheaper. All 5: Your first death in a fight is billed to your wallet instead",2212
+HF0390,Contractkeeper's Jerkin,Armor,Chestplate (Medium),Epic,31,50,armor,14.1,110.9,211.7,312.5,413.3,,,"Set, 3 pieces: Shops 5% cheaper. All 5: Your first death in a fight is billed to your wallet instead",2212
+HF0391,Contractkeeper's Gloves,Armor,Gloves (Medium),Epic,31,50,armor,4.8,38.0,72.6,107.1,141.7,,,"Set, 3 pieces: Shops 5% cheaper. All 5: Your first death in a fight is billed to your wallet instead",2212
+HF0392,Contractkeeper's Trousers,Armor,Legs (Medium),Epic,31,50,armor,8.1,63.4,121.0,178.6,236.2,,,"Set, 3 pieces: Shops 5% cheaper. All 5: Your first death in a fight is billed to your wallet instead",2212
+HF0393,Contractkeeper's Boots,Armor,Boots (Medium),Epic,31,50,armor,5.2,41.2,78.6,116.1,153.5,,,"Set, 3 pieces: Shops 5% cheaper. All 5: Your first death in a fight is billed to your wallet instead",2212
+HF0394,Potter's Helm,Armor,Helmet (Heavy),Epic,33,51,armor,12.5,98.6,188.2,277.8,367.4,,,"Set, 3 pieces: Broken shields reform faster. All 5: At half health a clay shell takes the next three hits",2254
+HF0395,Potter's Breastplate,Armor,Chestplate (Heavy),Epic,33,51,armor,22.0,172.5,329.3,486.1,642.9,,,"Set, 3 pieces: Broken shields reform faster. All 5: At half health a clay shell takes the next three hits",2254
+HF0396,Potter's Gauntlets,Armor,Gloves (Heavy),Epic,33,51,armor,7.5,59.1,112.9,166.7,220.4,,,"Set, 3 pieces: Broken shields reform faster. All 5: At half health a clay shell takes the next three hits",2254
+HF0397,Potter's Greaves,Armor,Legs (Heavy),Epic,33,51,armor,12.5,98.6,188.2,277.8,367.4,,,"Set, 3 pieces: Broken shields reform faster. All 5: At half health a clay shell takes the next three hits",2254
+HF0398,Potter's Sabatons,Armor,Boots (Heavy),Epic,33,51,armor,8.2,64.1,122.3,180.5,238.8,,,"Set, 3 pieces: Broken shields reform faster. All 5: At half health a clay shell takes the next three hits",2254
+HF0399,Orra's Apprentice Helm,Armor,Helmet (Heavy),Epic,35,53,armor,12.5,98.6,188.2,277.8,367.4,,,"Set, 3 pieces: Fire heals you a little. All 5: Your weapon heats up in long fights: up to 15% damage",2338
+HF0400,Orra's Apprentice Breastplate,Armor,Chestplate (Heavy),Epic,35,53,armor,22.0,172.5,329.3,486.1,642.9,,,"Set, 3 pieces: Fire heals you a little. All 5: Your weapon heats up in long fights: up to 15% damage",2338
+HF0401,Orra's Apprentice Gauntlets,Armor,Gloves (Heavy),Epic,35,53,armor,7.5,59.1,112.9,166.7,220.4,,,"Set, 3 pieces: Fire heals you a little. All 5: Your weapon heats up in long fights: up to 15% damage",2338
+HF0402,Orra's Apprentice Greaves,Armor,Legs (Heavy),Epic,35,53,armor,12.5,98.6,188.2,277.8,367.4,,,"Set, 3 pieces: Fire heals you a little. All 5: Your weapon heats up in long fights: up to 15% damage",2338
+HF0403,Orra's Apprentice Sabatons,Armor,Boots (Heavy),Epic,35,53,armor,8.2,64.1,122.3,180.5,238.8,,,"Set, 3 pieces: Fire heals you a little. All 5: Your weapon heats up in long fights: up to 15% damage",2338
+HF0404,Snowblind Hood,Armor,Helmet (Light),Epic,41,59,armor,4.9,38.7,73.9,109.1,144.3,,,"Set, 3 pieces: Invisible while still in snow or fog. All 5: Leaving hiding slows time briefly",2590
+HF0405,Snowblind Tunic,Armor,Chestplate (Light),Epic,41,59,armor,8.6,67.8,129.4,191.0,252.6,,,"Set, 3 pieces: Invisible while still in snow or fog. All 5: Leaving hiding slows time briefly",2590
+HF0406,Snowblind Wraps,Armor,Gloves (Light),Epic,41,59,armor,3.0,23.2,44.4,65.5,86.6,,,"Set, 3 pieces: Invisible while still in snow or fog. All 5: Leaving hiding slows time briefly",2590
+HF0407,Snowblind Leggings,Armor,Legs (Light),Epic,41,59,armor,4.9,38.7,73.9,109.1,144.3,,,"Set, 3 pieces: Invisible while still in snow or fog. All 5: Leaving hiding slows time briefly",2590
+HF0408,Snowblind Shoes,Armor,Boots (Light),Epic,41,59,armor,3.2,25.2,48.0,70.9,93.8,,,"Set, 3 pieces: Invisible while still in snow or fog. All 5: Leaving hiding slows time briefly",2590
+HF0409,Stonekin Helm,Armor,Helmet (Heavy),Epic,44,61,armor,12.5,98.6,188.2,277.8,367.4,,,"Set, 3 pieces: +8% defense, slower roll. All 5: Immune to being thrown or grabbed",2674
+HF0410,Stonekin Breastplate,Armor,Chestplate (Heavy),Epic,44,61,armor,22.0,172.5,329.3,486.1,642.9,,,"Set, 3 pieces: +8% defense, slower roll. All 5: Immune to being thrown or grabbed",2674
+HF0411,Stonekin Gauntlets,Armor,Gloves (Heavy),Epic,44,61,armor,7.5,59.1,112.9,166.7,220.4,,,"Set, 3 pieces: +8% defense, slower roll. All 5: Immune to being thrown or grabbed",2674
+HF0412,Stonekin Greaves,Armor,Legs (Heavy),Epic,44,61,armor,12.5,98.6,188.2,277.8,367.4,,,"Set, 3 pieces: +8% defense, slower roll. All 5: Immune to being thrown or grabbed",2674
+HF0413,Stonekin Sabatons,Armor,Boots (Heavy),Epic,44,61,armor,8.2,64.1,122.3,180.5,238.8,,,"Set, 3 pieces: +8% defense, slower roll. All 5: Immune to being thrown or grabbed",2674
+HF0414,Clockwork Cap,Armor,Helmet (Medium),Epic,51,67,armor,8.1,63.4,121.0,178.6,236.2,,,"Set, 3 pieces: Cooldowns 6% shorter. All 5: Every twelfth second your next ability is free",2926
+HF0415,Clockwork Jerkin,Armor,Chestplate (Medium),Epic,51,67,armor,14.1,110.9,211.7,312.5,413.3,,,"Set, 3 pieces: Cooldowns 6% shorter. All 5: Every twelfth second your next ability is free",2926
+HF0416,Clockwork Gloves,Armor,Gloves (Medium),Epic,51,67,armor,4.8,38.0,72.6,107.1,141.7,,,"Set, 3 pieces: Cooldowns 6% shorter. All 5: Every twelfth second your next ability is free",2926
+HF0417,Clockwork Trousers,Armor,Legs (Medium),Epic,51,67,armor,8.1,63.4,121.0,178.6,236.2,,,"Set, 3 pieces: Cooldowns 6% shorter. All 5: Every twelfth second your next ability is free",2926
+HF0418,Clockwork Boots,Armor,Boots (Medium),Epic,51,67,armor,5.2,41.2,78.6,116.1,153.5,,,"Set, 3 pieces: Cooldowns 6% shorter. All 5: Every twelfth second your next ability is free",2926
+HF0419,Masked Guest's Hood,Armor,Helmet (Light),Epic,56,71,armor,4.9,38.7,73.9,109.1,144.3,,,"Set, 3 pieces: Enemies choose other targets first. All 5: Copy the last ability a boss used on you, weakly",3094
+HF0420,Masked Guest's Tunic,Armor,Chestplate (Light),Epic,56,71,armor,8.6,67.8,129.4,191.0,252.6,,,"Set, 3 pieces: Enemies choose other targets first. All 5: Copy the last ability a boss used on you, weakly",3094
+HF0421,Masked Guest's Wraps,Armor,Gloves (Light),Epic,56,71,armor,3.0,23.2,44.4,65.5,86.6,,,"Set, 3 pieces: Enemies choose other targets first. All 5: Copy the last ability a boss used on you, weakly",3094
+HF0422,Masked Guest's Leggings,Armor,Legs (Light),Epic,56,71,armor,4.9,38.7,73.9,109.1,144.3,,,"Set, 3 pieces: Enemies choose other targets first. All 5: Copy the last ability a boss used on you, weakly",3094
+HF0423,Masked Guest's Shoes,Armor,Boots (Light),Epic,56,71,armor,3.2,25.2,48.0,70.9,93.8,,,"Set, 3 pieces: Enemies choose other targets first. All 5: Copy the last ability a boss used on you, weakly",3094
+HF0424,Rat Prince's Hood,Armor,Helmet (Light),Epic,53,68,armor,4.9,38.7,73.9,109.1,144.3,,,"Set, 3 pieces: Pockets: one extra hotbar slot. All 5: Steal a buff on each hit from behind",2968
+HF0425,Rat Prince's Tunic,Armor,Chestplate (Light),Epic,53,68,armor,8.6,67.8,129.4,191.0,252.6,,,"Set, 3 pieces: Pockets: one extra hotbar slot. All 5: Steal a buff on each hit from behind",2968
+HF0426,Rat Prince's Wraps,Armor,Gloves (Light),Epic,53,68,armor,3.0,23.2,44.4,65.5,86.6,,,"Set, 3 pieces: Pockets: one extra hotbar slot. All 5: Steal a buff on each hit from behind",2968
+HF0427,Rat Prince's Leggings,Armor,Legs (Light),Epic,53,68,armor,4.9,38.7,73.9,109.1,144.3,,,"Set, 3 pieces: Pockets: one extra hotbar slot. All 5: Steal a buff on each hit from behind",2968
+HF0428,Rat Prince's Shoes,Armor,Boots (Light),Epic,53,68,armor,3.2,25.2,48.0,70.9,93.8,,,"Set, 3 pieces: Pockets: one extra hotbar slot. All 5: Steal a buff on each hit from behind",2968
+HF0429,Ghostly Hood,Armor,Helmet (Light),Mythic,61,74,armor,6.2,48.4,92.4,136.4,180.4,,,"Set, 3 pieces: Pass through small enemies. All 5: For 2 seconds after a dodge, nothing can hit you",12880
+HF0430,Ghostly Tunic,Armor,Chestplate (Light),Mythic,61,74,armor,10.8,84.7,161.7,238.7,315.7,,,"Set, 3 pieces: Pass through small enemies. All 5: For 2 seconds after a dodge, nothing can hit you",12880
+HF0431,Ghostly Wraps,Armor,Gloves (Light),Mythic,61,74,armor,3.7,29.0,55.4,81.8,108.2,,,"Set, 3 pieces: Pass through small enemies. All 5: For 2 seconds after a dodge, nothing can hit you",12880
+HF0432,Ghostly Leggings,Armor,Legs (Light),Mythic,61,74,armor,6.2,48.4,92.4,136.4,180.4,,,"Set, 3 pieces: Pass through small enemies. All 5: For 2 seconds after a dodge, nothing can hit you",12880
+HF0433,Ghostly Shoes,Armor,Boots (Light),Mythic,61,74,armor,4.0,31.5,60.1,88.7,117.3,,,"Set, 3 pieces: Pass through small enemies. All 5: For 2 seconds after a dodge, nothing can hit you",12880
+HF0434,Marrow Helm,Armor,Helmet (Heavy),Mythic,62,75,armor,15.7,123.2,235.2,347.2,459.2,,,"Set, 3 pieces: Undead treat you as one of theirs. All 5: Fallen enemies' bones build a wall around you",13048
+HF0435,Marrow Breastplate,Armor,Chestplate (Heavy),Mythic,62,75,armor,27.4,215.6,411.6,607.6,803.6,,,"Set, 3 pieces: Undead treat you as one of theirs. All 5: Fallen enemies' bones build a wall around you",13048
+HF0436,Marrow Gauntlets,Armor,Gloves (Heavy),Mythic,62,75,armor,9.4,73.9,141.1,208.3,275.5,,,"Set, 3 pieces: Undead treat you as one of theirs. All 5: Fallen enemies' bones build a wall around you",13048
+HF0437,Marrow Greaves,Armor,Legs (Heavy),Mythic,62,75,armor,15.7,123.2,235.2,347.2,459.2,,,"Set, 3 pieces: Undead treat you as one of theirs. All 5: Fallen enemies' bones build a wall around you",13048
+HF0438,Marrow Sabatons,Armor,Boots (Heavy),Mythic,62,75,armor,10.2,80.1,152.9,225.7,298.5,,,"Set, 3 pieces: Undead treat you as one of theirs. All 5: Fallen enemies' bones build a wall around you",13048
+HF0439,Prismatic Cap,Armor,Helmet (Medium),Mythic,76,85,armor,10.1,79.2,151.2,223.2,295.2,,,"Set, 3 pieces: Every element does 8% more. All 5: Each different element you land adds 5%, up to 30%",14728
+HF0440,Prismatic Jerkin,Armor,Chestplate (Medium),Mythic,76,85,armor,17.6,138.6,264.6,390.6,516.6,,,"Set, 3 pieces: Every element does 8% more. All 5: Each different element you land adds 5%, up to 30%",14728
+HF0441,Prismatic Gloves,Armor,Gloves (Medium),Mythic,76,85,armor,6.0,47.5,90.7,133.9,177.1,,,"Set, 3 pieces: Every element does 8% more. All 5: Each different element you land adds 5%, up to 30%",14728
+HF0442,Prismatic Trousers,Armor,Legs (Medium),Mythic,76,85,armor,10.1,79.2,151.2,223.2,295.2,,,"Set, 3 pieces: Every element does 8% more. All 5: Each different element you land adds 5%, up to 30%",14728
+HF0443,Prismatic Boots,Armor,Boots (Medium),Mythic,76,85,armor,6.6,51.5,98.3,145.1,191.9,,,"Set, 3 pieces: Every element does 8% more. All 5: Each different element you land adds 5%, up to 30%",14728
+HF0444,Featherfall Hood,Armor,Helmet (Light),Mythic,81,88,armor,6.2,48.4,92.4,136.4,180.4,,,"Set, 3 pieces: Fall slowly. All 5: Landing from height heals friends nearby",15232
+HF0445,Featherfall Tunic,Armor,Chestplate (Light),Mythic,81,88,armor,10.8,84.7,161.7,238.7,315.7,,,"Set, 3 pieces: Fall slowly. All 5: Landing from height heals friends nearby",15232
+HF0446,Featherfall Wraps,Armor,Gloves (Light),Mythic,81,88,armor,3.7,29.0,55.4,81.8,108.2,,,"Set, 3 pieces: Fall slowly. All 5: Landing from height heals friends nearby",15232
+HF0447,Featherfall Leggings,Armor,Legs (Light),Mythic,81,88,armor,6.2,48.4,92.4,136.4,180.4,,,"Set, 3 pieces: Fall slowly. All 5: Landing from height heals friends nearby",15232
+HF0448,Featherfall Shoes,Armor,Boots (Light),Mythic,81,88,armor,4.0,31.5,60.1,88.7,117.3,,,"Set, 3 pieces: Fall slowly. All 5: Landing from height heals friends nearby",15232
+HF0449,Titanbound Helm,Armor,Helmet (Heavy),Mythic,85,91,armor,15.7,123.2,235.2,347.2,459.2,,,"Set, 3 pieces: Grow a little with each hit taken. All 5: At full size your heavy attacks shake the arena",15736
+HF0450,Titanbound Breastplate,Armor,Chestplate (Heavy),Mythic,85,91,armor,27.4,215.6,411.6,607.6,803.6,,,"Set, 3 pieces: Grow a little with each hit taken. All 5: At full size your heavy attacks shake the arena",15736
+HF0451,Titanbound Gauntlets,Armor,Gloves (Heavy),Mythic,85,91,armor,9.4,73.9,141.1,208.3,275.5,,,"Set, 3 pieces: Grow a little with each hit taken. All 5: At full size your heavy attacks shake the arena",15736
+HF0452,Titanbound Greaves,Armor,Legs (Heavy),Mythic,85,91,armor,15.7,123.2,235.2,347.2,459.2,,,"Set, 3 pieces: Grow a little with each hit taken. All 5: At full size your heavy attacks shake the arena",15736
+HF0453,Titanbound Sabatons,Armor,Boots (Heavy),Mythic,85,91,armor,10.2,80.1,152.9,225.7,298.5,,,"Set, 3 pieces: Grow a little with each hit taken. All 5: At full size your heavy attacks shake the arena",15736
+HF0454,Wardenslayer's Cap,Armor,Helmet (Medium),Mythic,95,97,armor,10.1,79.2,151.2,223.2,295.2,,,"Set, 3 pieces: +8% damage to Wardens. All 5: You remember one Warden's move and may use it each fight",16744
+HF0455,Wardenslayer's Jerkin,Armor,Chestplate (Medium),Mythic,95,97,armor,17.6,138.6,264.6,390.6,516.6,,,"Set, 3 pieces: +8% damage to Wardens. All 5: You remember one Warden's move and may use it each fight",16744
+HF0456,Wardenslayer's Gloves,Armor,Gloves (Medium),Mythic,95,97,armor,6.0,47.5,90.7,133.9,177.1,,,"Set, 3 pieces: +8% damage to Wardens. All 5: You remember one Warden's move and may use it each fight",16744
+HF0457,Wardenslayer's Trousers,Armor,Legs (Medium),Mythic,95,97,armor,10.1,79.2,151.2,223.2,295.2,,,"Set, 3 pieces: +8% damage to Wardens. All 5: You remember one Warden's move and may use it each fight",16744
+HF0458,Wardenslayer's Boots,Armor,Boots (Medium),Mythic,95,97,armor,6.6,51.5,98.3,145.1,191.9,,,"Set, 3 pieces: +8% damage to Wardens. All 5: You remember one Warden's move and may use it each fight",16744
+HF0459,Last Lamplighter's Cap,Armor,Helmet (Medium),Golden,100,100,armor,11.6,91.1,173.9,256.7,339.5,,,"Set, 3 pieces: You carry light no darkness can put out. All 5: When a friend falls, everyone else becomes far stronger until they are up",86240
+HF0460,Last Lamplighter's Jerkin,Armor,Chestplate (Medium),Golden,100,100,armor,20.3,159.4,304.3,449.2,594.1,,,"Set, 3 pieces: You carry light no darkness can put out. All 5: When a friend falls, everyone else becomes far stronger until they are up",86240
+HF0461,Last Lamplighter's Gloves,Armor,Gloves (Medium),Golden,100,100,armor,7.0,54.6,104.3,154.0,203.7,,,"Set, 3 pieces: You carry light no darkness can put out. All 5: When a friend falls, everyone else becomes far stronger until they are up",86240
+HF0462,Last Lamplighter's Trousers,Armor,Legs (Medium),Golden,100,100,armor,11.6,91.1,173.9,256.7,339.5,,,"Set, 3 pieces: You carry light no darkness can put out. All 5: When a friend falls, everyone else becomes far stronger until they are up",86240
+HF0463,Last Lamplighter's Boots,Armor,Boots (Medium),Golden,100,100,armor,7.5,59.2,113.0,166.8,220.7,,,"Set, 3 pieces: You carry light no darkness can put out. All 5: When a friend falls, everyone else becomes far stronger until they are up",86240
+HF0464,Padded Coat,Armor,Chestplate (Medium),Common,1,6,armor,8.8,69.3,132.3,195.3,258.3,,,Nothing special,18
+HF0465,Ironmoor Plate,Armor,Chestplate (Heavy),Rare,5,17,armor,18.5,145.5,277.8,410.1,542.4,,,+6% defense,289
+HF0466,Thornmail of the Hedge Knight,Armor,Chestplate (Heavy),Epic,13,29,armor,22.0,172.5,329.3,486.1,642.9,,,"Returns 10% of damage, +8% defense. Press H: returns 50% for 10 seconds",1330
+HF0467,Diver's Harness,Armor,Chestplate (Medium),Epic,20,38,armor,14.1,110.9,211.7,312.5,413.3,,,Double breath. Press H: an air bubble the party can share,1708
+HF0468,Stormcoat,Armor,Chestplate (Medium),Epic,22,40,armor,14.1,110.9,211.7,312.5,413.3,,,Hits charge you up. Press H: release it as a shock wave,1792
+HF0469,Robe of Many Pockets,Armor,Chestplate (Medium),Epic,24,42,armor,14.1,110.9,211.7,312.5,413.3,,,Potions 20% better. Press H: throw every potion effect at once,1876
+HF0470,Phoenix Cuirass,Armor,Chestplate (Heavy),Mythic,42,59,armor,27.4,215.6,411.6,607.6,803.6,,,Below 10% health a ring of fire bursts out and you return to full,10360
+HF0471,Glacier Heart,Armor,Chestplate (Heavy),Mythic,44,61,armor,27.4,215.6,411.6,607.6,803.6,,,"Attackers slowed. Press H: become ice, no damage, no moving, 4 seconds",10696
+HF0472,Mantle of the Moor,Armor,Chestplate (Medium),Mythic,16,33,armor,17.6,138.6,264.6,390.6,516.6,,,Faster at night. Press H: become a wolf for 15 seconds,5992
+HF0473,The Empty Suit,Armor,Chestplate (Heavy),Mythic,48,64,armor,35.7,280.3,535.1,789.9,1044.7,,,No powers. Highest defense of its level,11200
+HF0474,Keeper's Vestment,Armor,Chestplate (Medium),Golden,100,100,armor,20.3,159.4,304.3,449.2,594.1,,,A shield grows while you avoid damage. Press H: share it with the party,86240
+HF0475,Watchman's Helm,Armor,Helmet (Heavy),Rare,15,32,armor,10.6,83.2,158.8,234.4,310.0,,,Shows enemies about to attack from behind,510
+HF0476,Pot of Little Osk,Armor,Helmet (Medium),Uncommon,2,10,armor,5.8,45.5,86.9,128.3,169.7,,,+5% defense and +100% bravery,66
+HF0477,Crown of Bad Ideas,Armor,Helmet (Medium),Mythic,56,71,armor,10.1,79.2,151.2,223.2,295.2,,,Abilities cost health instead of mana,12376
+HF0478,Diving Bell,Armor,Helmet (Medium),Epic,42,59,armor,8.1,63.4,121.0,178.6,236.2,,,Breathe underwater. Sounds are funny,2590
+HF0479,Miner's Lamp Helm,Armor,Helmet (Medium),Rare,19,37,armor,6.8,53.5,102.1,150.7,199.3,,,Ore glows through walls nearby,583
+HF0480,Moth King's Crown,Armor,Helmet (Medium),Mythic,63,76,armor,10.1,79.2,151.2,223.2,295.2,,,Light sources follow you and burn enemies,13216
+HF0481,Gloves of the Quick Draw,Armor,Gloves (Medium),Epic,48,64,armor,4.8,38.0,72.6,107.1,141.7,,,First hit after swapping weapons does 40% more,2800
+HF0482,Mason's Grips,Armor,Gloves (Medium),Rare,22,40,armor,4.1,32.1,61.2,90.4,119.6,,,Parries give back stamina,627
+HF0483,Pickpocket's Mitts,Armor,Gloves (Medium),Rare,23,41,armor,4.1,32.1,61.2,90.4,119.6,,,Hits from behind can steal an item,642
+HF0484,Lamplighter's Gloves,Armor,Gloves (Medium),Rare,24,42,armor,4.1,32.1,61.2,90.4,119.6,,,Touch enemies to set them alight,657
+HF0485,Hands of the Potter,Armor,Gloves (Medium),Mythic,33,51,armor,6.0,47.5,90.7,133.9,177.1,,,Hold block to rebuild broken cover,9016
+HF0486,Heron Boots,Armor,Boots (Medium),Epic,58,72,armor,5.2,41.2,78.6,116.1,153.5,,,Walk on water while moving,3136
+HF0487,Boots of the Late Arrival,Armor,Boots (Medium),Rare,27,46,armor,4.4,34.7,66.3,97.9,129.5,,,+25% speed out of combat,715
+HF0488,Boots of the Other Foot,Armor,Boots (Medium),Epic,62,75,armor,5.2,41.2,78.6,116.1,153.5,,,Kicking off walls gives a second jump,3262
+HF0489,Snowshoes,Armor,Boots (Medium),Uncommon,2,10,armor,3.8,29.6,56.5,83.4,110.3,,,No slowdown in snow,66
+HF0490,Hobnailed Dancers,Armor,Boots (Medium),Epic,66,78,armor,5.2,41.2,78.6,116.1,153.5,,,Dodging in rhythm costs no stamina,3388
+HF0491,Trousers of Great Dignity,Armor,Legs (Medium),Epic,68,79,armor,8.1,63.4,121.0,178.6,236.2,,,Cannot be knocked over,3430
+HF0492,Wading Trousers,Armor,Legs (Medium),Uncommon,2,10,armor,5.8,45.5,86.9,128.3,169.7,,,No slowdown in water,66
+HF0493,Harlequin Hose,Armor,Legs (Medium),Rare,33,51,armor,6.8,53.5,102.1,150.7,199.3,,,"+10% dodge distance, worse stealth",789
+HF0494,Greaves of the Undefeated,Armor,Legs (Heavy),Mythic,57,71,armor,15.7,123.2,235.2,347.2,459.2,,,"While at full health, your kicks and sweeps stun",12376
+HF0495,Copper Band,Accessory,Ring,Common,1,6,,,,,,,,,+3% health,31
+HF0496,Tin Loop,Accessory,Ring,Common,1,6,,,,,,,,,+3% stamina,31
+HF0497,Braided Grass Ring,Accessory,Ring,Common,1,6,,,,,,,,,+3% healing received,31
+HF0498,Runner's Loop,Accessory,Ring,Uncommon,3,12,,,,,,,,,"+6% stamina, sprinting costs less",132
+HF0499,Angler's Knot,Accessory,Ring,Uncommon,4,14,,,,,,,,,Fish bite sooner,150
+HF0500,Militia Signet,Accessory,Ring,Uncommon,5,17,,,,,,,,,+3% defense,177
+HF0501,Woodcutter's Band,Accessory,Ring,Uncommon,6,18,,,,,,,,,+8% wood,186
+HF0502,Brass Knuckle Ring,Accessory,Ring,Uncommon,8,22,,,,,,,,,+4% light attack damage,222
+HF0503,Candle Ring,Accessory,Ring,Uncommon,9,24,,,,,,,,,+0.2 mana per second,240
+HF0504,Pip's Friendship Ring,Accessory,Ring,Uncommon,10,25,,,,,,,,,+4% XP while in a party,249
+HF0505,Ember Signet,Accessory,Ring,Rare,11,27,,,,,,,,,ACTIVE. Shoots a jet of fire where you aim (cooldown 12),748
+HF0506,Frostbite Ring,Accessory,Ring,Rare,13,29,,,,,,,,,ACTIVE. Your next hit freezes (cooldown 18),798
+HF0507,Magpie Ring,Accessory,Ring,Rare,14,31,,,,,,,,,+15% coins. Small shiny things roll toward you,848
+HF0508,Hollow Ring,Accessory,Ring,Rare,15,32,,,,,,,,,Standing still for 3 seconds makes you hard to notice,874
+HF0509,Gust Ring,Accessory,Ring,Rare,17,35,,,,,,,,,"ACTIVE. A push of wind, or a boost while jumping (cooldown 10)",949
+HF0510,Toadstone,Accessory,Ring,Rare,18,36,,,,,,,,,Immune to weak poison,974
+HF0511,Lodestone Ring,Accessory,Ring,Rare,19,37,,,,,,,,,Coins and drops come to you,1000
+HF0512,Hearth Ring,Accessory,Ring,Rare,21,39,,,,,,,,,Food buffs last 25% longer,1050
+HF0513,Ring of Small Mercies,Accessory,Ring,Rare,22,40,,,,,,,,,Healing a friend heals you for a quarter,1075
+HF0514,Stoneskin Band,Accessory,Ring,Rare,24,42,,,,,,,,,+6% defense while not moving,1126
+HF0515,Leech Ring,Accessory,Ring,Epic,25,44,,,,,,,,,Light hits stick a red leech on that exact spot. Each leech drains health straight into your bar for 5 seconds. Up to 3 at once,3360
+HF0516,Bellwether Ring,Accessory,Ring,Epic,1,6,,,,,,,,,A perfect dodge rings a stunning bell,624
+HF0517,Ring of the Second Step,Accessory,Ring,Epic,28,47,,,,,,,,,ACTIVE. Return to where you were 4 seconds ago (cooldown 30),3576
+HF0518,Beekeeper's Band,Accessory,Ring,Epic,11,27,,,,,,,,,ACTIVE. Release a swarm that follows your target (cooldown 25),2136
+HF0519,Widow's Promise,Accessory,Ring,Epic,32,50,,,,,,,,,Share 15% of an ally's damage. You both deal 8% more,3792
+HF0520,Gambler's Ring,Accessory,Ring,Epic,33,51,,,,,,,,,"ACTIVE. One of six effects, good or bad (cooldown 20)",3864
+HF0521,Duelist's Band,Accessory,Ring,Epic,35,53,,,,,,,,,Each parry makes your next ability 30% stronger,4008
+HF0522,Spidersilk Loop,Accessory,Ring,Epic,36,54,,,,,,,,,ACTIVE. Swing from ceilings and branches (cooldown 8),4080
+HF0523,Tidecaller's Coil,Accessory,Ring,Epic,38,56,,,,,,,,,ACTIVE. A wave that carries you forward (cooldown 16),4224
+HF0524,Ring of Borrowed Time,Accessory,Ring,Epic,40,58,,,,,,,,,"ACTIVE. Delay all damage for 4 seconds, then take it (cooldown 45)",4368
+HF0525,Hedgehog Ring,Accessory,Ring,Epic,41,59,,,,,,,,,Being surrounded adds up to 15% damage,4440
+HF0526,Cartographer's Ring,Accessory,Ring,Epic,43,60,,,,,,,,,Nearby structures appear on your map,4512
+HF0527,Nightlight,Accessory,Ring,Epic,45,62,,,,,,,,,+10% damage at night,4656
+HF0528,Oathring,Accessory,Ring,Epic,46,63,,,,,,,,,"When a friend goes down, gain 20% damage for 10 seconds",4728
+HF0529,Echo Band,Accessory,Ring,Epic,48,64,,,,,,,,,Every fifth ability repeats at 30% strength,4800
+HF0530,Glasscutter,Accessory,Ring,Epic,50,66,,,,,,,,,+12% critical damage,4944
+HF0531,Ring of Unfair Trades,Accessory,Ring,Epic,52,68,,,,,,,,,ACTIVE. Swap places with an enemy (cooldown 20),5088
+HF0532,Mossring,Accessory,Ring,Epic,53,68,,,,,,,,,Heal 0.5% health per second in sunlight,5088
+HF0533,Stormglass Ring,Accessory,Ring,Epic,55,70,,,,,,,,,Lightning jumps one extra time,5232
+HF0534,Cinder Loop,Accessory,Ring,Epic,57,71,,,,,,,,,Killing a burning enemy makes it burst,5304
+HF0535,Icewine Ring,Accessory,Ring,Epic,59,73,,,,,,,,,+15% damage to frozen or slowed enemies,5448
+HF0536,Pallbearer's Band,Accessory,Ring,Epic,61,74,,,,,,,,,Carry a downed friend while running,5520
+HF0537,Two-Faced Ring,Accessory,Ring,Epic,62,75,,,,,,,,,"+12% damage by day, +12% defense by night",5592
+HF0538,Trophy Ring,Accessory,Ring,Epic,64,77,,,,,,,,,"+1% damage for every Warden you have beaten, up to 10%",5736
+HF0539,Stormcaller's Seal,Accessory,Ring,Mythic,66,78,,,,,,,,,ACTIVE. Lightning hits your last five targets at once (cooldown 40),23232
+HF0540,Ring of Nobody,Accessory,Ring,Mythic,68,79,,,,,,,,,ACTIVE. Invisible for 8 seconds. Attacking ends it (cooldown 60),23520
+HF0541,The Ninth Ring,Accessory,Ring,Mythic,70,81,,,,,,,,,"Every ninth hit lands nine times, softly",24096
+HF0542,Dragonlord's Seal,Accessory,Ring,Mythic,10,25,,,,,,,,,ACTIVE. A small dragon breathes where you point (cooldown 45),7968
+HF0543,Ring of the Open Door,Accessory,Ring,Mythic,74,83,,,,,,,,,ACTIVE. Place two doors. Anyone can walk between them (cooldown 60),24672
+HF0544,Gravity's Exception,Accessory,Ring,Mythic,76,85,,,,,,,,,ACTIVE. Flip the ground you stand on for 5 seconds (cooldown 50),25248
+HF0545,Kingmaker,Accessory,Ring,Mythic,77,85,,,,,,,,,The party's weakest member deals 20% more,25248
+HF0546,Heartstone Band,Accessory,Ring,Mythic,79,87,,,,,,,,,Healing above full becomes a shield,25824
+HF0547,The Wrong Finger,Accessory,Ring,Mythic,81,88,,,,,,,,,Wear any third ring's effect at half strength,26112
+HF0548,Hourglass Ring,Accessory,Ring,Mythic,83,89,,,,,,,,,Cooldowns run twice as fast below 30% health,26400
+HF0549,Leviathan's Ring,Accessory,Ring,Mythic,8,22,,,,,,,,,ACTIVE. Water rises in a circle around you (cooldown 55),7104
+HF0550,Worldserpent Loop,Accessory,Ring,Mythic,88,93,,,,,,,,,Damage over time never runs out while you keep hitting,27552
+HF0551,Ring of Every Color,Accessory,Ring,Mythic,89,93,,,,,,,,,Your attacks change element to whatever hurts most,27552
+HF0552,Handful of Dawn,Accessory,Ring,Golden,100,100,,,,,,,,,"ACTIVE. A small sun follows you, burning foes and healing friends (cooldown 90)",147840
+HF0553,Pym's Unsold Ring,Accessory,Ring,Golden,100,100,,,,,,,,,"Once a day, get back any one item you lost, sold or gave away",147840
+HF0554,Ring of the Hundredth Keeper,Accessory,Ring,Golden,100,100,,,,,,,,,ACTIVE. The next thing that would end the fight does not (once per fight),147840
+HF0555,String of Acorns,Accessory,Necklace,Common,1,6,,,,,,,,,+3% health,31
+HF0556,Tin Whistle Cord,Accessory,Necklace,Common,1,6,,,,,,,,,+3% stamina,31
+HF0557,River Pebble,Accessory,Necklace,Common,1,6,,,,,,,,,+0.1 mana per second,31
+HF0558,Lambsbell,Accessory,Necklace,Uncommon,5,17,,,,,,,,,+4% defense,177
+HF0559,Boar Tusk Pendant,Accessory,Necklace,Uncommon,6,18,,,,,,,,,+5% heavy attack damage,186
+HF0560,Dried Honeywort,Accessory,Necklace,Uncommon,8,22,,,,,,,,,+0.3 mana per second,222
+HF0561,Latchkey,Accessory,Necklace,Uncommon,10,25,,,,,,,,,Simple locks open for you,249
+HF0562,Fisher's Medal,Accessory,Necklace,Uncommon,12,28,,,,,,,,,+8% fishing luck,276
+HF0563,Mosquito Charm,Accessory,Necklace,Rare,14,31,,,,,,,,,Critical hits give 4 mana,848
+HF0564,Compass Heart,Accessory,Necklace,Rare,16,33,,,,,,,,,Points at the nearest secret,899
+HF0565,Mourning Locket,Accessory,Necklace,Rare,18,36,,,,,,,,,+10% damage to undead,974
+HF0566,Wolf's Tooth,Accessory,Necklace,Rare,20,38,,,,,,,,,+6% critical chance at night,1025
+HF0567,Songbird Pendant,Accessory,Necklace,Rare,23,41,,,,,,,,,Birds warn you of danger earlier,1100
+HF0568,Coral Drop,Accessory,Necklace,Rare,25,44,,,,,,,,,+25% breath underwater,1176
+HF0569,Saint's Knuckle,Accessory,Necklace,Rare,27,46,,,,,,,,,+8% healing given,1226
+HF0570,Alchemist's Vial,Accessory,Necklace,Rare,29,48,,,,,,,,,Potions work 10% better,1277
+HF0571,Frozen Teardrop,Accessory,Necklace,Rare,32,50,,,,,,,,,Taking a big hit chills everyone near,1327
+HF0572,Brannoch's Eye,Accessory,Necklace,Mythic,1,6,,,,,,,,,See enemies through walls while standing still,2496
+HF0573,Velka's Tail-Bell,Accessory,Necklace,Epic,2,10,,,,,,,,,Dodges leave a spark that chains,912
+HF0574,Sexton's Stinger,Accessory,Necklace,Epic,3,12,,,,,,,,,Poisoned enemies take 10% more from you,1056
+HF0575,Hydra's Second Head,Accessory,Necklace,Epic,4,14,,,,,,,,,Survive one lethal hit with 1 health per fight,1200
+HF0576,Ore-Heart,Accessory,Necklace,Epic,5,17,,,,,,,,,"Defense rises with the ore in your bag, up to 10%",1416
+HF0577,Petal of Sanguira,Accessory,Necklace,Epic,6,18,,,,,,,,,Damage over time heals you for a tenth,1488
+HF0578,Last Ember,Accessory,Necklace,Epic,7,20,,,,,,,,,"Never cold, never in the dark. +10% fire damage",1632
+HF0579,Fathom's Pearl,Accessory,Necklace,Epic,8,22,,,,,,,,,Swim like the Fishfolk,1776
+HF0580,Huntsman's Whistle,Accessory,Necklace,Epic,9,24,,,,,,,,,Calls a pale hound that fights for 20 seconds,1920
+HF0581,Crown Splinter,Accessory,Necklace,Epic,10,25,,,,,,,,,+8% damage while leading a party,1992
+HF0582,Honeycomb Locket,Accessory,Necklace,Epic,60,74,,,,,,,,,Food also heals 10% at once,5520
+HF0583,Glassleaf Pendant,Accessory,Necklace,Epic,12,28,,,,,,,,,Your first spell each fight is free,2208
+HF0584,Puppet's String,Accessory,Necklace,Epic,58,72,,,,,,,,,"Falling to zero health moves you to a friend, once per fight",5376
+HF0585,Librarian's Spectacles,Accessory,Necklace,Epic,54,69,,,,,,,,,Shows every enemy's health and next move type,5160
+HF0586,Miser's Locket,Accessory,Necklace,Epic,55,70,,,,,,,,,Up to 12% damage from the coins you carry,5232
+HF0587,Banshee's Hush,Accessory,Necklace,Epic,74,83,,,,,,,,,Enemies that hear your abilities flinch,6168
+HF0588,Conductor's Watch,Accessory,Necklace,Epic,38,56,,,,,,,,,Buffs you give last 20% longer,4224
+HF0589,Reflection Shard,Accessory,Necklace,Mythic,80,87,,,,,,,,,A copy of your last ability fires back at whoever hits you,25824
+HF0590,Ossandra's Ninth Heart,Accessory,Necklace,Mythic,70,81,,,,,,,,,One extra life per day,24096
+HF0591,Aurora Scale,Accessory,Necklace,Mythic,42,59,,,,,,,,,Resist whichever element hit you last,17760
+HF0592,The Tally's Mark,Accessory,Necklace,Mythic,80,87,,,,,,,,,Your lowest stat counts as your highest,25824
+HF0593,Little Osk's Medal,Accessory,Necklace,Mythic,92,95,,,,,,,,,+15% to everything when protecting someone weaker,28128
+HF0594,First Keeper's Locket,Accessory,Necklace,Golden,100,100,,,,,,,,,Everyone in the party gains your best passive,147840
+HF0595,Patched Cloak,Accessory,Cloak,Common,1,6,,,,,,,,,Nothing special. Warm,31
+HF0596,Sackcloth Cape,Accessory,Cloak,Common,1,6,,,,,,,,,Nothing special. Itchy,31
+HF0597,Wool of the Last Lamb,Accessory,Cloak,Uncommon,1,6,,,,,,,,,"+5% defense, and sheep trust you",78
+HF0598,Road Cloak,Accessory,Cloak,Uncommon,6,18,,,,,,,,,+4% run speed on roads,186
+HF0599,Cloak of Leaves,Accessory,Cloak,Rare,7,20,,,,,,,,,Hidden while crouching in plants,571
+HF0600,Bandit's Half-Cape,Accessory,Cloak,Uncommon,10,25,,,,,,,,,+5% dodge distance,249
+HF0601,Oilskin,Accessory,Cloak,Uncommon,12,28,,,,,,,,,Rain never slows you,276
+HF0602,Fisherman's Slicker,Accessory,Cloak,Uncommon,14,31,,,,,,,,,Fishing in the rain is luckier,303
+HF0603,Lamplighter's Mantle,Accessory,Cloak,Rare,16,33,,,,,,,,,A soft light around you,899
+HF0604,Slate Cape,Accessory,Cloak,Rare,19,37,,,,,,,,,"+6% defense, falls hurt more",1000
+HF0605,Barrow Shroud,Accessory,Cloak,Rare,1,6,,,,,,,,,Undead notice you later,218
+HF0606,Batwing Cloak,Accessory,Cloak,Epic,24,42,,,,,,,,,Glide a short way after a jump. Not flight,3216
+HF0607,Canyon Poncho,Accessory,Cloak,Rare,3,12,,,,,,,,,Half damage from heat and sand,370
+HF0608,Moth Cloak,Accessory,Cloak,Epic,29,48,,,,,,,,,+15% stealth in the dark,3648
+HF0609,Fur of the Huntsman,Accessory,Cloak,Epic,9,24,,,,,,,,,Cold cannot slow you. Beasts hesitate,1920
+HF0610,Cape of Loud Colors,Accessory,Cloak,Epic,35,53,,,,,,,,,Enemies attack you first. +10% defense,4008
+HF0611,Swamp-King's Cloak,Accessory,Cloak,Epic,38,56,,,,,,,,,Walk on mud and shallow water,4224
+HF0612,Ember Cloak,Accessory,Cloak,Epic,41,59,,,,,,,,,Dodging leaves a line of fire,4440
+HF0613,Snowdrift Cape,Accessory,Cloak,Epic,43,60,,,,,,,,,Dodging leaves a patch of ice,4512
+HF0614,Cloak of Many Hands,Accessory,Cloak,Epic,46,63,,,,,,,,,Pick up items while fighting,4728
+HF0615,Banner Cape,Accessory,Cloak,Epic,49,65,,,,,,,,,Party within 10 m deal 5% more,4872
+HF0616,Webcloak,Accessory,Cloak,Epic,52,68,,,,,,,,,Climb walls for 3 seconds,5088
+HF0617,Sailcloth,Accessory,Cloak,Epic,56,71,,,,,,,,,Boats you steer go 15% faster,5304
+HF0618,Pall of Ossandra,Accessory,Cloak,Epic,70,81,,,,,,,,,Slain enemies leave a healing wisp,6024
+HF0619,Clock-Tailed Coat,Accessory,Cloak,Epic,62,75,,,,,,,,,"After a dodge, your next ability recharges 20% faster",5592
+HF0620,Doorkeeper's Habit,Accessory,Cloak,Epic,65,77,,,,,,,,,Locked things open. Guards ignore you,5736
+HF0621,Page-Cloak,Accessory,Cloak,Epic,68,79,,,,,,,,,Skill book cooldown 15% shorter,5880
+HF0622,Starry Mantle,Accessory,Cloak,Epic,71,81,,,,,,,,,+12% spell damage under open sky,6024
+HF0623,Raven Cloak,Accessory,Cloak,Mythic,75,84,,,,,,,,,Dodging leaves crows that peck enemies,24960
+HF0624,Shadow That Stayed,Accessory,Cloak,Mythic,78,86,,,,,,,,,Your shadow blocks one hit every 20 seconds,25536
+HF0625,Cloak of the Late Hour,Accessory,Cloak,Mythic,81,88,,,,,,,,,At midnight all cooldowns reset,26112
+HF0626,The Curtain,Accessory,Cloak,Mythic,85,91,,,,,,,,,Dodge through walls thinner than you are,26976
+HF0627,Herald's Cape,Accessory,Cloak,Mythic,82,89,,,,,,,,,Your first ability in a fight hits everyone,26400
+HF0628,Stormfront,Accessory,Cloak,Mythic,92,95,,,,,,,,,"Weather follows you, and picks your side",28128
+HF0629,Pym's Spare Cloak,Accessory,Cloak,Golden,100,100,,,,,,,,,Nothing can find you unless you want it to,147840
+HF0630,Lucky Acorn,Accessory,Charm,Common,1,6,,,,,,,,,+2% critical chance,31
+HF0631,Rabbit's Button,Accessory,Charm,Common,1,6,,,,,,,,,+2% run speed,31
+HF0632,Lump of Coal,Accessory,Charm,Common,1,6,,,,,,,,,+3% fire damage,31
+HF0633,Bent Nail,Accessory,Charm,Common,1,6,,,,,,,,,+3% building and repair speed,31
+HF0634,Clover in Glass,Accessory,Charm,Uncommon,6,18,,,,,,,,,+3% better drops of crafting materials,186
+HF0635,Bottled Firefly,Accessory,Charm,Uncommon,7,20,,,,,,,,,A little light,204
+HF0636,Whetstone,Accessory,Charm,Uncommon,9,24,,,,,,,,,+4% weapon damage,240
+HF0637,Somebody's Prayer Book,Accessory,Charm,Uncommon,10,25,,,,,,,,,+4% healing received,249
+HF0638,Spare Key,Accessory,Charm,Uncommon,12,28,,,,,,,,,Opens one locked chest a day,276
+HF0639,Lead Sinker,Accessory,Charm,Uncommon,14,31,,,,,,,,,"Sink faster, walk on lake beds",303
+HF0640,Tobin's Failed Potion,Accessory,Charm,Rare,16,33,,,,,,,,,Your potions sometimes do two things,899
+HF0641,Ulf's Whisper,Accessory,Charm,Rare,18,36,,,,,,,,,Enemies hear you later,974
+HF0642,Wooden Sheep,Accessory,Charm,Rare,20,38,,,,,,,,,Counts your kills. Every hundredth gives a coin shower,1025
+HF0643,Dwarven Level,Accessory,Charm,Rare,5,17,,,,,,,,,+8% stagger damage,496
+HF0644,Tin Soldier,Accessory,Charm,Rare,23,41,,,,,,,,,A toy fights beside you. It tries its best,1100
+HF0645,Spark Plug Beetle,Accessory,Charm,Rare,25,44,,,,,,,,,+8% lightning damage,1176
+HF0646,Pressed Flower,Accessory,Charm,Rare,28,47,,,,,,,,,+0.4 mana per second in daylight,1252
+HF0647,Bottled Breath,Accessory,Charm,Rare,30,49,,,,,,,,,+20% breath,1302
+HF0648,Cracked Hourglass,Accessory,Charm,Rare,32,50,,,,,,,,,Cooldowns 4% shorter,1327
+HF0649,Worry Stone,Accessory,Charm,Rare,34,52,,,,,,,,,+6% defense below half health,1378
+HF0650,Little Black Book,Accessory,Charm,Epic,36,54,,,,,,,,,+10% damage to anything you have killed 100 of,4080
+HF0651,Jar of Bees,Accessory,Charm,Epic,38,56,,,,,,,,,Breaks when you are hit hard. Regrows,4224
+HF0652,Wind-Up Mouse,Accessory,Charm,Epic,41,59,,,,,,,,,Sets off traps before you do,4440
+HF0653,Chef's Spoon,Accessory,Charm,Epic,43,60,,,,,,,,,Food buffs are 15% stronger,4512
+HF0654,Portable Hole,Accessory,Charm,Epic,45,62,,,,,,,,,Hide in it for 3 seconds (cooldown 60),4656
+HF0655,Bramwick Family Crest,Accessory,Charm,Epic,47,64,,,,,,,,,+1 potion effect slot,4800
+HF0656,Second Stomach,Accessory,Charm,Epic,50,66,,,,,,,,,"Two meals at once, each at 70%",4944
+HF0657,Loaded Die,Accessory,Charm,Epic,52,68,,,,,,,,,Rolls for boss loot add 5,5088
+HF0658,Pocket Forge,Accessory,Charm,Epic,54,69,,,,,,,,,Repair and smith anywhere,5160
+HF0659,Harpoon Tip,Accessory,Charm,Epic,57,71,,,,,,,,,+15% damage on water,5304
+HF0660,Music Box,Accessory,Charm,Epic,59,73,,,,,,,,,"Plays one Hushbreaker song weakly, forever",5448
+HF0661,Map That Argues,Accessory,Charm,Epic,62,75,,,,,,,,,+10% XP for finding places,5592
+HF0662,Hushed Bell,Accessory,Charm,Epic,64,77,,,,,,,,,Hushed enemies glow and take 10% more,5736
+HF0663,Glove Puppet,Accessory,Charm,Epic,67,79,,,,,,,,,Your summons are 20% stronger,5880
+HF0664,Travel Shrine,Accessory,Charm,Epic,69,80,,,,,,,,,Place one respawn point per floor,5952
+HF0665,Pebble of the Rim,Accessory,Charm,Mythic,72,82,,,,,,,,,"Once a fight, a wall rises where you point",24384
+HF0666,Dream in a Jar,Accessory,Charm,Mythic,74,83,,,,,,,,,"While downed, you fight on as a ghost",24672
+HF0667,Lawyer's Seal,Accessory,Charm,Mythic,77,85,,,,,,,,,Curses on your gear are only half as bad,25248
+HF0668,Egg of Something,Accessory,Charm,Mythic,79,87,,,,,,,,,Hatches after 100 fights. Nobody knows into what,25824
+HF0669,Borrowed Warden Heart,Accessory,Charm,Mythic,82,89,,,,,,,,,"+20% health, and Wardens hate you",26400
+HF0670,Bottomless Purse,Accessory,Charm,Mythic,84,90,,,,,,,,,Carry twice as much of everything,26688
+HF0671,Unwritten Page,Accessory,Charm,Mythic,87,92,,,,,,,,,Copies the last charm you wore,27264
+HF0672,"The Quiet, Bottled",Accessory,Charm,Mythic,90,94,,,,,,,,,"Once a fight, silence every enemy for 4 seconds",27840
+HF0673,Oriel's Spare Button,Accessory,Charm,Golden,100,100,,,,,,,,,"All cooldowns, costs and penalties 20% lower",147840
+HF0674,A Name,Accessory,Charm,Golden,100,100,,,,,,,,,Someone at the end of the climb will recognise it,147840
+HF0675,The Long Second,Skill book,Skill book,Mythic,3,12,,,,,,,,,"For 6 seconds everything slows to half speed, including other players. You move normally. Two readers can both walk free, until one runs out (cooldown 120 s)",14080
+HF0676,Tomorrow's Newspaper,Skill book,Skill book,Epic,6,18,,,,,,,,,See every enemy attack one second early for 10 seconds (cooldown 90 s),4960
+HF0677,On Being Elsewhere,Skill book,Skill book,Epic,9,24,,,,,,,,,Teleport to any place you can see (cooldown 60 s),6400
+HF0678,A Beginner's Guide to Giants,Skill book,Skill book,Mythic,12,28,,,,,,,,,Grow to three times your size for 12 seconds (cooldown 150 s),29440
+HF0679,A Beginner's Guide to Mice,Skill book,Skill book,Epic,15,32,,,,,,,,,"Shrink for 15 seconds. Fit through tiny doors, hard to hit (cooldown 45 s)",8320
+HF0680,How to Win Friends,Skill book,Skill book,Mythic,18,36,,,,,,,,,One normal enemy fights for you until it dies (cooldown 120 s),37120
+HF0681,The Umbrella Principle,Skill book,Skill book,Epic,21,39,,,,,,,,,A dome stops everything thrown or shot for 6 seconds (cooldown 75 s),10000
+HF0682,"Gravity, Revised",Skill book,Skill book,Epic,24,42,,,,,,,,,"Everything near your target floats for 4 seconds, then drops (cooldown 100 s)",10720
+HF0683,Footnotes,Skill book,Skill book,Epic,27,46,,,,,,,,,"Your last three abilities all happen again, smaller (cooldown 80 s)",11680
+HF0684,The Honest Mirror,Skill book,Skill book,Epic,30,49,,,,,,,,,A copy of you fights for 12 seconds with your weapon (cooldown 110 s),12400
+HF0685,Collected Storms,Skill book,Skill book,Mythic,33,51,,,,,,,,,"Bring rain, storm, fog or snow for one minute (cooldown 120 s)",51520
+HF0686,Bookkeeping for Heroes,Skill book,Skill book,Epic,36,54,,,,,,,,,Swap your health and mana percentages (cooldown 90 s),13600
+HF0687,The Art of Not Being There,Skill book,Skill book,Epic,39,57,,,,,,,,,Cannot be touched for 3 seconds. Cannot touch either (cooldown 70 s),14320
+HF0688,Common Ground,Skill book,Skill book,Epic,42,59,,,,,,,,,The party shares one health bar for 10 seconds (cooldown 100 s),14800
+HF0689,Rivers and How to Move Them,Skill book,Skill book,Epic,45,62,,,,,,,,,A wall of water crosses the arena (cooldown 90 s),15520
+HF0690,The Locksmith's Dream,Skill book,Skill book,Epic,48,64,,,,,,,,,Open a door in any wall. It lasts 8 seconds (cooldown 60 s),16000
+HF0691,Marginalia,Skill book,Skill book,Epic,51,67,,,,,,,,,Draw a line on the ground. Enemies cannot cross it for 6 seconds (cooldown 45 s),16720
+HF0692,Seven Wrong Answers,Skill book,Skill book,Epic,54,69,,,,,,,,,Seven false copies of you run in different directions (cooldown 80 s),17200
+HF0693,Second Helpings,Skill book,Skill book,Mythic,57,71,,,,,,,,,Reset the cooldowns on your weapon (cooldown 150 s),70720
+HF0694,The Gardener's Revenge,Skill book,Skill book,Epic,60,74,,,,,,,,,Roots hold every enemy in a wide circle (cooldown 85 s),18400
+HF0695,A Short History of Fire,Skill book,Skill book,Epic,63,76,,,,,,,,,Every flame on the field joins into one great serpent (cooldown 95 s),18880
+HF0696,Letters to the Dead,Skill book,Skill book,Mythic,66,78,,,,,,,,,The last three enemies you beat return as allies for 20 seconds (cooldown 180 s),77440
+HF0697,The Weight of Words,Skill book,Skill book,Epic,69,80,,,,,,,,,"The target cannot leave the ground, dodge or teleport for 8 seconds (cooldown 70 s)",19840
+HF0698,Borrowed Wings,Skill book,Skill book,Mythic,72,82,,,,,,,,,Glide and jump very high for 10 seconds. Not true flight (cooldown 120 s),81280
+HF0699,"Yesterday, Annotated",Skill book,Skill book,Mythic,75,84,,,,,,,,,Everyone in the party returns to the health they had 6 seconds ago (cooldown 140 s),83200
+HF0700,The Quiet Page,Skill book,Skill book,Epic,78,86,,,,,,,,,No enemy can use abilities near you for 5 seconds (cooldown 110 s),21280
+HF0701,Interest and Penalties,Skill book,Skill book,Epic,81,88,,,,,,,,,Damage you take in 6 seconds is paid back double (cooldown 100 s),21760
+HF0702,The Lamplighter's Manual,Skill book,Skill book,Epic,84,90,,,,,,,,,Reveal every hidden thing nearby for 20 seconds (cooldown 60 s),22240
+HF0703,Unfinished Symphony,Skill book,Skill book,Epic,87,92,,,,,,,,,Each hit your party lands adds a note. At the end they all play as damage (cooldown 90 s),22720
+HF0704,The Hundredth Chapter,Skill book,Skill book,Mythic,100,100,,,,,,,,,"Blank. It becomes any other skill book you have read, chosen when used (cooldown 300 s)",98560
+HF0705,Heel of Bread,Food,Food,Common,1,6,,,,,,,,,+3% health,9
+HF0706,Boiled Egg,Food,Food,Common,1,6,,,,,,,,,+4% stamina,9
+HF0707,Roast Turnip,Food,Food,Common,1,6,,,,,,,,,+3% health,9
+HF0708,Meadow Salad,Food,Food,Common,1,6,,,,,,,,,+0.3 mana per second,9
+HF0709,Honeywort Tea,Food,Food,Common,1,6,,,,,,,,,+0.5 mana per second,9
+HF0710,Campfire Trout,Food,Food,Common,1,6,,,,,,,,,+5% health,9
+HF0711,Oat Porridge,Food,Food,Common,1,6,,,,,,,,,+5% stamina,9
+HF0712,Boar Skewer,Food,Food,Uncommon,2,10,,,,,,,,,+5% damage,33
+HF0713,Nan's Boar Pie,Food,Food,Uncommon,2,10,,,,,,,,,+10% health,33
+HF0714,Bream Chowder,Food,Food,Uncommon,2,10,,,,,,,,,+10% stamina,33
+HF0715,Mushroom Toast,Food,Food,Uncommon,2,10,,,,,,,,,+5% defense,33
+HF0716,Blackberry Tart,Food,Food,Uncommon,2,10,,,,,,,,,+0.7 mana per second,33
+HF0717,Smoked Eel,Food,Food,Uncommon,3,12,,,,,,,,,+20% swim speed,38
+HF0718,Pepper Stew,Food,Food,Uncommon,3,12,,,,,,,,,"Resist cold, +5% damage",38
+HF0719,Mint Cooler,Food,Food,Uncommon,3,12,,,,,,,,,"Resist heat, +5% stamina",38
+HF0720,Lamplighter's Loaf,Food,Food,Uncommon,3,12,,,,,,,,,+5% XP,38
+HF0721,Fried Mudcrab,Food,Food,Uncommon,3,12,,,,,,,,,+6% defense,38
+HF0722,Goat Cheese Plate,Food,Food,Uncommon,3,12,,,,,,,,,+6% health and stamina,38
+HF0723,Sparkpelt Jerky,Food,Food,Rare,12,28,,,,,,,,,+8% run speed,225
+HF0724,Canyon Chili,Food,Food,Rare,3,12,,,,,,,,,"+8% damage, slightly on fire",108
+HF0725,Fen Gumbo,Food,Food,Rare,13,29,,,,,,,,,Immune to poison,233
+HF0726,Dwarven Stone Soup,Food,Food,Rare,5,17,,,,,,,,,+10% defense,145
+HF0727,Jungle Fruit Bowl,Food,Food,Rare,14,31,,,,,,,,,Heal 0.5% health per second,247
+HF0728,Ash-Baked Potatoes,Food,Food,Rare,14,31,,,,,,,,,+12% fire resistance,247
+HF0729,Hundred Isles Platter,Food,Food,Rare,8,22,,,,,,,,,+15% damage on water,181
+HF0730,Whale-Milk Custard,Food,Food,Rare,15,32,,,,,,,,,+12% health,255
+HF0731,Dragon Pepper Wings,Food,Food,Rare,16,33,,,,,,,,,Light attacks burn,262
+HF0732,Honeyfield Cake,Food,Food,Rare,11,27,,,,,,,,,+1 mana per second,218
+HF0733,Glassleaf Tea,Food,Food,Rare,12,28,,,,,,,,,+8% spell damage,225
+HF0734,Snail Escargot,Food,Food,Rare,17,35,,,,,,,,,"+12% defense, -5% speed",277
+HF0735,Truffle Omelette,Food,Food,Rare,18,36,,,,,,,,,+8% critical chance,284
+HF0736,Fermented Something,Food,Food,Rare,18,36,,,,,,,,,A random strong buff. Smells,284
+HF0737,Ferryman's Rations,Food,Food,Rare,15,32,,,,,,,,,Food buff survives death,255
+HF0738,Hunter's Banquet,Food,Food,Epic,41,59,,,,,,,,,"+12% damage to beasts, for the party",1295
+HF0739,Pearl Oysters,Food,Food,Epic,42,59,,,,,,,,,+12% healing given,1295
+HF0740,Stormfish Sashimi,Food,Food,Epic,43,60,,,,,,,,,Attacks spark lightning,1316
+HF0741,Kraken Rings,Food,Food,Epic,28,47,,,,,,,,,+10% damage and health,1043
+HF0742,Lava Cake,Food,Food,Epic,45,62,,,,,,,,,"+12% damage, burns those who grab you",1358
+HF0743,Frost Sorbet,Food,Food,Epic,46,63,,,,,,,,,Attacks chill,1379
+HF0744,Mammoth Roast,Food,Food,Epic,47,64,,,,,,,,,+18% health for the party,1400
+HF0745,Baker's Dozen,Food,Food,Epic,48,64,,,,,,,,,Thirteen small buffs,1400
+HF0746,Masquerade Canapes,Food,Food,Epic,56,71,,,,,,,,,Enemies notice you later,1547
+HF0747,Ghost Pepper Curry,Food,Food,Epic,50,66,,,,,,,,,Pass through enemies when dodging,1442
+HF0748,Funeral Cake,Food,Food,Epic,51,67,,,,,,,,,Friends revive with twice the health,1463
+HF0749,Miner's Pasty,Food,Food,Epic,52,68,,,,,,,,,+25% ore,1484
+HF0750,Angler's Supper,Food,Food,Epic,53,68,,,,,,,,,+25% fishing luck,1484
+HF0751,Forester's Stack,Food,Food,Epic,54,69,,,,,,,,,+25% wood,1505
+HF0752,Scholar's Biscuits,Food,Food,Epic,55,70,,,,,,,,,+10% XP,1526
+HF0753,Wedding Feast,Food,Food,Epic,56,71,,,,,,,,,The whole party shares every food buff at half strength,1547
+HF0754,Moonlit Dumplings,Food,Food,Epic,57,71,,,,,,,,,+15% damage at night,1547
+HF0755,Sunrise Pancakes,Food,Food,Epic,58,72,,,,,,,,,+15% damage by day,1568
+HF0756,Innkeeper's Secret Stew,Food,Food,Epic,50,66,,,,,,,,,Heals to full out of combat in 5 seconds,1442
+HF0757,Leviathan Steak,Food,Food,Mythic,77,85,,,,,,,,,"+15% damage, health and defense",7364
+HF0758,"Phoenix Egg, Soft-Boiled",Food,Food,Mythic,78,86,,,,,,,,,Return to life once within 30 minutes,7448
+HF0759,Nine-Course Dinner,Food,Food,Mythic,79,87,,,,,,,,,"Nine buffs, one after another",7532
+HF0760,Star Jelly,Food,Food,Mythic,80,87,,,,,,,,,+2 mana per second,7532
+HF0761,The Potter's Clay Chicken,Food,Food,Mythic,33,51,,,,,,,,,+25% defense until first hit hard,4508
+HF0762,Black Forest Everything,Food,Food,Mythic,82,89,,,,,,,,,"+20% damage, no healing",7700
+HF0763,Feast of the Halfway House,Food,Food,Mythic,50,66,,,,,,,,,"Party: +15% health, +1 mana per second, +8% XP",5768
+HF0764,Oriel's Birthday Cake,Food,Food,Mythic,84,90,,,,,,,,,"Every buff in your cookbook that you have cooked perfectly, weakly",7784
+HF0765,Last Loaf,Food,Food,Mythic,85,91,,,,,,,,,"Cannot starve, tire or fear for one hour",7868
+HF0766,Small Healing Draught,Potion,Potion,Common,1,6,,,,,,,,,Heals 25% health,9
+HF0767,Small Mana Draught,Potion,Potion,Common,1,6,,,,,,,,,Restores 30 mana,9
+HF0768,Stamina Tonic,Potion,Potion,Common,1,6,,,,,,,,,Refills stamina,9
+HF0769,Healing Draught,Potion,Potion,Uncommon,1,6,,,,,,,,,Heals 40% health,23
+HF0770,Mana Draught,Potion,Potion,Uncommon,1,6,,,,,,,,,Restores 60 mana,23
+HF0771,Antidote,Potion,Potion,Uncommon,1,6,,,,,,,,,Cures poison,23
+HF0772,Burn Salve,Potion,Potion,Uncommon,2,10,,,,,,,,,"Puts out fire, heals burns",33
+HF0773,Warming Drops,Potion,Potion,Uncommon,2,10,,,,,,,,,Resist frost for 10 minutes,33
+HF0774,Night Eyes,Potion,Potion,Uncommon,2,10,,,,,,,,,See in the dark,33
+HF0775,Swimmer's Lungs,Potion,Potion,Uncommon,2,10,,,,,,,,,Breathe underwater for 3 minutes,33
+HF0776,Featherweight,Potion,Potion,Uncommon,2,10,,,,,,,,,Fall slowly for 1 minute,33
+HF0777,Greater Healing Draught,Potion,Potion,Rare,8,22,,,,,,,,,Heals 60% health,181
+HF0778,Greater Mana Draught,Potion,Potion,Rare,9,24,,,,,,,,,Restores 100 mana,196
+HF0779,Ironhide Tonic,Potion,Potion,Rare,9,24,,,,,,,,,+12% defense for 2 minutes,196
+HF0780,Quickfoot,Potion,Potion,Rare,10,25,,,,,,,,,+15% speed for 2 minutes,203
+HF0781,Rage in a Bottle,Potion,Potion,Rare,10,25,,,,,,,,,"+15% damage, -10% defense for 1 minute",203
+HF0782,Bottled Smoke,Potion,Potion,Rare,11,27,,,,,,,,,Throw: hides everyone inside,218
+HF0783,Firebomb,Potion,Potion,Rare,11,27,,,,,,,,,Throw: burning ground,218
+HF0784,Frostbomb,Potion,Potion,Rare,12,28,,,,,,,,,Throw: freezes small enemies,225
+HF0785,Acid Flask,Potion,Potion,Rare,12,28,,,,,,,,,Throw: melts armor,225
+HF0786,Glue,Potion,Potion,Rare,13,29,,,,,,,,,Throw: nothing moves quickly here,233
+HF0787,Truth Serum,Potion,Potion,Rare,13,29,,,,,,,,,NPCs say one thing they would rather not,233
+HF0788,Essence of Cat,Potion,Potion,Rare,14,31,,,,,,,,,Always land on your feet. Dogs dislike you,247
+HF0789,Beast Tongue,Potion,Potion,Rare,14,31,,,,,,,,,Talk to animals for 10 minutes,247
+HF0790,Unseen,Potion,Potion,Epic,32,50,,,,,,,,,Invisible for 10 seconds,1106
+HF0791,Giant's Blood,Potion,Potion,Epic,33,51,,,,,,,,,Carry anything. +20% heavy damage for 1 minute,1127
+HF0792,Liquid Luck,Potion,Potion,Epic,34,52,,,,,,,,,Better drops of materials and fish for 10 minutes,1148
+HF0793,Twin Draught,Potion,Potion,Epic,35,53,,,,,,,,,Next potion works twice,1169
+HF0794,Regrowth,Potion,Potion,Epic,36,54,,,,,,,,,Heal 2% per second for 20 seconds,1190
+HF0795,Lightning in a Bottle,Potion,Potion,Epic,37,55,,,,,,,,,Throw: exactly what it says,1211
+HF0796,Vial of Yesterday,Potion,Potion,Epic,38,56,,,,,,,,,Return to where you were 30 seconds ago,1232
+HF0797,Curse-Dulling Tincture,Potion,Potion,Epic,39,57,,,,,,,,,Ignore your curses for 5 minutes,1253
+HF0798,Skeleton Key Oil,Potion,Potion,Epic,40,58,,,,,,,,,Any lock opens,1274
+HF0799,Weightless,Potion,Potion,Epic,41,59,,,,,,,,,Jump three times as high for 30 seconds,1295
+HF0800,Essence of Elsewhere,Potion,Potion,Epic,42,59,,,,,,,,,Swap places with a friend,1295
+HF0801,Bramwick's Best,Potion,Potion,Epic,43,60,,,,,,,,,+10% to everything for 5 minutes,1316
+HF0802,Bramwick's Worst,Potion,Potion,Epic,44,61,,,,,,,,,"+30% to everything, then an awful minute",1337
+HF0803,Dragon Oil,Potion,Potion,Mythic,62,75,,,,,,,,,Your weapon burns for 10 minutes,6524
+HF0804,Liquid Courage,Potion,Potion,Mythic,63,76,,,,,,,,,Cannot drop below 1 health for 4 seconds,6608
+HF0805,Philosopher's Mistake,Potion,Potion,Mythic,64,77,,,,,,,,,Turns any one common item into a rare one,6692
+HF0806,Elixir of the Second Wind,Potion,Potion,Mythic,65,77,,,,,,,,,Heals 100% health and mana,6692
+HF0807,Drop of Silence,Potion,Potion,Mythic,66,78,,,,,,,,,"Banned on nine floors. Kills one normal enemy, quietly",6776
+HF0808,Worn Pickaxe,Tool,Tool,Common,1,6,,,,,,,,,Mining tool,9
+HF0809,Iron Pickaxe,Tool,Tool,Uncommon,1,6,,,,,,,,,+10% mining speed,23
+HF0810,Hammerdeep Pickaxe,Tool,Tool,Rare,5,17,,,,,,,,,"+20% speed, shows seams",145
+HF0811,Emberite Pick,Tool,Tool,Epic,11,27,,,,,,,,,Melts through hard rock,623
+HF0812,Titan's Toothpick,Tool,Tool,Mythic,29,48,,,,,,,,,Breaks a whole vein at once,4256
+HF0813,Worn Hatchet,Tool,Tool,Common,1,6,,,,,,,,,Woodcutting tool,9
+HF0814,Iron Hatchet,Tool,Tool,Uncommon,2,10,,,,,,,,,+10% cutting speed,33
+HF0815,Kingsoak Axe,Tool,Tool,Rare,6,18,,,,,,,,,"+20% speed, choose where trees fall",152
+HF0816,Frostpine Axe,Tool,Tool,Epic,16,33,,,,,,,,,Frozen trees shatter into planks,749
+HF0817,Greta's Pride,Tool,Tool,Mythic,34,52,,,,,,,,,Every fifth swing fells the tree,4592
+HF0818,Willow Rod,Tool,Tool,Common,1,6,,,,,,,,,"Fishing rod. Bends well, weak",9
+HF0819,Reedmere Rod,Tool,Tool,Uncommon,2,10,,,,,,,,,Fishing rod. Better casts,33
+HF0820,Stormbirch Rod,Tool,Tool,Rare,2,10,,,,,,,,,Fishing rod. Feels nibbles sooner,93
+HF0821,Whalebone Rod,Tool,Tool,Epic,21,39,,,,,,,,,Fishing rod. Holds sea giants,875
+HF0822,Odalys's Own,Tool,Tool,Mythic,39,57,,,,,,,,,Fishing rod. Fish tire twice as fast,5012
+HF0823,Wooden Reel,Tool,Tool,Common,1,6,,,,,,,,,Slow and steady,9
+HF0824,Brass Reel,Tool,Tool,Uncommon,3,12,,,,,,,,,Faster winding,38
+HF0825,Dwarven Reel,Tool,Tool,Epic,5,17,,,,,,,,,Never jams,413
+HF0826,Horsehair Line,Tool,Tool,Common,1,6,,,,,,,,,"Thin, easily broken",9
+HF0827,Silk Line,Tool,Tool,Uncommon,4,14,,,,,,,,,Hard for fish to see,44
+HF0828,Wire Line,Tool,Tool,Rare,13,29,,,,,,,,,Teeth cannot cut it,233
+HF0829,Spider Line,Tool,Tool,Epic,29,48,,,,,,,,,Strong and invisible,1064
+HF0830,Bent-Pin Hook,Tool,Tool,Common,1,6,,,,,,,,,Small fish only,9
+HF0831,Barbed Hook,Tool,Tool,Uncommon,4,14,,,,,,,,,Fish escape less,44
+HF0832,Gorge Hook,Tool,Tool,Rare,15,32,,,,,,,,,Big fish only,255
+HF0833,Golden Hook,Tool,Tool,Epic,33,51,,,,,,,,,Legendary fish notice it,1127
+HF0834,Cork Float,Tool,Tool,Common,1,6,,,,,,,,,Shows bites clearly,9
+HF0835,Glow Float,Tool,Tool,Uncommon,5,17,,,,,,,,,For night fishing,52
+HF0836,Lead Rig,Tool,Tool,Rare,17,35,,,,,,,,,Reaches the deep,277
+HF0837,Worm,Tool,Tool,Common,1,6,,,,,,,,,Bait. Everything likes it a little,9
+HF0838,Cricket,Tool,Tool,Common,1,6,,,,,,,,,Bait. River fish,9
+HF0839,Cheese Ball,Tool,Tool,Uncommon,6,18,,,,,,,,,Bait. Carp and cheeky people,54
+HF0840,Finnick's New Worm,Tool,Tool,Rare,19,37,,,,,,,,,Bait. Anything could happen,292
+HF0841,Chum Bucket,Tool,Tool,Rare,19,37,,,,,,,,,"Bait. Big, angry things. Sometimes enemies",292
+HF0842,Spoon Lure,Tool,Tool,Uncommon,6,18,,,,,,,,,Flashes like a small fish,54
+HF0843,Feather Jig,Tool,Tool,Uncommon,6,18,,,,,,,,,Dances in the current,54
+HF0844,Singing Lure,Tool,Tool,Epic,44,61,,,,,,,,,Fish come to listen,1337
+HF0845,Hand Net,Tool,Tool,Common,1,6,,,,,,,,,Lands small fish,9
+HF0846,Gaff,Tool,Tool,Uncommon,7,20,,,,,,,,,Lands big fish,59
+HF0847,Lobster Pot,Tool,Tool,Uncommon,7,20,,,,,,,,,Leave it overnight,59
+HF0848,Cooking Pot,Tool,Tool,Common,1,6,,,,,,,,,Cook anywhere,9
+HF0849,Traveling Kitchen,Tool,Tool,Epic,49,65,,,,,,,,,Cook for the whole party,1421
+HF0850,Mortar and Pestle,Tool,Tool,Common,1,6,,,,,,,,,Brew anywhere,9
+HF0851,Repair Mallet,Tool,Tool,Common,1,6,,,,,,,,,Fix boats and barricades,9
+HF0852,Shipwright's Kit,Tool,Tool,Rare,25,44,,,,,,,,,Repair twice as fast,343
+HF0853,Lockpicks,Tool,Tool,Uncommon,8,22,,,,,,,,,"Open locks, quietly",65
+HF0854,Rope and Hook,Tool,Tool,Uncommon,8,22,,,,,,,,,Climb where you should not,65
+HF0855,Spyglass,Tool,Tool,Uncommon,8,22,,,,,,,,,Look far. Marks things for the party,65
+HF0856,Lantern,Tool,Tool,Common,1,6,,,,,,,,,Light,9
+HF0857,Bedroll,Tool,Tool,Common,1,6,,,,,,,,,Sleep anywhere safe,9
+HF0858,Wooden Arrow,Ammunition,Ammunition,Common,1,6,,,,,,,,,Standard,9
+HF0859,Iron Arrow,Ammunition,Ammunition,Common,1,6,,,,,,,,,+10% damage,9
+HF0860,Barbed Arrow,Ammunition,Ammunition,Uncommon,1,6,,,,,,,,,Bleeds,23
+HF0861,Whistling Arrow,Ammunition,Ammunition,Uncommon,1,6,,,,,,,,,Distracts,23
+HF0862,Fire Arrow,Ammunition,Ammunition,Rare,5,17,,,,,,,,,Burns,145
+HF0863,Frost Arrow,Ammunition,Ammunition,Rare,5,17,,,,,,,,,Chills,145
+HF0864,Rope Arrow,Ammunition,Ammunition,Rare,6,18,,,,,,,,,Makes a climbing line,152
+HF0865,Glass Arrow,Ammunition,Ammunition,Epic,15,32,,,,,,,,,"+40% damage, always breaks",728
+HF0866,Moonsilver Arrow,Ammunition,Ammunition,Epic,16,33,,,,,,,,,+25% damage to spirits and undead,749
+HF0867,Dragonbone Arrow,Ammunition,Ammunition,Mythic,34,52,,,,,,,,,Pierces everything,4592
+HF0868,Iron Bolt,Ammunition,Ammunition,Common,1,6,,,,,,,,,Standard,9
+HF0869,Heavy Bolt,Ammunition,Ammunition,Uncommon,2,10,,,,,,,,,"+15% damage, slower",33
+HF0870,Explosive Bolt,Ammunition,Ammunition,Rare,9,24,,,,,,,,,Bursts,196
+HF0871,Netting Bolt,Ammunition,Ammunition,Rare,9,24,,,,,,,,,Tangles small enemies,196
+HF0872,Scroll of Unbinding,Scroll,Scroll,Epic,8,22,,,,,,,,,Removes one curse from one item,518
+HF0873,Greater Scroll of Unbinding,Scroll,Scroll,Mythic,26,45,,,,,,,,,"Removes every curse from one item, and keeps its cursed strength",4004
+HF0874,Scroll of Blessing,Scroll,Scroll,Mythic,27,46,,,,,,,,,Adds one random blessing to any item,4088
+HF0875,Scroll of Chosen Blessing,Scroll,Scroll,Golden,100,100,,,,,,,,,Adds the blessing you pick,43120
+HF0876,Scroll of Transfer,Scroll,Scroll,Mythic,29,48,,,,,,,,,Moves a blessing or curse from one item to another,4256
+HF0877,Scroll of Whispering,Scroll,Scroll,Rare,5,17,,,,,,,,,Adds one random curse and its extra power,145
+HF0878,Scroll of Second Thoughts,Scroll,Scroll,Epic,14,31,,,,,,,,,Rerolls one trait,707
+HF0879,Scroll of Reading,Scroll,Scroll,Uncommon,2,10,,,,,,,,,Shows an item's hidden story,33
+HF0880,Scroll of the Way Home,Scroll,Scroll,Common,1,6,,,,,,,,,Return to your last bell,9
+HF0881,Scroll of Summoning Friends,Scroll,Scroll,Rare,7,20,,,,,,,,,Brings the party to you,167
+HF0882,Scroll of Mapping,Scroll,Scroll,Rare,8,22,,,,,,,,,Reveals the area,181
+HF0883,Scroll of the Lost Event,Scroll,Scroll,Epic,19,37,,,,,,,,,Brings back one world event you missed,833
+HF0884,Tithe Token,Scroll,Scroll,Rare,9,24,,,,,,,,,Lets you choose which item a Tithe Stone starts from,196
+HF0885,Mirror of Changing,Scroll,Scroll,Rare,9,24,,,,,,,,,Change your appearance anywhere,196
+HF0886,Marriage of Metals,Scroll,Scroll,Epic,22,40,,,,,,,,,Copies one item's look onto another,896
+HF0887,Brown Pony,Travel,Travel,Common,1,6,,,,,,,,,Mount. Friendly,9
+HF0888,Meadow Ram,Travel,Travel,Uncommon,1,6,,,,,,,,,Mount. Jumps high,23
+HF0889,Stormbirch Fox,Travel,Travel,Rare,2,10,,,,,,,,,"Mount. Very fast, bites",93
+HF0890,Canyon Lizard,Travel,Travel,Rare,3,12,,,,,,,,,Mount. Climbs steep walls,108
+HF0891,Dwarven Goat,Travel,Travel,Rare,5,17,,,,,,,,,Mount. Unbothered by mountains,145
+HF0892,Marsh Strider,Travel,Travel,Epic,4,14,,,,,,,,,Mount. Walks on water,350
+HF0893,Moor Wolf,Travel,Travel,Epic,14,31,,,,,,,,,Mount. Faster at night,707
+HF0894,Giant Bumblebee,Travel,Travel,Epic,15,32,,,,,,,,,Mount. Hops very far. Not flight,728
+HF0895,Frost Mammoth,Travel,Travel,Epic,16,33,,,,,,,,,Mount. Carries four,749
+HF0896,Burning Stag,Travel,Travel,Mythic,34,52,,,,,,,,,Mount. Leaves a trail of fire,4592
+HF0897,Raft,Travel,Travel,Common,1,6,,,,,,,,,"Boat. Floats, mostly",9
+HF0898,Rowboat,Travel,Travel,Uncommon,2,10,,,,,,,,,Boat. Two seats,33
+HF0899,Fishing Skiff,Travel,Travel,Uncommon,3,12,,,,,,,,,Boat. Four seats and rod holders,38
+HF0900,Sloop,Travel,Travel,Rare,9,24,,,,,,,,,"Boat. Fast, one harpoon",196
+HF0901,Cutter,Travel,Travel,Epic,22,40,,,,,,,,,Boat. Two cannons,896
+HF0902,The Second Mistake,Travel,Travel,Mythic,40,58,,,,,,,,,Boat. A small warship with a bad reputation,5096
+HF0903,Bent Spoon,Curio,Curio,Common,1,6,,,,,,,,,Worth very little,9
+HF0904,Chipped Teacup,Curio,Curio,Common,1,6,,,,,,,,,Somebody loved this,9
+HF0905,Unsigned Letter,Curio,Curio,Uncommon,1,6,,,,,,,,,Someone in a town is waiting for it,23
+HF0906,Glass Marble,Curio,Curio,Common,1,6,,,,,,,,,A child will trade for it,9
+HF0907,Left Boot,Curio,Curio,Common,1,6,,,,,,,,,Fished up more often than is reasonable,9
+HF0908,Message in a Bottle,Curio,Curio,Uncommon,1,6,,,,,,,,,"A clue, or a complaint",23
+HF0909,Old Coin of a Lost World,Curio,Curio,Uncommon,2,10,,,,,,,,,Collectors pay well,33
+HF0910,Brass Spyglass Lens,Curio,Curio,Uncommon,2,10,,,,,,,,,Part of something,33
+HF0911,Painted Miniature,Curio,Curio,Rare,7,20,,,,,,,,,Shows a place that no longer exists,167
+HF0912,Broken Music Box,Curio,Curio,Rare,7,20,,,,,,,,,Can be repaired,167
+HF0913,Star Chart,Curio,Curio,Rare,8,22,,,,,,,,,The stars are wrong,181
+HF0914,Keeper's Thimble,Curio,Curio,Epic,19,37,,,,,,,,,One of a hundred,833
+HF0915,Tooth of Unknown Origin,Curio,Curio,Uncommon,3,12,,,,,,,,,Do not ask the dentist,38
+HF0916,Sealed Jar,Curio,Curio,Rare,9,24,,,,,,,,,Something taps from inside,196
+HF0917,Dog-Eared Map,Curio,Curio,Uncommon,3,12,,,,,,,,,Leads to a buried chest,38
+HF0918,"Royal Crown, Slightly Bitten",Curio,Curio,Epic,23,41,,,,,,,,,Sells for a fortune,917
+HF0919,Cursed Doll,Curio,Curio,Rare,11,27,,,,,,,,,Moves when you look away. Decoration,218
+HF0920,Tiny Door,Curio,Curio,Rare,11,27,,,,,,,,,Decoration. Occasionally somebody knocks,218
+HF0921,Snow Globe of Shepherd's Rest,Curio,Curio,Epic,26,45,,,,,,,,,Decoration. The tiny lights are on,1001
+HF0922,Portrait of Halloran Pym,Curio,Curio,Mythic,44,61,,,,,,,,,Decoration. The face is never the same,5348
+HF0923,Minnow,Fish,Fresh water,Common,1,6,,,,,,,,,"Cook, sell, mount or use as bait",9
+HF0924,Roach,Fish,Fresh water,Common,1,6,,,,,,,,,"Cook, sell, mount or use as bait",9
+HF0925,Perch,Fish,Fresh water,Common,1,6,,,,,,,,,"Cook, sell, mount or use as bait",9
+HF0926,Silver Bream,Fish,Fresh water,Uncommon,1,6,,,,,,,,,"Cook, sell, mount or use as bait",23
+HF0927,River Trout,Fish,Fresh water,Uncommon,1,6,,,,,,,,,"Cook, sell, mount or use as bait",23
+HF0928,Spotted Pike,Fish,Fresh water,Uncommon,1,6,,,,,,,,,"Cook, sell, mount or use as bait",23
+HF0929,Gudgeon,Fish,Fresh water,Rare,2,10,,,,,,,,,"Cook, sell, mount or use as bait",93
+HF0930,Barred Chub,Fish,Fresh water,Rare,2,10,,,,,,,,,"Cook, sell, mount or use as bait",93
+HF0931,Golden Tench,Fish,Fresh water,Rare,2,10,,,,,,,,,"Cook, sell, mount or use as bait",93
+HF0932,Queen Carp,Fish,Fresh water,Epic,2,10,,,,,,,,,"Cook, sell, mount or use as bait",266
+HF0933,Old Tuppenny,Fish,Fresh water,Mythic,1,6,,,,,,,,,"Legendary. One riddle, one giant",728
+HF0934,Mud Carp,Fish,Lake and deep,Common,1,6,,,,,,,,,"Cook, sell, mount or use as bait",9
+HF0935,Bellfish,Fish,Lake and deep,Common,1,6,,,,,,,,,"Cook, sell, mount or use as bait",9
+HF0936,Chapel Cod,Fish,Lake and deep,Common,1,6,,,,,,,,,"Cook, sell, mount or use as bait",9
+HF0937,Moonfish,Fish,Lake and deep,Uncommon,1,6,,,,,,,,,"Cook, sell, mount or use as bait",23
+HF0938,Glass Eel,Fish,Lake and deep,Uncommon,1,6,,,,,,,,,"Cook, sell, mount or use as bait",23
+HF0939,Lantern Catfish,Fish,Lake and deep,Rare,1,6,,,,,,,,,"Cook, sell, mount or use as bait",64
+HF0940,Drowned Sturgeon,Fish,Lake and deep,Rare,2,10,,,,,,,,,"Cook, sell, mount or use as bait",93
+HF0941,Mirror Whitefish,Fish,Lake and deep,Epic,2,10,,,,,,,,,"Cook, sell, mount or use as bait",266
+HF0942,Mayor of the Lake,Fish,Lake and deep,Mythic,2,10,,,,,,,,,"Legendary. One riddle, one giant",1064
+HF0943,Stormfin,Fish,Storm,Common,1,6,,,,,,,,,"Cook, sell, mount or use as bait",9
+HF0944,Sparkling Dace,Fish,Storm,Common,2,10,,,,,,,,,"Cook, sell, mount or use as bait",13
+HF0945,Thunder Loach,Fish,Storm,Uncommon,2,10,,,,,,,,,"Cook, sell, mount or use as bait",33
+HF0946,Static Ray,Fish,Storm,Rare,2,10,,,,,,,,,"Cook, sell, mount or use as bait",93
+HF0947,Volt Eel,Fish,Storm,Rare,2,10,,,,,,,,,"Cook, sell, mount or use as bait",93
+HF0948,Cloudsplitter Marlin,Fish,Storm,Mythic,2,10,,,,,,,,,"Legendary. One riddle, one giant",1064
+HF0949,Mudskipper,Fish,Swamp,Common,4,14,,,,,,,,,"Cook, sell, mount or use as bait",18
+HF0950,Bog Gar,Fish,Swamp,Common,4,14,,,,,,,,,"Cook, sell, mount or use as bait",18
+HF0951,Leech-Lipped Sucker,Fish,Swamp,Uncommon,4,14,,,,,,,,,"Cook, sell, mount or use as bait",44
+HF0952,Whisker Toadfish,Fish,Swamp,Uncommon,4,14,,,,,,,,,"Cook, sell, mount or use as bait",44
+HF0953,Fen Lamprey,Fish,Swamp,Rare,4,14,,,,,,,,,"Cook, sell, mount or use as bait",122
+HF0954,Rotmouth,Fish,Swamp,Rare,4,14,,,,,,,,,"Cook, sell, mount or use as bait",122
+HF0955,Lying Lightfish,Fish,Swamp,Epic,4,14,,,,,,,,,"Cook, sell, mount or use as bait",350
+HF0956,Three-Headed Bream,Fish,Swamp,Mythic,4,14,,,,,,,,,"Legendary. One riddle, one giant",1400
+HF0957,Blind Cavefish,Fish,Cave,Common,5,17,,,,,,,,,"Cook, sell, mount or use as bait",21
+HF0958,Slate Loach,Fish,Cave,Common,5,17,,,,,,,,,"Cook, sell, mount or use as bait",21
+HF0959,Crystal Darter,Fish,Cave,Uncommon,5,17,,,,,,,,,"Cook, sell, mount or use as bait",52
+HF0960,Coal Newt,Fish,Cave,Uncommon,5,17,,,,,,,,,"Cook, sell, mount or use as bait",52
+HF0961,Glowgill,Fish,Cave,Rare,5,17,,,,,,,,,"Cook, sell, mount or use as bait",145
+HF0962,Stalactite Pike,Fish,Cave,Rare,5,17,,,,,,,,,"Cook, sell, mount or use as bait",145
+HF0963,Hammerhead Minnow,Fish,Cave,Epic,5,17,,,,,,,,,"Cook, sell, mount or use as bait",413
+HF0964,Deep Dwarf Carp,Fish,Cave,Mythic,5,17,,,,,,,,,"Legendary. One riddle, one giant",1652
+HF0965,Leaf Fish,Fish,Jungle,Common,6,18,,,,,,,,,"Cook, sell, mount or use as bait",22
+HF0966,Razor Tetra,Fish,Jungle,Common,6,18,,,,,,,,,"Cook, sell, mount or use as bait",22
+HF0967,Vine Eel,Fish,Jungle,Uncommon,6,18,,,,,,,,,"Cook, sell, mount or use as bait",54
+HF0968,Painted Discus,Fish,Jungle,Uncommon,6,18,,,,,,,,,"Cook, sell, mount or use as bait",54
+HF0969,Pitcher Trout,Fish,Jungle,Rare,6,18,,,,,,,,,"Cook, sell, mount or use as bait",152
+HF0970,Orchid Betta,Fish,Jungle,Epic,6,18,,,,,,,,,"Cook, sell, mount or use as bait",434
+HF0971,Emerald Arapaima,Fish,Jungle,Mythic,6,18,,,,,,,,,"Legendary. One riddle, one giant",1736
+HF0972,Clown Wrasse,Fish,Reef,Common,8,22,,,,,,,,,"Cook, sell, mount or use as bait",26
+HF0973,Parrot Bass,Fish,Reef,Common,8,22,,,,,,,,,"Cook, sell, mount or use as bait",26
+HF0974,Coral Grouper,Fish,Reef,Uncommon,8,22,,,,,,,,,"Cook, sell, mount or use as bait",65
+HF0975,Needlenose,Fish,Reef,Uncommon,8,22,,,,,,,,,"Cook, sell, mount or use as bait",65
+HF0976,Puffed Magistrate,Fish,Reef,Rare,8,22,,,,,,,,,"Cook, sell, mount or use as bait",181
+HF0977,Lion-Tail,Fish,Reef,Rare,8,22,,,,,,,,,"Cook, sell, mount or use as bait",181
+HF0978,Jewel Damsel,Fish,Reef,Epic,8,22,,,,,,,,,"Cook, sell, mount or use as bait",518
+HF0979,Reef Shark Pup,Fish,Reef,Mythic,8,22,,,,,,,,,"Legendary. One riddle, one giant",2072
+HF0980,Silver Mackerel,Fish,Open ocean,Common,8,22,,,,,,,,,"Cook, sell, mount or use as bait",26
+HF0981,Bluefin Racer,Fish,Open ocean,Common,8,22,,,,,,,,,"Cook, sell, mount or use as bait",26
+HF0982,Flying Herring,Fish,Open ocean,Common,8,22,,,,,,,,,"Cook, sell, mount or use as bait",26
+HF0983,Sailfish,Fish,Open ocean,Uncommon,8,22,,,,,,,,,"Cook, sell, mount or use as bait",65
+HF0984,Moon Tuna,Fish,Open ocean,Uncommon,8,22,,,,,,,,,"Cook, sell, mount or use as bait",65
+HF0985,Swordbill,Fish,Open ocean,Rare,8,22,,,,,,,,,"Cook, sell, mount or use as bait",181
+HF0986,Giant Oarfish,Fish,Open ocean,Rare,8,22,,,,,,,,,"Cook, sell, mount or use as bait",181
+HF0987,Hundred-Year Halibut,Fish,Open ocean,Epic,8,22,,,,,,,,,"Cook, sell, mount or use as bait",518
+HF0988,Baby Leviathan,Fish,Open ocean,Mythic,8,22,,,,,,,,,"Legendary. One riddle, one giant",2072
+HF0989,Snow Smelt,Fish,Ice,Common,9,24,,,,,,,,,"Cook, sell, mount or use as bait",28
+HF0990,Ice Char,Fish,Ice,Common,9,24,,,,,,,,,"Cook, sell, mount or use as bait",28
+HF0991,Frostback Salmon,Fish,Ice,Uncommon,9,24,,,,,,,,,"Cook, sell, mount or use as bait",70
+HF0992,Pale Halibut,Fish,Ice,Uncommon,9,24,,,,,,,,,"Cook, sell, mount or use as bait",70
+HF0993,Aurora Trout,Fish,Ice,Rare,9,24,,,,,,,,,"Cook, sell, mount or use as bait",196
+HF0994,Narwhal Shrimp,Fish,Ice,Epic,9,24,,,,,,,,,"Cook, sell, mount or use as bait",560
+HF0995,Glacier Pike,Fish,Ice,Mythic,9,24,,,,,,,,,"Legendary. One riddle, one giant",2240
+HF0996,Cinder Goby,Fish,Lava,Common,31,50,,,,,,,,,"Cook, sell, mount or use as bait",55
+HF0997,Magma Koi,Fish,Lava,Common,31,50,,,,,,,,,"Cook, sell, mount or use as bait",55
+HF0998,Obsidian Bass,Fish,Lava,Uncommon,31,50,,,,,,,,,"Cook, sell, mount or use as bait",138
+HF0999,Ember Eel,Fish,Lava,Rare,31,50,,,,,,,,,"Cook, sell, mount or use as bait",387
+HF1000,Ashfin,Fish,Lava,Rare,31,50,,,,,,,,,"Cook, sell, mount or use as bait",387
+HF1001,Volcano Snapper,Fish,Lava,Mythic,31,50,,,,,,,,,"Legendary. One riddle, one giant",4424
+HF1002,Bonefish,Fish,Night and dead waters,Common,61,74,,,,,,,,,"Cook, sell, mount or use as bait",80
+HF1003,Ghost Carp,Fish,Night and dead waters,Common,61,74,,,,,,,,,"Cook, sell, mount or use as bait",80
+HF1004,Grave Perch,Fish,Night and dead waters,Uncommon,61,74,,,,,,,,,"Cook, sell, mount or use as bait",201
+HF1005,Weeping Flounder,Fish,Night and dead waters,Uncommon,61,74,,,,,,,,,"Cook, sell, mount or use as bait",201
+HF1006,Moth Ray,Fish,Night and dead waters,Rare,61,74,,,,,,,,,"Cook, sell, mount or use as bait",564
+HF1007,Skeleton Pike,Fish,Night and dead waters,Epic,61,74,,,,,,,,,"Cook, sell, mount or use as bait",1610
+HF1008,The Mayor's Late Goldfish,Fish,Night and dead waters,Mythic,61,74,,,,,,,,,"Legendary. One riddle, one giant",6440
+HF1009,Cloud Minnow,Fish,Sky and strange,Common,71,81,,,,,,,,,"Cook, sell, mount or use as bait",88
+HF1010,Kite Ray,Fish,Sky and strange,Common,71,81,,,,,,,,,"Cook, sell, mount or use as bait",88
+HF1011,Inkfish,Fish,Sky and strange,Common,71,81,,,,,,,,,"Cook, sell, mount or use as bait",88
+HF1012,Paper Koi,Fish,Sky and strange,Uncommon,71,81,,,,,,,,,"Cook, sell, mount or use as bait",220
+HF1013,Clockwork Guppy,Fish,Sky and strange,Uncommon,71,81,,,,,,,,,"Cook, sell, mount or use as bait",220
+HF1014,Backwards Trout,Fish,Sky and strange,Rare,71,81,,,,,,,,,"Cook, sell, mount or use as bait",615
+HF1015,Prism Bass,Fish,Sky and strange,Rare,71,81,,,,,,,,,"Cook, sell, mount or use as bait",615
+HF1016,Coin Bream,Fish,Sky and strange,Rare,71,81,,,,,,,,,"Cook, sell, mount or use as bait",615
+HF1017,Yesterday's Catch,Fish,Sky and strange,Epic,71,81,,,,,,,,,"Cook, sell, mount or use as bait",1757
+HF1018,Star Sturgeon,Fish,Sky and strange,Mythic,71,81,,,,,,,,,"Legendary. One riddle, one giant",7028
+HF1019,Copper Ore,Material,Ore,Common,1,6,,,,,,,,,Crafting,9
+HF1020,Tin Ore,Material,Ore,Common,1,6,,,,,,,,,Crafting,9
+HF1021,Slate-Iron,Material,Ore,Common,7,20,,,,,,,,,Crafting,24
+HF1022,Bellmetal,Material,Ore,Uncommon,10,25,,,,,,,,,Crafting,73
+HF1023,Storm Silver,Material,Ore,Uncommon,14,31,,,,,,,,,Crafting,88
+HF1024,Red Canyon Ore,Material,Ore,Uncommon,19,37,,,,,,,,,Crafting,104
+HF1025,Bog Iron,Material,Ore,Uncommon,23,41,,,,,,,,,Crafting,115
+HF1026,Dwarfsteel Ore,Material,Ore,Uncommon,28,47,,,,,,,,,Crafting,130
+HF1027,Emberite,Material,Ore,Rare,33,51,,,,,,,,,Crafting,394
+HF1028,Tidestone,Material,Ore,Rare,38,56,,,,,,,,,Crafting,431
+HF1029,Frost Cobalt,Material,Ore,Rare,43,60,,,,,,,,,Crafting,461
+HF1030,Glass Ore,Material,Ore,Rare,48,64,,,,,,,,,Crafting,490
+HF1031,Moonsilver,Material,Ore,Rare,54,69,,,,,,,,,Crafting,527
+HF1032,Gravestone Iron,Material,Ore,Rare,59,73,,,,,,,,,Crafting,556
+HF1033,Prismite,Material,Ore,Epic,65,77,,,,,,,,,Crafting,1673
+HF1034,Skymetal,Material,Ore,Epic,71,81,,,,,,,,,Crafting,1757
+HF1035,Titan Bone Ore,Material,Ore,Epic,77,85,,,,,,,,,Crafting,1841
+HF1036,Rimstone,Material,Ore,Epic,83,89,,,,,,,,,Crafting,1925
+HF1037,Quiet Lead,Material,Ore,Mythic,89,93,,,,,,,,,Crafting,8036
+HF1038,Dawn Gold,Material,Ore,Mythic,95,97,,,,,,,,,Crafting,8372
+HF1039,Quartz,Material,Gem,Common,1,6,,,,,,,,,Crafting,9
+HF1040,Garnet,Material,Gem,Common,1,6,,,,,,,,,Crafting,9
+HF1041,Amber,Material,Gem,Uncommon,12,28,,,,,,,,,Crafting,80
+HF1042,River Opal,Material,Gem,Uncommon,20,38,,,,,,,,,Crafting,107
+HF1043,Sapphire,Material,Gem,Uncommon,28,47,,,,,,,,,Crafting,130
+HF1044,Emerald,Material,Gem,Rare,36,54,,,,,,,,,Crafting,416
+HF1045,Ruby,Material,Gem,Rare,45,62,,,,,,,,,Crafting,475
+HF1046,Black Pearl,Material,Gem,Rare,54,69,,,,,,,,,Crafting,527
+HF1047,Diamond,Material,Gem,Epic,64,77,,,,,,,,,Crafting,1673
+HF1048,Aurora Gem,Material,Gem,Epic,74,83,,,,,,,,,Crafting,1799
+HF1049,Soul Topaz,Material,Gem,Epic,84,90,,,,,,,,,Crafting,1946
+HF1050,Tear of the Tally,Material,Gem,Mythic,95,97,,,,,,,,,Crafting,8372
+HF1051,Oak Log,Material,Wood,Common,1,6,,,,,,,,,Crafting,9
+HF1052,Birch Log,Material,Wood,Common,1,6,,,,,,,,,Crafting,9
+HF1053,Ash Log,Material,Wood,Common,8,22,,,,,,,,,Crafting,26
+HF1054,Willow Log,Material,Wood,Uncommon,13,29,,,,,,,,,Crafting,83
+HF1055,Kingsoak Log,Material,Wood,Uncommon,18,36,,,,,,,,,Crafting,102
+HF1056,Stormbirch Log,Material,Wood,Uncommon,23,41,,,,,,,,,Crafting,115
+HF1057,Bogwood,Material,Wood,Uncommon,29,48,,,,,,,,,Crafting,133
+HF1058,Ironbark,Material,Wood,Rare,34,52,,,,,,,,,Crafting,402
+HF1059,Bloodvine Wood,Material,Wood,Rare,41,59,,,,,,,,,Crafting,453
+HF1060,Cinderwood,Material,Wood,Rare,47,64,,,,,,,,,Crafting,490
+HF1061,Driftwood,Material,Wood,Rare,53,68,,,,,,,,,Crafting,519
+HF1062,Frostpine,Material,Wood,Rare,60,74,,,,,,,,,Crafting,564
+HF1063,Glassleaf Wood,Material,Wood,Epic,67,79,,,,,,,,,Crafting,1715
+HF1064,Mushroom Timber,Material,Wood,Epic,74,83,,,,,,,,,Crafting,1799
+HF1065,Ghostwood,Material,Wood,Epic,81,88,,,,,,,,,Crafting,1904
+HF1066,Skyroot,Material,Wood,Mythic,88,93,,,,,,,,,Crafting,8036
+HF1067,Heartwood,Material,Wood,Mythic,95,97,,,,,,,,,Crafting,8372
+HF1068,Lambsear,Material,Herb,Common,1,6,,,,,,,,,Crafting,9
+HF1069,Honeywort,Material,Herb,Common,1,6,,,,,,,,,Crafting,9
+HF1070,Bitterdock,Material,Herb,Common,7,20,,,,,,,,,Crafting,24
+HF1071,Moonpetal,Material,Herb,Uncommon,10,25,,,,,,,,,Crafting,73
+HF1072,Stormthistle,Material,Herb,Uncommon,14,31,,,,,,,,,Crafting,88
+HF1073,Dustbloom,Material,Herb,Uncommon,19,37,,,,,,,,,Crafting,104
+HF1074,Fen Mint,Material,Herb,Uncommon,23,41,,,,,,,,,Crafting,115
+HF1075,Stonecress,Material,Herb,Uncommon,28,47,,,,,,,,,Crafting,130
+HF1076,Giant's Garlic,Material,Herb,Rare,33,51,,,,,,,,,Crafting,394
+HF1077,Throatvine,Material,Herb,Rare,38,56,,,,,,,,,Crafting,431
+HF1078,Ashflower,Material,Herb,Rare,43,60,,,,,,,,,Crafting,461
+HF1079,Sea Lettuce,Material,Herb,Rare,48,64,,,,,,,,,Crafting,490
+HF1080,Snowdrop Root,Material,Herb,Rare,54,69,,,,,,,,,Crafting,527
+HF1081,Bee Orchid,Material,Herb,Rare,59,73,,,,,,,,,Crafting,556
+HF1082,Glowcap,Material,Herb,Epic,65,77,,,,,,,,,Crafting,1673
+HF1083,Gravelily,Material,Herb,Epic,71,81,,,,,,,,,Crafting,1757
+HF1084,Dreamroot,Material,Herb,Epic,77,85,,,,,,,,,Crafting,1841
+HF1085,Sunweed,Material,Herb,Epic,83,89,,,,,,,,,Crafting,1925
+HF1086,Feathergrass,Material,Herb,Mythic,89,93,,,,,,,,,Crafting,8036
+HF1087,Last Clover,Material,Herb,Mythic,95,97,,,,,,,,,Crafting,8372
+HF1088,Boar Hide,Material,Monster part,Common,1,6,,,,,,,,,Crafting,9
+HF1089,Boar Tusk,Material,Monster part,Common,1,6,,,,,,,,,Crafting,9
+HF1090,Wolf Pelt,Material,Monster part,Common,4,14,,,,,,,,,Crafting,18
+HF1091,Cracked Bone,Material,Monster part,Common,6,18,,,,,,,,,Crafting,22
+HF1092,Grave Dust,Material,Monster part,Common,8,22,,,,,,,,,Crafting,26
+HF1093,Lurker Tongue,Material,Monster part,Uncommon,10,25,,,,,,,,,Crafting,73
+HF1094,Slate Shell,Material,Monster part,Uncommon,13,29,,,,,,,,,Crafting,83
+HF1095,Hushed Wool,Material,Monster part,Uncommon,15,32,,,,,,,,,Crafting,91
+HF1096,Fox Tail,Material,Monster part,Uncommon,18,36,,,,,,,,,Crafting,102
+HF1097,Scorpion Plate,Material,Monster part,Uncommon,20,38,,,,,,,,,Crafting,107
+HF1098,Hydra Blood,Material,Monster part,Uncommon,23,41,,,,,,,,,Crafting,115
+HF1099,Golem Core,Material,Monster part,Uncommon,26,45,,,,,,,,,Crafting,125
+HF1100,Carnivore Petal,Material,Monster part,Uncommon,29,48,,,,,,,,,Crafting,133
+HF1101,Cinder Heart,Material,Monster part,Rare,31,50,,,,,,,,,Crafting,387
+HF1102,Leviathan Scale,Material,Monster part,Rare,34,52,,,,,,,,,Crafting,402
+HF1103,Hound Fang,Material,Monster part,Rare,37,55,,,,,,,,,Crafting,424
+HF1104,Dragon Scale,Material,Monster part,Rare,41,59,,,,,,,,,Crafting,453
+HF1105,Giant Bee Wax,Material,Monster part,Rare,44,61,,,,,,,,,Crafting,468
+HF1106,Spider Silk,Material,Monster part,Rare,47,64,,,,,,,,,Crafting,490
+HF1107,Venom Sac,Material,Monster part,Rare,50,66,,,,,,,,,Crafting,505
+HF1108,Treant Sap,Material,Monster part,Rare,53,68,,,,,,,,,Crafting,519
+HF1109,Crab Shell,Material,Monster part,Rare,57,71,,,,,,,,,Crafting,541
+HF1110,Kraken Ink,Material,Monster part,Rare,60,74,,,,,,,,,Crafting,564
+HF1111,Djinn Smoke,Material,Monster part,Epic,63,76,,,,,,,,,Crafting,1652
+HF1112,Yeti Fur,Material,Monster part,Epic,67,79,,,,,,,,,Crafting,1715
+HF1113,Mammoth Ivory,Material,Monster part,Epic,70,81,,,,,,,,,Crafting,1757
+HF1114,Clockwork Gear,Material,Monster part,Epic,74,83,,,,,,,,,Crafting,1799
+HF1115,Vampire Ash,Material,Monster part,Epic,77,85,,,,,,,,,Crafting,1841
+HF1116,Banshee Veil,Material,Monster part,Epic,81,88,,,,,,,,,Crafting,1904
+HF1117,Angel Feather,Material,Monster part,Epic,84,90,,,,,,,,,Crafting,1946
+HF1118,Demon Horn,Material,Monster part,Mythic,88,93,,,,,,,,,Crafting,8036
+HF1119,Titan Nail,Material,Monster part,Mythic,91,94,,,,,,,,,Crafting,8120
+HF1120,Quiet Residue,Material,Monster part,Mythic,95,97,,,,,,,,,Crafting,8372

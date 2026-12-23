@@ -62,6 +62,12 @@ Someone has to hold the lid, and the Latecomers do it by going *out* rather than
 ### The question the story asks
 Every Warden you beat reunites two worlds that were kept apart. It also takes one more lock off the door. Many people on the floors want you to climb. Some, with good reason, beg you to stop.
 
+### Why music works
+The Quiet is silence that spreads, so sound pushes it back. That is why every town has a bell, why birds matter, and why the Choir (who want silence) break instruments. The players who fight with music are called **Hushbreakers**, and the Choir hates them most.
+
+### Skill books
+The Keepers each wrote down one trick from their dying world. Thirty survive. Reading one lets you borrow a law of nature from a place that no longer exists.
+
 ## Factions
 
 | Faction | Belief | How they act |

@@ -44,6 +44,12 @@ Items, enemies, skills, races, classes, NPCs, quests, events and floors are data
 
 **Flying is a movement mode** built into the player controller from the start, even though nobody unlocks it until floor 10. Every floor is tested with a flier so nobody can escape the map.
 
+**Items come from `data/items.csv`**, built by `data/build_items.py`. Unity imports it directly, so changing a number there changes the game.
+
+**Slowing time per character:** *The Long Second* cannot use Unity's global time setting, because some players stay fast. Every character, enemy and projectile gets its own speed value, set by the host. This is built in at step 1, since adding it later would mean rewriting combat.
+
+**Two views:** the body is one model that others see. In first person you see a separate pair of arms wearing the same gear, playing matching animations. Hits are worked out from the character, not the camera, so both views are equal. This adds animation work: every weapon needs both sets.
+
 **Difficulty is one data file** of multipliers and switches that the host sends to everyone. Enemy moves carry a tag for the lowest difficulty that uses them.
 
 ## 5. Models and animation
@@ -70,7 +76,7 @@ Each step ends with something to play. We do not start the next until the curren
 | Step | You will be able to |
 | --- | --- |
 | **0. Setup** | Open the project, with Unity connected to Claude |
-| **1. Feel** | Run, dodge, **parry** and fight a boar and a skeleton with sword, bow and magic sword in a small test field, with real abilities on Z, X and C |
+| **1. Feel** | Run, dodge, **parry** and fight a boar and a skeleton with sword, bow and magic sword in a small test field, with real abilities on Z, X and C, in third and first person |
 | **2. Together** | Do the same with friends using a join code |
 | **3. A character** | Make a character: 7 races, first look at customization, levels, skill points, inventory, rings and armor with powers |
 | **4. Loot** | Fight a small boss, see drops on the Lot Stone, argue, trade |
