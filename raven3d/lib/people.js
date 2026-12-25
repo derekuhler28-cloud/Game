@@ -128,24 +128,50 @@ function gridGeo(nu, nv, fn) { // parametric surface (u,v in 0..1) with uvs
 // washed Raven: one smooth sculpted shell (blunt goth bob + straight fringe) instead of separate strands
 function sleekHair(o, r, sy, onHead, geos) {
   const ss = (a, b, x) => { const k = Math.min(1, Math.max(0, (x - a) / (b - a))); return k * k * (3 - 2 * k); };
-  const ear = Math.PI * 0.55, R0 = 1.1, P0 = 0.84, len = (o.hairLen || 0.36);
-  const yEar = Math.cos(ear) * r * R0 * sy, yBot = -r * 1.0 - len * 0.72;
-  const shellPt = (u, v, k = 0) => {
-    const phi = P0 + u * (Math.PI * 2 - 2 * P0);
-    const edge = 1 - 0.12 * ss(0.06, 0, Math.min(u, 1 - u)); // tuck the face-side edges in
-    if (v < 0.5) { const th = 0.06 + (ear - 0.06) * (v / 0.5); return onHead(th, phi, (R0 + 0.025 * Math.sin(th) - k) * (1 - (1 - edge) * 0.6)); }
-    const w = (v - 0.5) / 0.5, front = Math.max(0, Math.cos(phi));
-    const rad = r * (R0 - k) * Math.sin(ear) * (1 + (0.5 - 0.15 * front) * Math.pow(w, 1.4)) * (1 - 0.12 * ss(0.85, 1, w)) * edge;
-    return new THREE.Vector3(Math.sin(phi) * rad, yEar + (yBot - yEar) * w + 0.02 * front * w, Math.cos(phi) * rad);
+  const ear = Math.PI * 0.55, R0 = 1.1, P0 = 0.84;
+  const yEar = Math.cos(ear) * r * R0 * sy;
+  const cut = o.hairCut || 'bob';
+  // one sculpted shell: len = how far below the head it hangs, yBot overrides the end height, jag = choppy uneven ends,
+  // flare = how much it puffs out toward the ends, tuck = how much the ends curl under, k = inset (for an under-layer)
+  const shell = ({ len = o.hairLen || 0.36, yBot = null, jag = 0, flare = 0.5, tuck = 0.12, flick = 0, k = 0 } = {}) => {
+    const yB = yBot ?? (-r * 1.0 - len * 0.72);
+    const shellPt = (u, v) => {
+      const phi = P0 + u * (Math.PI * 2 - 2 * P0);
+      const edge = 1 - 0.12 * ss(0.06, 0, Math.min(u, 1 - u));
+      if (v < 0.5) { const th = 0.06 + (ear - 0.06) * (v / 0.5); return onHead(th, phi, (R0 + 0.025 * Math.sin(th) - k) * (1 - (1 - edge) * 0.6)); }
+      const w = (v - 0.5) / 0.5, front = Math.max(0, Math.cos(phi));
+      const fr = ((phi * 15 / (Math.PI * 2)) % 1 + 1) % 1, tri = Math.abs(fr - 0.5) * 2; // pointy strand tips
+      const yb = yB + jag * r * (tri + 0.2 * Math.sin(phi * 7)) * ss(0.3, 1, w);
+      const rad = r * (R0 - k) * Math.sin(ear) * (1 + (flare - 0.15 * front) * Math.pow(w, 1.4)) * (1 - tuck * ss(0.85, 1, w) + flick * ss(0.8, 1, w)) * edge;
+      return new THREE.Vector3(Math.sin(phi) * rad, yEar + (yb - yEar) * w + 0.02 * front * w, Math.cos(phi) * rad);
+    };
+    geos.push(gridGeo(96, 40, shellPt));
+    const rim = []; for (let j = 0; j <= 20; j++) rim.push(shellPt(0, j / 20)); for (let i = 1; i <= 96; i++) rim.push(shellPt(i / 96, 1)); for (let j = 19; j >= 0; j--) rim.push(shellPt(1, j / 20));
+    geos.push(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(rim), 220, r * 0.028, 8, false));
   };
-  geos.push(gridGeo(72, 40, (u, v) => shellPt(u, v)));
-  // rounded rims so the edges never look paper-thin
-  const rim = []; for (let j = 0; j <= 20; j++) rim.push(shellPt(0, j / 20)); for (let i = 1; i <= 60; i++) rim.push(shellPt(i / 60, 1)); for (let j = 19; j >= 0; j--) rim.push(shellPt(1, j / 20));
-  geos.push(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(rim), 160, r * 0.028, 8, false));
   // blunt straight fringe at brow height
-  const yb = 0.058, kb = 1.13;
-  const bangPt = (u, v) => { const phi = -1.0 + 2.0 * u; const kk = kb - 0.03 * Math.abs(phi); const thEnd = Math.acos(Math.min(0.99, yb / (r * kk * sy))); const th = 0.05 + (thEnd - 0.05) * v; return onHead(th, phi, kk + 0.02 * Math.sin(v * Math.PI) - 0.1 * ss(0.75, 1, v)); }; // fringe tip curls in to the forehead
-  geos.push(gridGeo(40, 16, bangPt));
+  const bluntBangs = () => {
+    const yb = 0.058, kb = 1.13;
+    const bangPt = (u, v) => { const phi = -1.0 + 2.0 * u; const kk = kb - 0.03 * Math.abs(phi); const thEnd = Math.acos(Math.min(0.99, yb / (r * kk * sy))); const th = 0.05 + (thEnd - 0.05) * v; return onHead(th, phi, kk + 0.02 * Math.sin(v * Math.PI) - 0.1 * ss(0.75, 1, v)); }; // fringe tip curls in to the forehead
+    geos.push(gridGeo(40, 16, bangPt));
+  };
+  if (cut === 'bob') { shell(); bluntBangs(); return; }
+  if (cut === 'hime') { // long, sleek and straight + blunt fringe + cheek-length side locks
+    shell({ len: 0.62, flare: 0.18, tuck: 0.05 }); bluntBangs();
+    for (const sd of [-1, 1]) geos.push(gridGeo(8, 14, (u, v) => { const phi = sd * (0.8 + 0.3 * u); const top = onHead(1.15, phi, 1.12); const y = top.y + (-r * 0.66 - top.y) * v; const rad = r * (1.11 + 0.03 * v + 0.02 * Math.sin(u * Math.PI)); return new THREE.Vector3(Math.sin(phi) * rad, y, Math.cos(phi) * rad); }));
+    return;
+  }
+  if (cut === 'jelly') { // short blunt "bell" bob sitting over much longer straight hair (a hard step between them)
+    shell({ yBot: -r * 0.8, flare: 0.1, tuck: 0.22 });
+    shell({ len: 0.6, flare: 0.12, tuck: 0.04, k: 0.07 });
+    bluntBangs(); return;
+  }
+  if (cut === 'wolf') { // choppy layers from the crown down + curtain bangs parted in the middle
+    shell({ yBot: -r * 0.85, jag: 0.5, flare: 0.2, tuck: 0 });
+    shell({ len: 0.2, jag: 0.7, flare: 0.3, tuck: 0, k: 0.05 });
+    for (const sd of [-1, 1]) geos.push(gridGeo(18, 16, (u, v) => { const phi = sd * (0.08 + 0.92 * u); const kk = 1.14 - 0.02 * u; const yb = 0.085 - 0.075 * u; const thEnd = Math.acos(Math.min(0.99, yb / (r * kk * sy))); const th = 0.05 + (thEnd - 0.05) * v; return onHead(th, phi + sd * 0.12 * v * (1 - u), kk + 0.025 * Math.sin(v * Math.PI) - 0.06 * ss(0.8, 1, v)); }));
+    return;
+  }
 }
 let _hairStreaks = null;
 function hairStreakTex() { // subtle vertical streaks so the solid shell still reads as hair
@@ -333,6 +359,7 @@ export function makePerson(o) {
   const sleek = o.hair === 'greasy' && o.hairClean;
   const hairM = new THREE.MeshStandardMaterial({ color: o.hairColor, roughness: oily ? 0.28 : sleek ? 0.42 : 0.5, metalness: oily ? 0.15 : 0.05, map: sleek ? hairStreakTex() : null, side: sleek ? THREE.DoubleSide : THREE.FrontSide });
   const hair = mesh(hairGeometry(o, r), hairM); head.add(hair);
+  const setHair = (cut) => { hair.geometry.dispose(); hair.geometry = hairGeometry({ ...o, hairCut: cut }, r); };
   if (o.dandruff) {
     const fl = new THREE.InstancedMesh(new THREE.SphereGeometry(0.0025, 4, 3), mat('#fffaf0', .8), 80), R = rng(99), m4 = new THREE.Matrix4();
     for (let i = 0; i < 80; i++) { const th = R() * 1.3, ph = R() * 6.28; m4.makeTranslation(Math.sin(th) * Math.sin(ph) * r * 1.1, Math.cos(th) * r * 1.1 * 1.16 + r * 0.03, Math.sin(th) * Math.cos(ph) * r * 1.1 - r * 0.03); fl.setMatrixAt(i, m4); }
@@ -430,7 +457,7 @@ export function makePerson(o) {
   const repaint = (changes) => { Object.assign(o, changes); paintFace(o, Math.max(0, lastCry)); if (nosePimpleMesh) nosePimpleMesh.visible = o.pimples > 0.85; };
   // setBraces(true/false), or a number: how many parts are on (brackets first, the wire last)
   const setBraces = (on) => bracesParts.forEach((b, i) => b.visible = typeof on === 'number' ? i < on : !!on);
-  return { root, head, chest, hips, arms, legs, update, repaint, setBraces, opts: o, meta };
+  return { root, head, chest, hips, arms, legs, update, repaint, setBraces, setHair, opts: o, meta };
 }
 
 // Flies orbiting a world-space point

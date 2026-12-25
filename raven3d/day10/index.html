@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Raven's Glow-Up: Day 10</title>
+<style>
+  @font-face { font-family: Anton; src: url(../fonts/Anton.ttf); }
+  @font-face { font-family: Marker; src: url(../fonts/PermanentMarker.ttf); }
+  @font-face { font-family: Goth; src: url(../fonts/Unifraktur.ttf); }
+  html, body { margin: 0; background: #000; overflow: hidden; }
+  #stage { position: relative; width: 1080px; height: 1920px; transform-origin: 0 0; }
+  #stage canvas, #overlay { position: absolute; left: 0; top: 0; }
+</style>
+</head>
+<body>
+<div id="stage"><div id="overlay"></div></div>
+<script type="importmap">{"imports":{"three":"../node_modules/three/build/three.module.js","three/addons/":"../node_modules/three/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { makeFlies, makePerson } from '../lib/people.js';
+import { makeRaven, makeMilo, makeMom } from '../lib/cast.js';
+import { makeBathroom } from '../lib/sets.js';
+import * as O from '../lib/overlay.js';
+import { checkPeople, checkSet } from '../lib/collide.js';
+const { smooth, lin, clamp, win, outBack, W, H: H_ } = O;
+
+await Promise.all(['Anton', 'Marker', 'Goth'].map(f => document.fonts.load(`40px ${f}`)));
+const VO = await (await fetch('vo_timed.json')).json();
+const CAPS = O.buildCaptions(VO.map(([, start, dur, text]) => ({ start, dur, text })));
+const DURATION = 95.6;
+
+// ---------------- renderer ----------------
+const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+renderer.setSize(W, H_); renderer.setPixelRatio(1);
+renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.2;
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+document.getElementById('stage').prepend(renderer.domElement);
+const env = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture;
+const cam = new THREE.PerspectiveCamera(40, W / H_, 0.005, 80);
+const V = (x, y, z) => new THREE.Vector3(x, y, z);
+const M = (color, rough = .5, extra = {}) => new THREE.MeshStandardMaterial({ color, roughness: rough, ...extra });
+const canvasOf = (w, h, draw) => { const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'), w, h); return c; };
+const ctex = (w, h, draw, rep) => { const t = new THREE.CanvasTexture(canvasOf(w, h, draw)); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; if (rep) { t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(...rep); } return t; };
+const rng = (s => () => (s = (s * 16807) % 2147483647) / 2147483647)(31);
+const mesh = (geo, m, x = 0, y = 0, z = 0) => { const o = new THREE.Mesh(geo, m); o.position.set(x, y, z); o.castShadow = true; o.receiveShadow = true; return o; };
+
+const scene = new THREE.Scene(); scene.environment = env; scene.environmentIntensity = 0.15; scene.background = new THREE.Color('#0c0810');
+
+// ======================= BATHROOM =======================
+const bath = makeBathroom(); scene.add(bath);
+const bathFill = new THREE.PointLight('#fff0dc', 2.5, 5, 1.5); bathFill.position.set(0.2, 2.1, 0.6); bath.add(bathFill);
+
+// ======================= SALON: SHEAR DARKNESS =======================
+const S = V(40, 0, 0);
+const salon = new THREE.Group(); salon.position.copy(S); scene.add(salon);
+{ const wallM = M('#2b1a33', .85);
+  const mk = (w, h, x, y, z, ry, m = wallM) => { const p = mesh(new THREE.PlaneGeometry(w, h), m); p.position.set(x, y, z); p.rotation.y = ry; salon.add(p); return p; };
+  mk(5, 2.9, 0, 1.45, -2.3, 0); mk(5, 2.9, -2.5, 1.45, 0, Math.PI / 2); mk(5, 2.9, 2.5, 1.45, 0, -Math.PI / 2); mk(5, 2.9, 0, 1.45, 2.5, Math.PI);
+  const ft = ctex(256, 256, (c, w, h) => { for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) { c.fillStyle = (i + j) % 2 ? '#e8e4ea' : '#141016'; c.fillRect(i * 64, j * 64, 64, 64); } }, [5, 5]);
+  const floor = mesh(new THREE.PlaneGeometry(5, 5), M('#fff', .3, { map: ft })); floor.rotation.x = -Math.PI / 2; salon.add(floor);
+  const ceil = mesh(new THREE.PlaneGeometry(5, 5), M('#1a1020', .9)); ceil.rotation.x = Math.PI / 2; ceil.position.y = 2.9; salon.add(ceil);
+  // mirror station on the back wall, with bulbs
+  const mirM = M('#4a4a5a', .05, { metalness: 1, envMapIntensity: 1.5 });
+  const mirror = mesh(new THREE.PlaneGeometry(1.3, 1.05), mirM); mirror.position.set(0, 1.5, -2.28); salon.add(mirror);
+  salon.add(mesh(new THREE.BoxGeometry(1.42, 1.17, 0.03), M('#0e0a10', .4), 0, 1.5, -2.3));
+  const bulbM = new THREE.MeshBasicMaterial({ color: '#fff2cc' });
+  for (let i = 0; i < 7; i++) { salon.add(mesh(new THREE.SphereGeometry(0.035, 12, 8), bulbM, -0.62 + i * 0.207, 2.09, -2.26)); }
+  for (let j = 0; j < 5; j++) for (const sx of [-0.71, 0.71]) salon.add(mesh(new THREE.SphereGeometry(0.035, 12, 8), bulbM, sx, 1.05 + j * 0.22, -2.26));
+  salon.add(mesh(new THREE.BoxGeometry(1.8, 0.06, 0.45), M('#0e0a10', .3), 0, 0.85, -2.07)); salon.add(mesh(new THREE.BoxGeometry(1.7, 0.82, 0.4), M('#1a1020', .6), 0, 0.41, -2.08));
+  [['#c77dff', -0.6], ['#ff3b5c', -0.45], ['#111', 0.5], ['#e8e4ea', 0.62], ['#7fd4ff', 0.35]].forEach(([c, x], i) => salon.add(mesh(new THREE.CylinderGeometry(0.035, 0.035, 0.18 + (i % 2) * 0.06, 12), M(c, .3), x, 0.97 + (i % 2) * 0.03, -2.02)));
+  // neon sign (left wall)
+  const neon = new THREE.Mesh(new THREE.PlaneGeometry(1.6, 0.5), new THREE.MeshBasicMaterial({ transparent: true, map: ctex(640, 200, (c, w, h) => { c.shadowColor = '#c77dff'; c.shadowBlur = 24; c.fillStyle = '#e8c8ff'; c.font = '86px Goth'; c.textAlign = 'center'; c.fillText('Shear Darkness', w / 2, 120); c.shadowColor = '#ff3b5c'; c.fillStyle = '#ffc8d0'; c.font = '56px serif'; c.fillText('✂', w / 2, 185); }) }));
+  neon.position.set(-2.48, 1.95, -0.6); neon.rotation.y = Math.PI / 2; salon.add(neon);
+  const neonL = new THREE.PointLight('#c77dff', 2.5, 4, 1.5); neonL.position.set(-2.1, 1.9, -0.6); salon.add(neonL);
+  // waiting bench (right) + snacks
+  salon.add(mesh(new THREE.BoxGeometry(0.45, 0.08, 1.4), M('#5a1428', .5), 1.95, 0.44, 0.5)); salon.add(mesh(new THREE.BoxGeometry(0.45, 0.44, 0.08), M('#0e0a10', .5), 1.95, 0.22, -0.15)); salon.add(mesh(new THREE.BoxGeometry(0.45, 0.44, 0.08), M('#0e0a10', .5), 1.95, 0.22, 1.15));
+  salon.add(mesh(new THREE.BoxGeometry(0.16, 0.22, 0.06), M('#ffd23b', .5), 1.95, 0.6, 1.0));
+  // posters
+  const poster = (draw, w, h, x, y, z, ry) => { const p = mesh(new THREE.PlaneGeometry(w, h), M('#fff', .8, { map: ctex(256, Math.round(256 * h / w), draw) })); p.position.set(x, y, z); p.rotation.y = ry; salon.add(p); };
+  poster((c, w, h) => { c.fillStyle = '#111'; c.fillRect(0, 0, w, h); c.fillStyle = '#ff8fb8'; c.font = '44px Anton'; c.textAlign = 'center'; c.fillText('NO REFUNDS', w / 2, 70); c.fillStyle = '#fff'; c.font = '30px Marker'; c.fillText('only regrets ✂', w / 2, 120); }, 0.5, 0.3, 1.4, 1.75, -2.29, 0);
+}
+// salon chair (Raven faces the mirror, -z)
+const chairG = new THREE.Group(); chairG.position.set(0, 0, -0.95); salon.add(chairG);
+{ const vinyl = M('#0e0a10', .3), metal = M('#c8c8cc', .25, { metalness: .9 });
+  chairG.add(mesh(new THREE.CylinderGeometry(0.28, 0.3, 0.05, 24), metal, 0, 0.025, 0)); chairG.add(mesh(new THREE.CylinderGeometry(0.06, 0.06, 0.35, 14), metal, 0, 0.22, 0));
+  chairG.add(mesh(new THREE.BoxGeometry(0.55, 0.12, 0.5), vinyl, 0, 0.44, 0.0));
+  const back = mesh(new THREE.BoxGeometry(0.52, 0.62, 0.1), vinyl); back.position.set(0, 0.8, 0.27); back.rotation.x = 0.08; chairG.add(back);
+  for (const s of [-1, 1]) chairG.add(mesh(new THREE.BoxGeometry(0.07, 0.05, 0.4), vinyl, s * 0.31, 0.66, 0.02)); }
+const sHemi = new THREE.HemisphereLight('#f0e0ff', '#2a1a30', 1.0); salon.add(sHemi);
+const sSpot = new THREE.SpotLight('#fff4e8', 14, 5, 0.6, 0.6, 1.3); sSpot.position.set(0.2, 2.7, -0.2); sSpot.target.position.set(0, 1.0, -0.95); sSpot.castShadow = true; sSpot.shadow.mapSize.set(1024, 1024); sSpot.shadow.bias = -0.0004; salon.add(sSpot, sSpot.target);
+const sFront = new THREE.PointLight('#ffe8d0', 5, 4, 1.5); sFront.position.set(0, 1.7, -1.85); salon.add(sFront);
+const sRim = new THREE.PointLight('#c77dff', 6, 3, 1.5); sRim.position.set(0.3, 1.9, -0.2); salon.add(sRim);
+const sRim2 = new THREE.PointLight('#7fd4ff', 4, 3, 1.5); sRim2.position.set(-0.4, 1.6, -0.3); salon.add(sRim2);
+
+// ======================= CAST =======================
+const KN = { dirt: 0, stains: 0, grease: 0, teeth: 0.5, pimples: 0, bags: 0.1, smear: 0 };
+const raven = makeRaven(KN, { hoodie: false, top: '#6a1a28', jacket: '#0d0c10', jacketRough: 0.28, sleeve: '#0d0c10', skirt: '#16141a', tights: '#0e0d10' });
+raven.setBraces(true); scene.add(raven.root);
+const cape = mesh(new THREE.ConeGeometry(0.42, 0.75, 28, 1, true), M('#141016', .7, { side: THREE.DoubleSide })); cape.position.set(0, 0.14, 0.02); raven.chest.add(cape);
+const scissors = new THREE.Group(); scene.add(scissors);
+{ const sm = M('#c8ccd4', .2, { metalness: .9 }), hm = M('#ff3b5c', .4); for (const s of [-1, 1]) { const bl = mesh(new THREE.BoxGeometry(0.008, 0.11, 0.003), sm); bl.position.set(0, 0.05, 0); bl.rotation.z = s * 0.18; scissors.add(bl); const h = mesh(new THREE.TorusGeometry(0.016, 0.004, 6, 14), hm); h.position.set(s * 0.016, -0.025, 0); scissors.add(h); } }
+const mom = makeMom(); bath.add(mom.root);
+const rox = makePerson({ seed: 77, skin: '#e8c4a8', eye: '#3a2a4a', hairColor: '#9a4cff', hair: 'short', top: '#111014', jacket: '#1e1a22', jacketRough: .8, sleeve: '#111014', pants: '#141418', shoes: '#0b0b0b', boots: true, build: 'f', height: 1.02, lips: '#5a1428', liner: true, lashes: true, earring: true, droop: 0.08 });
+const milo = makeMilo();
+salon.add(rox.root, milo.root);
+{ const gm = M('#222', .3); for (const s of [-1, 1]) { const r = new THREE.Mesh(new THREE.TorusGeometry(0.026, 0.003, 8, 20), gm); r.position.set(s * 0.043, 0.008, 0.112); milo.head.add(r); } }
+const glove = mesh(new THREE.SphereGeometry(0.045, 14, 10), M('#ffd23b', .35)); glove.scale.set(1, 1.5, 0.8); glove.position.set(0, -0.04, 0); rox.arms[1].hand.add(glove);
+const roxScis = scissors.clone(); rox.arms[0].hand.add(roxScis); roxScis.position.set(0, -0.06, 0.03);
+const rPhone = mesh(new THREE.BoxGeometry(0.07, 0.14, 0.008), M('#1a1a1a', .3)); rPhone.position.set(0, -0.08, 0.03); rPhone.rotation.set(-1.25, 0, 0); raven.arms[1].hand.add(rPhone);
+const flies = makeFlies(2); scene.add(flies);
+flies.children.forEach((f, i) => { for (const s of [-1, 1]) { const e = new THREE.Mesh(new THREE.SphereGeometry(0.0024, 10, 8), M('#8b0f16', .2)); e.position.set(s * 0.0035, 0.003, 0.0105); f.add(e); } if (i === 1) f.scale.setScalar(0.72); });
+// ---------------- helpers ----------------
+const headPos = (p) => p.head.getWorldPosition(new THREE.Vector3());
+const HL = (p, x, y, z) => p.head.localToWorld(V(x, y, z));
+function project(v) { const p = v.clone().project(cam); return [(p.x + 1) / 2 * W, (1 - p.y) / 2 * H_]; }
+function walker(path, t, stride = 0.62) {
+  let i = 0; while (i < path.length - 2 && t > path[i + 1][0]) i++;
+  const [ta, xa, za] = path[i], [tb, xb, zb] = path[i + 1];
+  const k = clamp((t - ta) / (tb - ta));
+  const x = xa + (xb - xa) * k, z = za + (zb - za) * k;
+  let dist = 0; for (let j = 0; j < i; j++) dist += Math.hypot(path[j + 1][1] - path[j][1], path[j + 1][2] - path[j][2]);
+  dist += Math.hypot(xb - xa, zb - za) * k;
+  const moving = (xb !== xa || zb !== za) && t > ta && t < tb;
+  return { x, z, walk: moving ? 1 : 0, phase: dist / stride * Math.PI, yaw: (xb !== xa || zb !== za) ? Math.atan2(xb - xa, zb - za) : null };
+}
+const big = (t, a, b, txt, col, y, size = 170, rot = 0) => { const v = win(t, a, b, 0.1); if (v <= 0) return ''; return `<g opacity="${v}" transform="translate(540 ${y}) rotate(${rot}) scale(${0.7 + 0.3 * outBack(t, a, a + 0.25)})"><text x="0" y="0" font-size="${size}" text-anchor="middle" fill="${col}" stroke="#000" stroke-width="${size * 0.12}" stroke-linejoin="round" paint-order="stroke" style="font-family:Anton, 'Noto Color Emoji'">${txt}</text></g>`; };
+const pill = (t, a, b, txt, bg, y, size = 76, fg = '#0f0a14') => { const v = outBack(t, a, a + 0.35) * (1 - smooth(t, b - 0.25, b)); if (v <= 0) return ''; const w = txt.length * size * 0.5 + 90; return `<g transform="translate(540 ${y}) scale(${v})"><rect x="${-w / 2}" y="${-size * 1.05}" width="${w}" height="${size * 1.65}" rx="${size * 0.82}" fill="${bg}" stroke="#000" stroke-width="8"/><text x="0" y="${size * 0.3}" font-size="${size}" text-anchor="middle" fill="${fg}" style="font-family:Anton, 'Noto Color Emoji'">${txt}</text></g>`; };
+const tag = (t, a, b, txt, x, y, col = '#ff3b5c', rot = 0, size = 64) => { const v = outBack(t, a, a + 0.3) * (1 - smooth(t, b - 0.2, b)); if (v <= 0) return ''; return `<g transform="translate(${x} ${y}) rotate(${rot}) scale(${v})"><text x="0" y="0" font-size="${size}" text-anchor="middle" fill="#fff" stroke="${col}" stroke-width="16" stroke-linejoin="round" paint-order="stroke" style="font-family:Marker, 'Noto Color Emoji'">${txt}</text></g>`; };
+function commentCard(t, a, b) {
+  const v = outBack(t, a, a + 0.4) * (1 - smooth(t, b - 0.3, b)); if (v <= 0) return '';
+  const likes = Math.round(909 * smooth(t, a + 0.3, a + 2.2)).toLocaleString('en-US');
+  const heart = 1 + 0.25 * Math.max(0, Math.sin((t - a) * 9)) * (t < a + 2.6 ? 1 : 0);
+  return `<g transform="translate(540 1440) scale(${v}) translate(-460 -140)">
+    <rect width="920" height="280" rx="36" fill="#fff" stroke="#000" stroke-width="6"/>
+    <circle cx="80" cy="90" r="46" fill="#2a2a30"/><text x="80" y="110" font-size="54" text-anchor="middle" style="font-family:'Noto Color Emoji'">🎤</text>
+    <text x="148" y="78" font-size="34" fill="#8a8a8a" style="font-family:Inter, 'Noto Color Emoji';font-weight:700">@tristianus1 · 📌 pinned</text>
+    <text x="148" y="146" font-size="42" fill="#111" style="font-family:Inter, 'Noto Color Emoji';font-weight:800">GET A HAIRCUT FOR THE</text>
+    <text x="148" y="198" font-size="42" fill="#111" style="font-family:Inter, 'Noto Color Emoji';font-weight:800">SELF ESTEEMMMMM</text>
+    <text x="148" y="252" font-size="30" fill="#8a8a8a" style="font-family:Inter, 'Noto Color Emoji';font-weight:700">Reply · ❤️ by author</text>
+    <g transform="translate(840 140) scale(${heart})"><text x="0" y="0" font-size="62" text-anchor="middle" style="font-family:'Noto Color Emoji'">❤️</text></g>
+    <text x="840" y="205" font-size="34" text-anchor="middle" fill="#ff2c55" style="font-family:Anton">${likes}</text></g>`;
+}
+// the magic-mirror try-on frame
+function tryOn(t, a, b, letter, name, emo, l1, l2, col) {
+  const v = smooth(t, a, a + 0.3) * (1 - smooth(t, b - 0.3, b)); if (v <= 0) return '';
+  const k = outBack(t, a + 0.1, a + 0.5);
+  return `<g opacity="${v}"><rect x="30" y="250" width="1020" height="1420" rx="60" fill="none" stroke="${col}" stroke-width="14" stroke-dasharray="40 18"/>
+    <g transform="translate(540 500) scale(${k})"><rect x="-300" y="-55" width="600" height="90" rx="45" fill="#0f0a14" stroke="${col}" stroke-width="6"/><text x="0" y="14" font-size="46" text-anchor="middle" fill="#fff" style="font-family:Anton, 'Noto Color Emoji'">✨ TRY-ON ${letter}: ${name} ${emo}</text></g>
+    <g transform="translate(540 1500) scale(${k})"><rect x="-380" y="-110" width="760" height="170" rx="30" fill="#0f0a14" fill-opacity=".82" stroke="${col}" stroke-width="5"/><text x="0" y="-38" font-size="40" text-anchor="middle" fill="${col}" style="font-family:Marker, 'Noto Color Emoji'">${l1}</text><text x="0" y="22" font-size="40" text-anchor="middle" fill="#fff" style="font-family:Marker, 'Noto Color Emoji'">${l2}</text></g></g>`;
+}
+
+// ---------------- the timeline ----------------
+let lastCut = '';
+function frameInner(t, final) {
+  let ov = '';
+  const camPos = V(0, 1.4, 1.5), camTgt = V(0, 1.2, 0); let fov = 40, offY = 0;
+  const where = t < 16.2 ? 'bath' : 'salon';
+  bath.visible = where === 'bath'; salon.visible = where === 'salon';
+  scene.background.set('#0c0810');
+  if (where === 'bath') bath.update(t, { open: 1, water: 0, steam: 0, webOn: 0 });
+
+  // hair: the try-ons (and again behind the poll)
+  const cut = (t > 39.6 && t < 45.8) || (t > 83.7 && t < 86.0) ? 'wolf' : (t > 47.8 && t < 56.5) || (t > 86.0 && t < 88.3) ? 'hime' : (t > 56.6 && t < 65.1) || (t > 88.3 && t < 90.7) ? 'jelly' : 'bob';
+  if (cut !== lastCut) { raven.setHair(cut); lastCut = cut; }
+
+  // ---- Raven ----
+  let st = {}, P, yaw;
+  if (where === 'bath') { P = V(0.45, 0, -0.15); yaw = Math.PI / 2;
+    const snip = t > 9.6 && t < 14.4;
+    st = { phoneUp: snip ? 1 : 0, headRoll: snip ? -0.15 : 0, sad: t < 9.6 ? 0.25 : 0, lookY: 0.05, headYaw: t > 13.8 ? 0.7 : 0 }; }
+  else { P = S.clone().add(V(0, 0, -0.98)); yaw = Math.PI;
+    const spin = t > 65.6 && t < 69.4 ? smooth(t, 65.6, 69.4) * Math.PI * 6 : 0; yaw += spin;
+    st = { sit: 1, seatY: 0.5, lean: -0.05, smile: (t > 45.8 && t < 47.6) || (t > 54.4 && t < 56.5) || (t > 63 && t < 65) ? 0.6 : t > 78.8 && t < 81.4 ? 0.4 : 0.15, sad: t > 74.4 && t < 78.6 ? 0.4 : 0, headPitch: t > 74.2 && t < 78.8 ? 0.25 : 0, lookY: t > 74.2 && t < 78.8 ? -0.3 : 0, phoneUp: t > 74.2 && t < 79.6 ? 0.62 : 0, headYaw: (t > 33 && t < 35.4) ? 0.2 : 0 };
+    chairG.rotation.y = spin; }
+  raven.root.position.copy(P); raven.root.rotation.set(0, yaw, 0); raven.update(st, t);
+  cape.visible = where === 'salon'; rPhone.visible = where === 'salon' && t > 74.2 && t < 79.6;
+  // scissors: in Raven's hand, then Mom confiscates them
+  scissors.visible = where === 'bath' && t > 9.6;
+  if (scissors.visible) { const hand = t < 14.6 ? raven.arms[1].hand : mom.arms[1].hand; hand.updateMatrixWorld(true); scissors.position.copy(hand.localToWorld(V(0, -0.07, 0.03))); scissors.quaternion.copy(hand.getWorldQuaternion(new THREE.Quaternion())); const snap = t < 13.6 ? Math.sin(t * 14) * 0.2 : 0; scissors.children.forEach((c, i) => { if (i % 2 === 0) c.rotation.z = (i === 0 ? -1 : 1) * (0.18 + snap); }); }
+
+  // ---- Mom ----
+  mom.root.visible = where === 'bath' && t > 13.0;
+  if (mom.root.visible) { const w = walker([[13.0, 1.05, 1.15], [14.0, 0.95, 0.45], [99, 0.95, 0.45]], t, 0.55); mom.root.position.set(w.x, 0, w.z); mom.root.rotation.y = t > 14 ? Math.atan2(0.45 - 0.95, -0.15 - 0.45) : w.yaw; mom.update({ walk: w.walk, phase: w.phase, phoneUp: t > 14.2 && t < 14.9 ? 0.8 : 0, armsCross: t > 15 ? 0.8 : 0, sad: 0, headPitch: 0.05 }, t); }
+
+  // ---- Rox + Milo (salon local coords) ----
+  rox.root.visible = milo.root.visible = where === 'salon';
+  if (where === 'salon') {
+    let rs = {}, rp, ry = Math.PI + 0.55;
+    if (t < 20.8) { rp = V(1.8, 0, 2.2); rox.root.visible = false; }
+    else if (t < 22.6) { const w = walker([[20.8, 1.6, 1.9], [22.4, 0.5, -0.45], [99, 0.5, -0.45]], t, 0.6); rp = V(w.x, 0, w.z); ry = t > 22.4 ? ry : w.yaw; rs = { walk: w.walk, phase: w.phase }; }
+    else { rp = V(0.5, 0, -0.45); const touch = (t > 28.6 && t < 32.8) || (t > 39.6 && t < 65) ; rs = { phoneUp: touch ? 0.95 : 0, armsCross: t > 69.8 && t < 74 ? 0.8 : 0, smile: 1, headRoll: t > 25.0 && t < 28.4 ? 0.1 : 0, wave: t > 25.2 && t < 28.4 ? 1 : 0 }; }
+    rox.root.position.copy(rp); rox.root.rotation.y = ry; rox.update(rs, t);
+    glove.visible = t > 25.6; roxScis.visible = t > 69.8;
+    milo.root.position.set(1.95, 0, 0.45); milo.root.rotation.y = -Math.PI / 2 - 0.35; milo.update({ sit: 1, seatY: 0.48, smile: 1, headYaw: 0.1, wave: (t > 45.8 && t < 47.0) ? 1 : 0, phoneUp: t > 16 && t < 20.6 ? 0.5 : 0 }, t);
+  }
+  flies.update(headPos(raven), t);
+
+  // ---- camera ----
+  const SS = (x, y, z) => S.clone().add(V(x, y, z));
+  const mirrorCam = (dz = 0, h = 1.3) => { camPos.copy(SS(0.05, h, -1.95 + dz)); camTgt.copy(headPos(raven)).add(V(0, -0.08, 0)); };
+  if (t < 9.5) { camPos.copy(HL(raven, 0.0, -0.02, 0.85 - 0.12 * smooth(t, 0, 9.5))); camTgt.copy(HL(raven, 0, -0.08, 0)); fov = 40; }
+  else if (t < 13.5) { camPos.copy(HL(raven, 0.15, 0.05, 0.75)); camTgt.copy(HL(raven, 0.05, 0.02, 0)); fov = 40; }
+  else if (t < 16.1) { camPos.set(-0.55, 1.6, 1.0); camTgt.set(0.75, 1.25, 0.15); fov = 50; }
+  else if (t < 20.7) { camPos.copy(SS(-1.4, 1.7, 1.9)); camTgt.copy(SS(0.4, 1.0, -0.8)); fov = 54; }
+  else if (t < 24.9) { camPos.copy(t < 22.5 ? SS(-1.0, 1.6, 1.4) : HL(rox, -0.12, 0.0, 0.85)); camTgt.copy(t < 22.5 ? SS(0.6, 1.2, 0.2) : HL(rox, 0, -0.03, 0)); fov = t < 22.5 ? 50 : 40; }
+  else if (t < 28.5) { camPos.copy(HL(rox, 0.05, -0.12, 1.1)); camTgt.copy(HL(rox, 0.05, -0.15, 0)); fov = 46; }
+  else if (t < 35.5) { mirrorCam(); fov = 40; }
+  else if (t < 39.5) { camPos.copy(HL(rox, -0.12, 0.0, 0.85)); camTgt.copy(HL(rox, 0, -0.03, 0)); fov = 40; }
+  else if (t < 45.7) { mirrorCam(-0.1, 1.25); camTgt.y -= 0.12; fov = 44; }
+  else if (t < 47.7) { camPos.copy(HL(milo, 0.05, 0.0, 0.8)); camTgt.copy(HL(milo, 0, -0.03, 0)); fov = 40; }
+  else if (t < 54.3) { mirrorCam(-0.1, 1.25); camTgt.y -= 0.12; fov = 44; }
+  else if (t < 56.5) { mirrorCam(0.15); fov = 36; }
+  else if (t < 63.1) { mirrorCam(-0.1, 1.25); camTgt.y -= 0.12; fov = 44; }
+  else if (t < 65.1) { camPos.copy(HL(milo, 0.05, 0.0, 0.8)); camTgt.copy(HL(milo, 0, -0.03, 0)); fov = 40; }
+  else if (t < 69.7) { camPos.copy(SS(-0.9, 1.45, -2.05)); camTgt.copy(SS(0, 1.0, -0.95)); fov = 50; }
+  else if (t < 74.1) { camPos.copy(HL(rox, -0.12, 0.0, 0.85)); camTgt.copy(HL(rox, 0, -0.03, 0)); fov = 40; }
+  else if (t < 81.3) { mirrorCam(0.25); fov = 32; offY = t < 78.8 ? 430 : 0; }
+  else { mirrorCam(-0.05, 1.45); fov = 44; }
+
+  // ---- overlays ----
+  if (t > 1.5 && t < 4.5) { const v = outBack(t, 1.6, 1.9) * (1 - smooth(t, 4.2, 4.5)); ov += `<g transform="translate(540 640) rotate(-8) scale(${v})"><rect x="-370" y="-85" width="740" height="150" rx="18" fill="#000" fill-opacity=".35" stroke="#e8d25a" stroke-width="12"/><text x="0" y="30" font-size="84" text-anchor="middle" fill="#e8d25a" style="font-family:Anton, 'Noto Color Emoji'">YOU VOTED: HAIRCUT ✂️</text></g>`; }
+  ov += commentCard(t, 4.7, 9.5);
+  ov += tag(t, 10.2, 13.5, 'kitchen scissors 😬✂️', 540, 1420, '#ff3b5c', -4, 60);
+  if (t > 13.7 && t < 16.1) { const [x, y] = project(headPos(mom).add(V(0, 0.32, 0))); ov += O.nameTag(t, 13.8, 16.1, 'MOM', 'confiscated ✂️', Math.min(Math.max(x, 260), 820), Math.max(y, 640), '#e7a9c2'); }
+  if (t > 16.4 && t < 20.7) ov += pill(t, 16.6, 20.7, '💈 SHEAR DARKNESS', '#c77dff', 1560, 66, '#fff');
+  if (t > 18.4 && t < 20.7) ov += tag(t, 18.5, 20.7, 'moral support 🍿', 760, 1300, '#8fbf9f', 5, 50);
+  if (t > 22.6 && t < 24.9) { const [x, y] = project(headPos(rox).add(V(0, 0.32, 0))); ov += O.nameTag(t, 22.7, 24.9, 'ROX', 'stylist · never misses ✂️', Math.min(Math.max(x, 260), 820), Math.max(y, 640), '#c77dff'); }
+  ov += tag(t, 25.8, 28.4, '🧤 just in case', 540, 1420, '#ffd23b', -3, 62);
+  if (t > 30.5 && t < 32.8) ov += pill(t, 30.6, 32.8, 'SHAPE: 0/10 💀', '#fff', 1560, 64);
+  ov += tryOn(t, 39.7, 45.8, 'A', 'WOLF CUT', '🐺', 'choppy layers · curtain bangs', 'messy on purpose. rock star.', '#ffb84a');
+  ov += tryOn(t, 47.9, 56.55, 'B', 'HIME CUT', '🖤', 'long + sleek · blunt bangs', 'face-framing pieces. haunted.', '#ff8fb8');
+  ov += tryOn(t, 56.7, 63.15, 'C', 'JELLYFISH CUT', '🪼', 'sharp bob on top · long under', 'the edgiest one. people stare.', '#7fd4ff');
+  if (t > 45.9 && t < 47.7) ov += big(t, 46.0, 47.7, '😳', '#fff', 1400, 160);
+  if (t > 63.3 && t < 65.1) ov += big(t, 63.4, 65.1, '🥹', '#fff', 1400, 160);
+  if (t > 66 && t < 69.7) ov += tag(t, 66.2, 69.7, 'spin #3 😵‍💫', 540, 1420, '#c77dff', -3, 62);
+  if (t > 70.6 && t < 74.1) ov += tag(t, 70.7, 74.1, 'scissors: on hold ✂️⏸️', 540, 1420, '#c77dff', 3, 56);
+  ov += O.phone(t, 74.3, 78.7, [[75.2, "saw ur at a salon lol", false], [76.6, "a haircut won't fix u 💀", false]], 'Ashley 🎀');
+  if (t > 78.9 && t < 81.3) ov += big(t, 79.2, 81.3, 'WATCH ME. 🖤', '#c77dff', 1440, 120, -4);
+  ov += `<rect width="${W}" height="${H_}" fill="#000" opacity="${0.5 * smooth(t, 81.4, 81.8)}"/>`;
+  ov += O.pollCard(t, 81.4, [['A', 'WOLF cut', '🐺'], ['B', 'HIME cut', '🖤'], ['C', 'JELLYFISH cut', '🪼']], 'PICK RAVEN\'S', 'NEW HAIRCUT', 'DAY 11 IS UP TO YOU', 'most votes = the cut on Day 11 ✂️', [83.7, 86.0, 88.3, 90.7], 'COMMENT A, B OR C 👇');
+
+  cam.position.copy(camPos); cam.fov = fov;
+  if (offY) cam.setViewOffset(W, H_, 0, offY, W, H_); else cam.clearViewOffset();
+  cam.updateProjectionMatrix(); cam.lookAt(camTgt); cam.updateMatrixWorld();
+  scene.updateMatrixWorld(true);
+  if (!final) return;
+  renderer.toneMappingExposure = 1.15;
+  renderer.render(scene, cam);
+
+  ov += `<rect width="${W}" height="${H_}" fill="#000" opacity="${[16.2].reduce((m, s) => Math.max(m, 1 - smooth(Math.abs(t - s), 0, 0.22)), 0)}"/>`;
+  const tv = 1 - smooth(t, 4.2, 4.7);
+  if (tv > 0) {
+    const g = (t > 0.3 && t < 0.42) || (t > 2.1 && t < 2.2) ? 12 : 0;
+    ov += `<g opacity="${tv * smooth(t, 0.05, 0.35)}">
+      <rect x="0" y="1200" width="${W}" height="420" fill="#000" opacity=".45"/>
+      <text x="${540 + g}" y="1400" font-size="210" text-anchor="middle" fill="#ff3b5c" opacity=".7" style="font-family:Anton">DAY 10</text>
+      <text x="${540 - g}" y="1400" font-size="210" text-anchor="middle" fill="#3bc9ff" opacity=".7" style="font-family:Anton">DAY 10</text>
+      <text x="540" y="1400" font-size="210" text-anchor="middle" fill="#fff" style="font-family:Anton">DAY 10</text>
+      <text x="540" y="1540" font-size="92" text-anchor="middle" fill="#c77dff" stroke="#000" stroke-width="10" paint-order="stroke" style="font-family:Goth">Raven's Glow-Up</text></g>`;
+  }
+  ov += O.captions(t, CAPS, t > 81.4 ? 300 : 380);
+  if (t > 4.7) ov += `<g opacity="${smooth(t, 4.7, 5.1)}"><rect x="40" y="150" width="290" height="66" rx="33" fill="#000" opacity=".55"/><text x="185" y="197" font-size="40" text-anchor="middle" fill="#fff" style="font-family:Anton, 'Noto Color Emoji'">DAY 10 / 30 🖤</text></g>`;
+  ov += `<rect width="${W}" height="${H_}" fill="url(#vig)"/>`;
+  ov += `<rect width="${W}" height="${H_}" fill="#000" opacity="${smooth(t, 94.9, 95.6)}"/>`;
+  document.getElementById('overlay').innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H_}"><defs><radialGradient id="vig" cx="50%" cy="45%" r="78%"><stop offset=".6" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".6"/></radialGradient></defs>${ov}</svg>`;
+}
+
+function frameFn(t) { frameInner(t, false); frameInner(t, true); }
+raven.name = 'Raven'; rox.name = 'Rox'; milo.name = 'Milo'; mom.name = 'Mom';
+window.checkCollisions = (t) => { frameInner(t, false); frameInner(t, false);
+  return checkPeople([raven, rox, milo, mom].filter(p => p.root.visible !== false), t); };
+window.DURATION = DURATION;
+window.renderAt = frameFn;
+for (const t of [1, 20, 42, 50, 60, 80]) frameFn(t);
+window.READY = true;
+
+if (!location.search.includes('render')) {
+  const stg = document.getElementById('stage');
+  const fit = () => stg.style.transform = `scale(${Math.min(innerWidth / W, innerHeight / H_)})`; addEventListener('resize', fit); fit();
+  const t0 = performance.now(); (function loop() { frameFn(((performance.now() - t0) / 1000) % DURATION); requestAnimationFrame(loop); })();
+}
+</script>
+</body>
+</html>
