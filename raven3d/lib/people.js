@@ -133,7 +133,8 @@ function sleekHair(o, r, sy, onHead, geos) {
   const cut = o.hairCut || 'bob';
   // one sculpted shell: len = how far below the head it hangs, yBot overrides the end height, jag = choppy uneven ends,
   // flare = how much it puffs out toward the ends, tuck = how much the ends curl under, k = inset (for an under-layer)
-  const shell = ({ len = o.hairLen || 0.36, yBot = null, jag = 0, flare = 0.5, tuck = 0.12, flick = 0, k = 0 } = {}) => {
+  const shell = ({ len = o.hairLen || 0.36, yBot = null, jag = 0, flare = 0.5, tuck = 0.12, flick = 0, k = 0, tint = false } = {}) => {
+    const n0 = geos.length;
     const yB = yBot ?? (-r * 1.0 - len * 0.72);
     const shellPt = (u, v) => {
       const phi = P0 + u * (Math.PI * 2 - 2 * P0);
@@ -148,6 +149,7 @@ function sleekHair(o, r, sy, onHead, geos) {
     geos.push(gridGeo(96, 40, shellPt));
     const rim = []; for (let j = 0; j <= 20; j++) rim.push(shellPt(0, j / 20)); for (let i = 1; i <= 96; i++) rim.push(shellPt(i / 96, 1)); for (let j = 19; j >= 0; j--) rim.push(shellPt(1, j / 20));
     geos.push(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(rim), 220, r * 0.028, 8, false));
+    if (tint) for (let i = n0; i < geos.length; i++) geos[i].userData.tint = true;
   };
   // blunt straight fringe at brow height
   const bluntBangs = () => {
@@ -168,7 +170,7 @@ function sleekHair(o, r, sy, onHead, geos) {
   }
   if (cut === 'wolf') { // choppy layers from the crown down + curtain bangs parted in the middle
     shell({ yBot: -r * 0.85, jag: 0.5, flare: 0.2, tuck: 0 });
-    shell({ len: 0.2, jag: 0.7, flare: 0.3, tuck: 0, k: 0.05 });
+    shell({ len: 0.2, jag: 0.7, flare: 0.3, tuck: 0, k: 0.05, tint: true });
     for (const sd of [-1, 1]) geos.push(gridGeo(18, 16, (u, v) => { const phi = sd * (0.08 + 0.92 * u); const kk = 1.14 - 0.02 * u; const yb = 0.085 - 0.075 * u; const thEnd = Math.acos(Math.min(0.99, yb / (r * kk * sy))); const th = 0.05 + (thEnd - 0.05) * v; return onHead(th, phi + sd * 0.12 * v * (1 - u), kk + 0.025 * Math.sin(v * Math.PI) - 0.06 * ss(0.8, 1, v)); }));
     return;
   }
@@ -242,7 +244,10 @@ function hairGeometry(o, r) {
     const N = 80;
     for (let i = 0; i < N; i++) { const phi = R() * Math.PI * 2; geos.push(strand([onHead(0.3 * Math.PI + 0.32 * Math.PI * (1 - Math.cos(phi)) / 2, phi, 1.02), onHead(0.3 * Math.PI, phi, 1.07), new THREE.Vector3(0, r * 1.3, -r * 0.3)], r * 0.035)); }
   }
-  return mergeGeometries(geos.map(g => g.index ? g.toNonIndexed() : g));
+  // per-vertex colour, so an under-layer can be dyed (the purple peekaboo)
+  const base = new THREE.Color(o.hairColor), peek = new THREE.Color(o.peekaboo || o.hairColor);
+  const flat = geos.map(g => { const t = g.userData.tint; const n = g.index ? g.toNonIndexed() : g; const pos = n.attributes.position; const cols = new Float32Array(pos.count * 3); for (let i = 0, j = 0; j < pos.count; i += 3, j++) { let c = base; if (t) { const ph = Math.atan2(pos.getX(j), pos.getZ(j)); if (Math.sin(ph * 5 + 0.6) > 0.15 && pos.getY(j) < r * 0.35) c = peek; } cols[i] = c.r; cols[i + 1] = c.g; cols[i + 2] = c.b; } n.setAttribute('color', new THREE.BufferAttribute(cols, 3)); return n; });
+  return mergeGeometries(flat);
 }
 
 // ---------- torso ----------
@@ -359,7 +364,8 @@ export function makePerson(o) {
   const sleek = o.hair === 'greasy' && o.hairClean;
   const hairM = new THREE.MeshStandardMaterial({ color: o.hairColor, roughness: oily ? 0.28 : sleek ? 0.42 : 0.5, metalness: oily ? 0.15 : 0.05, map: sleek ? hairStreakTex() : null, side: sleek ? THREE.DoubleSide : THREE.FrontSide });
   const hair = mesh(hairGeometry(o, r), hairM); head.add(hair);
-  const setHair = (cut) => { hair.geometry.dispose(); hair.geometry = hairGeometry({ ...o, hairCut: cut }, r); };
+  hairM.vertexColors = true; hairM.color.set('#ffffff');
+  const setHair = (cut, peekaboo = null) => { hair.geometry.dispose(); hair.geometry = hairGeometry({ ...o, hairCut: cut, peekaboo }, r); };
   if (o.dandruff) {
     const fl = new THREE.InstancedMesh(new THREE.SphereGeometry(0.0025, 4, 3), mat('#fffaf0', .8), 80), R = rng(99), m4 = new THREE.Matrix4();
     for (let i = 0; i < 80; i++) { const th = R() * 1.3, ph = R() * 6.28; m4.makeTranslation(Math.sin(th) * Math.sin(ph) * r * 1.1, Math.cos(th) * r * 1.1 * 1.16 + r * 0.03, Math.sin(th) * Math.cos(ph) * r * 1.1 - r * 0.03); fl.setMatrixAt(i, m4); }
