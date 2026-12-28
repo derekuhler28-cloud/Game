@@ -4,7 +4,7 @@
 
 Story so far: you voted **A, ask Vex to join**, and the top comment added a side quest: @koithorne27, "A but also get rid of the fliessss" (6,649 likes, pinned).
 
-So first: the flies. They've followed Raven since Day 1. "Okay. Eviction day." She opened the window, waved a magazine, asked nicely. They flew right back. She tried a jar. They sat on the jar. "Seriously. You have to go." Then the flies looked up at her with their tiny red eyes and started crying. Tiny. Fly. Tears. Raven: "Ugh. FINE. You can stay. Goths keep creepy pets. That's the only reason." (She was not crying. Her eyeliner was just running.)
+So first: the flies. They've followed Raven since Day 1. "Okay. Eviction day." She opened the window, waved a magazine, asked nicely. They flew right back. She tried a jar. They sat on the jar. "Seriously. You have to go." Then the flies looked up at her with their tiny red eyes and started crying. Tiny. Fly. Tears. Raven, softly, with a little smile: "Okay, okay. Fine. You can stay. Goths keep creepy pets anyway." She tried to sound tough. She did not. (Her eyeliner was just running.)
 
 At school, Vex was drumming on the lockers again. "Um. Do you wanna be in a band?" Vex: "Who's in it?" Milo: "Hi. Keytar." Vex: "Are those flies following you?" Raven: "They're my emotional support flies. Problem?" Vex: "That's kind of metal. I'm in." 🥁
 
@@ -13,7 +13,7 @@ The band: Raven 🎤, Milo 🎹, Vex 🥁, and two flies 🪰🪰. One problem: 
 ## TikTok caption (copy/paste)
 
 ```
-@koithorne27 said "A but also get rid of the fliessss" (6,649 likes) so she TRIED 🪰 but they cried 😭 now they're her emotional support flies and VEX IS IN 🥁 A fix Nonna's guitar B pick a band name, comment A or B 👇 #glowup #storytime #animation #3danimation #goth #band #30daychallenge #fyp
+@koithorne27 said "A but also get rid of the fliessss" (6,649 likes) so she TRIED 🪰 but they cried 😭 she said "fine" (softly 🥹) and now they're her emotional support flies and VEX IS IN 🥁 A fix Nonna's guitar B pick a band name, comment A or B 👇 #glowup #storytime #animation #3danimation #goth #band #30daychallenge #fyp
 ```
 
 ## Instagram Reels caption
@@ -26,8 +26,8 @@ You voted A. And @koithorne27 had one more request (6,649 likes 🙌):
 
 Raven tried. She really did. 🪟🗞️🫙
 The flies flew right back. Then they looked at her with their tiny red eyes... and cried. 🥺😭
-"Ugh. FINE. You can stay. Goths keep creepy pets." 😤🖤
-(she was not crying. her eyeliner was just running.)
+"Okay, okay... fine. You can stay. Goths keep creepy pets anyway." 🥹🖤
+(she tried to sound tough. she did not. her eyeliner was just running.)
 
 Then she asked Vex.
 "Are those flies following you?"

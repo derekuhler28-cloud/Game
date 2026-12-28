@@ -172,8 +172,8 @@ function frameInner(t, final) {
     else if (t < 24.7) { const w = walker([[17.2, 0.1, 0.2], [18.4, -1.0, -1.65], [99, -1.0, -1.65]], t, 0.62); P = V(w.x, 0, w.z); yaw = t < 18.4 ? w.yaw : Math.PI; st = { walk: w.walk, phase: w.phase, wave: t > 18.6 && t < 21.8 ? 1 : 0, headYaw: t > 22 ? 0.6 * smooth(t, 22, 22.6) : 0, sad: t > 22.2 ? 0.4 : 0 }; }
     else if (t < 28.7) { const w = walker([[24.7, -1.0, -1.65], [25.6, -0.95, -0.3], [99, -0.95, -0.3]], t, 0.62); P = V(w.x, 0, w.z); yaw = t < 25.6 ? w.yaw : -Math.PI / 2; st = { walk: w.walk, phase: w.phase, phoneUp: t > 25.8 && t < 26.6 ? 0.5 : 0, headPitch: 0.35, sad: t > 26.8 ? 0.5 : 0 }; }
     else { const w = walker([[28.7, -0.95, -0.3], [29.6, -0.2, 0.1], [99, -0.2, 0.1]], t, 0.62); P = V(w.x, 0, w.z); yaw = t < 29.6 ? w.yaw : 0;
-      const tough = t > 42.8 && t < 47.8;
-      st = { walk: w.walk, phase: w.phase, phoneUp: t > 29.8 && t < 32.2 ? 0.35 : 0, sad: t > 32.2 && t < 42.8 ? 0.4 + 0.4 * smooth(t, 37, 38) : 0, armsCross: tough || t > 47.8 ? 1 : 0, headYaw: tough ? -0.55 : t > 47.8 ? -0.25 : 0, headPitch: tough ? -0.12 : t < 42.8 ? 0.12 : 0, cry: t > 39.8 && t < 42.8 ? 0.4 : t > 47.8 ? 0.7 : 0, smile: t > 50.5 ? 0.3 : 0 }; }
+      const tough = false, soft = t > 42.8;
+      st = { walk: w.walk, phase: w.phase, phoneUp: t > 29.8 && t < 32.2 ? 0.35 : 0, sad: t > 32.2 && t < 42.8 ? 0.4 + 0.4 * smooth(t, 37, 38) : 0, armsCross: t > 47.8 ? 0.6 : 0, headYaw: soft && t < 47.8 ? -0.18 : 0, headRoll: soft ? 0.12 : 0, headPitch: t < 42.8 ? 0.12 : 0.05, cry: t > 39.8 && t < 42.8 ? 0.4 : t > 47.8 ? 0.6 : 0, smile: soft ? 0.75 : 0, wave: t > 43.6 && t < 45.2 ? 0.5 : 0 }; }
   } else {
     const w = walker([[52.2, 0.1, 2.6], [56.0, 0.1, -0.95], [99, 0.1, -0.95]], t, 0.66); P = H.clone().add(V(w.x, 0, w.z));
     yaw = t < 56 ? w.yaw : t > 75.8 && t < 80.4 ? Math.PI - 0.3 : t > 85.6 ? Math.PI - 0.3 : Math.PI / 2;
@@ -193,12 +193,12 @@ function frameInner(t, final) {
   else {
     // hover in front of her face, looking up at her
     const fwd = V(Math.sin(yaw), 0, Math.cos(yaw)), side = V(Math.cos(yaw), 0, -Math.sin(yaw));
-    const happy = t > 47.6;
+    const happy = t > 45.2;
     ff.forEach((f, i) => { const s = i === 0 ? -1 : 1; const bob = Math.sin(t * 3 + i * 1.7) * 0.006;
       let p = hp.clone().add(fwd.clone().multiplyScalar(0.55)).add(side.clone().multiplyScalar(s * 0.013)).add(V(0, -0.05 + bob, 0));
       if (t < 30.6) p.lerp(f.position, 1 - smooth(t, 29.8, 30.6));
-      if (happy) { const a = (t - 47.6) * 4 + i * Math.PI; p = hp.clone().add(V(Math.cos(a) * 0.22, 0.1 + Math.sin(a * 2) * 0.03, Math.sin(a) * 0.22)); }
-      flyFace(f, p, happy ? p.clone().add(V(-Math.sin((t - 47.6) * 4 + i * Math.PI), 0, Math.cos((t - 47.6) * 4 + i * Math.PI))) : hp.clone().add(fwd.clone().multiplyScalar(0.8)).add(V(0, 0.0, 0)));
+      if (happy) { const a = (t - 45.2) * 4 + i * Math.PI; p = hp.clone().add(V(Math.cos(a) * 0.22, 0.1 + Math.sin(a * 2) * 0.03, Math.sin(a) * 0.22)); }
+      flyFace(f, p, happy ? p.clone().add(V(-Math.sin((t - 45.2) * 4 + i * Math.PI), 0, Math.cos((t - 45.2) * 4 + i * Math.PI))) : hp.clone().add(fwd.clone().multiplyScalar(0.8)).add(V(0, 0.0, 0)));
       flap(f, i, t, 120); });
   }
   // tears
@@ -258,8 +258,8 @@ function frameInner(t, final) {
   if (t > 34.0 && t < 37.1) ov += big(t, 34.1, 37.1, '🥺🥺', '#fff', 1500, 150);
   ov += tag(t, 37.4, 39.7, 'oh no 😰', 540, 1420, '#7fd4ff', 3, 62);
   if (t > 40.0 && t < 42.7) ov += big(t, 40.1, 42.7, 'tiny. fly. tears. 😭', '#7fd4ff', 1500, 78, -3);
-  if (t > 43.0 && t < 47.7) { ov += big(t, 43.1, 47.7, 'FINE. 😤', '#ff3b5c', 1380, 140, -5); ov += tag(t, 44.2, 47.7, '(acting tough 🖤)', 540, 1530, '#c77dff', 3, 52); }
-  ov += tag(t, 48.6, 52.1, 'eyeliner: running 🖤💧', 540, 1420, '#7fd4ff', -3, 56);
+  if (t > 43.0 && t < 47.7) { ov += big(t, 43.1, 47.7, 'fine. 🖤', '#ff8fb8', 1380, 140, -5); ov += tag(t, 44.2, 47.7, '(trying to act tough 🥹)', 540, 1530, '#c77dff', 3, 52); }
+  ov += tag(t, 48.6, 52.1, 'tough level: 0 · eyeliner: running 🖤💧', 540, 1420, '#7fd4ff', -3, 46);
   if (t > 52.6 && t < 56.5) ov += big(t, 52.8, 56.5, '🥁 ba-dum tss', '#fff', 1560, 80, -3);
   if (t > 54.6 && t < 56.5) { const [x, y] = project(headPos(vex).add(V(0, 0.32, 0))); ov += O.nameTag(t, 54.7, 56.5, 'VEX', 'drums 🥁', Math.min(Math.max(x, 260), 820), Math.max(y, 640), '#ff3b5c'); }
   if (t > 62.8 && t < 64.9) { const [x, y] = project(headPos(milo).add(V(0, 0.32, 0))); ov += O.nameTag(t, 62.9, 64.9, 'MILO', 'keytar 🎹 · member #1', Math.min(Math.max(x, 260), 820), Math.max(y, 420), '#8fbf9f'); }
